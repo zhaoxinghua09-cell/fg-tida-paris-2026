@@ -1,5 +1,5 @@
 {
- "created_at": "2026-11-29T07:42:06+0800",
+ "created_at": "2026-11-29T07:44:48+0800",
  "files": [
   {
    "path": "README.md",
@@ -222,6 +222,11 @@
    "sha256": "95e76a86b129ddec674a16e904fbc8b0e09827361f045d1e8fecc040a8f3cd94"
   },
   {
+   "path": "uc30/ASK_RUN.txt",
+   "bytes": 1596,
+   "sha256": "2448be2033c85b90f78d7a023263e1d3641e5f5e23013ed9c5e4e8223bdf17d5"
+  },
+  {
    "path": "uc30/R4_SLOTS_DRAFT.md",
    "bytes": 4933,
    "sha256": "01fbada2324fe04cf6ca66171fc5f9084c329798abd141f1223a73007f5754e4"
@@ -245,6 +250,11 @@
    "path": "uc30/RUN_RECORD.md",
    "bytes": 3007,
    "sha256": "cdb3b3a254521a57ef87e39f480ccafcd090a43773d31d406bc1907b96a2d297"
+  },
+  {
+   "path": "uc30/STATUS_COMMENT_DRAFT.md",
+   "bytes": 2278,
+   "sha256": "5b77a30b933f7c61bfc8e2d098a773c162f7a753ed7c907d576a99db0ebf7442"
   },
   {
    "path": "uc30/STATUS_UC30.md",
@@ -352,5 +362,5 @@
    "sha256": "cda8723473026d94bf4b6c0a46b742675b4a32eb1165ed288457010f8653524d"
   }
  ],
- "count": 70
+ "count": 72
 }

@@ -1,0 +1,14 @@
+{
+ "run_id": "20261129T074453",
+ "preset": "fg-tida-paris-20261128",
+ "counts": {
+  "PASS": 7,
+  "FAIL": 0,
+  "SKIP": 0,
+  "BLOCKED": 0
+ },
+ "manifest_root": "02fdb62e86ed389bafad5f44d5058830e523e5035d3937e5525d421276e098a2",
+ "sealed_at": "2026-11-29T07:44:58",
+ "strict": true,
+ "note": "Sealed by us with the Assurance Instrument Test Bench (AITB): 7 checks, strict 7/7, 72 site files. Adds ASK_RUN.txt and the drafted status comment (not posted). Earlier receipts cover earlier bytes; a receipt never covers its own file, and no run recorded here is independent verification."
+}

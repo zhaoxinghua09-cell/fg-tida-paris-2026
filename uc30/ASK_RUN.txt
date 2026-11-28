@@ -1,0 +1,35 @@
+# Ask one person to run it — twelve lines, nothing else
+
+Send this. Do not paraphrase it, and do not add a claim about what the result will show.
+
+---
+
+Hello — I maintain use case 30 in the FG-TIDA use-case register, and I would rather have this checked by
+someone with no connection to me than described by me again.
+
+The repository is public: `zhaoxinghua09-cell/fg-tida-paris-2026`, folder `uc30/`. You do not need an account,
+a clone, or network access once you have the folder. Two commands:
+
+```
+cd uc30
+python check_uc30.py --self-test
+python check_uc30.py --report
+```
+
+The first should print `self-test 10/10 as expected`. The second writes `uc30_report.json`. There are ten
+synthetic records and twelve field checks; nine reason codes, one per defect. I expect it to pass, because I
+wrote both the records and the checks — that is exactly why your run matters more than mine.
+
+Please send back, unedited: the two outputs, your OS and Python version, and one sentence on whether any
+record looked like a real medical-device deliverable to you. `RUN_RECORD.md` in the same folder has a form if
+you prefer it; the last section asks what you are willing to have quoted.
+
+If it fails on your machine, that is the most useful thing you can tell me. Please do not fix it first.
+
+---
+
+## Why this text is short
+
+A long ask invites a long reply that never gets sent. The form carries the detail; this message only has to
+survive being read on a phone. Nothing in it promises that the case is met, that the fixture set is
+representative, or that a pass means anything about a manufacturer.
