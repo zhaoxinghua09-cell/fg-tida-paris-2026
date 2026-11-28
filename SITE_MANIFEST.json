@@ -1,10 +1,10 @@
 {
- "created_at": "2026-11-29T00:43:04+0800",
+ "created_at": "2026-11-29T00:50:55+0800",
  "files": [
   {
    "path": "README.md",
-   "bytes": 6773,
-   "sha256": "55d2b29ba9f1a86603560e7bd1629005a1cfb721f331cc40153e63e4bec475a2"
+   "bytes": 7167,
+   "sha256": "d85951a2de13787c803d9a63f2662bb4a262459684facf4c1128fafa5c827111"
   },
   {
    "path": "assets/a18-skill-supply-chain.docx",
@@ -38,8 +38,8 @@
   },
   {
    "path": "index.html",
-   "bytes": 8514,
-   "sha256": "bd17fa0a62b89daf8d3e78824a75d9a4bb1e1b278197505579ea6b995b1bcb40"
+   "bytes": 6843,
+   "sha256": "c06977fb48528b8d5ce2482f2a6ddfe81fb19af8d74093ac2400cb641a7cb27e"
   },
   {
    "path": "pages/evidence-ladder.html",
@@ -157,6 +157,26 @@
    "sha256": "22c53c196997d93736670c06db7d2ee2f2393c2d9e67d8c5793b01756f26d609"
   },
   {
+   "path": "pages/wg0-flow.html",
+   "bytes": 5804,
+   "sha256": "f511c39342eb78eb47db833207d53215521bf3b8b930bb4e44c671b17965ebc1"
+  },
+  {
+   "path": "pages/wg0-flow.pdf",
+   "bytes": 53011,
+   "sha256": "a5227fb13194a532d125787147d00789e275da0b334a1be5e524a0fd942b1f84"
+  },
+  {
+   "path": "pages/wg1-flow.html",
+   "bytes": 5592,
+   "sha256": "e8ee3f7f53f55137e948453fd49a1bc16c3ab54a4f16190ffd4e52eaaddf0866"
+  },
+  {
+   "path": "pages/wg1-flow.pdf",
+   "bytes": 51891,
+   "sha256": "49ee4594922327d17e602cb32a3078a1dae78ef39d5065da2fd1d2cad27ae350"
+  },
+  {
    "path": "pages/wg2-flow.html",
    "bytes": 5902,
    "sha256": "f7dc129e9bfb3e421dc0d4e14a38e839d4e183d67bfd743dea8562ca6a92bca6"
@@ -177,5 +197,5 @@
    "sha256": "95e76a86b129ddec674a16e904fbc8b0e09827361f045d1e8fecc040a8f3cd94"
   }
  ],
- "count": 35
+ "count": 39
 }
