@@ -8,6 +8,8 @@ Every number here was produced by us on 2026-11-28; nothing here is a group deci
 - **[Nine gates](pages/nine-gates.pdf)** — our own pre-publication check, including what is **not** met (G1, G5, G9, G10, G11 at 0/4).
 - **[Competitor matrix](pages/matrix.pdf)** — eight dimensions × seven parties, with the dimensions where we are behind left visible.
 
+**Per-group take-away sheets** (one page each, the group's own items with the one thing to take and the command that proves it): `pages/wg-sheet-wg0.{html,pdf}`, `pages/wg-sheet-wg1.{html,pdf}`, `pages/wg-sheet-wg2.{html,pdf}`.
+
 ## Where each item lands
 
 | Group | Item | What the group can take | Check |
