@@ -1,10 +1,10 @@
 {
- "created_at": "2026-11-29T06:33:43+0800",
+ "created_at": "2026-11-29T06:36:37+0800",
  "files": [
   {
    "path": "README.md",
-   "bytes": 8588,
-   "sha256": "ed4388210b4745320f9261a26ee555736aa186c34014fbba5a5a06d0efce2dfd"
+   "bytes": 8763,
+   "sha256": "36595a8e4d5fa311eec5d52d7fe31351423297384705d8e854a7c5562f6e4ac0"
   },
   {
    "path": "assets/a18-skill-supply-chain.docx",
@@ -48,8 +48,8 @@
   },
   {
    "path": "index.html",
-   "bytes": 7080,
-   "sha256": "edb3f91f6251b5d488ff9887ead432098f9a6a7458cf826db4250b6ec5d61894"
+   "bytes": 7077,
+   "sha256": "a63fda21b6babc88ab8eade10efbc44d96e45aea2ccf064f3356e5745019c770"
   },
   {
    "path": "pages/evidence-ladder.html",
@@ -85,6 +85,11 @@
    "path": "pages/matrix.html",
    "bytes": 5539,
    "sha256": "25d6e52c1372ebfea300830ccb0f8a3feca0987c5e55df417b6b4713e5dae0de"
+  },
+  {
+   "path": "pages/matrix.pdf",
+   "bytes": 254158,
+   "sha256": "9b17879ce971828ee8c285423b7e6f3ec7c607b982f345248dd849c9eb57b1b9"
   },
   {
    "path": "pages/nine-gates.html",
@@ -217,5 +222,5 @@
    "sha256": "95e76a86b129ddec674a16e904fbc8b0e09827361f045d1e8fecc040a8f3cd94"
   }
  ],
- "count": 43
+ "count": 44
 }
