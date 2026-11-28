@@ -35,6 +35,8 @@ python demos/run_paris_pack.py --clone ./_work     # clones the four repos at th
 python demos/run_paris_pack.py --from ./_work      # if you already cloned them
 ```
 
+One of those suites needs no clone at all: the runner also executes `uc30/check_uc30.py --self-test` against the ten fixtures in this repository, so a reader who only has this folder still gets one suite that runs.
+
 It prints one line per suite with `expected` and `got`, writes `run_report.json`, and exits 0 only if every line matches. `SKIP` means a repository was not found — it is not a pass.
 
 Tested here on 2026-11-28 with the d4 repository at its pinned commit: **7/7 pass**, the other three suites reported `SKIP` because this machine could not reach `github.com` to clone them. So the runner's logic is exercised, not its clone path.

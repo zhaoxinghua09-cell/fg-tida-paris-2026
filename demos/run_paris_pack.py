@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""One command to re-run the five suites behind the FG-TIDA Paris pack.
+"""One command to re-run the five suites behind the FG-TIDA Paris pack, plus one suite that needs no clone
+(the uc30 self-test, which runs against the ten fixtures in this repository).
 
     python demos/run_paris_pack.py --clone ./_work
     python demos/run_paris_pack.py --from  ./_work
@@ -29,6 +30,7 @@ SUITES = [
     ('a22', ['python', 'lifecycle_demo.py'], '10/10'),
     ('a18', ['python', 'demo/audit_demo.py'], 'findings'),
     ('c45', ['python', 'demo/score_demo.py'], 'scored'),
+    ('local', ['python', 'uc30/check_uc30.py', '--self-test'], 'self-test 10/10'),
 ]
 
 
@@ -63,8 +65,8 @@ def main():
 
     rows, failed, skipped = [], 0, 0
     for key, cmd, expect in SUITES:
-        name = REPOS[key][2]
-        repo_dir = os.path.join(root, name)
+        name = REPOS[key][2] if key in REPOS else 'uc30 (no clone needed)'
+        repo_dir = os.path.join(root, name) if key in REPOS else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
         if not os.path.isdir(repo_dir):
             rows.append({'repo': name, 'cmd': ' '.join(cmd), 'expected': expect, 'got': 'SKIP', 'ok': None})
             skipped += 1

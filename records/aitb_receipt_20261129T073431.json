@@ -1,0 +1,14 @@
+{
+ "run_id": "20261129T073431",
+ "preset": "fg-tida-paris-20261128",
+ "counts": {
+  "PASS": 7,
+  "FAIL": 0,
+  "SKIP": 0,
+  "BLOCKED": 0
+ },
+ "manifest_root": "15893427d817f516e7be24768124e138e73140f879751551505a6ba197d1105c",
+ "sealed_at": "2026-11-29T07:34:36",
+ "strict": true,
+ "note": "Sealed by us with the Assurance Instrument Test Bench (AITB): 7 checks, strict 7/7, 67 site files, including uc30/ and the root-page link to it. The runner now carries one suite that needs no clone (uc30 self-test, 10/10 against the fixtures in this repository); on a machine without the four repos that suite passes and the other ten report SKIP, which is not a pass. A receipt never covers its own file, and no run recorded here is independent verification."
+}

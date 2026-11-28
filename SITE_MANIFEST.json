@@ -1,10 +1,10 @@
 {
- "created_at": "2026-11-29T07:31:01+0800",
+ "created_at": "2026-11-29T07:34:20+0800",
  "files": [
   {
    "path": "README.md",
-   "bytes": 10250,
-   "sha256": "caa7de47efaaf8c977f097ad4928ee59e152e4751d401857c11ce83ed115f5f2"
+   "bytes": 10375,
+   "sha256": "1d66fa3c81e73bdfb03175a28f75aa0be0b1fc1015ed1e85708270061d95af12"
   },
   {
    "path": "assets/a18-skill-supply-chain.docx",
@@ -43,8 +43,8 @@
   },
   {
    "path": "demos/run_paris_pack.py",
-   "bytes": 4574,
-   "sha256": "0c22f4777122ab35d72983ccdcdb9d0890c4b9d2d563485226e60ced22564442"
+   "bytes": 4799,
+   "sha256": "4bf847826b99ce52e2fa0298846a0ca5e07afe97d5c8499c6dabfa98dfcb60bf"
   },
   {
    "path": "index.html",
