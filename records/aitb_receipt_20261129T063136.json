@@ -1,0 +1,14 @@
+{
+ "run_id": "20261129T063136",
+ "preset": "fg-tida-paris-20261128",
+ "counts": {
+  "PASS": 7,
+  "FAIL": 0,
+  "SKIP": 0,
+  "BLOCKED": 0
+ },
+ "manifest_root": "4b43f00ce7c942df4a6be43f9dd62b935b2b42da6721c7dc092293243b7861ab",
+ "sealed_at": "2026-11-29T06:31:38",
+ "strict": true,
+ "note": "Receipt produced by us with the Assurance Instrument Test Bench (AITB) on this machine. strict=7/7 at the time of sealing. A run by the author is not independent verification."
+}

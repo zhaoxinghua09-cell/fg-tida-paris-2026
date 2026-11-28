@@ -55,7 +55,13 @@ Anonymous read of this repository was verified on 2026-11-28 without any credent
 - `records/gate_reading.json` — the twelve-gate reading behind the nine-gate page
 - `records/runs.md` — the ten suites, their repositories and expected outputs
 
-Receipts are excluded from the manifest they seal: a receipt cannot cover itself. That is why the count of covered files (35) is smaller than the number of files you see.
+Receipts are excluded from the manifest they seal: a receipt cannot cover itself. That is why the count of covered files (42) is smaller than the number of files you see.
+
+## Landscape, re-read on 2026-11-29
+
+The format side of this field is now crowded, and saying so is part of the pack. A single read of the IETF archive on 2026-11-29 found at least these neighbouring drafts, each with its own slot: `draft-noa-scitt-ai-agent-receipt-01` (per-action receipt, published 14 Aug 2026, and now splitting pre-execution authorisation, downstream report and physical effect into separately failable claims), `draft-mih-scitt-agent-action-capsule`, `draft-sahu-agent-action-receipts`, `draft-schrock-ep-authorization-receipts-13`, `draft-sabey-succession-receipts-05` (authority succession), `draft-emirdag-scitt-ai-agent-execution`, `draft-bailey-scitt-agent-session-receipt`, `draft-wilder-scitt-physical-site-engage-receipt` (physical site, TEE-anchored), `draft-yetis-scitt-figure-receipts` (published 24 Nov 2026), and `draft-nelson-agent-delegation-receipts-10`.
+
+What that changes for us: this pack is **not a wire format and does not compete for that slot**. Its lane is the ITU side — use cases, requirements phrased for ToR §4.1, coordination terms, and re-runnable evidence behind each claim. The peer matrix page still compares four parties on eight dimensions because that is what we could check directly; it is now understating the field, not overstating us. Anyone reading the matrix should read this paragraph with it.
 
 **Peer matrix and our own gap table** (2026-11-28 late): pages/peers-matrix.{html,pdf} compares the pack against RFC 9943, draft-noa-scitt-ai-agent-receipt-01, draft-gruszka-signed-evaluation-receipts-04 and W3C VC 2.0 with its public test suite, with a direct link per claim; pages/our-gaps.{html,pdf} lists twelve things this pack cannot yet show (O1-O12) and why the wording is not softened. Neither page claims superiority; where a peer is ahead, the page says so.
 

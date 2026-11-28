@@ -1,10 +1,10 @@
 {
- "created_at": "2026-11-29T06:29:32+0800",
+ "created_at": "2026-11-29T06:31:31+0800",
  "files": [
   {
    "path": "README.md",
-   "bytes": 7219,
-   "sha256": "3cc44ffec207e90741934e951d1a8e97ad9c1a4a08cc5e83af2f1fad3fe1f4b2"
+   "bytes": 8588,
+   "sha256": "ed4388210b4745320f9261a26ee555736aa186c34014fbba5a5a06d0efce2dfd"
   },
   {
    "path": "assets/a18-skill-supply-chain.docx",
