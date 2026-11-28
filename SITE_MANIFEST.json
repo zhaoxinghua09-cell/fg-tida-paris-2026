@@ -1,10 +1,10 @@
 {
- "created_at": "2026-11-29T06:36:37+0800",
+ "created_at": "2026-11-29T07:31:01+0800",
  "files": [
   {
    "path": "README.md",
-   "bytes": 8763,
-   "sha256": "36595a8e4d5fa311eec5d52d7fe31351423297384705d8e854a7c5562f6e4ac0"
+   "bytes": 10250,
+   "sha256": "caa7de47efaaf8c977f097ad4928ee59e152e4751d401857c11ce83ed115f5f2"
   },
   {
    "path": "assets/a18-skill-supply-chain.docx",
@@ -48,8 +48,8 @@
   },
   {
    "path": "index.html",
-   "bytes": 7077,
-   "sha256": "a63fda21b6babc88ab8eade10efbc44d96e45aea2ccf064f3356e5745019c770"
+   "bytes": 7487,
+   "sha256": "f3f61908a087865ff427041882675ce2940cd58bfa29d5ac25722499ac69d8db"
   },
   {
    "path": "pages/evidence-ladder.html",
@@ -220,7 +220,122 @@
    "path": "records/runs.md",
    "bytes": 2066,
    "sha256": "95e76a86b129ddec674a16e904fbc8b0e09827361f045d1e8fecc040a8f3cd94"
+  },
+  {
+   "path": "uc30/R4_SLOTS_DRAFT.md",
+   "bytes": 4933,
+   "sha256": "01fbada2324fe04cf6ca66171fc5f9084c329798abd141f1223a73007f5754e4"
+  },
+  {
+   "path": "uc30/README.md",
+   "bytes": 5061,
+   "sha256": "befcbdcd659efd78dc6056ead32aed95b3aa8d683d2ccee2826482274bc0d557"
+  },
+  {
+   "path": "uc30/REQUIREMENTS_MAP.md",
+   "bytes": 3203,
+   "sha256": "a7029eb148f58d5e1e748b5012cf4b3078b70e93efa8b7be5c5ff6f516207bba"
+  },
+  {
+   "path": "uc30/RULES_UC30.md",
+   "bytes": 1981,
+   "sha256": "cbb6ff3d7d616d1f723ba988269a7774d9b1f989cdfcf02b836c44aee5d076b4"
+  },
+  {
+   "path": "uc30/RUN_RECORD.md",
+   "bytes": 3007,
+   "sha256": "cdb3b3a254521a57ef87e39f480ccafcd090a43773d31d406bc1907b96a2d297"
+  },
+  {
+   "path": "uc30/STATUS_UC30.md",
+   "bytes": 3231,
+   "sha256": "68ba2fbaa8bb19e8dd613d5356acbc732cec17ecde62859878f1a07782779dc6"
+  },
+  {
+   "path": "uc30/UC30_field_matrix.pdf",
+   "bytes": 131905,
+   "sha256": "ac9dc783bffd7d8b234c63427a198c9717411f7ed556c9df18f605cdf0bd3ac3"
+  },
+  {
+   "path": "uc30/UC30_seven_gates.pdf",
+   "bytes": 87854,
+   "sha256": "0e73d80ffc73b1ad0fa55f6083994ad24bc8ee14fb9dc90e758555f664fe2c29"
+  },
+  {
+   "path": "uc30/build_fixtures.py",
+   "bytes": 5890,
+   "sha256": "4092e2bee12f84da4e2a632d28cdeb664a3e43833dce52f2756174ef0e42511e"
+  },
+  {
+   "path": "uc30/check_uc30.py",
+   "bytes": 7416,
+   "sha256": "fce61be8c3850355dc68faf230a4100907c41bed0355017ad06c228a98f553f0"
+  },
+  {
+   "path": "uc30/fixtures/EXPECTED.json",
+   "bytes": 1206,
+   "sha256": "8e7473ea3a548789287a9ecabbba0af1d09f9e54ab8bb3392d22ce4befae87bf"
+  },
+  {
+   "path": "uc30/fixtures/fx_authorized.json",
+   "bytes": 3002,
+   "sha256": "9aa97246bb8fc209748fcea3dd9234d4f44e6259f39d9acb452cab58b8cc975f"
+  },
+  {
+   "path": "uc30/fixtures/fx_duplicate_item.json",
+   "bytes": 3434,
+   "sha256": "308042e779678f17e7460e31b7a834db0eece4173ac9c45e18d5715756b949b4"
+  },
+  {
+   "path": "uc30/fixtures/fx_order_violation.json",
+   "bytes": 3026,
+   "sha256": "2d79787f6ebd1778a6be5ace7118aa4497242379cebce04ec682f72d2b32850b"
+  },
+  {
+   "path": "uc30/fixtures/fx_registry_drift.json",
+   "bytes": 3051,
+   "sha256": "acb3278407351411e6dc2be8e0fd923a8ba8f9cf4d9161324272bd56eb13d4af"
+  },
+  {
+   "path": "uc30/fixtures/fx_scope_not_covering.json",
+   "bytes": 2992,
+   "sha256": "d9fcfed3c4833f4002a5b72cec4b2776e723931885b57b0c0f7fa6d73db8db53"
+  },
+  {
+   "path": "uc30/fixtures/fx_tampered_evidence.json",
+   "bytes": 3041,
+   "sha256": "b0ffbc1cd37242f822f014c4ef6e74d88b77e6de07a57e341eed953344d0f671"
+  },
+  {
+   "path": "uc30/fixtures/fx_unauthorized_same_shape.json",
+   "bytes": 3040,
+   "sha256": "0752d5968cf8a89e4c816b43f240596e7c1e15b6ef96027e97c65da86027120c"
+  },
+  {
+   "path": "uc30/fixtures/fx_unclaimed_item.json",
+   "bytes": 2826,
+   "sha256": "3aab18a7ddff656b385e96141fd6d3b00b9380368c6c19dca7a1b580375a03e7"
+  },
+  {
+   "path": "uc30/fixtures/fx_unenrolled_producer.json",
+   "bytes": 3039,
+   "sha256": "f1b1fc67897ccabd16e9f538ae8dc63f5404a8d7533ca105430b1839d9db1b9c"
+  },
+  {
+   "path": "uc30/fixtures/fx_unversioned_item.json",
+   "bytes": 2993,
+   "sha256": "8a2fe3aaf8a3d5e1599f10e6b6a7f35d93546c02c1fde882aeaab9dfdde929b4"
+  },
+  {
+   "path": "uc30/uc30_gates.html",
+   "bytes": 7742,
+   "sha256": "3d7c9a4f02b6c34d18502ce981108e745bf23ffd6ec2177042ffe5f8006da26d"
+  },
+  {
+   "path": "uc30/uc30_matrix.html",
+   "bytes": 10890,
+   "sha256": "ee23c7f99a4761617b643b316e44fd847692be7343b734ebfd24c8cf64ee7f2c"
   }
  ],
- "count": 44
+ "count": 67
 }

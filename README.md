@@ -55,7 +55,7 @@ Anonymous read of this repository was verified on 2026-11-28 without any credent
 - `records/gate_reading.json` — the twelve-gate reading behind the nine-gate page
 - `records/runs.md` — the ten suites, their repositories and expected outputs
 
-Receipts are excluded from the manifest they seal: a receipt cannot cover itself. That is why the count of covered files (42) is smaller than the number of files you see.
+Receipts are excluded from the manifest they seal: a receipt cannot cover itself. That is why the count of covered files is smaller than the number of files you see.
 
 ## Landscape, re-read on 2026-11-29
 
@@ -68,3 +68,24 @@ What that changes for us: this pack is **not a wire format and does not compete 
 **Handing it to someone else:** `pages/outsider-kit.{html,pdf}` is the one page to give a person with no relation to us — three steps, the three files a receipt must contain, and how a PASS, a FAIL or a SKIP will be recorded. A blank receipt is at `demos/RECEIPT_TEMPLATE.txt`. If you run it, your result is the one number we cannot produce ourselves.
 
 **One sheet for the room:** `pages/handout.{html,pdf}` — A4 landscape, two sides. Front: three columns, one per group, each with what was filed, what that group can take today, the check command and its boundary line. Back: the pack map, the evidence ladder, and how a reader's result would be recorded. Print double-sided; it is the only page here meant to be held in a hand.
+
+## Use case 30 — the part we maintain ourselves
+
+UC30 is ours: filed 2026-10-15, four comments, zero replies from anyone else. This folder is what we do about
+that, and it is **runnable from here** — no clone, no credential, no network:
+
+```bash
+cd uc30
+python check_uc30.py --self-test     # ten synthetic records, twelve field checks, nine reason codes
+python check_uc30.py --metric        # the case's own counting rule: decided vs cannot-determine, plus a histogram
+```
+
+- `uc30/UC30_field_matrix.pdf` — ten records × twelve checks on one page; **the column that broke**, not an argument about the verdict.
+- `uc30/UC30_seven_gates.pdf` — which of seven gates we can answer, which are partial, which is empty and why.
+- `uc30/REQUIREMENTS_MAP.md` — R1–R5: what would evidence each, what we hold, what is missing.
+- `uc30/R4_SLOTS_DRAFT.md` — a **draft** map onto EU MDR Annex II §3/§4/§6 and 21 CFR 807.87/807.92, ending at three questions for a regulatory reader. It counts as no evidence until someone answers them.
+- `uc30/RUN_RECORD.md` — the blank form a person outside fills in. Their result is the one number we cannot produce.
+
+Observed today: `self-test 10/10 as expected`; `artefacts 10 | decided 10 | cannot determine 0`. What that does
+**not** show: that any manufacturer's artefacts pass, or that anyone outside has run it. The matrix page says so
+in its own three boxes, and the gate page still prints `none` for the reviewer gate.

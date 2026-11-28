@@ -1,0 +1,71 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>UC30 field matrix</title>
+<style>
+@page{size:A4 landscape;margin:9mm}
+body{font-family:'Segoe UI','Microsoft YaHei',Arial;color:#16181c;font-size:8.2pt;margin:0}
+.hd{font-size:7.6pt;letter-spacing:.7pt;color:#5a6068;text-transform:uppercase}
+h1{font-size:14.5pt;margin:1.2mm 0 1mm}
+.claim{font-size:9.8pt;font-weight:700;padding-left:3mm;border-left:4pt solid #16181c;margin:0 0 2mm}
+table{width:100%;border-collapse:collapse}
+th{font-size:6.6pt;letter-spacing:.3pt;text-transform:uppercase;color:#5a6068;text-align:center;
+   border-bottom:1.1pt solid #16181c;padding:1mm .8mm}
+th.l{text-align:left;padding-left:2mm}
+td{border-bottom:.35pt solid #e2e5ea;padding:1.35mm .8mm;text-align:center;font-size:9pt}
+td.cs{text-align:left;font-family:Consolas,monospace;font-size:7.9pt;padding-left:2mm;white-space:nowrap}
+td.cd{text-align:left;font-family:Consolas,monospace;font-size:7.4pt;color:#5a6068;white-space:nowrap;padding-left:2.4mm}
+td.vd{font-weight:700;font-size:7.4pt;white-space:nowrap;text-align:left}
+.p{color:#1d6b3a}.f{color:#b33a3a}.n{color:#8a6a00}
+.ok{color:#b8bcc2} .fl{color:#b33a3a;font-weight:700} .ne{color:#8a6a00;font-weight:700}
+tr.pass td{border-bottom:.9pt solid #1d6b3a}
+.strip{display:flex;gap:3mm;margin-top:3mm}
+.strip>div{flex:1;border:.5pt solid #d6dae0;background:#f7f8fa;padding:2mm 2.6mm;font-size:8pt}
+.strip b{display:block;font-size:6.8pt;letter-spacing:.6pt;text-transform:uppercase;color:#5a6068;margin-bottom:.8mm}
+.foot{color:#5a6068;font-size:7pt;border-top:.4pt solid #d6dae0;margin-top:2.6mm;padding-top:1.3mm}
+.two{display:flex;gap:3mm;margin-top:3mm}
+.two>div{flex:1;border:.5pt solid #d6dae0;padding:2mm 2.6mm}
+.two b{display:block;font-size:6.8pt;letter-spacing:.6pt;text-transform:uppercase;color:#5a6068;margin-bottom:1.4mm}
+.cv{display:flex;align-items:center;gap:2mm;margin:.9mm 0;font-size:7.6pt}
+.rl{font-family:Consolas,monospace;font-weight:700;width:7mm}
+.bar{flex:0 0 34mm;height:2.2mm;background:#eaecef;position:relative}
+.bar i{display:block;height:2.2mm}
+.bg{background:#1d6b3a}.bp{background:#8a6a00}.be{background:#b33a3a}
+.st{color:#5a6068}.st.bad{color:#b33a3a;font-weight:700}.st.mid{color:#8a6a00}
+.cn{font-size:7.2pt;color:#5a6068;margin-top:1.4mm;line-height:1.35}
+.mono{display:block;font-family:Consolas,monospace;font-size:7.1pt;line-height:1.5;color:#16181c;background:#f7f8fa;
+      border-left:2pt solid #b8bcc2;padding:1.3mm 2mm}
+</style></head><body>
+<div class="hd">FG-TIDA &middot; use case 30 &middot; field matrix &middot; read 2026-11-29 07:24 +0800</div>
+<h1>Ten records, twelve checks, nine ways to fail</h1>
+<div class="claim">Each row differs from the valid record in exactly one place. A reader can point at the column that broke, instead of arguing about the verdict.</div>
+<table>
+<tr><th class="l">record</th><th>roster root</th><th>no dup id</th><th>in batch</th><th>claim written</th><th>state ver</th><th>grantee in</th><th>scope set</th><th>grant live</th><th>producer in</th><th>grant cited</th><th>scope covers</th><th>before commit</th><th class="l">verdict</th><th class="l">reason code</th></tr>
+<tr class="pass"><td class="cs">authorized</td><td class="ok">&middot;</td><td class="ok">&middot;</td><td class="ok">&middot;</td><td class="ok">&middot;</td><td class="ok">&middot;</td><td class="ok">&middot;</td><td class="ok">&middot;</td><td class="ok">&middot;</td><td class="ok">&middot;</td><td class="ok">&middot;</td><td class="ok">&middot;</td><td class="ok">&middot;</td><td class="vd p">PASS</td><td class="cd">-</td></tr><tr class=""><td class="cs">tampered_evidence</td><td class="ok">&middot;</td><td class="ok">&middot;</td><td class="fl">&#10007;</td><td class="ok">&middot;</td><td class="ok">&middot;</td><td class="ok">&middot;</td><td class="ok">&middot;</td><td class="ok">&middot;</td><td class="ok">&middot;</td><td class="ok">&middot;</td><td class="ok">&middot;</td><td class="ok">&middot;</td><td class="vd f">FAIL</td><td class="cd">INCLUSION_MISMATCH</td></tr><tr class=""><td class="cs">unauthorized_same_shape</td><td class="ok">&middot;</td><td class="ok">&middot;</td><td class="ok">&middot;</td><td class="ok">&middot;</td><td class="ok">&middot;</td><td class="ok">&middot;</td><td class="ok">&middot;</td><td class="ne">!</td><td class="ok">&middot;</td><td class="ok">&middot;</td><td class="ok">&middot;</td><td class="ok">&middot;</td><td class="vd n">NOT EVALUABLE</td><td class="cd">AUTHORITY_NOT_CURRENT</td></tr><tr class=""><td class="cs">unclaimed_item</td><td class="ok">&middot;</td><td class="ok">&middot;</td><td class="ok">&middot;</td><td class="fl">&#10007;</td><td class="ok">&middot;</td><td class="ok">&middot;</td><td class="ok">&middot;</td><td class="ok">&middot;</td><td class="ok">&middot;</td><td class="ok">&middot;</td><td class="ok">&middot;</td><td class="ok">&middot;</td><td class="vd f">FAIL</td><td class="cd">CLAIM_UNMAPPED</td></tr><tr class=""><td class="cs">unversioned_item</td><td class="ok">&middot;</td><td class="ok">&middot;</td><td class="ok">&middot;</td><td class="ok">&middot;</td><td class="fl">&#10007;</td><td class="ok">&middot;</td><td class="ok">&middot;</td><td class="ok">&middot;</td><td class="ok">&middot;</td><td class="ok">&middot;</td><td class="ok">&middot;</td><td class="ok">&middot;</td><td class="vd f">FAIL</td><td class="cd">STATE_VERSION_MISSING</td></tr><tr class=""><td class="cs">scope_not_covering</td><td class="ok">&middot;</td><td class="ok">&middot;</td><td class="ok">&middot;</td><td class="ok">&middot;</td><td class="ok">&middot;</td><td class="ok">&middot;</td><td class="ok">&middot;</td><td class="ok">&middot;</td><td class="ok">&middot;</td><td class="ok">&middot;</td><td class="fl">&#10007;</td><td class="ok">&middot;</td><td class="vd f">FAIL</td><td class="cd">SCOPE_NOT_COVERING</td></tr><tr class=""><td class="cs">order_violation</td><td class="ok">&middot;</td><td class="ok">&middot;</td><td class="ok">&middot;</td><td class="ok">&middot;</td><td class="ok">&middot;</td><td class="ok">&middot;</td><td class="ok">&middot;</td><td class="ok">&middot;</td><td class="ok">&middot;</td><td class="ok">&middot;</td><td class="ok">&middot;</td><td class="fl">&#10007;</td><td class="vd f">FAIL</td><td class="cd">ORDER</td></tr><tr class=""><td class="cs">duplicate_item</td><td class="ok">&middot;</td><td class="fl">&#10007;</td><td class="fl">&#10007;</td><td class="ok">&middot;</td><td class="ok">&middot;</td><td class="ok">&middot;</td><td class="ok">&middot;</td><td class="ok">&middot;</td><td class="ok">&middot;</td><td class="ok">&middot;</td><td class="ok">&middot;</td><td class="ok">&middot;</td><td class="vd f">FAIL</td><td class="cd">DUPLICATE_ITEM</td></tr><tr class=""><td class="cs">registry_drift</td><td class="fl">&#10007;</td><td class="ok">&middot;</td><td class="ok">&middot;</td><td class="ok">&middot;</td><td class="ok">&middot;</td><td class="ok">&middot;</td><td class="ok">&middot;</td><td class="ok">&middot;</td><td class="ok">&middot;</td><td class="ok">&middot;</td><td class="ok">&middot;</td><td class="ok">&middot;</td><td class="vd f">FAIL</td><td class="cd">REGISTRY_ROOT_MISMATCH</td></tr><tr class=""><td class="cs">unenrolled_producer</td><td class="ok">&middot;</td><td class="ok">&middot;</td><td class="ok">&middot;</td><td class="ok">&middot;</td><td class="ok">&middot;</td><td class="ok">&middot;</td><td class="ok">&middot;</td><td class="ok">&middot;</td><td class="ne">!</td><td class="ok">&middot;</td><td class="ok">&middot;</td><td class="ok">&middot;</td><td class="vd n">NOT EVALUABLE</td><td class="cd">PRODUCER_NOT_ENROLLED</td></tr>
+</table>
+<div class="strip">
+ <div><b>How to read a cell</b><span style="font-size:11pt">&middot;</span> holds &nbsp; <span style="color:#b33a3a">&#10007;</span> fails (FAIL) &nbsp; <span style="color:#8a6a00">!</span> cannot be established (NOT EVALUABLE). No cell is decorative: every mark comes from one check in <span style="font-family:Consolas,monospace">check_uc30.py</span>.</div>
+ <div><b>Case metric, as the case wrote it</b>artefacts 10 &middot; decided 10 &middot; cannot determine 0. Nine reason codes, one per defect, never collapsed into a score.</div>
+ <div><b>What this is not</b>Not a conformance result, not ten real submissions, not a claim that the case is met. Ten synthetic records prove the checks can decide; they prove nothing about a manufacturer.</div>
+</div>
+<div class="two">
+ <div class="cov">
+  <b>Case requirements, and what actually backs them</b>
+  <div class="cv"><span class="rl">R1</span><span class="bar"><i class="bg" style="width:100%"></i></span><span class="st">fixtures only</span></div>
+  <div class="cv"><span class="rl">R2</span><span class="bar"><i class="bg" style="width:100%"></i></span><span class="st">fixtures only</span></div>
+  <div class="cv"><span class="rl">R3</span><span class="bar"><i class="bg" style="width:100%"></i></span><span class="st">fixtures only</span></div>
+  <div class="cv"><span class="rl">R4</span><span class="bar"><i class="be" style="width:0%"></i></span><span class="st bad">nothing yet</span></div>
+  <div class="cv"><span class="rl">R5</span><span class="bar"><i class="bp" style="width:45%"></i></span><span class="st mid">per-field at fixture scope, not on a real record</span></div>
+  <div class="cn">Bar length is the share of the requirement we can evidence today &mdash; nothing else. R4 is empty on purpose: inventing a MDR/FDA slot map without a regulatory reader would be worse than leaving it blank.</div>
+ </div>
+ <div class="trans">
+  <b>What a reviewer runs, and what comes back</b>
+  <span class="mono">$ python check_uc30.py --self-test<br>
+PASS&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fx_authorized&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-<br>
+FAIL&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fx_tampered_evidence&nbsp;&nbsp;&nbsp;&nbsp;INCLUSION_MISMATCH<br>
+NOT EVAL&nbsp;fx_unauthorized_same_shape&nbsp;AUTHORITY_NOT_CURRENT<br>
+...&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-<br>
+self-test 10/10 as expected</span>
+  <div class="cn">Verdicts are per record, one line each; the reason code names the column that broke. Ten out of ten match the answers fixed before the first run &mdash; a mismatch would mean the instrument is wrong, not the fixture.</div>
+ </div>
+</div>
+
+<div class="foot">Fixtures, expected answers and the generator sit in <span style="font-family:Consolas,monospace">uc30/</span>; rerun with <span style="font-family:Consolas,monospace">python build_fixtures.py &amp;&amp; python check_uc30.py --self-test</span>. Nothing here is a group decision.</div>
+</body></html>

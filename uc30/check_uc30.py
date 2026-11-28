@@ -1,0 +1,173 @@
+# -*- coding: utf-8 -*-
+"""UC30 判别器：逐字段判定，再汇总为 PASS / FAIL / NOT EVALUABLE，附理由码。
+
+    python check_uc30.py --self-test        # 十件夹具对照 EXPECTED.json
+    python check_uc30.py --metric           # 用例自己的度量：决定率 + 理由码直方图
+    python check_uc30.py --fields           # 字段 x 夹具 矩阵（tsv）
+    python check_uc30.py fixtures/fx_authorized.json
+
+纪律：缺授权判 NOT EVALUABLE，不判 PASS；结构坏了判 FAIL；全部字段成立才 PASS。
+不校验签名、不连网、不读生产数据。
+"""
+import hashlib, json, os, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+FX = os.path.join(HERE, 'fixtures')
+
+NEED = {'draft-deliverable': 'prepare-deliverable',
+        'verification-note': 'record-verification',
+        'release-block-decision': 'accountable-release'}
+
+SEQ = ['registry_root', 'duplicate_item', 'inclusion', 'claim', 'state_version',
+       'grantee_enrolled', 'scope_present', 'grant_current', 'producer_enrolled',
+       'authority_ref', 'scope_covers_act', 'order']
+
+
+def canon(o):
+    return json.dumps(o, sort_keys=True, separators=(',', ':'), ensure_ascii=False)
+
+
+def root_of(members):
+    return 'sha256:' + hashlib.sha256(canon(members).encode('utf-8')).hexdigest()
+
+
+def fields(doc):
+    """返回 {field: (status, code, detail)}；status ∈ ok / fail / ne。"""
+    out = {}
+    reg = doc.get('registry') or {}
+    members = reg.get('members') or []
+    ids = {m['member_id'] for m in members}
+    agents = {m['member_id'] for m in members if m.get('kind') == 'agent'}
+    ev = doc.get('evidence') or []
+    batch = doc.get('batch') or {}
+    leaves = batch.get('leaves') or []
+    g = doc.get('grant') or {}
+    committed = batch.get('committed_at')
+
+    out['registry_root'] = ('ok', None, '') if root_of(members) == reg.get('registry_root') \
+        else ('fail', 'REGISTRY_ROOT_MISMATCH', 'roster does not hash to the published root')
+
+    dup = len({e['item_id'] for e in ev}) != len(ev) or len({l['item_id'] for l in leaves}) != len(leaves)
+    out['duplicate_item'] = ('fail', 'DUPLICATE_ITEM', 'the same item id appears twice') if dup else ('ok', None, '')
+
+    by_item = {}
+    for l in leaves:
+        by_item.setdefault(l['item_id'], []).append(l['artifact_sha256'])
+    bad = [e['item_id'] for e in ev
+           if len(by_item.get(e['item_id']) or []) != 1 or by_item[e['item_id']][0] != e['artifact_sha256']]
+    out['inclusion'] = ('fail', 'INCLUSION_MISMATCH', 'item %s is not the artefact in the committed batch' % bad[0]) \
+        if bad else ('ok', None, '')
+
+    claims = doc.get('claims') or {}
+    bad = [e['item_id'] for e in ev
+           if not (claims.get(e['item_id']) or {}).get('claim')
+           or not (claims.get(e['item_id']) or {}).get('source')]
+    out['claim'] = ('fail', 'CLAIM_UNMAPPED', 'item %s has no written claim with a source' % bad[0]) \
+        if bad else ('ok', None, '')
+
+    bad = [e['item_id'] for e in ev if not e.get('state_version')]
+    out['state_version'] = ('fail', 'STATE_VERSION_MISSING', 'item %s carries no process-state version' % bad[0]) \
+        if bad else ('ok', None, '')
+
+    out['grantee_enrolled'] = ('ok', None, '') if g.get('grantee') in ids \
+        else ('ne', 'AUTHORITY_NOT_CURRENT', 'grantee is not an enrolled member')
+    out['scope_present'] = ('ok', None, '') if (g.get('scope') or []) \
+        else ('ne', 'AUTHORITY_NOT_CURRENT', 'grant carries no scope')
+
+    cur = bool(g.get('expires_at') and committed and g['expires_at'] > committed)
+    out['grant_current'] = ('ok', None, '') if cur else \
+        ('ne', 'AUTHORITY_NOT_CURRENT',
+         'grant had expired at %s, before commit at %s' % (g.get('expires_at'), committed))
+
+    by_id = {e['item_id']: e for e in ev}
+    bad = [e for e in ev if e['produced_by'] not in ids]
+    out['producer_enrolled'] = ('ne', 'PRODUCER_NOT_ENROLLED',
+                                'producer %s is not an enrolled member' % bad[0]['produced_by']) \
+        if bad else ('ok', None, '')
+
+    bad = [e for e in ev if e['authority_ref'] != g.get('grant_id')]
+    out['authority_ref'] = ('ne', 'AUTHORITY_NOT_CURRENT',
+                            'item %s cites grant %s, run cites %s' % (bad[0]['item_id'], bad[0]['authority_ref'],
+                                                                      g.get('grant_id'))) \
+        if bad else ('ok', None, '')
+
+    scope = g.get('scope') or []
+    bad = [e for e in ev if e['produced_by'] in agents and NEED.get(e['kind']) not in scope]
+    out['scope_covers_act'] = ('fail', 'SCOPE_NOT_COVERING',
+                               'item %s needs %s, grant scope is %s' % (bad[0]['item_id'], NEED.get(bad[0]['kind']), scope)) \
+        if bad else ('ok', None, '')
+
+    bad = [e for e in ev if committed and e['produced_at'] > committed]
+    out['order'] = ('fail', 'ORDER', 'item %s was produced after the batch commit' % bad[0]['item_id']) \
+        if bad else ('ok', None, '')
+    return out
+
+
+def check(doc):
+    f = fields(doc)
+    for k in SEQ:
+        if f[k][0] == 'fail':
+            return 'FAIL', f[k][1], f[k][2]
+    for k in SEQ:
+        if f[k][0] == 'ne':
+            return 'NOT EVALUABLE', f[k][1], f[k][2]
+    return 'PASS', None, 'all %d fields hold at %s' % (len(SEQ), doc['batch']['committed_at'])
+
+
+def one(p, quiet=False):
+    doc = json.load(open(p, encoding='utf-8'))
+    v, r, d = check(doc)
+    if not quiet:
+        print('%-14s %-32s %-24s %s' % (v, os.path.basename(p), r or '-', d))
+    return v, r
+
+
+def self_test():
+    exp = json.load(open(os.path.join(FX, 'EXPECTED.json'), encoding='utf-8'))['expected']
+    ok = 0
+    for row in exp:
+        v, r = one(os.path.join(FX, row['case'] + '.json'))
+        same = (v == row['verdict'] and r == row['reason'])
+        ok += 1 if same else 0
+        if not same:
+            print('   expected %s/%s - instrument disagrees' % (row['verdict'], row['reason']))
+    print('\nself-test %d/%d as expected' % (ok, len(exp)))
+    return 0 if ok == len(exp) else 1
+
+
+def metric():
+    exp = json.load(open(os.path.join(FX, 'EXPECTED.json'), encoding='utf-8'))['expected']
+    decided, hist = 0, {}
+    for row in exp:
+        v, r = one(os.path.join(FX, row['case'] + '.json'), quiet=True)
+        if r or v == 'PASS':
+            decided += 1
+        hist[r or v] = hist.get(r or v, 0) + 1
+    print('artefacts %d | decided %d | cannot determine %d' % (len(exp), decided, len(exp) - decided))
+    print('reason-code histogram:', ', '.join('%s=%d' % kv for kv in sorted(hist.items())))
+    return 0 if decided == len(exp) else 1
+
+
+def matrix():
+    exp = [r['case'] for r in json.load(open(os.path.join(FX, 'EXPECTED.json'), encoding='utf-8'))['expected']]
+    print('case\t' + '\t'.join(SEQ) + '\tverdict\treason')
+    for c in exp:
+        doc = json.load(open(os.path.join(FX, c + '.json'), encoding='utf-8'))
+        f = fields(doc)
+        v, r, _ = check(doc)
+        print(c + '\t' + '\t'.join({'ok': 'ok', 'fail': 'FAIL', 'ne': 'NE'}[f[k][0]] for k in SEQ)
+              + '\t' + v + '\t' + (r or '-'))
+    return 0
+
+
+if __name__ == '__main__':
+    a = sys.argv[1:]
+    if a == ['--self-test']:
+        sys.exit(self_test())
+    if a == ['--metric']:
+        sys.exit(metric())
+    if a == ['--fields']:
+        sys.exit(matrix())
+    if len(a) == 1:
+        sys.exit(0 if one(a[0])[0] != 'FAIL' else 1)
+    print(__doc__)
