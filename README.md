@@ -51,3 +51,5 @@ Anonymous read of this repository was verified on 2026-11-28 without any credent
 - `records/aitb_receipt_20261128T224236.json` — AITB strict 5/5 at sealing, manifest_root `825c955d…`
 - `records/gate_reading.json` — the twelve-gate reading behind the nine-gate page
 - `records/runs.md` — the ten suites, their repositories and expected outputs
+
+**Peer matrix and our own gap table** (2026-11-28 late): pages/peers-matrix.{html,pdf} compares the pack against RFC 9943, draft-noa-scitt-ai-agent-receipt-01, draft-gruszka-signed-evaluation-receipts-04 and W3C VC 2.0 with its public test suite, with a direct link per claim; pages/our-gaps.{html,pdf} lists twelve things this pack cannot yet show (O1-O12) and why the wording is not softened. Neither page claims superiority; where a peer is ahead, the page says so.

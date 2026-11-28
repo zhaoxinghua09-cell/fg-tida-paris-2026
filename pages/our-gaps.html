@@ -1,0 +1,20 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><title>我方缺口表 · 巴黎十一件（2026-11-28）</title>
+<style>
+@page{size:A4;margin:12mm}
+body{font-family:"Segoe UI","Microsoft YaHei",sans-serif;color:#16181c;font-size:9.4pt;line-height:1.34}
+h1{font-size:16pt;margin:0 0 1.4mm}
+.sub{color:#5a6068;font-size:9pt;margin-bottom:3mm}
+.lead{background:#f2f4f7;border-left:3pt solid #16181c;padding:2mm 3mm;margin-bottom:3mm;font-size:9.4pt}
+table{border-collapse:collapse;width:100%}
+th,td{border:1px solid #d6dae0;padding:1.8mm 2mm;vertical-align:top;font-size:8.6pt}
+th{background:#f2f5f8;font-weight:600;text-align:left}
+td.id{width:10mm;font-weight:700;font-family:Consolas,monospace}
+td.st{width:26mm;color:#b3261e;font-weight:600}
+.foot{font-size:8pt;color:#6a6f76;border-top:1px solid #e3e6ea;padding-top:2mm;margin-top:3mm}
+</style></head><body>
+<h1>我方缺口表：巴黎十一件现在拿不出什么</h1>
+<p class="sub">体例借自 draft-noa-scitt-ai-agent-receipt-01 的 G1–G17 缺口表 · 生成 2026-11-28 23:32 +0800</p>
+<p class="lead">这张表不是自我批评，是<b>给工作组看的可用性说明</b>：哪一条现在不能引、为什么不能引、需要谁来做才能引。凡写“无”的，是我们确实没有，不是没写；凡写“未定”的，是分母没冻结，冻结前不报比例。</p>
+<table><thead><tr><th>号</th><th>我们拿不出什么</th><th>现状</th><th>为什么不改口径</th></tr></thead><tbody><tr><td class='id'>O1</td><td>无关系第三方亲手复跑四套测试</td><td class='st'>0/4</td><td>G5 要第三方签名回执；我们自己跑出的只记同操作者干跑</td></tr><tr><td class='id'>O2</td><td>匿名 git clone 可及（仅 api.github.com 匿名读回已过）</td><td class='st'>0/4</td><td>家机 github.com 不通，读回与克隆是两件事，不合并计</td></tr><tr><td class='id'>O3</td><td>专家具名终审与签字可校验</td><td class='st'>0/4</td><td>G1/G11 要实名与产物 sha256 绑定，替签等于造假</td></tr><tr><td class='id'>O4</td><td>全量分母（被审对象覆盖 universe 的比例）</td><td class='st'>未定</td><td>四套测试的分母尚未冻结，未冻结就不报比例</td></tr><tr><td class='id'>O5</td><td>多实现互证（≥2 独立实现）</td><td class='st'>1 实现</td><td>Python/JS 两套读器是同一方代码，不记两方</td></tr><tr><td class='id'>O6</td><td>公开裁判服务（任何人贴文件得结果）</td><td class='st'>无</td><td>只有本地 runner，没有对外服务</td></tr><tr><td class='id'>O7</td><td>第三语言实现（对手有 Rust）</td><td class='st'>无</td><td>两语言，非三语言</td></tr><tr><td class='id'>O8</td><td>后量子套件（0.6-pq 一类）</td><td class='st'>无</td><td>未做 PQ 签名套件</td></tr><tr><td class='id'>O9</td><td>撤销后可复活类攻击（agmi 一类）的专门用例</td><td class='st'>未覆盖</td><td>红队 7 条未含该族</td></tr><tr><td class='id'>O10</td><td>门户原始字节自证（六件是抽取文本）</td><td class='st'>抽取文本</td><td>门户三路径仍 503；文本哈希与 Muse 侧逐位对上，但不等于门户字节</td></tr><tr><td class='id'>O11</td><td>INCUBATION-004 版本/状态由我方独立复核</td><td class='st'>他侧读出</td><td>v0.3 / 00:48 UTC / Submitted 是 Muse 侧浏览器读出</td></tr><tr><td class='id'>O12</td><td>回执覆盖自身文件</td><td class='st'>设计上不覆盖</td><td>回执不能覆盖自己；因此受覆集与回执文件分列</td></tr></tbody></table>
+<p class="foot">对应判器读数（2026-11-28 现读）：G1 0/4 · G5 0/4 · G9 0/4 · G10 0/4 · G11 0/4 · G2/G3/G4/G6/G7/G8/G12 各 4/4；九项页 met 6/9；结论 REFUSE。回执 20261128T232801，strict 7/7，manifest_root 7db0944c…。生成 2026-11-28 23:32 +0800。</p>
+</body></html>

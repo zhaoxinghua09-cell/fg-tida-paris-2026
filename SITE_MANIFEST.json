@@ -1,10 +1,10 @@
 {
- "created_at": "2026-11-28T23:28:12+0800",
+ "created_at": "2026-11-28T23:33:32+0800",
  "files": [
   {
    "path": "README.md",
-   "bytes": 4710,
-   "sha256": "157a692519391b54983cfb84b83e6ea15ceaf170826f3344897f29a6d160e6f8"
+   "bytes": 5182,
+   "sha256": "e9f3566611638701e40d3f4079bd9d0bc63a3e7cea95c1aa9ed69210d38c25d0"
   },
   {
    "path": "assets/a18-skill-supply-chain.docx",
@@ -62,6 +62,16 @@
    "sha256": "29ebb912bbd30e8659b475d0995b3ce1ba3938f059fcb72aacb84fd9f9e04425"
   },
   {
+   "path": "pages/our-gaps.html",
+   "bytes": 3912,
+   "sha256": "e00b91e3d25854507b31b79813d57311775911ca6445c7637957614d64f70426"
+  },
+  {
+   "path": "pages/our-gaps.pdf",
+   "bytes": 184450,
+   "sha256": "ea2377ed2f499d63abb9d61a51dd33040ac81fa50a6a169b931c721db6e9a0b8"
+  },
+  {
    "path": "pages/overview.html",
    "bytes": 33444,
    "sha256": "93611caf554946d1992e8c7a19208ba67fd4e2e3c557fc0bc76f824e21024391"
@@ -70,6 +80,16 @@
    "path": "pages/overview.pdf",
    "bytes": 214552,
    "sha256": "9af216c2107094ec1a43f9c2b5e511fa6c3a380c7358cfa2b1968b23e9b583b4"
+  },
+  {
+   "path": "pages/peers-matrix.html",
+   "bytes": 6893,
+   "sha256": "9802510dc8de34b9107053d15a9f54d014e351916b250e9bd8eb946fb140d336"
+  },
+  {
+   "path": "pages/peers-matrix.pdf",
+   "bytes": 278994,
+   "sha256": "219360a70777beeb31259792c4b45cfee7e7215f1981f7e0ad27c1786bbec526"
   },
   {
    "path": "pages/wg-sheet-wg0.html",
@@ -112,5 +132,5 @@
    "sha256": "275efc727eb51889313ae35c5b0b9573bcf47f521fb919d7390266eaa396df63"
   }
  ],
- "count": 22
+ "count": 26
 }

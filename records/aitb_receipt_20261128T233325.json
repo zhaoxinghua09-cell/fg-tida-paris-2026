@@ -1,0 +1,14 @@
+{
+ "run_id": "20261128T233325",
+ "preset": "fg-tida-paris-20261128",
+ "counts": {
+  "PASS": 7,
+  "FAIL": 0,
+  "SKIP": 0,
+  "BLOCKED": 0
+ },
+ "manifest_root": "d5a2e8021de43e6eb59b2855a375d1fb1fda5f98ff5270df7e8b1f7f68ca3580",
+ "sealed_at": "2026-11-28T23:33:26",
+ "strict": true,
+ "note": "Final seal for the published state (26 covered files, eight pages incl. the peer matrix and our own gap table). 7 checks, strict 7/7."
+}

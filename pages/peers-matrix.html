@@ -1,0 +1,35 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><title>对标矩阵 v2 · 巴黎十一件与外部最强同类件（2026-11-28）</title>
+<style>
+@page{size:A4 landscape;margin:10mm}
+body{font-family:"Segoe UI","Microsoft YaHei",sans-serif;color:#16181c;font-size:9pt;line-height:1.28}
+h1{font-size:15pt;margin:0 0 1.6mm}
+.sub{color:#5a6068;font-size:8.6pt;margin-bottom:2.6mm}
+table{border-collapse:collapse;width:100%;margin:2.4mm 0}
+th,td{border:1px solid #d6dae0;padding:1.6mm 1.6mm;vertical-align:top;font-size:7.8pt}
+th{background:#f2f5f8;font-weight:600}
+td.dim{background:#fafbfc;font-weight:600;width:22mm}
+td.us{background:#fff8e8}
+th.us{background:#ffe9b8}
+h2{font-size:9.2pt;margin:2.6mm 0 1mm;padding:.7mm 2mm;background:#16181c;color:#fff}
+ul{margin:1mm 0 0 3.4mm;padding:0}
+li{margin-bottom:1.1mm}
+.src{font-size:7.4pt;color:#444}
+.bad{color:#b3261e;font-weight:700}
+.foot{font-size:7.6pt;color:#6a6f76;border-top:1px solid #e3e6ea;padding-top:1.6mm;margin-top:2.4mm}
+</style></head><body>
+<h1>对标矩阵 v2：巴黎十一件，与身边最强的四份同类件</h1>
+<p class="sub">只写能打开链接、能读到原句的事实；每格都可在所引文档里复核。生成 2026-11-28 23:33 +0800</p>
+<table><thead><tr><th style="width:22mm">维度</th><th>IETF RFC 9943<br>SCITT 架构</th><th>draft-noa …ai-agent-receipt-01<br>AI 动作收据</th><th>draft-gruszka …signed-evaluation-receipts-04<br>评测收据</th><th>W3C VC 2.0 + 官方测试套件</th><th class='us'>我们（巴黎十一件）</th></tr></thead><tbody><tr><td class='dim'>规范地位</td><td class=''>RFC，Proposed Standard，2026-06</td><td class=''>个人稿，Intended Standards Track，2026-08，-01 版</td><td class=''>个人稿，Informational，2026-10，-04 版</td><td class=''>W3C REC（2025-05），七份同批</td><td class='us'>个人投稿，无 WG 承载</td></tr>
+<tr><td class='dim'>有无参考实现</td><td class=''>架构层，不含实现</td><td class=''>有，且有一份 17 行缺口表（G1–G17）自报未达标处</td><td class=''>有，签名字节与域分隔写死</td><td class=''>多家实现报告（implementation report 公开）</td><td class='us'>四个仓，可离线复跑；单实现</td></tr>
+<tr><td class='dim'>多实现互证</td><td class=''>不适用（架构）</td><td class=''>文中记“五份实现里只有一份报出该结果”一类差异</td><td class=''>—</td><td class=''>每个必选特性须 ≥2 独立实现才出 CR</td><td class='us'>无；两语言读器是我方两套代码，非两方</td></tr>
+<tr><td class='dim'>公开向量 / 公开裁判</td><td class=''>—</td><td class=''>报告内含 per-implementation 结果</td><td class=''>—</td><td class=''>测试套件公开（Node.js 自动跑）</td><td class='us'>自建 8 向量、自建语料 14 例；无公开裁判服务</td></tr>
+<tr><td class='dim'>证据与授权是否分开</td><td class=''>收据=注册证据；授权不在其内</td><td class=''>明确分开：approval.by 是“不透明字符串”，且写明不得读作事先授权；另设 approval artifacts 层级</td><td class=''>只断言“阈值是否达到”，明文列“收据不证明结果真实”</td><td class=''>VC 表达主张，授权由 OAuth/OpenID 侧承载</td><td class='us'>两轴显式（已演示/谁授权），22 个具名码</td></tr>
+<tr><td class='dim'>是否写明“非主张”</td><td class=''>有（scope 限定软件供应链）</td><td class=''>有，且逐条列 non-claim（正确/安全/输入真实/审批先于执行/物理效果）</td><td class=''>有，第 6 节整节列“收据不证明什么”</td><td class=''>有（conforming document 定义）</td><td class='us'>有（每页页脚三条边界）</td></tr>
+<tr><td class='dim'>可离线复跑命令</td><td class=''>—</td><td class=''>有参考实现，未见“一条命令全量复跑”</td><td class=''>未见</td><td class=''>有（npm 测试套件）</td><td class='us'>有：demos/run_paris_pack.py，7 PASS / 3 SKIP 已如实写</td></tr>
+<tr><td class='dim'>我们相对它的位置</td><td class=''>—</td><td class=''>落后：规范地位、实现数、缺口自报颗粒度、独立性词表</td><td class=''>落后：规范地位与域分隔细节</td><td class=''>落后：REC 地位与官方测试套件规模</td><td class='us'>追平：非主张体例、离线可跑；落后：地位、多实现、公开裁判</td></tr>
+</tbody></table>
+<h2>三条可以马上借的</h2><ul><li><b>最该学的一条</b>：draft-noa 的 <b>17 行缺口表</b>——把“哪份实现报不出哪个结果”写成表，比任何“全面”形容词都有说服力。我们下一步照此给自己的四套测试补一张同样的表。</li><li><b>第二条</b>：它把 <b>signer relationship 词表</b>（SAME_SIGNING_KEY / SAME_ADMINISTRATIVE_PARTY / SEPARATE_ROLE_SAME_ORGANIZATION / INDEPENDENT_ORGANIZATION / UNKNOWN）写成闭集，并要求“派生不出就不许返回”。我们的 22 个码可借这个体例重排。</li><li><b>第三条</b>：W3C 的做法说明：<b>每个必选特性 ≥2 独立实现</b>才出 CR。这正是我们 G5/G9 缺的那块，不是文案问题。</li></ul>
+<p class="sub src"><b>来源</b>：<a href='https://datatracker.ietf.org/doc/rfc9943/'>RFC 9943</a>（Proposed Standard，2026-06-30） · <a href='https://www.ietf.org/archive/id/draft-noa-scitt-ai-agent-receipt-01.txt'>draft-noa-scitt-ai-agent-receipt-01</a>（2026-08-15） · <a href='https://www.ietf.org/archive/id/draft-gruszka-signed-evaluation-receipts-04.txt'>draft-gruszka-signed-evaluation-receipts-04</a>（2026-10-26） · <a href='https://www.w3.org/TR/vc-data-model-2.0/'>W3C VC 2.0 REC</a>（2025-05-15） · <a href='https://w3c.github.io/vc-data-model-2.0-test-suite/'>W3C 官方测试套件</a>（实现报告入口） · <a href='https://www.ietf.org/archive/id/draft-ietf-scitt-scrapi-11.html'>draft-ietf-scitt-scrapi-11</a>（2026-06-26）</p>
+<p class="sub"><b class="bad">结论（照实写）：不能说“全面超越”，说了就是假的；能说的只有“某一维更细”。</b>规范地位、多实现互证、公开裁判三项落后且是结构性的；非主张体例与离线一条命令复跑两项追平；证据/授权分开一项，draft-noa 做得比我们细（它把“不透明字符串”与“加密学当事人”分成两级，我们只有两轴+码表）。真正能拿来竞争的，是“十一件一次交齐 + 每组一页取用单 + 一条命令复跑”这套交付形态——而它要外人亲手跑过才算数（G5/G9 未过）。</p>
+<div class="foot">本页不存结论只存事实；上一版（四件期）的矩阵保留在仓里作对照。数据来源即上方六条链接 + 我方 ledger/gate_reading。生成 2026-11-28 23:33 +0800。</div>
+</body></html>
