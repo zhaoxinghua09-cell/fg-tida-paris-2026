@@ -9,6 +9,7 @@ Read from the public issue and this folder; every number below can be checked.
 | Comments on the issue | 4 — all ours; **0 replies from anyone else** |
 | Labels | `use-case` only; no working-group label, so it sits in the register table, not in a group's ledger |
 | Last thing we did there | 2026-11-26, five candidate D1 terms |
+| Where it lives now | public showcase repository, folder `uc30/`, one root-page row; sealed by AITB on 2026-11-29 at strict 7/7, runnable there without a clone |
 | Comparable thread (UC21) | 71 comments, 8 participants, `wg1-cdra:secondary` + `wg2-ibea:primary` |
 
 ## Done

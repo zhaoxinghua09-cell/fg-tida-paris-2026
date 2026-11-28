@@ -1,0 +1,14 @@
+{
+ "run_id": "20261129T073716",
+ "preset": "fg-tida-paris-20261128",
+ "counts": {
+  "PASS": 7,
+  "FAIL": 0,
+  "SKIP": 0,
+  "BLOCKED": 0
+ },
+ "manifest_root": "2dbd7b2a2e361629e5eac2853811a1c39578b77221907ac1646100a239ed7028",
+ "sealed_at": "2026-11-29T07:37:21",
+ "strict": true,
+ "note": "Sealed by us with the Assurance Instrument Test Bench (AITB): 7 checks, strict 7/7, 67 site files. Covers uc30/ (ten fixtures, ten answers, field matrix, gate page, requirements map, R4 draft), the root-page row pointing at it, and the runner suite that needs no clone. Earlier receipts in this folder covered earlier states of these bytes; a receipt never covers its own file, and no run recorded here is independent verification."
+}

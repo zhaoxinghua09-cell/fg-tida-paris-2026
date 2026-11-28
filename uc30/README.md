@@ -1,5 +1,7 @@
 # UC30 — the parts that were missing
 
+Published in the public showcase repository (`zhaoxinghua09-cell/fg-tida-paris-2026`, folder `uc30/`), sealed by the Assurance Instrument Test Bench on 2026-11-29, and runnable there without a clone.
+
 What this folder is: the structure use case 30 never had. The case text exists and has been filed since
 2026-10-15; what sat empty was the reviewable scaffolding around it. Everything here is synthetic.
 

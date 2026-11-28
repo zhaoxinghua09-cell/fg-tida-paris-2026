@@ -1,5 +1,5 @@
 {
- "created_at": "2026-11-29T07:34:20+0800",
+ "created_at": "2026-11-29T07:37:09+0800",
  "files": [
   {
    "path": "README.md",
@@ -228,8 +228,8 @@
   },
   {
    "path": "uc30/README.md",
-   "bytes": 5061,
-   "sha256": "befcbdcd659efd78dc6056ead32aed95b3aa8d683d2ccee2826482274bc0d557"
+   "bytes": 5262,
+   "sha256": "010483aa60898d0a6a289d3525031539017485890fd41b2ad41c3adf0fd3346b"
   },
   {
    "path": "uc30/REQUIREMENTS_MAP.md",
@@ -248,8 +248,8 @@
   },
   {
    "path": "uc30/STATUS_UC30.md",
-   "bytes": 3231,
-   "sha256": "68ba2fbaa8bb19e8dd613d5356acbc732cec17ecde62859878f1a07782779dc6"
+   "bytes": 3394,
+   "sha256": "77700d3de6b43424cff825c43204391d9544ea689e7c415defd926f194ebb1a4"
   },
   {
    "path": "uc30/UC30_field_matrix.pdf",
