@@ -1,0 +1,9 @@
+Subject: one command, three files back
+
+We published eleven FG-TIDA contributions and everything needed to re-run four of them, and we are asking only for one command run on a machine that is not ours.
+
+Run `git clone https://github.com/zhaoxinghua09-cell/fg-tida-paris-2026 && python demos/run_paris_pack.py --clone`, then send back `run_report.json`, the unedited `run.log`, and a `receipt.txt` carrying your name or the word "anonymous", the date and time inside the text, and one line saying you have no relation to us.
+
+If every suite passes we record "a third party re-ran it" and never "a group adopted it"; if one fails, that is a finding against us and we will change the page, re-seal it, and name you.
+
+PS: a SKIP is not a pass, and we will not count it as one.
