@@ -1,0 +1,14 @@
+{
+ "run_id": "20261129T000442",
+ "preset": "fg-tida-paris-20261128",
+ "counts": {
+  "PASS": 7,
+  "FAIL": 0,
+  "SKIP": 0,
+  "BLOCKED": 0
+ },
+ "manifest_root": "0ea15e6d25247e1049b54e54208ad807281b12e4709eea42e94e59794727ca62",
+ "sealed_at": "2026-11-29T00:04:43",
+ "strict": true,
+ "note": "Re-sealed after the external read test: the outsider kit now answers the three ambiguities DeepSeek-V3 raised (Node scope, extra files, where the timestamp lives). Strict 7/7."
+}

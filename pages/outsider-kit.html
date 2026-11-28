@@ -18,7 +18,7 @@ th{background:#f2f5f8;font-weight:600;text-align:left}
 .foot{color:#6a6f76;font-size:7.4pt;border-top:.4pt solid #d3d7dc;padding-top:1.6mm;margin-top:2.4mm}
 </style></head><body>
 <h1>Re-run this pack yourself</h1>
-<p class="sub">FG-TIDA Paris 2026 · eleven contributions · a note for someone who is not us · generated 2026-11-28 23:58 +0800</p>
+<p class="sub">FG-TIDA Paris 2026 · eleven contributions · a note for someone who is not us · generated 2026-11-29 00:04 +0800</p>
 <div class="rule"></div>
 <div class="why"><b>Why this page exists.</b> Every number on our pages was produced by us. That is worth exactly what a reader can check. So this page is written for one reader: a person with no relationship to us, who wants to run the four suites and hand back a receipt. If you do, your run is the one thing we cannot produce ourselves.</div>
 
@@ -29,15 +29,15 @@ th{background:#f2f5f8;font-weight:600;text-align:left}
 cd fg-tida-paris-2026</div></li>
 <li>Run the pack. It clones the four pinned repositories itself and records every command it runs:
 <div class="cmd">python demos/run_paris_pack.py --clone 2>&1 | tee run.log</div>
-Requires Python 3.11+, Node 20+ for one row (<span class="mono">wire.mjs</span>), git, and working access to <span class="mono">github.com</span>. If a row reports <span class="mono">SKIP</span>, the reason is printed next to it — a missing runtime or a blocked clone, never a pass.</li>
-<li>Hand back the three files below. That is the whole deliverable.</li>
+Requires Python 3.11+ and git for every row, and Node 20+ for exactly one row — the last one, <span class="mono">node d4conformance/wire.mjs</span>; no other row needs Node. Access to <span class="mono">github.com</span> is required for the four clones. If a row reports <span class="mono">SKIP</span>, the reason is printed next to it — a missing runtime or a blocked clone, never a pass.</li>
+<li>Send the three files to whoever handed you this pack (there is no portal, and we will not ask you to publish anything). Only those three are required; extra files are read but not counted.</li>
 </ol>
 
 <h2>2. What a receipt has to contain</h2>
 <table><thead><tr><th style="width:34mm">File</th><th>What it is, and why we cannot fake it</th></tr></thead><tbody>
 <tr><td class="mono">run_report.json</td><td>Written by the runner: one row per command, expected vs got, and a summary. It is produced on your machine, so its content is yours.</td></tr>
 <tr><td class="mono">run.log</td><td>The raw stdout, unedited. We need the unedited one: a trimmed log tells a reader nothing about what was removed.</td></tr>
-<tr><td class="mono">receipt.txt</td><td>Six lines: date and time with time zone; your OS, Python and Node versions; the commit you cloned (<span class="mono">git rev-parse HEAD</span>); PASS / FAIL / SKIP counts; every FAIL with its command and output; and a signature — a GPG-signed copy, a GitHub gist URL, or a mail from your own address with its provider headers intact. A plain text file with no timestamp proves only that text exists.</td></tr>
+<tr><td class="mono">receipt.txt</td><td>Six lines: date and time with time zone; your OS, Python and Node versions; the commit you cloned (<span class="mono">git rev-parse HEAD</span>); PASS / FAIL / SKIP counts; every FAIL with its command and output; and a signature — a GPG-signed copy, a GitHub gist URL, or a mail from your own address with its provider headers intact. The timestamp must sit <b>inside the file's text</b>: a file's modified time is not something a later reader can verify. A plain text file with no timestamp in it proves only that text exists.</td></tr>
 </tbody></table>
 
 <h2>3. How we will read your result</h2>
@@ -50,5 +50,6 @@ Requires Python 3.11+, Node 20+ for one row (<span class="mono">wire.mjs</span>)
 
 <div class="box"><b>What we are not asking.</b> Not endorsement, not a quote, not your name unless you want it in the record (default is “third party, name withheld”). This pack is eleven personal contributions to an ITU focus group; nothing in it is a group decision, and a clean run does not change that.</div>
 
-<p class="foot">Timing on our machine, for calibration only: seven d4 rows finish in about thirteen seconds; cloning the four repositories dominates. The pack's own honest score so far is 7 PASS and 3 SKIP, because three repositories were not reachable from our network. Generated 2026-11-28 23:58 +0800.</p>
+<p class="foot">Read test: on 2026-11-29 an external model (DeepSeek-V3, SiliconFlow, separate vendor from our local models) was given only this page and two companion pages. It reproduced the three files and both commands, and then raised three ambiguities — which row needs Node, whether extra files count, where the timestamp lives. All three are now written into this page. That is a read test, not a re-run: no command was executed, and it does not become a third-party result.</p>
+<p class="foot">Timing on our machine, for calibration only: seven d4 rows finish in about thirteen seconds; cloning the four repositories dominates. The pack's own honest score so far is 7 PASS and 3 SKIP, because three repositories were not reachable from our network. Generated 2026-11-29 00:04 +0800.</p>
 </body></html>

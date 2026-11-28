@@ -1,5 +1,7 @@
 THIRD-PARTY RE-RUN RECEIPT — fg-tida-paris-2026
 Copy this file, fill six lines, attach run_report.json and run.log. Do not edit run.log.
+These three files are the required set; anything else you send is read but not counted.
+The date and time below must stay in the text of this file — filesystem times are not verifiable. Send it to whoever handed you this pack.
 
 1. when (local time with zone):
 2. machine (OS / Python version / Node version):

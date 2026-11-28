@@ -1,5 +1,5 @@
 {
- "created_at": "2026-11-28T23:59:21+0800",
+ "created_at": "2026-11-29T00:04:49+0800",
  "files": [
   {
    "path": "README.md",
@@ -28,8 +28,8 @@
   },
   {
    "path": "demos/RECEIPT_TEMPLATE.txt",
-   "bytes": 867,
-   "sha256": "f4169c23d949c47455757a1f1de5dea27151e502d71d467f31d7eeaa79a3254d"
+   "bytes": 1096,
+   "sha256": "9e097e5a23a013fe31abc8e48ede132e1af235200c5339f46718aad56d4f48a9"
   },
   {
    "path": "demos/run_paris_pack.py",
@@ -78,13 +78,13 @@
   },
   {
    "path": "pages/outsider-kit.html",
-   "bytes": 5235,
-   "sha256": "3669bbc85de3b9d4f8047036a772575fffc7f369506094cec93706feccf50fba"
+   "bytes": 6086,
+   "sha256": "50d0ec0111b4a6a2a5045e94d1c2cbf6a420172c557583e21f67e27ec3c3624c"
   },
   {
    "path": "pages/outsider-kit.pdf",
-   "bytes": 73348,
-   "sha256": "8d398b09d28a0c36366f40d4da65bfce692067bc719943f27b95ef5b14fe5923"
+   "bytes": 75919,
+   "sha256": "70d9ae6259701ec8e3d1b28d68118e037705313753de436369e34a573340d5cd"
   },
   {
    "path": "pages/overview.html",
