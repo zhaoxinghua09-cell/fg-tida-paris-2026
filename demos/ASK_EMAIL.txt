@@ -1,0 +1,23 @@
+Subject: One command, three files back — an independent re-run of our FG-TIDA pack
+
+We filed eleven contributions to ITU-T FG-TIDA and published everything needed to re-run four of them. We are not asking for endorsement. We are asking for one command, run on a machine that is not ours, by a person who has no relation to us.
+
+  git clone https://github.com/zhaoxinghua09-cell/fg-tida-paris-2026
+  python demos/run_paris_pack.py --clone
+
+It prints PASS / FAIL / SKIP per suite and writes run_report.json. On our network it gives 7 PASS, 0 FAIL, 3 SKIP. A SKIP is not a pass, and we do not count it as one.
+
+Send back three files: run_report.json, the unedited run.log, and receipt.txt carrying your name (or the word "anonymous"), the date and time inside the text, and one line saying you have no relation to us. A blank receipt is at demos/RECEIPT_TEMPLATE.txt.
+
+What we will do with your result: if every suite passes, we record "a third party re-ran it" — never "a group adopted it". If a suite fails, that is a finding against us: we change the page, re-seal it, and name you as the source. If you skip a suite, we record only your reason.
+
+If you would rather read before running: pages/outsider-kit.pdf is one page, and pages/handout.pdf puts the whole pack on two sides of A4.
+
+Thank you —
+Xinghua Zhao (Steven Zhao)
+
+--- 内部用：中文要点（不随英文正文一起发） ---
+1. 只求一次陌生机器上的复跑，不求背书、不求采纳。
+2. 一条命令，三个文件回执；SKIP 不算通过。
+3. 结果怎么记：全 PASS 记"第三方复跑过"，不写"某组采纳"；有 FAIL 是我们的一条发现，改页重封并具名致谢；SKIP 只记原因。
+4. 不附附件、不附盘符路径、不写邮箱；要发时由 Steven 本人从 126 邮箱发出。

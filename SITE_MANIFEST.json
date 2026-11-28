@@ -1,5 +1,5 @@
 {
- "created_at": "2026-11-29T00:58:23+0800",
+ "created_at": "2026-11-29T06:29:32+0800",
  "files": [
   {
    "path": "README.md",
@@ -25,6 +25,11 @@
    "path": "assets/d4-evidence-authz.docx",
    "bytes": 50911,
    "sha256": "acdd4a729827eb87ace36eda6dda2b266111de6d8a6c88afaa57cc60c208d9c5"
+  },
+  {
+   "path": "demos/ASK_EMAIL.txt",
+   "bytes": 1802,
+   "sha256": "7b8d26615652659456123c42202239600878c90571f29f4fe750ea64f0ce5217"
   },
   {
    "path": "demos/RECEIPT_TEMPLATE.txt",
@@ -207,5 +212,5 @@
    "sha256": "95e76a86b129ddec674a16e904fbc8b0e09827361f045d1e8fecc040a8f3cd94"
   }
  ],
- "count": 41
+ "count": 42
 }
