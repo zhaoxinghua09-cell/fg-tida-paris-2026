@@ -1,0 +1,14 @@
+{
+ "run_id": "20261129T000756",
+ "preset": "fg-tida-paris-20261128",
+ "counts": {
+  "PASS": 7,
+  "FAIL": 0,
+  "SKIP": 0,
+  "BLOCKED": 0
+ },
+ "manifest_root": "be530a9210deea62983b44a8b10905d33b4349f15148007b52ef485f1847ea14",
+ "sealed_at": "2026-11-29T00:07:59",
+ "strict": true,
+ "note": "Sealed with the single-flow diagram page (WG2 evidence/authority/judgement). 31 covered files, strict 7/7."
+}

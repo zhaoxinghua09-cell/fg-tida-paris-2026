@@ -1,0 +1,79 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>WG2 — evidence, authority, judgement: one flow</title>
+<style>
+@page{size:A4;margin:12mm}
+body{font-family:'Segoe UI','Microsoft YaHei',Arial;color:#16181c;font-size:9pt;line-height:1.34;margin:0}
+h1{font-size:16pt;margin:0 0 1mm}
+.sub{color:#5a6068;font-size:9pt;margin-bottom:2.4mm}
+.rule{height:1.4pt;background:#16181c;margin:0 0 3mm}
+h2{font-size:9.4pt;margin:3mm 0 1mm;padding:.8mm 2mm;background:#16181c;color:#fff}
+p{margin:0 0 1.6mm}
+.guide{border-left:3pt solid #16181c;background:#f7f8fa;padding:2mm 3mm;margin:2mm 0 2.6mm;font-size:9pt}
+table{width:100%;border-collapse:collapse;margin:1mm 0}
+td,th{border:1px solid #d6dae0;padding:1.6mm 2mm;font-size:8.6pt;vertical-align:top}
+th{background:#f2f5f8;text-align:left;font-weight:600}
+.foot{color:#6a6f76;font-size:7.6pt;border-top:.4pt solid #d3d7dc;padding-top:1.6mm;margin-top:3mm}
+</style></head><body>
+<h1>One flow, three things that must not collapse</h1>
+<p class="sub">WG2 · 6 / 001 · drawn from our own two-axis argument · generated 2026-11-29 00:07 +0800</p>
+<div class="rule"></div>
+
+<svg viewBox="0 0 760 560" width="100%" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      .bx{fill:#fff;stroke:#16181c;stroke-width:1.4}
+      .lbl{font-family:'Segoe UI','Microsoft YaHei',Arial;font-size:15px;fill:#16181c}
+      .sub{font-family:'Segoe UI','Microsoft YaHei',Arial;font-size:12.5px;fill:#3c424a}
+      .mono{font-family:Consolas,monospace;font-size:11.5px;fill:#6a6f76}
+      .ar{stroke:#16181c;stroke-width:1.4;fill:none;marker-end:url(#m)}
+    </style>
+    <marker id="m" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+      <path d="M0,0 L9,4.5 L0,9 z" fill="#16181c"/>
+    </marker>
+  </defs>
+
+  <rect class="bx" x="230" y="14" width="300" height="52"/>
+  <text class="lbl" x="380" y="46" text-anchor="middle">An action was taken at a boundary</text>
+  <line class="ar" x1="380" y1="66" x2="380" y2="106"/>
+
+  <rect class="bx" x="230" y="106" width="300" height="52"/>
+  <text class="lbl" x="380" y="138" text-anchor="middle">What did the relying party receive?</text>
+  <line class="ar" x1="380" y1="158" x2="380" y2="188"/>
+
+  <polygon class="bx" points="380,188 520,248 380,308 240,248"/>
+  <text class="lbl" x="380" y="244" text-anchor="middle">Which one exactly?</text>
+  <text class="sub" x="380" y="264" text-anchor="middle">not “both, somewhere in the system”</text>
+
+  <path class="ar" d="M248,272 C200,318 170,318 155,342"/>
+  <path class="ar" d="M512,272 C560,318 590,318 605,342"/>
+
+  <rect class="bx" x="30" y="342" width="270" height="92"/>
+  <text class="lbl" x="165" y="366" text-anchor="middle">Evidence only</text>
+  <text class="sub" x="165" y="388" text-anchor="middle">signature · hash · what was recorded</text>
+  <text class="sub" x="165" y="408" text-anchor="middle">can say: these bytes were not altered</text>
+  <text class="sub" x="165" y="426" text-anchor="middle">cannot say: who accepted this action</text>
+
+  <rect class="bx" x="460" y="342" width="270" height="92"/>
+  <text class="lbl" x="595" y="366" text-anchor="middle">Evidence + authority</text>
+  <text class="sub" x="595" y="388" text-anchor="middle">two records, kept apart, each falsifiable</text>
+  <text class="sub" x="595" y="408" text-anchor="middle">can say: who accepted, on what authority</text>
+  <text class="sub" x="595" y="426" text-anchor="middle">cannot say: the inputs were true</text>
+
+  <path class="ar" d="M165,434 C165,470 240,470 262,492"/>
+  <path class="ar" d="M595,434 C595,470 520,470 498,492"/>
+
+  <rect class="bx" x="180" y="492" width="400" height="56" fill="#f2f4f7"/>
+  <text class="lbl" x="380" y="516" text-anchor="middle">Neither column is “the action was correct”</text>
+  <text class="sub" x="380" y="536" text-anchor="middle">that judgement sits with the accepting party, not the signer</text>
+</svg>
+
+<div class="guide"><b>Reading guide.</b> A signature shows the record was not altered after it was made. It does not show that anyone accepted the action it describes. Accounting for that acceptance is a second record with its own fields and its own failure: it can be present and still be wrong, or absent and unmissable.
+A gate that has only the first record is a filter, not an enforcement point — it can stop traffic, but it cannot be asked afterwards who let it through.</div>
+<h2>Two cases to keep separate</h2>
+<table><thead><tr><th style="width:44mm">Question</th><th>What answers it</th><th>What it still cannot answer</th></tr></thead><tbody>
+<tr><td>A chain of records is intact</td><td>Signature over the bytes, hash chain to the previous record</td><td>Whether this use was justified — the same intact chain can carry a use nobody accepted</td></tr>
+<tr><td>Someone accepted this action</td><td>A second record naming the accepting party, the authority it relied on, and the change it allowed</td><td>Whether the inputs were true, or whether the effect happened</td></tr>
+</tbody></table>
+<h2>Where this is checked, not asserted</h2>
+<p>d4 at its pinned commit: conformance 11/11, chain head 4/4, verification order 14/14 in the draft's own step order, corpus 14/14 self-consistent, wire 8/8 vectors read by a second-language implementation (8/8). 22 named codes, none unmapped. Every number here has a command behind it in <span style="font-family:Consolas,monospace">pages/wg-sheet-wg2.pdf</span>.</p>
+<p class="foot">Diagram idiom — box, decision, two branches, one merge — is borrowed from a flow figure in a public FG-TIDA theme thread; the wording, the two-column split, the failure modes and every number above are ours. Drawn on 2026-11-29 00:07 +0800; if a reader finds a step that does not match the suites, that is our error and we will correct the page.</p>
+</body></html>

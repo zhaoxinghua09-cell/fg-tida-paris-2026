@@ -1,10 +1,10 @@
 {
- "created_at": "2026-11-29T00:04:49+0800",
+ "created_at": "2026-11-29T00:08:05+0800",
  "files": [
   {
    "path": "README.md",
-   "bytes": 5539,
-   "sha256": "1023e8fb962d8fac504a68efe83ef6ad64f6d7d892401a1f5eda55c5e8f8e2d3"
+   "bytes": 5869,
+   "sha256": "ba29a38c2f30b43df9a4884801278e01ee25771f9956ef94efaa2b419541ab27"
   },
   {
    "path": "assets/a18-skill-supply-chain.docx",
@@ -137,6 +137,16 @@
    "sha256": "22c53c196997d93736670c06db7d2ee2f2393c2d9e67d8c5793b01756f26d609"
   },
   {
+   "path": "pages/wg2-flow.html",
+   "bytes": 5902,
+   "sha256": "f7dc129e9bfb3e421dc0d4e14a38e839d4e183d67bfd743dea8562ca6a92bca6"
+  },
+  {
+   "path": "pages/wg2-flow.pdf",
+   "bytes": 60171,
+   "sha256": "8632b957da5323b107c176b1d9ae2e702b9a1b31eb7a97b0ad379ed32823d949"
+  },
+  {
    "path": "records/gate_reading.json",
    "bytes": 7136,
    "sha256": "3319a7e30c98ec1cc8e04c631da852268609cf58b3489d08e3671034d7b490d5"
@@ -147,5 +157,5 @@
    "sha256": "95e76a86b129ddec674a16e904fbc8b0e09827361f045d1e8fecc040a8f3cd94"
   }
  ],
- "count": 29
+ "count": 31
 }
