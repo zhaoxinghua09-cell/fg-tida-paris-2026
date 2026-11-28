@@ -1,10 +1,10 @@
 {
- "created_at": "2026-11-28T23:23:50+0800",
+ "created_at": "2026-11-28T23:25:51+0800",
  "files": [
   {
    "path": "README.md",
-   "bytes": 4194,
-   "sha256": "aa8ef9ff0e360642d6f4ef0ac4c5e197750229ce8d17af1750246935b035e054"
+   "bytes": 4479,
+   "sha256": "7482f1e222e17adcddd8c5175251d300294bcf0e4eb2916b2d1768ee2ec178cb"
   },
   {
    "path": "assets/a18-skill-supply-chain.docx",
@@ -72,25 +72,15 @@
    "sha256": "9af216c2107094ec1a43f9c2b5e511fa6c3a380c7358cfa2b1968b23e9b583b4"
   },
   {
-   "path": "records/aitb_receipt_20261128T232303.json",
-   "bytes": 479,
-   "sha256": "780ad552bbd96b2e1d991976deaa7b0f3ba272939dcb4a51874b33ef3580edef"
-  },
-  {
-   "path": "records/aitb_receipt_20261128T232327.json",
-   "bytes": 482,
-   "sha256": "bd5b096f72b9dd411db413fa8ab1da0a433fb4bc5e3067e028b4c491b6de6dd0"
-  },
-  {
    "path": "records/gate_reading.json",
    "bytes": 7136,
    "sha256": "3319a7e30c98ec1cc8e04c631da852268609cf58b3489d08e3671034d7b490d5"
   },
   {
    "path": "records/runs.md",
-   "bytes": 1597,
-   "sha256": "da89943a544983ec72c461f84aa23d8d5b6fb88de8c60f1ddac39ea8ac8e178c"
+   "bytes": 1654,
+   "sha256": "fa7253bf0cac541944d55dadb8c5bd29263177509609c597774d798b719d9620"
   }
  ],
- "count": 18
+ "count": 16
 }

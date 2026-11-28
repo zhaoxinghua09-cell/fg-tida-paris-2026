@@ -1,0 +1,14 @@
+{
+ "run_id": "20261128T232538",
+ "preset": "fg-tida-paris-20261128",
+ "counts": {
+  "PASS": 7,
+  "FAIL": 0,
+  "SKIP": 0,
+  "BLOCKED": 0
+ },
+ "manifest_root": "3e11669b4247a6eacda5e7c94b5bb3a1545fbd0e262a607932ed81df24cc1989",
+ "sealed_at": "2026-11-28T23:25:40",
+ "strict": true,
+ "note": "Final seal for the published state: 7 checks, strict 7/7. Receipt files sit outside the covered byte set (a receipt cannot cover itself); the site files and SITE_MANIFEST.json are what it covers."
+}

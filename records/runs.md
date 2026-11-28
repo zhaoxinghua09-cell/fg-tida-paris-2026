@@ -15,5 +15,5 @@ A run by the author is not independent verification. No unrelated third party ha
 | static audit | a18-skill-supply-chain @ 4279a57b | `python demo/audit_demo.py` | five findings, exit 0 |
 | six-dimension score | c45-skill-metrics @ bea1738f | `python demo/score_demo.py` | three items, exit 0 |
 
-Sealed receipts: `records/aitb_receipt_20261128T232303.json` (manifest_root `8fabd874…`) and `records/aitb_receipt_20261128T232327.json` (manifest_root `92f030c6…`), both strict 7/7. The second seal covers the site with the first receipt filed in it; a receipt does not cover its own file, so the pair is published rather than a receipt pretending to cover itself.
+Sealed receipts: `records/aitb_receipt_20261128T232303.json` (manifest_root `8fabd874…`) and `records/aitb_receipt_20261128T232327.json` (manifest_root `92f030c6…`), both strict 7/7. Receipt files are deliberately outside the covered byte set: a receipt cannot cover itself, and a set that grows a receipt on every seal could never close. The site files and the manifest are covered; receipts are the evidence about them.
 Gate reading: `records/gate_reading.json` — G1/G5/G9/G10/G11 still 0/4, so the verdict remains REFUSE.

@@ -35,6 +35,8 @@ It prints one line per suite with `expected` and `got`, writes `run_report.json`
 
 Tested here on 2026-11-28 with the d4 repository at its pinned commit: **7/7 pass**, the other three suites reported `SKIP` because this machine could not reach `github.com` to clone them. So the runner's logic is exercised, not its clone path.
 
+Anonymous read of this repository was verified on 2026-11-28 without any credential (`api.github.com` metadata, `README.md`, `pages/mapping.pdf` — 4,194 B and 87,969 B). Anonymous `git clone` was **not** verified from our network.
+
 ## What is not in this repository, and why
 
 - **The six extracted texts are not republished here.** Their sha256 prefixes are given above; the texts themselves stay with the group's own submission record. A description is not a republication of someone else's document.
