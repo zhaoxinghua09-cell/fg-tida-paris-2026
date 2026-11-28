@@ -10,6 +10,8 @@ Every number here was produced by us on 2026-11-28; nothing here is a group deci
 
 **Per-group take-away sheets** (one page each, the group's own items with the one thing to take and the command that proves it): `pages/wg-sheet-wg0.{html,pdf}`, `pages/wg-sheet-wg1.{html,pdf}`, `pages/wg-sheet-wg2.{html,pdf}`.
 
+**Two pages to look at first, if you only look at two:** `pages/pack-map.{html,pdf}` — eleven items in, nine pages out, one command, on one screen; and `pages/evidence-ladder.{html,pdf}` — four kinds of evidence on one shared 0–4 scale, with the two empty rungs named as things no command of ours can fill. Both use position and length for numbers, label each mark directly instead of a legend, and carry a three-box note saying what the page is not.
+
 ## Where each item lands
 
 | Group | Item | What the group can take | Check |
@@ -48,9 +50,12 @@ Anonymous read of this repository was verified on 2026-11-28 without any credent
 
 ## Receipts
 
-- `records/aitb_receipt_20261128T224236.json` — AITB strict 5/5 at sealing, manifest_root `825c955d…`
+- `records/aitb_receipt_*.json` — the newest file in that folder is the sealing that covers the files in this repository as they stand now (strict 7/7); its `manifest_root` is the value to check against `SITE_MANIFEST.json`
+- Earlier receipts are kept rather than deleted, because each one covered an earlier state of these files; only the newest covers the current bytes.
 - `records/gate_reading.json` — the twelve-gate reading behind the nine-gate page
 - `records/runs.md` — the ten suites, their repositories and expected outputs
+
+Receipts are excluded from the manifest they seal: a receipt cannot cover itself. That is why the count of covered files (35) is smaller than the number of files you see.
 
 **Peer matrix and our own gap table** (2026-11-28 late): pages/peers-matrix.{html,pdf} compares the pack against RFC 9943, draft-noa-scitt-ai-agent-receipt-01, draft-gruszka-signed-evaluation-receipts-04 and W3C VC 2.0 with its public test suite, with a direct link per claim; pages/our-gaps.{html,pdf} lists twelve things this pack cannot yet show (O1-O12) and why the wording is not softened. Neither page claims superiority; where a peer is ahead, the page says so.
 
