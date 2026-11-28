@@ -9,6 +9,8 @@ What this folder is: the structure use case 30 never had. The case text exists a
 |---|---|
 | `UC30_field_matrix.pdf` / `uc30_matrix.html` | Ten records × twelve checks, one page — the column that broke, not an argument about the verdict |
 | `UC30_seven_gates.pdf` / `.html` | Which of seven gates we can already answer, which are partial, which are blank |
+| `UC30_vs_peers.pdf` / `uc30_peers.html` | Four use cases side by side: what each one actually hands a reviewer |
+| `uc30_report.json` | Ten records × twelve field slots with `ok` / `fail` / `ne` per field — the per-field not-evaluated marker, produced not inferred |
 | `REQUIREMENTS_MAP.md` | Each of the case's five requirements (R1–R5): what would evidence it, what we hold, what is missing |
 | `R4_SLOTS_DRAFT.md` | A draft slot map from record fields to EU MDR Annex II §3/§4/§6 and 21 CFR 807.87/807.92 — unread by any regulatory reader, counted as no evidence |
 | `check_uc30.py` | A field-by-field discriminator returning PASS / FAIL / NOT EVALUABLE plus a reason code |
@@ -40,7 +42,7 @@ NOT EVALUABLE  fx_unenrolled_producer        PRODUCER_NOT_ENROLLED
 self-test 10/10 as expected
 ```
 
-Three modes: `--self-test` (ten answers), `--metric` (the case's own counting rule: decided vs cannot-determine,
+Four modes: `--self-test` (ten answers), `--report` (120 field slots to JSON, the per-field marker), `--metric` (the case's own counting rule: decided vs cannot-determine,
 plus a reason-code histogram, never a composite score), `--fields` (the twelve-column grid as TSV, which is
 what `UC30_field_matrix.pdf` draws).
 

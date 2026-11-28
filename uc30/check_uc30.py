@@ -148,6 +148,29 @@ def metric():
     return 0 if decided == len(exp) else 1
 
 
+def report():
+    """把十件夹具的逐字段结果写成机器可读 JSON；字段级 not-evaluated 不再是整卷一句话。"""
+    exp = json.load(open(os.path.join(FX, 'EXPECTED.json'), encoding='utf-8'))['expected']
+    rows = []
+    for row in exp:
+        doc = json.load(open(os.path.join(FX, row['case'] + '.json'), encoding='utf-8'))
+        f = fields(doc)
+        v, r, d = check(doc)
+        rows.append({'case': row['case'], 'verdict': v, 'reason': r,
+                     'fields': {k: {'status': f[k][0], 'code': f[k][1]} for k in SEQ}})
+    out = {'at': __import__('time').strftime('%Y-%m-%dT%H:%M:%S%z'),
+           'note': 'Per-field results over synthetic fixtures. Field-level "ne" is the not-evaluated marker '
+                   'use case 30 asks for (R5); it is produced here, not inferred.',
+           'records': rows}
+    p = os.path.join(HERE, 'uc30_report.json')
+    json.dump(out, open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    ne = sum(1 for x in rows for k in SEQ if x['fields'][k]['status'] == 'ne')
+    failed = sum(1 for x in rows for k in SEQ if x['fields'][k]['status'] == 'fail')
+    print('report %d records, %d field slots: %d fail, %d not-evaluable -> %s'
+          % (len(rows), len(rows) * len(SEQ), failed, ne, os.path.basename(p)))
+    return 0
+
+
 def matrix():
     exp = [r['case'] for r in json.load(open(os.path.join(FX, 'EXPECTED.json'), encoding='utf-8'))['expected']]
     print('case\t' + '\t'.join(SEQ) + '\tverdict\treason')
@@ -168,6 +191,8 @@ if __name__ == '__main__':
         sys.exit(metric())
     if a == ['--fields']:
         sys.exit(matrix())
+    if a == ['--report']:
+        sys.exit(report())
     if len(a) == 1:
         sys.exit(0 if one(a[0])[0] != 'FAIL' else 1)
     print(__doc__)

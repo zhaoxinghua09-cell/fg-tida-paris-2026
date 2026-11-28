@@ -1,5 +1,5 @@
 {
- "created_at": "2026-11-29T07:37:09+0800",
+ "created_at": "2026-11-29T07:42:06+0800",
  "files": [
   {
    "path": "README.md",
@@ -228,13 +228,13 @@
   },
   {
    "path": "uc30/README.md",
-   "bytes": 5262,
-   "sha256": "010483aa60898d0a6a289d3525031539017485890fd41b2ad41c3adf0fd3346b"
+   "bytes": 5593,
+   "sha256": "815d8f6e56f1770d6430dc3ff4ec1a0c70c52b5cfdf40456518b5f026d739f2a"
   },
   {
    "path": "uc30/REQUIREMENTS_MAP.md",
-   "bytes": 3203,
-   "sha256": "a7029eb148f58d5e1e748b5012cf4b3078b70e93efa8b7be5c5ff6f516207bba"
+   "bytes": 3371,
+   "sha256": "1bef481da66dcb5568082f455cbcf4c4f6c5c668ac5cf9cd3d4190f2a09b1934"
   },
   {
    "path": "uc30/RULES_UC30.md",
@@ -262,14 +262,19 @@
    "sha256": "0e73d80ffc73b1ad0fa55f6083994ad24bc8ee14fb9dc90e758555f664fe2c29"
   },
   {
+   "path": "uc30/UC30_vs_peers.pdf",
+   "bytes": 77671,
+   "sha256": "87b6527c7a84328a7e9efef67b13ae63dec317006e931b557da612f41e652115"
+  },
+  {
    "path": "uc30/build_fixtures.py",
    "bytes": 5890,
    "sha256": "4092e2bee12f84da4e2a632d28cdeb664a3e43833dce52f2756174ef0e42511e"
   },
   {
    "path": "uc30/check_uc30.py",
-   "bytes": 7416,
-   "sha256": "fce61be8c3850355dc68faf230a4100907c41bed0355017ad06c228a98f553f0"
+   "bytes": 8785,
+   "sha256": "6514ea18b323e343ced7bcd853509e474dfa323e6b06b6f07ec63859d05cfcf9"
   },
   {
    "path": "uc30/fixtures/EXPECTED.json",
@@ -335,7 +340,17 @@
    "path": "uc30/uc30_matrix.html",
    "bytes": 10890,
    "sha256": "ee23c7f99a4761617b643b316e44fd847692be7343b734ebfd24c8cf64ee7f2c"
+  },
+  {
+   "path": "uc30/uc30_peers.html",
+   "bytes": 4667,
+   "sha256": "21b36fab6e526c28f5cab52c2fb5f5641e282564d0f3c26a8652628929f5c4b8"
+  },
+  {
+   "path": "uc30/uc30_report.json",
+   "bytes": 10315,
+   "sha256": "cda8723473026d94bf4b6c0a46b742675b4a32eb1165ed288457010f8653524d"
   }
  ],
- "count": 67
+ "count": 70
 }

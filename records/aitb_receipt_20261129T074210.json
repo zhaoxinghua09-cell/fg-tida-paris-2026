@@ -1,0 +1,14 @@
+{
+ "run_id": "20261129T074210",
+ "preset": "fg-tida-paris-20261128",
+ "counts": {
+  "PASS": 7,
+  "FAIL": 0,
+  "SKIP": 0,
+  "BLOCKED": 0
+ },
+ "manifest_root": "5f34febb84c1ddfe7a6c78af8247e3837eb9f887edda6b675438f885442c2f99",
+ "sealed_at": "2026-11-29T07:42:15",
+ "strict": true,
+ "note": "Sealed by us with the Assurance Instrument Test Bench (AITB): 7 checks, strict 7/7, 70 site files. Adds the per-field report (uc30_report.json, 120 slots) and the four-case comparison page (UC30_vs_peers.pdf). Earlier receipts cover earlier bytes; a receipt never covers its own file, and no run recorded here is independent verification."
+}
