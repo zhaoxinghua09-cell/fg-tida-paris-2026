@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Re-run this pack yourself — a third-party note</title>
+<style>
+@page{size:A4;margin:11mm}
+body{font-family:'Segoe UI','Microsoft YaHei',Arial;color:#16181c;font-size:8.6pt;line-height:1.34;margin:0}
+h1{font-size:15pt;margin:0 0 1mm}
+.sub{color:#5a6068;font-size:8.8pt;margin-bottom:2.4mm}
+.rule{height:1.4pt;background:#16181c;margin:0 0 2.4mm}
+.why{background:#f2f4f7;border-left:3pt solid #16181c;padding:1.8mm 3mm;margin-bottom:2.6mm;font-size:8.8pt}
+h2{font-size:9pt;margin:2.6mm 0 1mm;padding:.8mm 2mm;background:#16181c;color:#fff}
+ol,ul{margin:1mm 0 0 4mm;padding:0}
+li{margin-bottom:1mm}
+.cmd{background:#16181c;color:#fff;padding:1.8mm 2.6mm;font-family:Consolas,monospace;font-size:7.8pt;margin:1.2mm 0 2mm;white-space:pre-wrap}
+table{width:100%;border-collapse:collapse;margin:1mm 0 2mm}
+th,td{border:1px solid #d6dae0;padding:1.2mm 1.6mm;font-size:8pt;vertical-align:top}
+th{background:#f2f5f8;font-weight:600;text-align:left}
+.mono{font-family:Consolas,monospace;font-size:7.4pt}
+.box{border:1.2pt solid #16181c;padding:1.8mm 3mm;margin:2mm 0;font-size:8.4pt}
+.foot{color:#6a6f76;font-size:7.4pt;border-top:.4pt solid #d3d7dc;padding-top:1.6mm;margin-top:2.4mm}
+</style></head><body>
+<h1>Re-run this pack yourself</h1>
+<p class="sub">FG-TIDA Paris 2026 · eleven contributions · a note for someone who is not us · generated 2026-11-28 23:58 +0800</p>
+<div class="rule"></div>
+<div class="why"><b>Why this page exists.</b> Every number on our pages was produced by us. That is worth exactly what a reader can check. So this page is written for one reader: a person with no relationship to us, who wants to run the four suites and hand back a receipt. If you do, your run is the one thing we cannot produce ourselves.</div>
+
+<h2>1. Three steps, about ten minutes after cloning</h2>
+<ol>
+<li>Clone the showcase repository (public, no account needed):
+<div class="cmd">git clone https://github.com/zhaoxinghua09-cell/fg-tida-paris-2026
+cd fg-tida-paris-2026</div></li>
+<li>Run the pack. It clones the four pinned repositories itself and records every command it runs:
+<div class="cmd">python demos/run_paris_pack.py --clone 2>&1 | tee run.log</div>
+Requires Python 3.11+, Node 20+ for one row (<span class="mono">wire.mjs</span>), git, and working access to <span class="mono">github.com</span>. If a row reports <span class="mono">SKIP</span>, the reason is printed next to it — a missing runtime or a blocked clone, never a pass.</li>
+<li>Hand back the three files below. That is the whole deliverable.</li>
+</ol>
+
+<h2>2. What a receipt has to contain</h2>
+<table><thead><tr><th style="width:34mm">File</th><th>What it is, and why we cannot fake it</th></tr></thead><tbody>
+<tr><td class="mono">run_report.json</td><td>Written by the runner: one row per command, expected vs got, and a summary. It is produced on your machine, so its content is yours.</td></tr>
+<tr><td class="mono">run.log</td><td>The raw stdout, unedited. We need the unedited one: a trimmed log tells a reader nothing about what was removed.</td></tr>
+<tr><td class="mono">receipt.txt</td><td>Six lines: date and time with time zone; your OS, Python and Node versions; the commit you cloned (<span class="mono">git rev-parse HEAD</span>); PASS / FAIL / SKIP counts; every FAIL with its command and output; and a signature — a GPG-signed copy, a GitHub gist URL, or a mail from your own address with its provider headers intact. A plain text file with no timestamp proves only that text exists.</td></tr>
+</tbody></table>
+
+<h2>3. How we will read your result</h2>
+<table><thead><tr><th style="width:30mm">Your result</th><th>What we record, and what we will not</th></tr></thead><tbody>
+<tr><td>All rows PASS</td><td>Recorded as a third-party run of this pack on your machine, with the commit and the date. We still will not call it adoption by any group, and we will not describe the pack as validated in general.</td></tr>
+<tr><td>Some rows FAIL</td><td>Recorded as a finding against us, with your command and output quoted. A FAIL you report costs us more than a PASS you withhold, so please send it.</td></tr>
+<tr><td>Rows SKIP</td><td>Recorded as SKIP with the printed reason. We will ask you to re-run that row once the missing piece is present; until then it counts as neither.</td></tr>
+<tr><td>You find a wrong number on our pages</td><td>Send the page and the line. We will correct the page and re-seal it, and say in the receipt that you found it.</td></tr>
+</tbody></table>
+
+<div class="box"><b>What we are not asking.</b> Not endorsement, not a quote, not your name unless you want it in the record (default is “third party, name withheld”). This pack is eleven personal contributions to an ITU focus group; nothing in it is a group decision, and a clean run does not change that.</div>
+
+<p class="foot">Timing on our machine, for calibration only: seven d4 rows finish in about thirteen seconds; cloning the four repositories dominates. The pack's own honest score so far is 7 PASS and 3 SKIP, because three repositories were not reachable from our network. Generated 2026-11-28 23:58 +0800.</p>
+</body></html>

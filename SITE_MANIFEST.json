@@ -1,10 +1,10 @@
 {
- "created_at": "2026-11-28T23:52:34+0800",
+ "created_at": "2026-11-28T23:59:21+0800",
  "files": [
   {
    "path": "README.md",
-   "bytes": 5182,
-   "sha256": "e9f3566611638701e40d3f4079bd9d0bc63a3e7cea95c1aa9ed69210d38c25d0"
+   "bytes": 5539,
+   "sha256": "1023e8fb962d8fac504a68efe83ef6ad64f6d7d892401a1f5eda55c5e8f8e2d3"
   },
   {
    "path": "assets/a18-skill-supply-chain.docx",
@@ -25,6 +25,11 @@
    "path": "assets/d4-evidence-authz.docx",
    "bytes": 50911,
    "sha256": "acdd4a729827eb87ace36eda6dda2b266111de6d8a6c88afaa57cc60c208d9c5"
+  },
+  {
+   "path": "demos/RECEIPT_TEMPLATE.txt",
+   "bytes": 867,
+   "sha256": "f4169c23d949c47455757a1f1de5dea27151e502d71d467f31d7eeaa79a3254d"
   },
   {
    "path": "demos/run_paris_pack.py",
@@ -70,6 +75,16 @@
    "path": "pages/our-gaps.pdf",
    "bytes": 189726,
    "sha256": "b9695d67db169babc5d9529dbb00a89fe58a2298c15fe1be1ddde20b89668ab5"
+  },
+  {
+   "path": "pages/outsider-kit.html",
+   "bytes": 5235,
+   "sha256": "3669bbc85de3b9d4f8047036a772575fffc7f369506094cec93706feccf50fba"
+  },
+  {
+   "path": "pages/outsider-kit.pdf",
+   "bytes": 73348,
+   "sha256": "8d398b09d28a0c36366f40d4da65bfce692067bc719943f27b95ef5b14fe5923"
   },
   {
    "path": "pages/overview.html",
@@ -128,9 +143,9 @@
   },
   {
    "path": "records/runs.md",
-   "bytes": 1878,
-   "sha256": "275efc727eb51889313ae35c5b0b9573bcf47f521fb919d7390266eaa396df63"
+   "bytes": 2066,
+   "sha256": "95e76a86b129ddec674a16e904fbc8b0e09827361f045d1e8fecc040a8f3cd94"
   }
  ],
- "count": 26
+ "count": 29
 }

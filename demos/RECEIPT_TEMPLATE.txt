@@ -1,0 +1,13 @@
+THIRD-PARTY RE-RUN RECEIPT — fg-tida-paris-2026
+Copy this file, fill six lines, attach run_report.json and run.log. Do not edit run.log.
+
+1. when (local time with zone):
+2. machine (OS / Python version / Node version):
+3. clone (repository URL + `git rev-parse HEAD` output):
+4. counts: PASS __ / FAIL __ / SKIP __
+5. every FAIL: command — expected — got — first 3 lines of output
+6. signature: (a) GPG clear-sign of this file, or (b) URL of a public gist containing run_report.json + run.log + this file, or (c) a mail from your own address, headers intact, to whoever handed you this pack
+
+Name to use in our record: ____________________  [ ] use my name   [ ] "third party, name withheld"
+
+Statement: I ran this pack on my own machine on the date above. I have no role in producing it and no relationship with its author. The attached run.log is unedited.
