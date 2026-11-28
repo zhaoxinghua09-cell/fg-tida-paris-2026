@@ -61,4 +61,4 @@ Receipts are excluded from the manifest they seal: a receipt cannot cover itself
 
 **Handing it to someone else:** `pages/outsider-kit.{html,pdf}` is the one page to give a person with no relation to us — three steps, the three files a receipt must contain, and how a PASS, a FAIL or a SKIP will be recorded. A blank receipt is at `demos/RECEIPT_TEMPLATE.txt`. If you run it, your result is the one number we cannot produce ourselves.
 
-**One diagram for the WG2 argument:** pages/wg2-flow.{html,pdf} is a single flow page — receipt, decision, two branches (evidence only / evidence plus authority), one merge (the judgement sits with the accepting party). Same shipping idea as the take-away sheets: one page, one argument, every number traceable to a command.
+**One sheet for the room:** `pages/handout.{html,pdf}` — A4 landscape, two sides. Front: three columns, one per group, each with what was filed, what that group can take today, the check command and its boundary line. Back: the pack map, the evidence ladder, and how a reader's result would be recorded. Print double-sided; it is the only page here meant to be held in a hand.

@@ -1,0 +1,120 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><title>FG-TIDA Paris 2026 — one sheet</title><style>
+@page{size:A4 landscape;margin:9mm}
+*{box-sizing:border-box}
+body{font-family:'Segoe UI','Microsoft YaHei',Arial;color:#16181c;font-size:8.5pt;line-height:1.34;margin:0}
+.sheet{width:100%;height:191mm;display:flex;flex-direction:column}
+.sheet+.sheet{page-break-before:always}
+.top{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1.6pt solid #16181c;padding-bottom:2mm}
+.top h1{font-size:15pt;margin:0;letter-spacing:-.01em}
+.top .kick{font-size:7pt;letter-spacing:.12em;text-transform:uppercase;color:#5a6068}
+.top .nums{font-size:7pt;color:#5a6068;text-align:right}
+.top .nums b{font-size:12pt;color:#16181c;letter-spacing:-.02em}
+.cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5mm;flex:1;padding-top:3mm}
+.col{display:flex;flex-direction:column}
+.gh{font-size:11pt;font-weight:700;margin:0}
+.tag{display:inline-block;font-size:6.6pt;letter-spacing:.06em;text-transform:uppercase;border:.5pt solid #16181c;padding:.6mm 1.4mm;margin-left:1.5mm;vertical-align:2pt}
+.lead{font-size:7.6pt;color:#3c424a;margin:1mm 0 2mm}
+.h{font-size:6.8pt;letter-spacing:.1em;text-transform:uppercase;color:#5a6068;margin:3.4mm 0 1.2mm;border-top:.4pt solid #d6dae0;padding-top:1mm}
+ul{margin:0;padding-left:3.6mm}
+li{margin:0 0 1.1mm}
+.flow{border:.5pt solid #d6dae0;background:#fafbfc;padding:1.6mm 1.8mm;margin:1mm 0 1.6mm}
+.flow .st{font-size:7.6pt}
+.flow .st b{font-weight:600}
+.flow .ar{color:#6a6f76}
+.cmd{font-family:Consolas,monospace;font-size:6.9pt;background:#f2f4f7;border-left:2.2pt solid #16181c;padding:1.4mm 1.8mm;word-break:break-all}
+.bd{font-size:7.2pt;color:#8a6a00;margin-top:3.2mm;padding-top:1.6mm;border-top:.4pt dashed #d6dae0}
+.bd b{color:#16181c}
+.strip2{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4mm;margin-top:3mm}
+.strip2 .c{border:.5pt solid #d6dae0;padding:1.8mm 2.2mm;font-size:7.4pt}
+.strip2 .c b{display:block;font-size:6.6pt;letter-spacing:.1em;text-transform:uppercase;color:#5a6068;margin-bottom:.8mm}
+.foot{margin-top:2.4mm;border-top:1.6pt solid #16181c;padding-top:2mm;display:grid;grid-template-columns:1.25fr 1fr;gap:5mm;font-size:7.2pt}
+.foot b{font-size:7.2pt}
+/* back */
+.back{display:grid;grid-template-columns:1.05fr 1fr 1fr;gap:5mm;flex:1;padding-top:2mm}
+.panel{display:flex;flex-direction:column}
+.panel h2{font-size:9pt;margin:0 0 1.4mm}
+.note{font-size:7pt;color:#5a6068;margin-top:1.2mm}
+table{width:100%;border-collapse:collapse}
+td,th{border-bottom:.4pt solid #d6dae0;padding:1mm 1.2mm;font-size:7pt;text-align:left;vertical-align:top}
+th{font-size:6.6pt;letter-spacing:.08em;text-transform:uppercase;color:#5a6068;border-bottom:.8pt solid #16181c}
+</style></head><body>
+<div class="sheet">
+  <div class="top">
+    <div><div class="kick">FG-TIDA · Paris · 30 Nov – 1 Dec 2026 · one sheet for the room</div>
+    <h1>Eleven contributions, three groups, and the one thing each group can use today</h1></div>
+    <div class="nums"><b>11</b> items &nbsp;·&nbsp; <b>39</b> sealed files &nbsp;·&nbsp; <b>7/7</b> our bench &nbsp;·&nbsp; <b>0</b> outside runs</div>
+  </div>
+  <div class="cols"><div class="col"><p class="gh">WG0 <span style="font-size:7.4pt;font-weight:400;color:#5a6068">· 4 items</span><span class="tag">in person only</span></p><p class="lead">Written form only. The group meets in person; this column is the material, not a substitute for being in the room.</p><div class="h">What we filed</div><ul><li><b>WG0-001</b> three use cases — delegated record read · gated model update · mid-session revocation — five requirements each, phrased for ToR §4.1</li><li><b>WG0-002</b> 47 glossary entries for D1: 28 paste-ready · 19 second tranche · 17 excluded; 30 of 47 rest on a runnable or filed instance</li><li><b>WG0-004</b> six-dimension score demo on three items, exit 0</li><li><b>WG0-056</b> UC30 use case</li></ul><div class="h">What you can take</div><p>Three cases and fifteen requirements a person in the room can read out; a paste-ready glossary block. No D1 draft exists, so this is early input, not a correction.</p><div class="flow"><div class="st">3 use cases <span class="ar">→</span> <b>whose act?</b> <span class="ar">→</span> register (WG0, in room) <span class="ar">|</span> analysis (§4.1) <span class="ar">→</span> nothing entered until recorded</div></div><div class="h">Check it</div><div class="cmd">python demos/run_paris_pack.py --clone</div><p class="bd"><b>Boundary:</b> submitted is not adopted; no page here is a group decision.</p></div><div class="col"><p class="gh">WG1 <span style="font-size:7.4pt;font-weight:400;color:#5a6068">· 4 items</span><span class="tag">remote</span></p><p class="lead">Remote participation. Three coordination terms, and the failure side of every check.</p><div class="h">What we filed</div><ul><li><b>WG1-001</b> Registry · Evidence · Gates, each with a minimal record-completeness check; three use cases</li><li><b>WG1-004</b> lifecycle demo 10/10 at its pinned commit</li><li><b>WG1-005</b> 16 silent-failure modes, split 8 text-scan / 8 runtime; our scanner scored 80/100 and still said PASS</li><li><b>WG1-006</b> static audit, five findings, exit 0</li></ul><div class="h">What you can take</div><p>The 8 + 8 split is the usable part: text scanning is triage, never evidence. The scanner failure is reported as ours, dated.</p><div class="flow"><div class="st">agent acts <span class="ar">→</span> <b>which record?</b> <span class="ar">→</span> registry <span class="ar">|</span> evidence+gates <span class="ar">→</span> two of three is not a lifecycle</div></div><div class="h">Check it</div><div class="cmd">python lifecycle_demo.py && python demo/audit_demo.py</div><p class="bd"><b>Boundary:</b> submitted is not adopted; no page here is a group decision.</p></div><div class="col"><p class="gh">WG2 <span style="font-size:7.4pt;font-weight:400;color:#5a6068">· 2 items</span><span class="tag">slot: chair + your ITU account</span></p><p class="lead">Remote, but the session slot needs the chair’s confirmation and your own ITU account registered in MyMeetings.</p><div class="h">What we filed</div><ul><li><b>WG2-001</b> evidence and authority kept apart: a signature shows bytes were not altered, not that anyone accepted the action</li><li><b>WG2-006</b> (= d4) conformance 11/11 · chain head 4/4 · order 14/14 · corpus 14/14 · wire 8/8 in two languages · 22 codes, none unmapped</li></ul><div class="h">What you can take</div><p>A two-record model with its own failure per record: present and wrong, or absent and unmissable. Numbers re-run in one command.</p><div class="flow"><div class="st">action taken <span class="ar">→</span> <b>what did the relying party get?</b> <span class="ar">→</span> evidence only <span class="ar">|</span> evidence+authority <span class="ar">→</span> neither column is “the action was correct”</div></div><div class="h">Check it</div><div class="cmd">python d4conformance/conformance.py</div><p class="bd"><b>Boundary:</b> submitted is not adopted; no page here is a group decision.</p></div></div>
+  <div class="strip2">
+    <div class="c"><b>if you have one minute</b>Read the WG2 column: two records, not one. A signature says the bytes were not altered; it never says who accepted the action.</div>
+    <div class="c"><b>if you have five minutes</b>Open the WG1 column and the 8 + 8 split. Text scanning is triage; the other eight modes need runtime evidence, and a scanner of ours passed a placeholder at 80/100.</div>
+    <div class="c"><b>if you have a machine</b>Run the one command at the bottom. Three files back and your result is recorded on our ladder — never as a group decision.</div>
+  </div>
+  <div class="foot">
+    <div><b>One command re-runs the four suites:</b> <span style="font-family:Consolas,monospace">git clone https://github.com/zhaoxinghua09-cell/fg-tida-paris-2026 &amp;&amp; python demos/run_paris_pack.py --clone</span><br>
+    Our network gives 7 PASS · 0 FAIL · 3 SKIP; a SKIP never counts as a pass.</div>
+    <div><b>The receipt is three files:</b> <span style="font-family:Consolas,monospace">run_report.json</span> · unedited <span style="font-family:Consolas,monospace">run.log</span> · signed <span style="font-family:Consolas,monospace">receipt.txt</span>.
+    If you run it, you are the rung this pack is missing — we will record your result, not adopt it.</div>
+  </div>
+</div>
+
+<div class="sheet">
+  <div class="top">
+    <div><div class="kick">the same pack, from above</div><h1>The pack on one page, and where it honestly stands</h1></div>
+    <div class="nums">front: what each group can take &nbsp;·&nbsp; back: the whole, and the gap</div>
+  </div>
+  <div class="back">
+    <div class="panel"><h2>Eleven in, eleven pages out</h2>
+<svg viewBox="0 0 300 150" width="100%">
+<style>.b{fill:#16181c}.bg{fill:#e8ebef}.t{font-family:'Segoe UI','Microsoft YaHei',Arial;font-size:11px;fill:#16181c}.n{font-size:11px;font-weight:700}.s{font-size:9px;fill:#5a6068}</style>
+<text class="t" x="0" y="14">Eleven contributions, all with bodies</text>
+<text class="s" x="0" y="28">bar length = count, one scale (4 = 132 px)</text>
+<text class="t" x="0" y="52">WG0</text><rect class="bg" x="34" y="40" width="132" height="10"/><rect class="b" x="34" y="40" width="132" height="10"/><text class="t" x="170" y="49">4</text>
+<text class="t" x="0" y="74">WG1</text><rect class="bg" x="34" y="62" width="132" height="10"/><rect class="b" x="34" y="62" width="132" height="10"/><text class="t" x="170" y="71">4</text>
+<text class="t" x="0" y="96">WG2</text><rect class="bg" x="34" y="84" width="132" height="10"/><rect class="b" x="34" y="84" width="66" height="10"/><text class="t" x="104" y="93">2</text>
+<text class="t" x="0" y="118">INC</text><rect class="bg" x="34" y="106" width="132" height="10"/><rect class="b" x="34" y="106" width="33" height="10"/><text class="t" x="71" y="115">1</text>
+<text class="s" x="0" y="138">11 items · gaps 0 · 39 files under the seal</text>
+</svg>
+
+      <p class="note">Every page named in the repository exists today: overview, mapping, three take-away sheets, three flow pages, peer matrix, gap table, outsider kit. Nothing is promised for a later date.</p>
+      <ul style="margin-top:1.6mm"><li>Overview — five pages, one line per item, with the hash of every extracted text.</li>
+      <li>Mapping — each group, its items, the words they can be taken in, the command that checks them.</li>
+      <li>Sheets and flows — one page each per group; the flow pages carry the argument, the sheets carry the items.</li>
+      <li>Peer matrix and gap table — where a peer standard is ahead, said on the page; twelve things we cannot yet show, O1–O12.</li></ul></div>
+    <div class="panel"><h2>Where the evidence stops</h2>
+<svg viewBox="0 0 300 150" width="100%">
+<style>.g{stroke:#dde1e6;stroke-width:1}.ax{stroke:#16181c;stroke-width:1.2}.t{font-family:'Segoe UI','Microsoft YaHei',Arial;font-size:10.5px;fill:#16181c}.s{font-size:8.6px;fill:#5a6068}.v{font-size:12px;font-weight:700}.dot{fill:#16181c}.h{fill:#fff;stroke:#16181c;stroke-width:1.4}</style>
+<line class="g" x1="108" y1="26" x2="108" y2="118"/><line class="g" x1="148" y1="26" x2="148" y2="118"/><line class="g" x1="188" y1="26" x2="188" y2="118"/><line class="g" x1="228" y1="26" x2="228" y2="118"/><line class="g" x1="268" y1="26" x2="268" y2="118"/>
+<line class="ax" x1="108" y1="26" x2="268" y2="26"/>
+<text class="s" x="108" y="20" text-anchor="middle">0</text><text class="s" x="148" y="20" text-anchor="middle">1</text><text class="s" x="188" y="20" text-anchor="middle">2</text><text class="s" x="228" y="20" text-anchor="middle">3</text><text class="s" x="268" y="20" text-anchor="middle">4</text>
+<text class="t" x="0" y="42">we ran it</text><circle class="dot" cx="268" cy="38" r="5"/><text class="v" x="252" y="42" text-anchor="end">4</text>
+<text class="t" x="0" y="62">other AI read it</text><circle class="dot" cx="148" cy="58" r="5"/><text class="v" x="132" y="62" text-anchor="end">1</text>
+<text class="t" x="0" y="82">stranger ran it</text><circle class="h" cx="108" cy="78" r="5"/><text class="v" x="92" y="82" text-anchor="end">0</text>
+<text class="t" x="0" y="102">group recorded it</text><circle class="h" cx="108" cy="98" r="5"/><text class="v" x="92" y="102" text-anchor="end">0</text>
+<text class="s" x="0" y="124">four sent items, per rung · hollow = no command of ours can fill it</text>
+<text class="s" x="0" y="138">one stranger's receipt moves the third rung; nothing else on our side can</text>
+</svg>
+
+      <p class="note">The gap is authorship, not effort: one rung needs a stranger’s key, the other needs a group’s decision.</p>
+      <ul style="margin-top:1.6mm"><li>Rung 3 moves only with a receipt from someone with no relation to us: three files, signed.</li>
+      <li>Rung 2 could move with one more read test by a different vendor — cheap, and still not a run.</li>
+      <li>Rung 4 is not ours to move at all; a group recording a page is the group’s act.</li></ul></div>
+    <div class="panel"><h2>If you take it further</h2>
+      <table><thead><tr><th>You send</th><th>We record</th></tr></thead><tbody>
+      <tr><td>All suites PASS, on your machine</td><td>“Third party re-ran it” — never “a group adopted it”</td></tr>
+      <tr><td>One suite FAIL</td><td>A finding against us; we change the page, re-seal, and credit you</td></tr>
+      <tr><td>SKIP with a reason</td><td>Only the reason; SKIP is not a pass</td></tr>
+      </tbody></table>
+      <p class="note" style="margin-top:2mm">What we are not asking for: a work item, a mandate, a vote, or a preferred technology. The ask is only that the material be read and, if someone has time, run.</p>
+      <p class="note">Receipts are excluded from the manifest they seal — a receipt cannot cover itself. The newest file in <span style="font-family:Consolas,monospace">records/</span> carries the <span style="font-family:Consolas,monospace">manifest_root</span> to compare with <span style="font-family:Consolas,monospace">SITE_MANIFEST.json</span>.</p>
+    </div>
+  </div>
+  <div class="strip2">
+    <div class="c"><b>one</b>Ask which page is wrong, not whether it is good. Every page names the suite that could contradict it.</div>
+    <div class="c"><b>two</b>If someone will run it, hand them the outsider kit: three steps, three files back, and how a PASS, a FAIL or a SKIP is recorded.</div>
+    <div class="c"><b>three</b>Do not read the eleven items as eleven asks. No work item, no mandate, no vote, no favoured technology.</div>
+  </div>
+  <div class="foot"><div><b>Drawn</b> 2026-11-29 00:57 +0800 · numbers encoded as position and length, labels on the marks, two inks, no decoration.</div>
+  <div><b>No claim of superiority.</b> Where a peer standard is ahead — normative status, multiple implementations, a public test suite — our gap table says so.</div></div>
+</div>
+</body></html>
