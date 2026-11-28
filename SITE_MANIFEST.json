@@ -1,0 +1,96 @@
+{
+ "created_at": "2026-11-28T23:23:50+0800",
+ "files": [
+  {
+   "path": "README.md",
+   "bytes": 4194,
+   "sha256": "aa8ef9ff0e360642d6f4ef0ac4c5e197750229ce8d17af1750246935b035e054"
+  },
+  {
+   "path": "assets/a18-skill-supply-chain.docx",
+   "bytes": 40739,
+   "sha256": "bba06ab85b203f18b9b8d6002cbf45c7cc332818449e737d1fa12ad83ff3d3fc"
+  },
+  {
+   "path": "assets/a22-trust-lifecycle.docx",
+   "bytes": 47486,
+   "sha256": "82292d399d68553f31f43eec297afdba5f5e9b14ff1b8e53f2162684b5e8416b"
+  },
+  {
+   "path": "assets/c45-skill-metrics.docx",
+   "bytes": 40858,
+   "sha256": "64fa6af90b72889df0514d06279cf8f7e90178e4a60c5047d2316563f401b8a7"
+  },
+  {
+   "path": "assets/d4-evidence-authz.docx",
+   "bytes": 50911,
+   "sha256": "acdd4a729827eb87ace36eda6dda2b266111de6d8a6c88afaa57cc60c208d9c5"
+  },
+  {
+   "path": "demos/run_paris_pack.py",
+   "bytes": 4574,
+   "sha256": "0c22f4777122ab35d72983ccdcdb9d0890c4b9d2d563485226e60ced22564442"
+  },
+  {
+   "path": "index.html",
+   "bytes": 8514,
+   "sha256": "bd17fa0a62b89daf8d3e78824a75d9a4bb1e1b278197505579ea6b995b1bcb40"
+  },
+  {
+   "path": "pages/mapping.html",
+   "bytes": 8514,
+   "sha256": "bd17fa0a62b89daf8d3e78824a75d9a4bb1e1b278197505579ea6b995b1bcb40"
+  },
+  {
+   "path": "pages/mapping.pdf",
+   "bytes": 87969,
+   "sha256": "a0362521ae979b2a449a31a917b1ffb9012031c7cdc874ef5986c7bdb069a82c"
+  },
+  {
+   "path": "pages/matrix.html",
+   "bytes": 5539,
+   "sha256": "25d6e52c1372ebfea300830ccb0f8a3feca0987c5e55df417b6b4713e5dae0de"
+  },
+  {
+   "path": "pages/nine-gates.html",
+   "bytes": 4879,
+   "sha256": "5ef3fdfa706d71ee161bb3b835756267b26be7da1e94137682576ecc90c5703a"
+  },
+  {
+   "path": "pages/nine-gates.pdf",
+   "bytes": 217120,
+   "sha256": "29ebb912bbd30e8659b475d0995b3ce1ba3938f059fcb72aacb84fd9f9e04425"
+  },
+  {
+   "path": "pages/overview.html",
+   "bytes": 33444,
+   "sha256": "93611caf554946d1992e8c7a19208ba67fd4e2e3c557fc0bc76f824e21024391"
+  },
+  {
+   "path": "pages/overview.pdf",
+   "bytes": 214552,
+   "sha256": "9af216c2107094ec1a43f9c2b5e511fa6c3a380c7358cfa2b1968b23e9b583b4"
+  },
+  {
+   "path": "records/aitb_receipt_20261128T232303.json",
+   "bytes": 479,
+   "sha256": "780ad552bbd96b2e1d991976deaa7b0f3ba272939dcb4a51874b33ef3580edef"
+  },
+  {
+   "path": "records/aitb_receipt_20261128T232327.json",
+   "bytes": 482,
+   "sha256": "bd5b096f72b9dd411db413fa8ab1da0a433fb4bc5e3067e028b4c491b6de6dd0"
+  },
+  {
+   "path": "records/gate_reading.json",
+   "bytes": 7136,
+   "sha256": "3319a7e30c98ec1cc8e04c631da852268609cf58b3489d08e3671034d7b490d5"
+  },
+  {
+   "path": "records/runs.md",
+   "bytes": 1597,
+   "sha256": "da89943a544983ec72c461f84aa23d8d5b6fb88de8c60f1ddac39ea8ac8e178c"
+  }
+ ],
+ "count": 18
+}

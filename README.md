@@ -1,2 +1,49 @@
-# fg-tida-paris-2026
-FG-TIDA Paris 2026 — eleven contributions mapped to each group, with a one-command re-run
+# FG-TIDA Paris 2026 — eleven contributions, mapped to each group's work
+
+One page: what we submitted, which group it belongs to, what that group can take from it, and the command that proves it.
+Every number here was produced by us on 2026-11-28; nothing here is a group decision.
+
+- **[Overview (5 pages)](pages/overview.pdf)** — the eleven items, four runnable, one document, six described from text with a hash per file.
+- **[Mapping page (1 page)](pages/mapping.pdf)** — group by group: the item, the words it can be taken in, and how to check it.
+- **[Nine gates](pages/nine-gates.pdf)** — our own pre-publication check, including what is **not** met (G1, G5, G9, G10, G11 at 0/4).
+- **[Competitor matrix](pages/matrix.pdf)** — eight dimensions × seven parties, with the dimensions where we are behind left visible.
+
+## Where each item lands
+
+| Group | Item | What the group can take | Check |
+|---|---|---|---|
+| WG0 | WG0-002 | D1 glossary: 28 paste-ready terms, 19 second tranche, 17 excluded; a source per entry | text hash `98ab6553` / `01bedbdb` |
+| WG0 | WG0-001 | Three use cases in the FG template, five requirements each for ToR §4.1 analysis | text hash `1ec26558` |
+| WG0 | WG0-004 | A metric must show where it discriminates: 3 of 6 dimensions returned the same value for all 12 skills | `c45-skill-metrics` @ `bea1738f`, `python demo/score_demo.py` |
+| WG0 | WG0-056 / UC30 | Record schema: pass / fail / not evaluated, one not evaluated blocks a pass | 7 pages, DOI 10.5281/zenodo.24548619 |
+| WG1 | WG1-004 | Five lifecycle stages, each with the silent failure left when the exit condition is not met | `a22-trust-lifecycle` @ `9a822384`, `python lifecycle_demo.py` → 10/10 |
+| WG1 | WG1-006 | What a static audit can and cannot establish, on twelve skills, five findings | `a18-skill-supply-chain` @ `4279a57b`, `python demo/audit_demo.py` |
+| WG1 | WG1-005 | Sixteen ways a check passes while nothing is checked | text hash `6cc628f5` |
+| WG1 | WG1-001 | Registry, Evidence, Gates, with a minimal completeness check each | text hash `3020e0c3` |
+| WG2 | WG2-006 (= WG2-004) | Two axes kept apart; 11 tests, 22 named codes, six steps in the draft's order, 14 corpus cases, 8 wire vectors | `d4-evidence-authorization` @ `03dd47e`, `python d4conformance/conformance.py` |
+| WG2 | WG2-001 | A gate's three-field binding record: who acted, on whose authority, what changed | text hash `bb5d7d0b` |
+| INCUBATION | INCUBATION-004 | Five questions a discovery record must answer, three absence outcomes, freshness as a pair | text hash `7545e710` |
+
+## Run it yourself
+
+```bash
+python demos/run_paris_pack.py --clone ./_work     # clones the four repos at the pinned commits, then runs
+python demos/run_paris_pack.py --from ./_work      # if you already cloned them
+```
+
+It prints one line per suite with `expected` and `got`, writes `run_report.json`, and exits 0 only if every line matches. `SKIP` means a repository was not found — it is not a pass.
+
+Tested here on 2026-11-28 with the d4 repository at its pinned commit: **7/7 pass**, the other three suites reported `SKIP` because this machine could not reach `github.com` to clone them. So the runner's logic is exercised, not its clone path.
+
+## What is not in this repository, and why
+
+- **The six extracted texts are not republished here.** Their sha256 prefixes are given above; the texts themselves stay with the group's own submission record. A description is not a republication of someone else's document.
+- **No run here is independent verification.** Every suite was run by the author; the receipt says so in its own field. G5 and G9 remain 0/4 for that reason.
+- **WG0 is written-only at Paris.** The co-chair has confirmed the presentation is in person only, so no speaking slot is assumed in these pages.
+- **Submitted is not adopted.** Nothing here is a group decision, and the d4 selection is unconfirmed.
+
+## Receipts
+
+- `records/aitb_receipt_20261128T224236.json` — AITB strict 5/5 at sealing, manifest_root `825c955d…`
+- `records/gate_reading.json` — the twelve-gate reading behind the nine-gate page
+- `records/runs.md` — the ten suites, their repositories and expected outputs

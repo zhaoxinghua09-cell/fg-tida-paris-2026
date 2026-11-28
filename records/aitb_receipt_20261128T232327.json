@@ -1,0 +1,14 @@
+{
+ "run_id": "20261128T232327",
+ "preset": "fg-tida-paris-20261128",
+ "counts": {
+  "PASS": 7,
+  "FAIL": 0,
+  "SKIP": 0,
+  "BLOCKED": 0
+ },
+ "manifest_root": "92f030c6e6c89f1d94ff2c549d30dfc88569cc0bc40446c16eba949c88f94a21",
+ "sealed_at": "2026-11-28T23:23:28",
+ "strict": true,
+ "note": "Sealed by us with the Assurance Instrument Test Bench (AITB): 7 checks, strict 7/7. This receipt covers the site as it stood when sealed; a receipt does not cover its own file."
+}
