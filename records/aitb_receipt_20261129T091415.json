@@ -1,0 +1,14 @@
+{
+ "counts": {
+  "BLOCKED": 0,
+  "FAIL": 0,
+  "PASS": 7,
+  "SKIP": 0
+ },
+ "manifest_root": "777b32867a8ce1d918e3c9402b9b02924cf1624ba1b87f412597e8b711d27280",
+ "note": "Sealed by the author with AITB strict 7/7 over this repository after the use case 53 case metric was corrected to decided 7 / cannot determine 1. Local paths are omitted from this copy. A run by the author is not independent verification.",
+ "preset": "fg-tida-paris-20261128",
+ "run_id": "20261129T091415",
+ "sealed_at": "2026-11-29T09:14:20",
+ "strict": true
+}

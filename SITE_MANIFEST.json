@@ -1,10 +1,10 @@
 {
- "created_at": "2026-11-29T09:08:33+0800",
+ "created_at": "2026-11-29T09:14:11+0800",
  "files": [
   {
    "path": "README.md",
    "bytes": 12309,
-   "sha256": "28fef88be942f12c90ff7e21f456238836f189723b65463ff06493cea6e4df23"
+   "sha256": "5c7ef8f60a6cf6550fdf08f410f28a1cce2b8ac00f4c17c5f3956446de27249c"
   },
   {
    "path": "assets/a18-skill-supply-chain.docx",
@@ -374,7 +374,7 @@
   {
    "path": "uc53/README.md",
    "bytes": 2683,
-   "sha256": "d99d16dcee401ddbe6d8ec1809aa3b24a8fe161c97734209fffdb1a88b1cbc93"
+   "sha256": "45aa038052876f1a75eb1501395e4d8b437014351a8f9fae58911bbd4140b26d"
   },
   {
    "path": "uc53/RUN_RECORD.md",
@@ -383,8 +383,8 @@
   },
   {
    "path": "uc53/UC53_lifecycle.pdf",
-   "bytes": 105314,
-   "sha256": "e5bdcf1910c532d31d600338185bcc12abf97a370e6084b4d60b3250d15118a3"
+   "bytes": 105408,
+   "sha256": "0c7b99d0efe038ee3d8c4d2d340165795ab9803ecdcd6e274e1306869e01ea3e"
   },
   {
    "path": "uc53/build_fixtures_uc53.py",
@@ -393,8 +393,8 @@
   },
   {
    "path": "uc53/check_uc53.py",
-   "bytes": 6810,
-   "sha256": "252b22c6532d275b1a0821534088c13d8163faedb57f54b5c422cf6cbf2ac54e"
+   "bytes": 6815,
+   "sha256": "a2db8c60b5f85c925c0b453048019d72331355a7f642e070f26bd42f56c4eb97"
   },
   {
    "path": "uc53/fixtures/EXPECTED.json",
@@ -444,7 +444,7 @@
   {
    "path": "uc53/uc53_lifecycle.html",
    "bytes": 8732,
-   "sha256": "281d4a58e06f3b237b9caf0746cbcff98ce251ffdfbfb421a4f558a9afb48620"
+   "sha256": "895d00eb8161fe24141785c5612b8501a60c62affec4a93ea65f1de3e4e012b6"
   }
  ],
  "count": 89

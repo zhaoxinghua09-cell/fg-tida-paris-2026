@@ -109,7 +109,7 @@ verdicts fixed before the first run.
 cd uc53
 python build_fixtures_uc53.py
 python check_uc53.py --self-test    # 8/8 as expected
-python check_uc53.py --metric       # artefacts 8 | decided 8 | cannot determine 0
+python check_uc53.py --metric       # artefacts 8 | decided 7 | cannot determine 1
 ```
 
 `uc53/UC53_lifecycle.pdf` is the one page: the five stages across the top with the gate each must

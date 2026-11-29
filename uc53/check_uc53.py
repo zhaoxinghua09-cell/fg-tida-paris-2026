@@ -124,7 +124,7 @@ def metric():
     decided, hist = 0, {}
     for row in exp:
         v, r = one(os.path.join(FX, row['case'] + '.json'), quiet=True)
-        if r or v == 'PASS':
+        if v in ('PASS', 'FAIL'):
             decided += 1
         hist[r or v] = hist.get(r or v, 0) + 1
     print('artefacts %d | decided %d | cannot determine %d' % (len(exp), decided, len(exp) - decided))
