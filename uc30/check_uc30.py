@@ -1,7 +1,7 @@
 ﻿# -*- coding: utf-8 -*-
 """UC30 checker: decide field by field, then aggregate to PASS / FAIL / NOT EVALUABLE, with a reason code.
 
-    python check_uc30.py --self-test        # 43 fixtures against EXPECTED.json
+    python check_uc30.py --self-test        # 50 fixtures against EXPECTED.json
     python check_uc30.py --metric           # decision rate + reason-code histogram
     python check_uc30.py --fields           # field x fixture matrix (tsv)
     python check_uc30.py fixtures/fx_authorized.json
@@ -22,7 +22,8 @@ NEED = {'draft-deliverable': 'prepare-deliverable',
 
 SEQ = ['registry_root', 'duplicate_item', 'inclusion', 'claim', 'state_version',
        'grantee_enrolled', 'scope_present', 'grant_current', 'producer_enrolled',
-       'authority_ref', 'scope_covers_act', 'order']
+       'authority_ref', 'scope_covers_act', 'order',
+    'stage_evidence', 'stage_trace', 'stakeholder_evidence', 'jurisdiction_evidence', 'passport',]
 
 
 def canon(o):
@@ -107,6 +108,49 @@ def fields(doc):
     bad = [e for e in ev if committed and e['produced_at'] > committed]
     out['order'] = ('fail', 'ORDER', 'item %s was produced after the batch commit' % bad[0]['item_id']) \
         if bad else ('ok', None, '')
+
+    # -- lifecycle / ecosystem checks (added 2026-11-29) -------------------
+    lc = doc.get('lifecycle') or {}
+    req = lc.get('requirements') or []
+    provided = lc.get('provided') or {}
+    missing = [r for r in req if r not in provided]
+    out['stage_evidence'] = ('fail', 'STAGE_EVIDENCE_MISSING',
+                             'stage %s requires %s, which no evidence item provides' % (lc.get('stage'), missing[0])) \
+        if missing else ('ok', None, '')
+
+    first_stages = ('concept',)
+    if lc.get('stage') and lc.get('stage') not in first_stages:
+        has_trace = bool(lc.get('predecessor')) and bool(lc.get('predecessor_digest'))
+        out['stage_trace'] = ('ne', 'STAGE_TRACE_MISSING',
+                              'stage %s declares no predecessor digest' % lc.get('stage')) \
+            if not has_trace else ('ok', None, '')
+    else:
+        out['stage_trace'] = ('ok', None, '')
+
+    parties = lc.get('stakeholders') or []
+    shared = lc.get('stakeholder_evidence') or {}
+    missing_party = [p for p in parties if p not in shared]
+    out['stakeholder_evidence'] = ('fail', 'STAKEHOLDER_EVIDENCE_MISSING',
+                                   'party %s contributed no evidence item' % missing_party[0]) \
+        if missing_party else ('ok', None, '')
+
+    jd = lc.get('jurisdiction_evidence')
+    if jd is not None:
+        needed = lc.get('jurisdictions') or ['EU', 'US', 'CN']
+        lacking = [j for j in needed if j not in jd]
+        out['jurisdiction_evidence'] = ('fail', 'JURISDICTION_EVIDENCE_MISSING',
+                                        'jurisdiction %s has no evidence item' % lacking[0]) \
+            if lacking else ('ok', None, '')
+    else:
+        out['jurisdiction_evidence'] = ('ok', None, '')
+
+    root = lc.get('passport_root')
+    if root:
+        out['passport'] = ('fail', 'PASSPORT_MISMATCH',
+                           'passport root present but no subject id to bind it to') \
+            if not lc.get('subject_id') else ('ok', None, '')
+    else:
+        out['passport'] = ('ok', None, '')
     return out
 
 
@@ -156,7 +200,7 @@ def metric():
 
 
 def report():
-    """Write per-field results for the forty-three fixtures as machine-readable JSON; a field-level not-evaluated is no longer one sentence for the whole record."""
+    """Write per-field results for the fifty fixtures as machine-readable JSON; a field-level not-evaluated is no longer one sentence for the whole record."""
     exp = json.load(open(os.path.join(FX, 'EXPECTED.json'), encoding='utf-8'))['expected']
     rows = []
     for row in exp:
