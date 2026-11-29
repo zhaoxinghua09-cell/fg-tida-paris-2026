@@ -1,7 +1,7 @@
 {
  "generated_for": "FG-TIDA Paris 2026 pack",
  "sources": {
-  "uc30_report": "uc30_report.json (23 records / 276 field slots)",
+  "uc30_report": "uc30_report.json (43 records / 516 field slots)",
   "run_report": "demos/run_report.json (13 suites)",
   "verify_texts": "submitted/verify_texts.py (15/15 hashes)",
   "sources_md": "SOURCES.md (external citations, with observation point)",
@@ -11,6 +11,15 @@
   "peers": "pages/peers-matrix.html sections 1-2 (quoted peers)"
  },
  "pages": [
+  {
+   "page": "pages/advantages.html",
+   "claims": [
+    {
+     "sentence": "UC30 — own theory, own record, offline, whole chain UC30 — own theory, own record, offline, whole chain LGD three laws × medical-device lifecycle × ecosystem · one record profile, one chain, one device passport · chain root sha256:64cb9b95… 50/50 fixtures as expected 18 checks per record 12/12 chain",
+     "source": "uc30_report"
+    }
+   ]
+  },
   {
    "page": "pages/beyond-two-cases.html",
    "claims": [
@@ -364,7 +373,7 @@
      "source": "uc30_report"
     },
     {
-     "sentence": "What we cannot produce Status Why the criterion does not move O1 An unrelated third party who has run the four suites on their own machine 1 receipt G5 now has **one** checkable receipt: Konrad Gruszka ran the blind pack on Linux/Python 3.10.12, froze verdicts at 08:01:58Z, compared at 10:20:57Z and",
+     "sentence": "What we cannot produce Status Why the criterion does not move O1 An unrelated third party who has run the four suites on their own machine 2 receipts G5 now has **two** receipts from one unrelated runner: edition 1 (blind-limited) returned 10/12 with two divergences (case-08, case-09); edition 2, wh",
      "source": "document_control"
     },
     {
@@ -748,8 +757,8 @@
      "source": "uc30_report"
     },
     {
-     "sentence": "Sources: DOCUMENT_CONTROL.md (11 submitted items), uc30_report.json (23 records), run_report.json (14 suites), runs/RUNS.md.",
-     "source": "uc30_report"
+     "sentence": "Sources: DOCUMENT_CONTROL.md (11 submitted items), uc30_report.json (43 records), run_report.json (14 suites), runs/RUNS.md.",
+     "source": "document_control"
     },
     {
      "sentence": "WG2: Identity, Behaviour and Enforcement for AI Agents — IBEA, provisional charter (2026-11-03).",
@@ -819,11 +828,7 @@
      "source": "uc30_report"
     },
     {
-     "sentence": "PASS — all declared checks hold FAIL — a check failed, with a named code NOT EVALUABLE — something could not be established; it is counted, not rounded to pass Third-party verification: one receipt (Konrad Gruszka, 10/12 on the blind pack, blindness limited) — the cell is no longer empty.",
-     "source": "uc30_report"
-    },
-    {
-     "sentence": "Source: uc30_report.json (23 records / 276 field slots), run_report.json (14 suites), SITE_MANIFEST.json.",
+     "sentence": "PASS — all declared checks hold FAIL — a check failed, with a named code NOT EVALUABLE — something could not be established; it is counted, not rounded to pass Third-party verification: two receipts from one unrelated runner — 10/12 on edition 1 (blindness limited) and 12/12 on edition 2 (explicitly",
      "source": "uc30_report"
     },
     {

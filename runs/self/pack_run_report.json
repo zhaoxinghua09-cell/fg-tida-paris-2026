@@ -85,8 +85,8 @@
   {
    "repo": "uc30 (no clone needed)",
    "cmd": "uc30/check_uc30.py --self-test",
-   "expected": "self-test 23/23",
-   "got": "self-test 23/23 as expected",
+   "expected": "self-test 43/43",
+   "got": "self-test 43/43 as expected",
    "ok": true,
    "seconds": 0.17
   }

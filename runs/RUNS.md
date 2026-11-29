@@ -8,7 +8,7 @@
 | File | What it is | Command | Result | Date |
 |---|---|---|---|---|
 | `self/pack_run_report.json` | per-suite results for 14 suites | `python demos/run_paris_pack.py --fetch ./_work` | **PASS 14 / FAIL 0 / SKIP 0**, exit 0 | 2026-11-29 |
-| `self/uc30_report_23.json` | per-field results, 23 cases × 12 fields | `python uc30/check_uc30.py --report` | 23 records / 276 field slots | 2026-11-29 |
+| `self/uc30_report_23.json` | per-field results, 23 cases × 12 fields | `python uc30/check_uc30.py --report` | 43 records / 516 field slots | 2026-11-29 |
 
 **Proves**: these commands, on this machine and this Python, produced these outputs.
 **Does not prove**: that the conclusions are right, or that another machine would agree — that needs a second receipt in `runs/`.
