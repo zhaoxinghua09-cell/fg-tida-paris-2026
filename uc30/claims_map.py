@@ -32,6 +32,11 @@ SOURCES = {
     'charter_wg1': 'WG1 charter README (seven chapters)',
     'charter_wg2': 'WG2 charter README (IBEA, provisional)',
     'peers': 'pages/peers-matrix.html sections 1-2 (quoted peers)',
+    'd4_suite': 'd4conformance/ (11 tests, 22 codes, 14 corpus cases, 8 wire vectors, requirements.txt)',
+    'a18_a22_c45': 'external demos: a18 audit_demo, a22 lifecycle_demo, c45 score_demo (pinned commits)',
+    'uc53_redteam': 'uc53 red-team fixtures and scripts (R1/R2/R3)',
+    'blind_pack': 'uc30-blind-cases editions 1/2.2 and runs/external receipts',
+    'landscape': 'LANDSCAPE-2026-11.md sections 1-11 (peers, with observation dates)',
 }
 
 RULES = [
@@ -43,6 +48,11 @@ RULES = [
     ('charter_wg1', r'CDRA|remote attestation|RA-AAI'),
     ('charter_wg2', r'IBEA|WG2 charter|enforcement'),
     ('peers', r'peer|SCITT architecture|VC 2\.0|OWASP'),
+    ('d4_suite', r'11 executable tests|22 named codes|14 corpus|8 wire vectors|wire\.py|COSE_Sign1'),
+    ('a18_a22_c45', r'supply chain|lifecycle_demo|score_demo|six dimensions|five findings'),
+    ('uc53_redteam', r'red team|redteam|R1/R2|mutation|fuzz'),
+    ('blind_pack', r'10/12|12/12|blind|edition 2|blindpack'),
+    ('landscape', r'ALAYA|APS|NTI|OAR|agent-evidence|eio-agents|Council of AI|MMR profile'),
 ]
 
 CLAIM_HINT = re.compile(r'PASS|FAIL|NOT EVALUABLE|sha256|SHA-256|DOI|\b(11|23|276|12|15)\b|submitted|Filed', re.I)
@@ -55,6 +65,14 @@ def sentences(text):
     text = re.sub(r'\s+', ' ', text)
     parts = re.split(r'(?<=[.!?])\s+', text)
     return [p.strip() for p in parts if len(p.strip()) > 40 and CLAIM_HINT.search(p)]
+
+
+CHECKABLE = re.compile(r'\d|sha256|SHA-256|DOI|https?://|\.json|\.py|submitted|Filed|PASS|FAIL|NOT EVALUABLE', re.I)
+
+
+def classify(sentence):
+    """A sentence either asserts something checkable or it is narrative. Reported, not scored."""
+    return 'checkable' if CHECKABLE.search(sentence) else 'narrative'
 
 
 def source_for(sentence):
@@ -70,21 +88,37 @@ def main():
     pages = [p for p in pages if os.path.exists(p)]
     out = {'generated_for': 'FG-TIDA Paris 2026 pack', 'sources': SOURCES, 'pages': []}
     total = mapped = 0
+    checkable_total = checkable_mapped = narrative = 0
     for p in pages:
         rel = os.path.relpath(p, ROOT).replace('\\', '/')
         claims = []
         for s in sentences(open(p, encoding='utf-8', errors='replace').read()):
             sid = source_for(s)
-            claims.append({'sentence': s[:300], 'source': sid})
+            kind = classify(s)
+            claims.append({'sentence': s[:300], 'source': sid, 'kind': kind})
             total += 1
+            if kind == 'narrative':
+                narrative += 1
+            else:
+                checkable_total += 1
+                if sid:
+                    checkable_mapped += 1
             if sid:
                 mapped += 1
         out['pages'].append({'page': rel, 'claims': claims})
     out['total_claims'] = total
     out['mapped_claims'] = mapped
     out['coverage'] = round(mapped / total, 4) if total else 0.0
+    out['narrative_claims'] = narrative
+    out['checkable_claims'] = checkable_total
+    out['checkable_mapped'] = checkable_mapped
+    out['checkable_coverage'] = round(checkable_mapped / checkable_total, 4) if checkable_total else 0.0
     json.dump(out, open(os.path.join(ROOT, 'claims_map.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-    print('claims %d, mapped %d, coverage %.1f%%' % (total, mapped, 100.0 * mapped / total if total else 0))
+    print('claims %d, mapped %d, coverage %.1f%% | checkable %d, mapped %d, checkable coverage %.1f%% | narrative %d'
+          % (total, mapped, 100.0 * mapped / total if total else 0,
+             checkable_total, checkable_mapped,
+             100.0 * checkable_mapped / checkable_total if checkable_total else 0,
+             narrative))
     if '--md' in sys.argv:
         unmapped = [c['sentence'] for pg in out['pages'] for c in pg['claims'] if not c['source']]
         lines = ['# CLAIMS-MAP — which sentence rests on which source', '',
@@ -93,7 +127,11 @@ def main():
                  '| Public pages scanned | %d |' % len(pages),
                  '| Claims found | %d |' % total,
                  '| Claims mapped to a source | %d |' % mapped,
-                 '| Coverage | **%d / %d = %.1f%%** |' % (mapped, total, 100.0 * mapped / total if total else 0), '',
+                 '| Coverage (all claims) | **%d / %d = %.1f%%** |' % (mapped, total, 100.0 * mapped / total if total else 0),
+                 '| Narrative sentences (not scored) | %d |' % narrative,
+                 '| Checkable claims | %d |' % checkable_total,
+                 '| Checkable coverage | **%d / %d = %.1f%%** |' % (checkable_mapped, checkable_total,
+                                                                    100.0 * checkable_mapped / checkable_total if checkable_total else 0), '',
                  '## Sources', '']
         for sid, desc in SOURCES.items():
             lines.append('- `%s` — %s' % (sid, desc))
