@@ -110,6 +110,7 @@
         "requirements": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
         "provided": {"type": "object", "additionalProperties": {"type": "string", "minLength": 1}},
         "predecessor": {"type": "string", "minLength": 1},
+        "predecessor_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
         "standard_refs": {"type": "array", "items": {"type": "string"}},
         "stakeholders": {
           "type": "array",

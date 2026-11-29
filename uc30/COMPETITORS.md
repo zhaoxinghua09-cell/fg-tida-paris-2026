@@ -58,7 +58,7 @@
 ## 7. Changes this scan drives
 
 1. Pages: "43 fixtures · 6 classes · **12 stages**"; checker "16 checks".
-2. `RUN_RECORD.md`: 43 fixtures, 16 checks, 13 reason codes.
+2. `RUN_RECORD.md`: 43 fixtures, 16 checks, 15 reason codes.
 3. `OUTSIDER.md`: clean-room 11/11, 43/43, negative control.
 4. Open a follow-up: add AI Act Art. 9/12/72 and ISO/IEC 42001/EN 18286 anchors to `LIFECYCLE.md` (documentary only).
 5. Open a follow-up: a formal crosswalk to in-toto eval-result (one row in `claims_map.json`), not a claim of replacement.

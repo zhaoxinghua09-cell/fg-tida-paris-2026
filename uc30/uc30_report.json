@@ -1,5 +1,5 @@
 {
- "at": "2026-11-29T18:58:57+0800",
+ "at": "2026-11-29T19:01:16+0800",
  "note": "Per-field results over synthetic fixtures. Field-level \"ne\" is the not-evaluated marker use case 30 asks for (R5); it is produced here, not inferred.",
  "records": [
   {

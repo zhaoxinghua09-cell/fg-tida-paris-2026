@@ -81,6 +81,7 @@
  },
  "lifecycle": {
   "predecessor": "uc30://record/predecessor-clinical",
+  "predecessor_digest": "sha256:16789d4e1f7c567e683a024edc53a881fc4021dbc675b81cac4338fee99c1c25",
   "provided": {
    "clinical_evaluation": "d1",
    "pmcf_plan": "d2",
