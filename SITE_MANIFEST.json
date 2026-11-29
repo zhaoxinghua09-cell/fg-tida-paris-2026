@@ -1,5 +1,5 @@
 {
- "created_at": "2026-11-29T09:52:02+0800",
+ "created_at": "2026-11-29T10:01:40+0800",
  "files": [
   {
    "path": "README.md",
@@ -48,8 +48,8 @@
   },
   {
    "path": "index.html",
-   "bytes": 8332,
-   "sha256": "d75181831c0f3cae82a75e98ac779696251d8f395b8e9729be37e3bb2cf94a8d"
+   "bytes": 8484,
+   "sha256": "b7bd05e7b6beba1abe521e99f6580116eb93e7b6c4cc988fa209a5118a39b2da"
   },
   {
    "path": "pages/evidence-ladder.html",
@@ -237,6 +237,11 @@
    "sha256": "2448be2033c85b90f78d7a023263e1d3641e5f5e23013ed9c5e4e8223bdf17d5"
   },
   {
+   "path": "uc30/BODY_PATCH_decision.md",
+   "bytes": 2004,
+   "sha256": "ee9f47d91040971965770dc2c035d4147109e0de9660d8e77607a064461786b0"
+  },
+  {
    "path": "uc30/R4_SLOTS_DRAFT.md",
    "bytes": 4933,
    "sha256": "01fbada2324fe04cf6ca66171fc5f9084c329798abd141f1223a73007f5754e4"
@@ -280,6 +285,11 @@
    "path": "uc30/UC30_seven_gates.pdf",
    "bytes": 87854,
    "sha256": "0e73d80ffc73b1ad0fa55f6083994ad24bc8ee14fb9dc90e758555f664fe2c29"
+  },
+  {
+   "path": "uc30/UC30_vs_neighbours.pdf",
+   "bytes": 85320,
+   "sha256": "006d8b2a24da31c6cf3fd4a47d40e5fe1654db8e8f709abe8d329879a86f0867"
   },
   {
    "path": "uc30/UC30_vs_peers.pdf",
@@ -352,6 +362,11 @@
    "sha256": "8a2fe3aaf8a3d5e1599f10e6b6a7f35d93546c02c1fde882aeaab9dfdde929b4"
   },
   {
+   "path": "uc30/neighbours/neighbours_20261129.json",
+   "bytes": 2501,
+   "sha256": "d61204b23ea2ef5c0baa7a3718905fed882ee47d189d80a3abfc1f1fcabf0eef"
+  },
+  {
    "path": "uc30/uc30_gates.html",
    "bytes": 7742,
    "sha256": "3d7c9a4f02b6c34d18502ce981108e745bf23ffd6ec2177042ffe5f8006da26d"
@@ -360,6 +375,11 @@
    "path": "uc30/uc30_matrix.html",
    "bytes": 10890,
    "sha256": "ee23c7f99a4761617b643b316e44fd847692be7343b734ebfd24c8cf64ee7f2c"
+  },
+  {
+   "path": "uc30/uc30_neighbours.html",
+   "bytes": 7251,
+   "sha256": "6fc94f0b36bf914fcccb87d007bdde3e50391ab6476494ad79cd18c17028f78a"
   },
   {
    "path": "uc30/uc30_peers.html",
@@ -507,5 +527,5 @@
    "sha256": "212b45bdf1b3921563fefb43cc6a5956a19377298bcd782df661aa66acb83f03"
   }
  ],
- "count": 101
+ "count": 105
 }

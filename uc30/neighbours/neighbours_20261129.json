@@ -1,0 +1,86 @@
+{
+ "14": {
+  "title": "[Use Case] Agent-team delivery of regulated medical-device compliance work — authority, verification and evidence semantics in production",
+  "state": "closed",
+  "comments": 5,
+  "author": "zhaoxinghua09-cell",
+  "len": 9049,
+  "req_rows": 9,
+  "decision_question": true,
+  "failure_words": 7,
+  "code_mentions": 2,
+  "has_placeholders": false
+ },
+ "25": {
+  "title": "[Use Case] Cross-jurisdiction trust interoperability for AI-produced health compliance evidence — a machine-readable evidence-signal approach",
+  "state": "closed",
+  "comments": 2,
+  "author": "zhaoxinghua09-cell",
+  "len": 8463,
+  "req_rows": 0,
+  "decision_question": true,
+  "failure_words": 7,
+  "code_mentions": 1,
+  "has_placeholders": false
+ },
+ "30": {
+  "title": "[Use Case] Agent-team delivery of regulated medical-device compliance work — verifiable authority and evidence semantics for regulated deliverables",
+  "state": "open",
+  "comments": 4,
+  "author": "zhaoxinghua09-cell",
+  "len": 11174,
+  "req_rows": 6,
+  "decision_question": false,
+  "failure_words": 1,
+  "code_mentions": 5,
+  "has_placeholders": false
+ },
+ "42": {
+  "title": "[Use Case] Post-execution evidence gap in metered agent-to-agent settlement: no externally verifiable record of what was committed",
+  "state": "open",
+  "comments": 1,
+  "author": "giskard09",
+  "len": 8467,
+  "req_rows": 6,
+  "decision_question": true,
+  "failure_words": 5,
+  "code_mentions": 5,
+  "has_placeholders": false
+ },
+ "44": {
+  "title": "[Use Case] Trusting AI-agent commands in IEC 61499 operational technology control of geographically dispersed critical infrastructures",
+  "state": "closed",
+  "comments": 2,
+  "author": "paolocampegiani-eu",
+  "len": 58891,
+  "req_rows": 13,
+  "decision_question": true,
+  "failure_words": 9,
+  "code_mentions": 0,
+  "has_placeholders": false
+ },
+ "49": {
+  "title": "“Patient-delegated caregiver AI agent for regulated healthcare transactions across organizational boundaries.”",
+  "state": "open",
+  "comments": 1,
+  "author": "abarbir",
+  "len": 5419,
+  "req_rows": 0,
+  "decision_question": false,
+  "failure_words": 1,
+  "code_mentions": 0,
+  "has_placeholders": false
+ },
+ "77": {
+  "title": "[Use Case] Cross-organizational reuse of scoped assurance findings for agentic AI components",
+  "state": "open",
+  "comments": 3,
+  "author": "wwumit",
+  "len": 11909,
+  "req_rows": 14,
+  "decision_question": true,
+  "failure_words": 8,
+  "code_mentions": 9,
+  "has_placeholders": false
+ }
+}
