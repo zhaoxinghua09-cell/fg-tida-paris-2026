@@ -1,7 +1,7 @@
 {
  "generated_for": "FG-TIDA Paris 2026 pack",
  "sources": {
-  "uc30_report": "uc30_report.json (23 records / 276 field slots)",
+  "uc30_report": "uc30_report.json (35 records / 525 field slots)",
   "run_report": "demos/run_report.json (11 suites)",
   "verify_texts": "submitted/verify_texts.py (15/15 hashes)",
   "sources_md": "SOURCES.md (external citations, with observation point)",
@@ -65,7 +65,7 @@
      "source": "uc30_report"
     },
     {
-     "sentence": "one page · filed contribution v0.2 python uc30/check_uc30.py --self-test → 23/23 WG0-002 glossary A paste-ready block for D1: 28 terms, 19 second tranche, 17 excluded — each with a source and an evidence status, so a reader can tell which entries rest on something that ran.",
+     "sentence": "one page · filed contribution v0.2 python uc30/check_uc30.py --self-test → 35/35 WG0-002 glossary A paste-ready block for D1: 28 terms, 19 second tranche, 17 excluded — each with a source and an evidence status, so a reader can tell which entries rest on something that ran.",
      "source": "uc30_report"
     },
     {
@@ -81,7 +81,7 @@
      "source": null
     },
     {
-     "sentence": "10′ Run the checker --self-test prints 23 lines and a total; each FAIL names the check it violates.",
+     "sentence": "10′ Run the checker --self-test prints 35 lines and a total; each FAIL names the check it violates.",
      "source": "uc30_report"
     },
     {
@@ -369,7 +369,7 @@
    "claims": [
     {
      "sentence": "Our gap table · the eleven Paris items (2026-11-28) Our gap table: what the eleven Paris items cannot yet produce Format borrowed from the G1–G17 gap table in draft-noa-scitt-ai-agent-receipt-01 · generated 2026-11-28 23:52 +0800 This is not self-criticism; it is a usability note for the working gro",
-     "source": "uc30_report"
+     "source": "sources_md"
     },
     {
      "sentence": "O3 Named expert final review with a verifiable signature 0/4 G1/G11 require a real name bound to the artefact sha256; signing on someone's behalf would be fabrication.",
@@ -385,7 +385,7 @@
     },
     {
      "sentence": "Receipt 20261128T232801, strict 7/7, manifest_root 7db0944c… Generated 2026-11-28 23:52 +0800.",
-     "source": "uc30_report"
+     "source": "document_control"
     },
     {
      "sentence": "Source: FG-TIDA records, public-repository commits and DOIs cited on each page; generated 2026-11-29 12:30 +0800.",
@@ -627,7 +627,7 @@
     },
     {
      "sentence": "INCUBATION-004.txt 7545e710 Five files arrived at 21:45 on 28 Nov as plain text, extracted from the final submitted packages; the sixth at 22:35, extracted from the portal record of INCUBATION-004 v0.3 (recorded 2026-11-28 00:48 UTC, State Submitted).",
-     "source": "document_control"
+     "source": "uc30_report"
     },
     {
      "sentence": "Each file's sha256 is recorded beside it and the files travel inside this pack.",
@@ -744,7 +744,7 @@
      "source": "run_report"
     },
     {
-     "sentence": "Sources: DOCUMENT_CONTROL.md (11 submitted items), uc30_report.json (23 records), run_report.json (11 suites), runs/RUNS.md.",
+     "sentence": "Sources: DOCUMENT_CONTROL.md (11 submitted items), uc30_report.json (35 records), run_report.json (11 suites), runs/RUNS.md.",
      "source": "run_report"
     },
     {
@@ -807,7 +807,7 @@
    "page": "pages/start.html",
    "claims": [
     {
-     "sentence": "Read it in this order and you will have the whole argument: 30 seconds — the three numbers on this screen: 11 contributions, 3+1 groups, 23 cases.",
+     "sentence": "Read it in this order and you will have the whole argument: 30 seconds — the three numbers on this screen: 11 contributions, 3+1 groups, 35 cases.",
      "source": "uc30_report"
     },
     {
@@ -819,7 +819,7 @@
      "source": "uc30_report"
     },
     {
-     "sentence": "Source: uc30_report.json (23 records / 276 field slots), run_report.json (11 suites), SITE_MANIFEST.json.",
+     "sentence": "Source: uc30_report.json (35 records / 525 field slots), run_report.json (11 suites), SITE_MANIFEST.json.",
      "source": "run_report"
     },
     {
@@ -857,7 +857,7 @@
     },
     {
      "sentence": "# text items need no run: check sha256 against the number printed above Every number here was produced by us on 2026-11-28 23:27 +0800 and is reproducible with the command shown.",
-     "source": "uc30_report"
+     "source": "verify_texts"
     },
     {
      "sentence": "Submitted is not adopted: nothing on this page is a group decision.",
@@ -902,7 +902,7 @@
     },
     {
      "sentence": "python lifecycle_demo.py # WG1-004: 10/10 stages and exits python demo/audit_demo.py # WG1-006: what a static scan does and does not settle Every number here was produced by us on 2026-11-28 23:27 +0800 and is reproducible with the command shown.",
-     "source": "uc30_report"
+     "source": null
     },
     {
      "sentence": "Submitted is not adopted: nothing on this page is a group decision.",
@@ -1077,6 +1077,6 @@
   }
  ],
  "total_claims": 231,
- "mapped_claims": 144,
- "coverage": 0.6234
+ "mapped_claims": 143,
+ "coverage": 0.619
 }
