@@ -9,14 +9,14 @@
 |---|---|---|---|---|
 | 1 | Record schema (12 fields) | `schema/evidence_record.schema.json` | done | `python schema/validate_record.py fixtures/fx_authorized.json` → OK |
 | 2 | Field validator | `schema/validate_record.py` | done | 20 valid fixtures pass; 3 rejected by design (missing/wrong version) |
-| 3 | Checker (12 checks) | `check_uc30.py` | done | `--self-test` **23/23** |
+| 3 | Checker (17 checks) | `check_uc30.py` | done | `--self-test` **50/50** |
 | 4 | Fixtures: 11 generic | `fixtures/fx_*.json` | done | as above |
 | 5 | Fixtures: 12 device cases (I/IIa/IIb/III/IVD/SaMD) | `fixtures/fx_md_*.json` | done | `uc30/MEDICAL_DEVICE_CASES.md` |
 | 6 | Field-by-field report | `uc30_report.json` | done (50 records / 850 field slots) | `python check_uc30.py --report` |
 | 7 | Metric (decision rate + reason-code histogram) | runtime output | done | `--metric` → **decided 23 / cannot determine 0** |
 | 8 | Field × fixture matrix | runtime output | done | `--fields` |
 | 9 | Class matrix (12 device cases) | `MEDICAL_DEVICE_CASES.md` | done | see the class coverage table |
-| 10 | Three disciplines → checks mapping | internal design note (not published) | done | 12 checks = registration 3 + evidence 5 + gating 4 |
+| 10 | Three disciplines → checks mapping | internal design note (not published) | done | 17 checks = registration 3 + evidence 5 + gating 4 |
 | 11 | Internal red-line checklist | internal (not published) | done | 10 lines + pre-send checklist |
 | 12 | v33 procedure note sent to the secretariat (cc chair) | `../RUNBOOK.md`, `../demos/run_paris_pack.py --fetch` | done | **14/14 PASS, exit 0** |
 
@@ -53,7 +53,7 @@ Eleven reason codes are covered: `AUTHORITY_NOT_CURRENT`, `CLAIM_UNMAPPED`, `DUP
 
 ## 5 Consistency self-check
 
-- 12 checks ↔ 12 field slots: `--report` prints 23 × 12 = 276 slots, matching the length of `SEQ`;
+- 17 checks ↔ 12 field slots: `--report` prints 50 × 17 = 850 slots, matching the length of `SEQ`;
 - Schema validation: 20 pass, 3 rejected by design (negative cases) — nothing that should have been accepted was rejected;
 - Count consistency: fixtures and records all say **23**; the runner has **14 suites**. (An earlier sweep note claimed "no residual 14/14", which contradicted this page's own 14/14 lines and has been removed.)
 

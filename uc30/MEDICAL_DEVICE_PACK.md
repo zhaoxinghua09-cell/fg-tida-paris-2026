@@ -9,7 +9,7 @@
 |---|---|---|
 | Structure | `schema/evidence_record.schema.json` (12 fields) | what a record must look like |
 | Validation | `schema/validate_record.py` | field-level validation; 20 pass, 3 rejected by design |
-| Judgement | `check_uc30.py` (12 checks) | per-field verdicts, then PASS / FAIL / NOT EVALUABLE |
+| Judgement | `check_uc30.py` (17 checks) | per-field verdicts, then PASS / FAIL / NOT EVALUABLE |
 | Instances | `fixtures/fx_md_*.json` (12 cases, 6 classes) | one to five realistic synthetic records per class |
 
 ## 2 The 12 cases and what each one exercises
