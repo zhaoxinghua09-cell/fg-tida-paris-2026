@@ -1,0 +1,14 @@
+{
+ "counts": {
+  "BLOCKED": 0,
+  "FAIL": 0,
+  "PASS": 7,
+  "SKIP": 0
+ },
+ "manifest_root": "78316fa6279b01a48fb3fb72bc044b1d1df7a8ab23be34ab0adcaf09af6d3dc4",
+ "note": "Sealed after the format-lane page (ten neighbouring IETF documents, read live on 2026-11-29) was added with its raw read JSON. Local paths omitted. A run by the author is not independent verification.",
+ "preset": "fg-tida-paris-20261128",
+ "run_id": "20261129T094643",
+ "sealed_at": "2026-11-29T09:46:49",
+ "strict": true
+}

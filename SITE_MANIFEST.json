@@ -1,10 +1,10 @@
 {
- "created_at": "2026-11-29T09:40:33+0800",
+ "created_at": "2026-11-29T09:46:39+0800",
  "files": [
   {
    "path": "README.md",
-   "bytes": 12738,
-   "sha256": "eba27e08423ff0484ecf3420fedbc9001e57ab3d5e1990114ecd62b971c38d96"
+   "bytes": 12950,
+   "sha256": "33a5b09c5f9731615488038a594abf2748235b6056bcb558082c079cddd56560"
   },
   {
    "path": "assets/a18-skill-supply-chain.docx",
@@ -48,8 +48,8 @@
   },
   {
    "path": "index.html",
-   "bytes": 8276,
-   "sha256": "f02be60555bfd81063a837c033e4f83fd4dfbcb10c051f0666b7c08ad59f8b6a"
+   "bytes": 8331,
+   "sha256": "d329c26acc233d39a1a183712ca6b6b7ab64bbbd45654826c01e2b71be1d60ef"
   },
   {
    "path": "pages/evidence-ladder.html",
@@ -382,6 +382,11 @@
    "sha256": "95a8ead351b3f28a26ad8b5fdf810b3cbbe852df96579246026dbae6bf418e80"
   },
   {
+   "path": "uc53/UC53_format_lane.pdf",
+   "bytes": 93122,
+   "sha256": "33844cdfd84e37870c8dd026e3decc5f250057086553a948c79c6ac434566a35"
+  },
+  {
    "path": "uc53/UC53_lifecycle.pdf",
    "bytes": 124113,
    "sha256": "d6703a2520e34552b52fade24b2d5ca494bf7bc509946e0b482fbfdecda5b10b"
@@ -462,9 +467,19 @@
    "sha256": "5600a138bd0f0c077a2842ebff8cdfa1df98eff76de621d92fb78db5a00065ee"
   },
   {
+   "path": "uc53/lane/lane_read_20261129.json",
+   "bytes": 3424,
+   "sha256": "917a546d012976336c0bcb64609e98b82893a7386c88fdb24b78cf5f512c9fd0"
+  },
+  {
    "path": "uc53/redteam_uc53.py",
    "bytes": 1357,
    "sha256": "00ae826cb66df8acc9ebef5f1691e8253243b3f33ffe5fcf11e4369994c81560"
+  },
+  {
+   "path": "uc53/uc53_lane.html",
+   "bytes": 7595,
+   "sha256": "7df2bb67e43624f41bc9752ffe9373dd492bcdcbfdbe9791a220cdd3136cfce8"
   },
   {
    "path": "uc53/uc53_lifecycle.html",
@@ -477,5 +492,5 @@
    "sha256": "212b45bdf1b3921563fefb43cc6a5956a19377298bcd782df661aa66acb83f03"
   }
  ],
- "count": 95
+ "count": 98
 }

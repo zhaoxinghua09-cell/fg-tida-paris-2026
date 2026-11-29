@@ -129,3 +129,6 @@ template text** (#51, #60, #72), and 6 filed by us (#14 #25 #31 closed; #30 #32 
 names five places where our existing material would attach to somebody else's open question — #71,
 #42, #56, #77, #53 — and stops there: attaching is a comment someone has to post, not a claim we
 can make for them.
+`uc53/UC53_format_lane.pdf` reads the ten neighbouring IETF formats on 2026-11-29 — nine
+drafts and RFC 9943 — and records, per row, what each commits that we do not and what each
+leaves to a case like ours.

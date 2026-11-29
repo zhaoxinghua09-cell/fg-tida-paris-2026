@@ -1,0 +1,122 @@
+{
+ "at": "2026-11-29T09:44:54+08:00",
+ "rows": [
+  {
+   "doc": "draft-noa-scitt-ai-agent-receipt",
+   "url": "https://datatracker.ietf.org/doc/draft-noa-scitt-ai-agent-receipt/",
+   "code": 200,
+   "title": "draft-noa-scitt-ai-agent-receipt-01 - A SCITT Profile for AI-Agent Action Receipts",
+   "abstract": "",
+   "revs_seen": [
+    "06",
+    "07",
+    "08"
+   ]
+  },
+  {
+   "doc": "draft-mih-scitt-agent-action-capsule",
+   "url": "https://datatracker.ietf.org/doc/draft-mih-scitt-agent-action-capsule/",
+   "code": 200,
+   "title": "draft-mih-scitt-agent-action-capsule-06 - An Agent Action Capsule Profile for SCITT",
+   "abstract": "",
+   "revs_seen": [
+    "07",
+    "08",
+    "09"
+   ]
+  },
+  {
+   "doc": "draft-sahu-agent-action-receipts",
+   "url": "https://datatracker.ietf.org/doc/draft-sahu-agent-action-receipts/",
+   "code": 200,
+   "title": "draft-sahu-agent-action-receipts-00 - Signed, Hash-Chained Action Receipts for AI Agents",
+   "abstract": "",
+   "revs_seen": [
+    "03",
+    "07",
+    "08"
+   ]
+  },
+  {
+   "doc": "draft-schrock-ep-authorization-receipts",
+   "url": "https://datatracker.ietf.org/doc/draft-schrock-ep-authorization-receipts/",
+   "code": 200,
+   "title": "draft-schrock-ep-authorization-receipts-13 - Authorization Receipts for High-Risk Agent Actions",
+   "abstract": "",
+   "revs_seen": [
+    "07",
+    "08",
+    "09"
+   ]
+  },
+  {
+   "doc": "draft-sabey-succession-receipts",
+   "url": "https://datatracker.ietf.org/doc/draft-sabey-succession-receipts/",
+   "code": 200,
+   "title": "draft-sabey-succession-receipts-05 - Succession Receipts: Portable Signed Evidence of Authority Succession Between Autonomous Agents",
+   "abstract": "",
+   "revs_seen": [
+    "06",
+    "07",
+    "09"
+   ]
+  },
+  {
+   "doc": "draft-bailey-scitt-agent-session-receipt",
+   "url": "https://datatracker.ietf.org/doc/draft-bailey-scitt-agent-session-receipt/",
+   "code": 200,
+   "title": "draft-bailey-scitt-agent-session-receipt-00 - Causal Provenance Receipts for Agent Sessions: A SCITT Profile",
+   "abstract": "",
+   "revs_seen": [
+    "00",
+    "01"
+   ]
+  },
+  {
+   "doc": "draft-wilder-scitt-physical-site-engage-receipt",
+   "url": "https://datatracker.ietf.org/doc/draft-wilder-scitt-physical-site-engage-receipt/",
+   "code": 200,
+   "title": "draft-wilder-scitt-physical-site-engage-receipt-06 - A SCITT Profile for Physical-Site Engagement Receipts",
+   "abstract": "",
+   "revs_seen": [
+    "05",
+    "06",
+    "09"
+   ]
+  },
+  {
+   "doc": "draft-gruszka-signed-evaluation-receipts",
+   "url": "https://datatracker.ietf.org/doc/draft-gruszka-signed-evaluation-receipts/",
+   "code": 200,
+   "title": "draft-gruszka-signed-evaluation-receipts-05 - Signed Evaluation Receipts",
+   "abstract": "",
+   "revs_seen": [
+    "04",
+    "05",
+    "09"
+   ]
+  },
+  {
+   "doc": "draft-ietf-scitt-architecture",
+   "url": "https://datatracker.ietf.org/doc/draft-ietf-scitt-architecture/",
+   "code": 200,
+   "title": "RFC 9943 - An Architecture for Trustworthy and Transparent Digital Supply Chains",
+   "abstract": "",
+   "revs_seen": [
+    "06"
+   ]
+  },
+  {
+   "doc": "draft-morrison-acts-for",
+   "url": "https://datatracker.ietf.org/doc/draft-morrison-acts-for/",
+   "code": 200,
+   "title": "draft-morrison-acts-for-04 - Acts-For: Signing In to a Website with a ~handle, for a Person or an Agent Acting for One",
+   "abstract": "",
+   "revs_seen": [
+    "06",
+    "07",
+    "09"
+   ]
+  }
+ ]
+}
