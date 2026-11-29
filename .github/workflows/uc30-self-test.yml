@@ -1,0 +1,38 @@
+name: uc30 self-test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  self-test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: self-test must be 52/52
+        run: |
+          set -euo pipefail
+          out=$(python -m uc30.cli self-test)
+          echo "$out"
+          echo "$out" | grep -q "self-test 52/52 as expected"
+      - name: counts must agree
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import glob, json, sys
+          sys.path.insert(0, "uc30")
+          from check_uc30 import SEQ
+          cases = [p for p in glob.glob("uc30/fixtures/*.json") if not p.endswith("EXPECTED.json")]
+          rows = json.load(open("uc30/fixtures/EXPECTED.json", encoding="utf-8"))["expected"]
+          print("cases", len(cases), "rows", len(rows), "checks", len(SEQ))
+          assert len(cases) == len(rows) == 52, (len(cases), len(rows))
+          assert len(SEQ) == 19, len(SEQ)
+          PY
