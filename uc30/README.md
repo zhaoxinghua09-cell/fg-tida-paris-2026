@@ -19,6 +19,10 @@ What this folder is: the structure use case 30 never had. The case text exists a
 | `RUN_RECORD.md` | A blank form for a person who runs it — blank fields are pending inputs, not facts |
 | `RULES_UC30.md` | Two sentences the case was missing: a stopping rule and a four-condition admissibility test |
 | `build_fixtures.py` | Rebuilds the eleven fixtures; digests are computed, never typed |
+| `schema/evidence_record.schema.json` | The record's shape as a draft 2020-12 schema — adoptable without reading our code |
+| `schema/validate_record.py` | Validates any record against it; `--all` writes the eleven verdicts to JSON |
+| `schema/division.py` | Which layer catches what: the schema rejects 2 of 11, the checker 10, plus three shape-only controls |
+| `schema/SCHEMA_DIVISION.pdf` | That division on one page, including the defect the schema found in our own checker |
 
 ## One command
 
