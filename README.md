@@ -2,6 +2,8 @@
 
 > **Independent re-run wanted — 5 minutes, no account.** Run `python uc30/check_uc30.py --self-test` (expected `self-test 52/52 as expected`) and paste the output in [issue #26](https://github.com/zhaoxinghua09-cell/fg-tida-paris-2026/issues/26). A terminal transcript is enough; no endorsement is asked.
 
+- The methods behind the results, with their boundaries: [uc30/METHODOLOGY.md](uc30/METHODOLOGY.md).
+
 One page: what we submitted, which group it belongs to, what that group can take from it, and the command that proves it.
 Every number here was produced by us on 2026-11-28; nothing here is a group decision.
 
