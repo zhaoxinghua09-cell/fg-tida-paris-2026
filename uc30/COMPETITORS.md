@@ -44,7 +44,7 @@
 | Lifecycle stages covered | **12/12** (concept → retirement) | #42/#44/#49/#77: 1–3 stages each | **lead** |
 | Runnable fixtures | **35** (23 record + 12 stage) | #42: anchor code in 4 repos; #77: one predicate link | **lead on breadth** |
 | Negative controls | 1 tamper control + 12 deliberate defects | not stated in neighbours | **lead** |
-| Check count | 15 (12 record + 3 stage) | ACS: one predicate; in-toto: one predicate | **lead on stage checks** |
+| Check count | 18 (12 record + 3 stage + 1 stakeholder + 1 jurisdiction + 1 passport) | ACS: one predicate; in-toto: one predicate | **lead on stage checks** |
 | Requirement rows | 6 | #44: 13; #77: 14 | **lag** |
 | Standard linkage | 12 anchors, no formal crosswalk | #77 links in-toto predicate | **partial lag** |
 | External/independent run | **0** | #42/#77 also no unrelated run | **tie at zero** |
@@ -89,12 +89,12 @@ None of the 12 carries a runnable, negative-controlled, stage-complete record se
 
 | Object | Status | What it covers | Relation |
 |---|---|---|---|
-| **SCITT architecture** | **RFC 9943, published 2026-06-30** | signed statements, transparency service, receipts | UC30 can carry a SCITT receipt; SCITT does not model device lifecycle |
+| **SCITT architecture** | **[RFC 9943](https://www.rfc-editor.org/info/rfc9943/)**, published 2026-06-30 | signed statements, transparency service, receipts | UC30 can carry a SCITT receipt; SCITT does not model device lifecycle |
 | **SCITT SCRAPI** | draft-ietf-scitt-scrapi (active, #215) | API for transparency service | transport, not record profile |
-| **C2PA** | spec 2.4 published, 2.5 in repo | content provenance manifests | content, not regulated device records |
+| **C2PA** | [spec 2.5](https://spec.c2pa.org/specifications/specifications/2.5/specs/C2PA_Specification.html), October 2026 (2.4 superseded) | content provenance manifests | content, not regulated device records |
 | **W3C VC Data Model 2.0** | W3C Recommendation (May 2025) | credential layer | UC30 record can be wrapped; VC does not check evidence |
-| **W3C VC 2.1** | planned April 2027 | next VC revision | future alignment |
-| **in-toto eval-result** | #565 (37 comments), #575 PR, #618 profile | evaluation result predicate + counts | crosswalk drafted; not adopted |
+| **W3C VC 2.1** | [WD 2026-10-22](https://www.w3.org/TR/2026/WD-vc-data-model-2.1-20261022/) (not final) | next VC revision | future alignment |
+| **in-toto eval-result** | [#565](https://github.com/in-toto/attestation/pull/565), #575 PR, #618 profile; third-party summary [EvaluationResult v1](https://councilof.ai/attestations/evaluation-result/v1/) | evaluation result predicate + counts | crosswalk drafted; not adopted |
 | **ACS verdict-evidence** | #297 (9 comments), active | verdict predicate | complementary adjudication layer |
 | **NTI-1** | pinned `0b5e126`; conformance corpus | runtime enforcement sidecar | external reference; not lifecycle |
 | **AAF** | framework | accountability framing | not a record format |
