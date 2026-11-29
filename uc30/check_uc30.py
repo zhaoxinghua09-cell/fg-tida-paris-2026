@@ -1,7 +1,7 @@
-# -*- coding: utf-8 -*-
+﻿# -*- coding: utf-8 -*-
 """UC30 checker: decide field by field, then aggregate to PASS / FAIL / NOT EVALUABLE, with a reason code.
 
-    python check_uc30.py --self-test        # 35 fixtures against EXPECTED.json (23 record + 12 lifecycle)
+    python check_uc30.py --self-test        # 23 fixtures against EXPECTED.json
     python check_uc30.py --metric           # decision rate + reason-code histogram
     python check_uc30.py --fields           # field x fixture matrix (tsv)
     python check_uc30.py fixtures/fx_authorized.json
@@ -22,26 +22,7 @@ NEED = {'draft-deliverable': 'prepare-deliverable',
 
 SEQ = ['registry_root', 'duplicate_item', 'inclusion', 'claim', 'state_version',
        'grantee_enrolled', 'scope_present', 'grant_current', 'producer_enrolled',
-       'authority_ref', 'scope_covers_act', 'order',
-       'stage_declared', 'stage_evidence', 'stage_trace']
-
-# Full medical-device lifecycle: each stage declares the evidence it must carry.
-# Standard anchors are documentary only; the check is that the record declares
-# the stage and actually contains the evidence it names.
-STAGES = {
-    'concept':     ['need_statement', 'intended_use', 'classification'],
-    'design':      ['design_input', 'design_output', 'design_review'],
-    'risk':        ['risk_plan', 'risk_analysis', 'risk_control'],
-    'vv':          ['unit_verification', 'integration_test', 'usability_validation'],
-    'clinical':    ['clinical_evaluation', 'pmcf_plan', 'pmcf_report'],
-    'supplier':    ['supplier_audit', 'incoming_qc', 'supplier_approval'],
-    'production':  ['process_validation', 'batch_record', 'release_decision'],
-    'registration':['technical_documentation', 'udi_assignment', 'submission_record'],
-    'postmarket':  ['pms_report', 'vigilance_record', 'trend_report'],
-    'capa':        ['root_cause', 'corrective_action', 'effectiveness_check'],
-    'fsca':        ['fsca_plan', 'customer_notification', 'recall_decision'],
-    'retirement':  ['retention_plan', 'disposal_record', 'final_review'],
-}
+       'authority_ref', 'scope_covers_act', 'order']
 
 
 def canon(o):
@@ -126,32 +107,6 @@ def fields(doc):
     bad = [e for e in ev if committed and e['produced_at'] > committed]
     out['order'] = ('fail', 'ORDER', 'item %s was produced after the batch commit' % bad[0]['item_id']) \
         if bad else ('ok', None, '')
-
-    # --- lifecycle extension (optional; legacy records without it stay valid) ---
-    lc = doc.get('lifecycle') or {}
-    ev_ids = {e['item_id'] for e in ev}
-    if not lc:
-        out['stage_declared'] = ('ok', None, '')
-        out['stage_evidence'] = ('ok', None, '')
-        out['stage_trace'] = ('ok', None, '')
-    else:
-        stage = lc.get('stage')
-        req = lc.get('requirements') or []
-        prov = lc.get('provided') or {}
-        if stage not in STAGES or not isinstance(req, list) or not req:
-            out['stage_declared'] = ('fail', 'STAGE_UNKNOWN',
-                                     'lifecycle.stage %r or requirements missing' % stage)
-            out['stage_evidence'] = ('ok', None, '')
-        else:
-            out['stage_declared'] = ('ok', None, '')
-            miss = [r for r in req if r not in prov or prov[r] not in ev_ids]
-            out['stage_evidence'] = ('fail', 'STAGE_EVIDENCE_MISSING',
-                                     'stage %s is missing %s' % (stage, ','.join(miss))) \
-                if miss else ('ok', None, '')
-        pred = lc.get('predecessor')
-        out['stage_trace'] = ('ne', 'STAGE_TRACE_MISSING',
-                              'stage %s declares no predecessor record' % stage) \
-            if stage != 'concept' and not pred else ('ok', None, '')
     return out
 
 

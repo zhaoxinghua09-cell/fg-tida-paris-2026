@@ -35,3 +35,18 @@
 ## 句子级引用映射（G7 的段落级）
 
 `CLAIMS-MAP.md`（由 `uc30/claims_map.py` 生成，数字每次重算，不手改）给出：公开页 29 个、可核主张 231 条、**映射到来源 144 条 = 62.3%**；未映射 87 条逐条列出，不猜。来源 id 见该文件开头（uc30_report / run_report / verify_texts / SOURCES.md / DOCUMENT_CONTROL / WG1 章程 / WG2 章程 / peers-matrix）。
+
+### Landscape update, 2026-11-29
+
+| Citation | URL | Status | Content matched |
+|---|---|---|---|
+| draft-chueayen-attestation-receipts-05 | https://www.ietf.org/archive/id/draft-chueayen-attestation-receipts-05.txt | 200 | yes |
+| draft-noa-scitt-ai-agent-receipt-01 | https://www.ietf.org/archive/id/draft-noa-scitt-ai-agent-receipt-01.txt | 200 | yes |
+| NIST ten principles (summary) | https://www.biometricupdate.com/202611/nist-sets-10-principles-for-ai-agent-identity-and-authorization | 200 | yes |
+| NIST ten principles (second account) | https://www.secureworld.io/industry-news/nists-10-tenets-agentic-ai-identity | 200 | yes |
+| KYA-OS position statement (W3C workshop) | https://w3c.github.io/ecommerce-for-humans-and-AI-Agents-workshop/position_statement/KYA-OS_Position_Statement.pdf | 200 | yes |
+| Tracekit, arXiv 2609.35659 | https://arxiv.org/abs/2609.35659 | 200 | yes |
+| Evidence Integrity … Medical Devices (Zenodo 23716937) | https://zenodo.org/records/23716937 | **unresolved (DNS)** | no — landing page not readable here |
+| PoEP (Zenodo 19602435) | https://zenodo.org/records/19602435 | **unresolved (DNS)** | no — landing page not readable here |
+
+Full narrative and what changed: `LANDSCAPE-2026-11.md`.
