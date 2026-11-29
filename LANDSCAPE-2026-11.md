@@ -117,3 +117,12 @@ recoverable from the mail itself; guessing it would either bounce or land in the
 `reports/fg-tida-pack/emails/email-aaf-subset-question.md` until the address is confirmed. Parallel threads on delegation
 revocation do exist on `public-credentials` ([example](https://lists.w3.org/Archives/Public/public-credentials/2026Jan/0129.html)),
 which is where we would look first.
+
+## 11 SCITT receipts MMR profile: what moved in -01 (2026-11-29)
+
+The SCITT list carried a note that `draft-ietf-scitt-receipts-mmr-profile` is at -01, with the diff against -00 at
+<https://author-tools.ietf.org/iddiff?url2=draft-ietf-scitt-receipts-mmr-profile-01>. No question was asked; it is a
+pointer. Recorded because it is the profile our in-toto emission would sit next to (section 6), and because the MMR
+profile is the one that would let a UC30 batch commit be witnessed without us operating a log.
+
+We are not claiming to implement it. The emitter produces an in-toto Statement, unsigned (O19), and says so.
