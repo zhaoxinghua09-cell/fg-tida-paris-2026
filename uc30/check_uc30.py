@@ -23,7 +23,7 @@ NEED = {'draft-deliverable': 'prepare-deliverable',
 SEQ = ['registry_root', 'duplicate_item', 'inclusion', 'claim', 'state_version',
        'grantee_enrolled', 'scope_present', 'grant_current', 'producer_enrolled',
        'authority_ref', 'scope_covers_act', 'order',
-       'stage_declared', 'stage_evidence', 'stage_trace', 'stakeholder_evidence']
+       'stage_declared', 'stage_evidence', 'stage_trace', 'stakeholder_evidence', 'jurisdiction_evidence']
 
 # Full medical-device lifecycle: each stage declares the evidence it must carry.
 # Standard anchors are documentary only; the check is that the record declares
@@ -135,6 +135,7 @@ def fields(doc):
         out['stage_evidence'] = ('ok', None, '')
         out['stage_trace'] = ('ok', None, '')
         out['stakeholder_evidence'] = ('ok', None, '')
+        out['jurisdiction_evidence'] = ('ok', None, '')
     else:
         stage = lc.get('stage')
         req = lc.get('requirements') or []
@@ -167,6 +168,15 @@ def fields(doc):
             out['stakeholder_evidence'] = ('fail', 'STAKEHOLDER_EVIDENCE_MISSING',
                                            'stakeholder %s has no evidence item' % miss[0]) \
                 if miss else ('ok', None, '')
+        juris = lc.get('jurisdictions') or []
+        jev = lc.get('jurisdiction_evidence') or {}
+        if not juris:
+            out['jurisdiction_evidence'] = ('ok', None, '')
+        else:
+            jmiss = [j for j in juris if j not in jev or jev[j] not in ev_ids]
+            out['jurisdiction_evidence'] = ('fail', 'JURISDICTION_EVIDENCE_MISSING',
+                                            'jurisdiction %s has no evidence item' % jmiss[0]) \
+                if jmiss else ('ok', None, '')
     return out
 
 

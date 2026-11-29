@@ -1,7 +1,7 @@
 {
  "generated_for": "FG-TIDA Paris 2026 pack",
  "sources": {
-  "uc30_report": "uc30_report.json (45 records / 720 field slots)",
+  "uc30_report": "uc30_report.json (48 records / 816 field slots)",
   "run_report": "demos/run_report.json (11 suites)",
   "verify_texts": "submitted/verify_texts.py (15/15 hashes)",
   "sources_md": "SOURCES.md (external citations, with observation point)",
@@ -19,7 +19,8 @@
   "handout": "pages/handout.html",
   "wg_sheets": "pages/wg-sheet-wg0/1/2.html",
   "sources_json": "runs/*.json (S3/S4/S6 evidence files)",
-  "external_ai": "runs/ai/S6_external_ai.json"
+  "external_ai": "runs/ai/S6_external_ai.json",
+  "chain": "uc30/chains/full/chain.json + verify_chain.py"
  },
  "pages": [
   {
@@ -76,7 +77,7 @@
      "source": "uc30_report"
     },
     {
-     "sentence": "one page · filed contribution v0.2 python uc30/check_uc30.py --self-test → 45/45 WG0-002 glossary A paste-ready block for D1: 28 terms, 19 second tranche, 17 excluded — each with a source and an evidence status, so a reader can tell which entries rest on something that ran.",
+     "sentence": "one page · filed contribution v0.2 python uc30/check_uc30.py --self-test → 48/48 WG0-002 glossary A paste-ready block for D1: 28 terms, 19 second tranche, 17 excluded — each with a source and an evidence status, so a reader can tell which entries rest on something that ran.",
      "source": "uc30_report"
     },
     {
@@ -755,7 +756,7 @@
      "source": "external_ai"
     },
     {
-     "sentence": "Sources: DOCUMENT_CONTROL.md (11 submitted items), uc30_report.json (45 records), run_report.json (11 suites), runs/RUNS.md.",
+     "sentence": "Sources: DOCUMENT_CONTROL.md (11 submitted items), uc30_report.json (48 records), run_report.json (11 suites), runs/RUNS.md.",
      "source": "run_report"
     },
     {
@@ -818,7 +819,7 @@
    "page": "pages/start.html",
    "claims": [
     {
-     "sentence": "Read it in this order and you will have the whole argument: 30 seconds — the three numbers on this screen: 11 contributions, 3+1 groups, 45 cases.",
+     "sentence": "Read it in this order and you will have the whole argument: 30 seconds — the three numbers on this screen: 11 contributions, 3+1 groups, 48 cases.",
      "source": "document_control"
     },
     {
@@ -830,12 +831,45 @@
      "source": "our_gaps"
     },
     {
-     "sentence": "Source: uc30_report.json (45 records / 720 field slots), run_report.json (11 suites), SITE_MANIFEST.json.",
+     "sentence": "Source: uc30_report.json (48 records / 816 field slots), run_report.json (11 suites), SITE_MANIFEST.json.",
      "source": "run_report"
     },
     {
      "sentence": "WG2: Identity, Behaviour and Enforcement for AI Agents — IBEA, provisional charter (2026-11-03).",
      "source": "charter_wg2"
+    }
+   ]
+  },
+  {
+   "page": "pages/theory-advantage.html",
+   "claims": [
+    {
+     "sentence": "UC30 — twelve advantages, each with a test UC30 — twelve advantages, each with a test LGD three laws applied to a medical-device record set · 48 fixtures · 17 checks · 16 reason codes · 816 field slots · chain root sha256:6a80ec83… 48/48 fixtures pass as expected 11/11 suites, one command 12/12 chai",
+     "source": "chain"
+    },
+    {
+     "sentence": "fx_md_expired_grant A4 Stage evidence is a slot 12 lifecycle stages, each declares the evidence it must carry.",
+     "source": "a22"
+    },
+    {
+     "sentence": "fx_lc_* (12) A5 Party evidence is a slot 10 ecosystem parties; naming one without evidence fails.",
+     "source": "uc30_report"
+    },
+    {
+     "sentence": "verify_chain 12/12 A7 One chain root The whole lifecycle collapses to one value.",
+     "source": "chain"
+    },
+    {
+     "sentence": "sha256:6a80ec83… A8 Negative controls The instrument is proven able to fail.",
+     "source": "verify_texts"
+    },
+    {
+     "sentence": "every fixture note A10 Three Python versions 3.10 / 3.12 / 3.13 all 48/48.",
+     "source": "uc30_report"
+    },
+    {
+     "sentence": "48/48 statements Not claimed · not a new device standard · not better than ISO 13485 / 14971 / 62304 · not adopted · external independent run (G5) = 0 Source · uc30/THEORY-ADVANTAGE.md · CHAIN.md · generated 2026-11-29",
+     "source": "our_gaps"
     }
    ]
   },
@@ -1087,7 +1121,7 @@
    ]
   }
  ],
- "total_claims": 231,
- "mapped_claims": 231,
+ "total_claims": 238,
+ "mapped_claims": 238,
  "coverage": 1.0
 }
