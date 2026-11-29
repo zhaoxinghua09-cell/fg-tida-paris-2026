@@ -81,6 +81,7 @@ that, and it is **runnable from here** — no clone, no credential, no network:
 ```bash
 cd uc30
 python check_uc30.py --self-test     # 50 synthetic records, 18 field checks, 17 reason codes
+python uc30/check_links.py --write   # 40 external URLs: 404/410 fail, 403/network warn
 python check_uc30.py --metric        # the case's own counting rule: decided vs cannot-determine, plus a histogram
 ```
 
@@ -142,7 +143,7 @@ leaves to a case like ours.
 
 ## License and open access
 
-Content is **CC BY 4.0** (`LICENSE`); code is **MIT** (`LICENSE-CODE`). Verification needs no account, no token and no network: `python uc30/check_uc30.py --self-test` runs on the standard library alone. UIBC's `spec`, `vectors` and `uibc-bench` repositories are public and **Apache-2.0**. Details: `uc30/OPEN-ACCESS.md` · adapters: `uc30/INTEROP.md` · `python uc30/export_record.py --self-test` (45/50 records -> in-toto/CSV/VC).
+Content is **CC BY 4.0** (`LICENSE`); code is **MIT** (`LICENSE-CODE`). Verification needs no account, no token and no network: `python uc30/check_uc30.py --self-test` runs on the standard library alone. UIBC's `spec`, `vectors` and `uibc-bench` repositories are public and **Apache-2.0**. Details: `uc30/OPEN-ACCESS.md` · adapters: `uc30/INTEROP.md` · `python uc30/export_record.py --self-test` (50/50 records -> in-toto/CSV/VC).
 
 ## External review (review-level, not execution)
 
