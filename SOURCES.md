@@ -74,3 +74,5 @@ Full narrative and what changed: `LANDSCAPE-2026-11.md`.
 | W3C memory-interop 2026Nov/0001 | https://lists.w3.org/Archives/Public/public-ai-agent-memory-interop/2026Nov/0001.html | 200 | yes — "absent evidence must not read as a pass" |
 | agent-evidence-vectors v0.17.7 (Zenodo 23289601) | https://zenodo.org/records/23289601 | **unresolved (DNS)** | no |
 | Epistemic Continuity (Zenodo 23897026) | https://zenodo.org/records/23897026 | **unresolved (DNS)** | no |
+
+| Council of AI HOW-TO-VERIFY | https://councilof.ai/signed/HOW-TO-VERIFY.md | 200 | yes — three states, revocation limit, two canonicalisation rules, UA-403 rule |

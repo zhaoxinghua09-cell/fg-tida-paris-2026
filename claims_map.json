@@ -380,7 +380,7 @@
      "source": null
     },
     {
-     "sentence": "O17 An in-toto EvaluationResult predicate emitted by our receipts Partial Emitter added 2026-11-29 (`uc30/export_evaluation_result.py`, self-test 3/3): Statement v1, published predicateType, 40-hex pin, item-set digest, `establishes` present, canonical bytes.",
+     "sentence": "O17 An in-toto EvaluationResult predicate emitted by our receipts Partial Emitter and reader added 2026-11-29 (`uc30/export_evaluation_result.py`, `uc30/verify_eval_result.py`, self-test 3/3 and vectors 9/9), both wired into the pack as suites 12 and 13: Statement v1, published predicateType, 40-hex",
      "source": "document_control"
     },
     {
@@ -856,8 +856,8 @@
      "source": null
     },
     {
-     "sentence": "45/45 statements Not claimed · not a new device standard · not better than ISO 13485 / 14971 / 62304 · not adopted · external independent run (G5) = 0 Source · uc30/THEORY-ADVANTAGE.md · CHAIN.md · generated 2026-11-29",
-     "source": null
+     "sentence": "45/45 statements Not claimed · not a new device standard · not better than ISO 13485 / 14971 / 62304 · not adopted · external independent run (G5) = 0 Source · uc30/THEORY-ADVANTAGE.md · CHAIN.md · generated 2026-11-29 Source: FG-TIDA records, public-repository commits and DOIs cited on this page; g",
+     "source": "sources_md"
     }
    ]
   },
@@ -1102,6 +1102,6 @@
   }
  ],
  "total_claims": 236,
- "mapped_claims": 141,
- "coverage": 0.5975
+ "mapped_claims": 142,
+ "coverage": 0.6017
 }

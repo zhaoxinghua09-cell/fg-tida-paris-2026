@@ -63,3 +63,15 @@ Five links returned 200 on 2026-11-29 from the home machine. Two Zenodo records 
 
 - **O17 moved from "not done" to "partial"**: `uc30/export_evaluation_result.py` now emits an in-toto Statement v1 with the published `EvaluationResult/v1` predicateType, a full 40-hex pin, item-set digest, `establishes`, and canonical bytes; self-test 3/3, plus a three-verdict reader (`uc30/verify_eval_result.py`, 9 local vectors) and both wired into the pack as suites 12 and 13. The predicate **field set is not claimed conformant** — the schema package is not publicly hosted, and saying otherwise would repeat today's W3C mistake in a new place.
 - The predicate's own three verdicts (`VALID` / `INVALID` / `UNCHECKABLE`) are worth borrowing for our receipt vocabulary: `UNCHECKABLE` decided first is exactly what our "not evaluated blocks a pass" means.
+
+## 7 What their verification contract teaches us (read, then applied)
+
+The Council of AI publishes a full how-to-verify ([HOW-TO-VERIFY.md](https://councilof.ai/signed/HOW-TO-VERIFY.md), fetched 200, 2026-11-29). Five rules in it are worth copying, and one of them we had already: absence must not read as a pass.
+
+1. **Three states, never two.** `VALID` / `INVALID` / `UNCHECKABLE`, and `UNCHECKABLE` is decided before anything else runs. An unresolvable key or a refused fetch must never be reported as `INVALID` — "could not check" and "forged" are different facts. Our `verify_eval_result.py` now does exactly this (nine local vectors, including a truncated pin).
+2. **A verifying signature says nothing about revocation now.** Offline verification is a computation over the parameters you hold; whether the key is still valid is a fact about the present. Any verdict we republish must state the date its parameters were fetched.
+3. **Pin the key from the issuer's DID, not from the artefact.** A card carrying its own key proves only self-consistency. We have no DID and no key, which is why our statements are recorded as unsigned (O19) rather than dressed up.
+4. **Canonicalisation is a trap with two rules.** Their estate has artefacts under CPython `json.dumps` (Rule A, `0.0`) and under JavaScript/JCS (Rule B, `0`); applying the wrong one reports an intact chain as broken — 117 of 335 cards. Our statements are Python-canonicalised and self-consistent, and we say which rule we use.
+5. **A 403 is not an invalid card.** Their CDN refuses the default Python user-agent, and their rule is: report `UNCHECKABLE`, never `INVALID`, never a guessed number. This is the same shape as our weather on the day we could not resolve Zenodo.
+
+**Blocked, stated plainly:** the 33-vector conformance corpus (`047d2693…`) and the predicate schema are not in the public tree we can enumerate, so **O17 stays partial** — spec-shaped, self-tested, not conformant. We will not call it conformant without running that corpus.
