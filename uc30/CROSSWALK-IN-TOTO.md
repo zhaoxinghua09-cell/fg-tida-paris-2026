@@ -28,7 +28,7 @@
 
 ## 3. What does not map
 
-- UC30's **15 checks** are not the predicate's counts; do not collapse them into `total`.
+- UC30's **18 checks** are not the predicate's counts; do not collapse them into `total`.
 - The predicate's `exclusionPolicy` has no UC30 equivalent; a UC30 record with a missing stage evidence is **not** an exclusion, it is `STAGE_EVIDENCE_MISSING`.
 - `subject` in in-toto is one statement per subject; UC30's batch can carry many leaves. The carrier must emit one statement per leaf or one subject list — that choice is **not made here**.
 
