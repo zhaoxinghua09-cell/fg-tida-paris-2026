@@ -167,6 +167,16 @@
    "reason": null
   },
   {
+   "case": "fx_lc_fsca",
+   "verdict": "FAIL",
+   "reason": "STAGE_EVIDENCE_MISSING"
+  },
+  {
+   "case": "fx_lc_retirement",
+   "verdict": "NOT EVALUABLE",
+   "reason": "STAGE_TRACE_MISSING"
+  },
+  {
    "case": "fx_eco_logistics",
    "verdict": "PASS",
    "reason": null
@@ -182,6 +192,16 @@
    "reason": null
   },
   {
+   "case": "fx_eco_cro",
+   "verdict": "FAIL",
+   "reason": "STAKEHOLDER_EVIDENCE_MISSING"
+  },
+  {
+   "case": "fx_eco_regulator",
+   "verdict": "NOT EVALUABLE",
+   "reason": "STAGE_TRACE_MISSING"
+  },
+  {
    "case": "fx_eco_patient",
    "verdict": "PASS",
    "reason": null
@@ -190,6 +210,11 @@
    "case": "fx_eco_contract_manufacturer",
    "verdict": "PASS",
    "reason": null
+  },
+  {
+   "case": "fx_eco_reverse_logistics",
+   "verdict": "FAIL",
+   "reason": "STAKEHOLDER_EVIDENCE_MISSING"
   },
   {
    "case": "fx_eco_secondary_distributor",
@@ -207,6 +232,11 @@
    "reason": null
   },
   {
+   "case": "fx_multi_regime_missing_cn",
+   "verdict": "FAIL",
+   "reason": "JURISDICTION_EVIDENCE_MISSING"
+  },
+  {
    "case": "fx_cross_border_patient",
    "verdict": "PASS",
    "reason": null
@@ -215,36 +245,6 @@
    "case": "fx_passport_linked",
    "verdict": "PASS",
    "reason": null
-  },
-  {
-   "case": "fx_lc_fsca",
-   "verdict": "FAIL",
-   "reason": "STAGE_EVIDENCE_MISSING"
-  },
-  {
-   "case": "fx_lc_retirement",
-   "verdict": "NOT EVALUABLE",
-   "reason": "STAGE_TRACE_MISSING"
-  },
-  {
-   "case": "fx_eco_cro",
-   "verdict": "FAIL",
-   "reason": "STAKEHOLDER_EVIDENCE_MISSING"
-  },
-  {
-   "case": "fx_eco_regulator",
-   "verdict": "NOT EVALUABLE",
-   "reason": "STAGE_TRACE_MISSING"
-  },
-  {
-   "case": "fx_eco_reverse_logistics",
-   "verdict": "FAIL",
-   "reason": "STAKEHOLDER_EVIDENCE_MISSING"
-  },
-  {
-   "case": "fx_multi_regime_missing_cn",
-   "verdict": "FAIL",
-   "reason": "JURISDICTION_EVIDENCE_MISSING"
   },
   {
    "case": "fx_passport_wrong",
