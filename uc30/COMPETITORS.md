@@ -113,3 +113,11 @@ None of the 12 carries a runnable, negative-controlled, stage-complete record se
 - **Lead**: only object in this register with 12/12 lifecycle stages, 50 runnable fixtures, 19 checks, a negative control that fails, and three Python versions green.
 - **Lag**: #44/#77 have more requirement rows (13/14 vs 6); #77 has a direct in-toto link; nobody (including UC30) has an unrelated external run or adoption.
 - **Do not write**: "state of the art", "adopted", "independently verified". Write: "stage-complete record profile, clean-room reproducible, external run still 0".
+## 12. Benchmarks and research (2026, second pass)
+
+| Object | What it does | Relation to UC30 |
+|---|---|---|
+| [VeritasBench](https://zenodo.org/records/19403624) (Apr 2026, Apache-2.0) | benchmark for AI agent **governability**: auditability, controllability | adjacent; could use our `verifier`/oversight fixtures as samples |
+| [Baseerat](https://zenodo.org/records/22080740) (Aug 2026) | measures the **oversight gap** when an overseer cannot see the screen | human-oversight benchmark; conceptual overlap, not a device record |
+| [AMPEL](https://browse-export.arxiv.org/abs/2611.30858) (Nov 2026) | open-source collaboration model for in-house **medical device software** under EU regulation | closest to our open-QMS direction; no record format |
+| Maida 2026, “Evidence Integrity and Action-Level Assurance for Generative AI-Enabled Medical Devices” | FDA docket contribution (FDA-2026-N-7874) on evidence integrity for GenAI devices | closest research framing to UC30's evidence-gated record |
