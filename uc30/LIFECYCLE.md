@@ -37,6 +37,25 @@ python uc30/check_uc30.py --fields        # 35 × 15 grid
 python uc30/check_uc30.py --report        # 525 field slots
 ```
 
+## Regulatory anchors (2026-11-29, documentary only)
+
+| Stage | Additional anchor | Not claimed |
+|---|---|---|
+| concept | AI Act Art. 6 (classification); MDR Annex VIII | classification decision |
+| design | AI Act Art. 9 (risk management), Art. 15 (accuracy/robustness) | conformity |
+| risk | AI Act Art. 9; ISO 14971:2019 | acceptability |
+| vv | AI Act Art. 15; ISO/IEC 42001:2023 §8 (operation) | independent V&V |
+| clinical | MDR Annex XIV; AI Act Art. 72 (post-market monitoring) | clinical sufficiency |
+| supplier | ISO 13485:2016 §7.4; 21 CFR 820.50 | supplier qualification |
+| production | ISO 13485 §7.5; 21 CFR 820.70/820.75 | process validation |
+| registration | MDR Annex II/III; AI Act Annex IV; UDI (MDR Art. 27) | submission acceptance |
+| postmarket | AI Act Art. 72; MDR Art. 83–86; EN 18286 (AI in medical devices) | signal quality |
+| capa | 21 CFR 820.100; ISO 13485 §8.5.2/8.5.3 | CAPA effectiveness |
+| fsca | MDR Art. 87–88; 21 CFR 806 | recall execution |
+| retirement | ISO/IEC 42001 §10 (improvement); MDR Annex II 6 | disposal verification |
+
+Also noted: GB/Z 185-2026 (agent interconnection) as a record-profile reference, not a conformity claim. These are documentary anchors only; no legal advice and no regulatory finding.
+
 ## Honest boundary
 
 - All twelve are **synthetic**; no real device, no production data.
