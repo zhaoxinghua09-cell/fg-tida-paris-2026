@@ -44,8 +44,8 @@ Until 1–2 happen, this file is a **proposal for discussion**, not evidence.
 ## 5. Runnable mapping (draft)
 
 ```bash
-python uc30/crosswalk_eval_result.py --self-test          # 35/35 statements
+python uc30/crosswalk_eval_result.py --self-test          # 50/50 statements
 python uc30/crosswalk_eval_result.py --case uc30/fixtures/fx_lc_design.json --out /tmp/s.json
 ```
 
-The emitter follows the field mapping above and marks `lifecycleStage` / `predecessor` as extensions. `--self-test` checks required statement fields and verdict mapping over all 35 fixtures; it does **not** validate against the in-toto predicate schema (none is shipped here).
+The emitter follows the field mapping above and marks `lifecycleStage` / `predecessor` as extensions. `--self-test` checks required statement fields and verdict mapping over all 50 fixtures; it does **not** validate against the in-toto predicate schema (none is shipped here).
