@@ -15,7 +15,7 @@ Read from the public issue and this folder; every number below can be checked.
 ## Done
 
 - Case text, filed; three follow-up comments carrying runnable links (2026-10-27), a register-entry formulation (11-05), per-item inclusion proofs (11-24), five D1 terms (11-26).
-- 2026-11-29, this folder: seven-gate table (one page); **ten** synthetic fixtures, each broken in exactly one place; a field-by-field discriminator with twelve checks and nine reason codes; expected answers fixed before the first run; self-test **10/10**; the matrix page (`UC30_field_matrix.pdf`); the case's own metric implemented (`--metric`: 10 decided, 0 cannot determine, histogram by reason code); `REQUIREMENTS_MAP.md` mapping R1–R5 to what we actually hold; two written rules; a blank human run record.
+- 2026-11-29, this folder: seven-gate table (one page); **eleven** synthetic fixtures, each broken in exactly one place; a field-by-field discriminator with twelve checks and ten reason codes; expected answers fixed before the first run; self-test **11/11**; the matrix page (`UC30_field_matrix.pdf`); the case's own metric implemented (`--metric`: 11 decided, 0 cannot determine, histogram by reason code); `REQUIREMENTS_MAP.md` mapping R1–R5 to what we actually hold; two written rules; a blank human run record.
 
 ## Not done
 
@@ -36,8 +36,8 @@ is in-person only.
 
 ## Next three moves
 
-1. Ask one person outside the team to run `python check_uc30.py --self-test` and send back ten lines + machine. Turns Q2 from none to partial.
-2. Post a single status comment on the issue (links to this folder, the ten answers, the gate table and the matrix page) and request a working-group label. Needs Steven's word; not posted by us.
+1. Ask one person outside the team to run `python check_uc30.py --self-test` and send back eleven lines + machine. Turns Q2 from none to partial.
+2. Post a single status comment on the issue (links to this folder, the eleven answers, the gate table and the matrix page) and request a working-group label. Needs Steven's word; not posted by us.
 3. Close R4 with a named regulatory reader, or record that it stays empty — but do not draft it alone.
 
 ## Wording discipline

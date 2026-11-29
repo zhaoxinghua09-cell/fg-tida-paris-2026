@@ -7,18 +7,18 @@ What this folder is: the structure use case 30 never had. The case text exists a
 
 | File | What it answers |
 |---|---|
-| `UC30_field_matrix.pdf` / `uc30_matrix.html` | Ten records × twelve checks, one page — the column that broke, not an argument about the verdict |
+| `UC30_field_matrix.pdf` / `uc30_matrix.html` | Eleven records × twelve checks, one page — the column that broke, not an argument about the verdict |
 | `UC30_seven_gates.pdf` / `.html` | Which of seven gates we can already answer, which are partial, which are blank |
 | `UC30_vs_peers.pdf` / `uc30_peers.html` | Four use cases side by side: what each one actually hands a reviewer |
-| `uc30_report.json` | Ten records × twelve field slots with `ok` / `fail` / `ne` per field — the per-field not-evaluated marker, produced not inferred |
+| `uc30_report.json` | Eleven records × twelve field slots with `ok` / `fail` / `ne` per field — the per-field not-evaluated marker, produced not inferred |
 | `REQUIREMENTS_MAP.md` | Each of the case's five requirements (R1–R5): what would evidence it, what we hold, what is missing |
 | `R4_SLOTS_DRAFT.md` | A draft slot map from record fields to EU MDR Annex II §3/§4/§6 and 21 CFR 807.87/807.92 — unread by any regulatory reader, counted as no evidence |
 | `check_uc30.py` | A field-by-field discriminator returning PASS / FAIL / NOT EVALUABLE plus a reason code |
-| `fixtures/*.json` | Ten records: one valid, nine each broken in exactly one place |
-| `fixtures/EXPECTED.json` | Ten answers, fixed before anybody runs it |
+| `fixtures/*.json` | Eleven records: one valid, ten each broken in exactly one place |
+| `fixtures/EXPECTED.json` | Eleven answers, fixed before anybody runs it |
 | `RUN_RECORD.md` | A blank form for a person who runs it — blank fields are pending inputs, not facts |
 | `RULES_UC30.md` | Two sentences the case was missing: a stopping rule and a four-condition admissibility test |
-| `build_fixtures.py` | Rebuilds the ten fixtures; digests are computed, never typed |
+| `build_fixtures.py` | Rebuilds the eleven fixtures; digests are computed, never typed |
 
 ## One command
 
@@ -39,10 +39,11 @@ FAIL           fx_order_violation            ORDER
 FAIL           fx_duplicate_item             DUPLICATE_ITEM
 FAIL           fx_registry_drift             REGISTRY_ROOT_MISMATCH
 NOT EVALUABLE  fx_unenrolled_producer        PRODUCER_NOT_ENROLLED
-self-test 10/10 as expected
+FAIL           fx_version_wrong_type         STATE_VERSION_MALFORMED
+self-test 11/11 as expected
 ```
 
-Four modes: `--self-test` (ten answers), `--report` (120 field slots to JSON, the per-field marker), `--metric` (the case's own counting rule: decided vs cannot-determine,
+Four modes: `--self-test` (eleven answers), `--report` (120 field slots to JSON, the per-field marker), `--metric` (the case's own counting rule: decided vs cannot-determine,
 plus a reason-code histogram, never a composite score), `--fields` (the twelve-column grid as TSV, which is
 what `UC30_field_matrix.pdf` draws).
 
@@ -51,7 +52,7 @@ returns `FAIL / INCLUSION_MISMATCH`. A discriminator that cannot fail is a rubbe
 
 ## Where the shape came from
 
-Not invented here. Ten records of identical shape against one grant, each broken in exactly one place, extends
+Not invented here. Eleven records of identical shape against one grant, each broken in exactly one place, extends
 the design use case 9 uses; the caveat that passing a frozen set is *evidence of case consistency only*, not of
 general validity, is use case 12's wording. The record a reader is most likely to wave through — authority
 absent, shape identical — is line three, and it is `NOT EVALUABLE`, not a pass.
@@ -71,7 +72,7 @@ What driving means, precisely:
 3. **The cost of not driving is visible** — an unfiled author's case does not get reviewed, and a case that is
    not reviewed does not become text.
 
-So the sequence is: post one status comment (needs Steven's word), hand a stranger the ten-line run, ask the
+So the sequence is: post one status comment (needs Steven's word), hand a stranger the eleven-line run, ask the
 chair for a label. Until the first step happens, everything here is preparation, however complete.
 
 ## What this is not
