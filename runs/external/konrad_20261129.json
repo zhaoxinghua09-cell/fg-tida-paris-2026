@@ -8,16 +8,28 @@
  "verdicts_sha256": "7a03c4f830ea065eb2d2e0048a230bc06eb3bc7dda43b90f6e7563f0bf7a8aeb",
  "frozen_at": "2026-11-29T08:01:58Z",
  "compared_at": "2026-11-29T10:20:57Z",
- "environment": {"os": "Linux 6.8.0", "python": "3.10.12"},
+ "environment": {
+  "os": "Linux 6.8.0",
+  "python": "3.10.12"
+ },
  "result": {
   "matched": 10,
   "total": 12,
-  "mismatched": ["case-08-verdict-missing", "case-09-no-compared-state"],
+  "mismatched": [
+   "case-08-verdict-missing",
+   "case-09-no-compared-state"
+  ],
   "reproduced_by_author": true,
   "author_reproduction": "recomputed from his published verdict list with the sealed hashes: matched 10/12, same two cases",
   "divergence": {
-   "case-08-verdict-missing": {"runner": "rejected/deny", "sealed": "unresolved/defer"},
-   "case-09-no-compared-state": {"runner": "unresolved/defer", "sealed": "rejected/deny"}
+   "case-08-verdict-missing": {
+    "runner": "rejected/deny",
+    "sealed": "unresolved/defer"
+   },
+   "case-09-no-compared-state": {
+    "runner": "unresolved/defer",
+    "sealed": "rejected/deny"
+   }
   }
  },
  "pack_defects_reported_by_runner": [
@@ -28,5 +40,17 @@
  ],
  "blindness_caveat": "The runner had seen expected outcomes for the same case names in an earlier independent run, so which cases were blind to him cannot be established. Recorded as stated; not upgraded.",
  "status": "complete — first external receipt",
- "g5_reading": "1 receipt with a stated blindness limit; counts as an unrelated run, not as independent verification of the conclusions"
+ "g5_reading": "1 receipt with a stated blindness limit; counts as an unrelated run, not as independent verification of the conclusions",
+ "pack_edition_at_run": 1,
+ "pack_edition_after": 2,
+ "edition_2": {
+  "commit": "89c0c100ff119510535dbf72722aeb0561a63252",
+  "what_changed": "the decision rule is stated; case-08 now resolves to rejected/deny and case-09 to unresolved/defer, which is how the runner read both",
+  "runner_result_standing": "his 10/12 against edition 1 is published unchanged; it is a valid edition-1 result, not an error",
+  "fixes_from_his_findings": [
+   "MANIFEST LF, 16 entries including compare.py and LICENSE",
+   "README uses the real file names",
+   "payload_digest convention documented with the case-05/09/11/12 exceptions"
+  ]
+ }
 }
