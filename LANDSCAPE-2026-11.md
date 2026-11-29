@@ -94,3 +94,23 @@ outside the memory backup being restored.
 
 Their words: the exchange *prompted* them to test it. That is a peer confirming the boundary is worth testing, not a
 peer adopting our schema, and we record it that way. [PR #21](https://github.com/cesaragliardi-creator/alaya-999-public/pull/21)
+
+## 10 A question on the AAF thread that is exactly our problem (2026-11-29)
+
+The W3C "Accountable Agents Framework (AAF)" thread carries a question from Alan Karp that lands on the same join we
+have been building: *"If you don't know the delegation parent for revocation, how do you know that the delegation is a
+subset of the delegator's permissions?"*
+
+Our answer, stated as a rule rather than an opinion:
+
+1. A subset claim is only checkable against the parent link. If the parent cannot be resolved, the claim is **not
+   evaluable** — and "not evaluable" must not be reported as "denied". That is the same three-state discipline we
+   adopted for evaluation results (section 7) and the reason our UC30 checker separates `NOT EVALUABLE` from `FAIL`.
+2. The subset check itself is mechanical: every `delegation[].scope` element must appear in `mandate.scope`
+   (`device_family`, `artefact_types`), and the checker names the first element that does not. That check ships in
+   `uc30/check_uc30.py` and is exercised by `fx_lc_*` / `fx_eco_*` fixtures.
+3. Revocation is a property of the present, not of the signed bytes: knowing the parent does not tell you whether the
+   parent is still valid now. A receipt that verifies says nothing about revocation state (section 7, rule 2).
+
+Status: **not sent.** The reply is drafted at `reports/fg-tida-pack/emails/email-aaf-subset-question.md` and waits for
+the owner's word, because the thread is a W3C CG list and a public post is not reversible.
