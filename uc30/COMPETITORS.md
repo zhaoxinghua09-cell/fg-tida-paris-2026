@@ -7,7 +7,7 @@
 
 - **FG-TIDA neighbours**: issue bodies read through the GitHub API on 2026-11-29; metrics from `uc30/neighbours/neighbours_20261129.json` (length, requirement rows, code mentions, decision question, placeholders).
 - **External objects**: in-toto attestation `#575` (open, updated 2026-10-17) and `#618` (open, updated 2026-11-28); the old `#565` link no longer resolves, ACS `#297` (9 comments, updated 2026-11-29), NTI-1, AAF.
-- **Latest regulatory/technical**: EU AI Act + MDR single-evidence discussion, FDA 2026 docket FDA-2026-N-7874, ISO/IEC 42001 + EN 18286, GB/Z 185-2026.
+- **Latest regulatory/technical**: EU AI Act + MDR single-evidence discussion, FDA 2026 docket FDA-2026-N-7874, ISO/IEC 42001 + **EN 18286:2026 (first harmonised AI Act standard, cited in the EU Official Journal in October 2026)**, GB/Z 185-2026.
 
 ## 2. FG-TIDA neighbours (the same register)
 
@@ -34,7 +34,7 @@
 
 - **EU AI Act + MDR**: the practical direction is a **single evidence matrix** covering both regimes — logging/record-keeping (AI Act Art. 12), risk management (Art. 9), post-market monitoring (Art. 72), with retention meeting MDR's 10-year minimum. UC30's 12 stages map onto this, but the pack must name the articles, not just the stage names. ([single evidence matrix](https://meddeviceguide.com/blog/eu-ai-act-mdr-single-evidence-matrix-ai-medical-device-guide))
 - **FDA 2026 docket (FDA-2026-N-7874)**: generative/agentic AI in medical devices; recommendations stress **verification/provenance** and **lifecycle monitoring** after deployment. UC30's record-level checks are in this lane. ([docket attachment](https://downloads.regulations.gov/FDA-2026-N-7874-0054/attachment_1.pdf))
-- **ISO/IEC 42001 + EN 18286**: AI system realization, verifiable requirements, **separate V&V under reproducible conditions**, and **retirement** — all four are explicit stages in the UC30 lifecycle set. ([Asphalion flyer](https://www.asphalion.com/wp-content/uploads/2026/10/Flyer-AI-in-Medical-Devices-MedTech-Week-1.pdf))
+- **ISO/IEC 42001 + EN 18286:2026** ([summary](https://www.asphalion.com/wp-content/uploads/2026/10/Flyer-AI-in-Medical-Devices-MedTech-Week-1.pdf)): EN 18286:2026 is the first harmonised AI Act standard, cited in the EU Official Journal in October 2026. AI system realization, verifiable requirements, **separate V&V under reproducible conditions**, and **retirement** — all four are explicit stages in the UC30 lifecycle set. ([Asphalion flyer](https://www.asphalion.com/wp-content/uploads/2026/10/Flyer-AI-in-Medical-Devices-MedTech-Week-1.pdf))
 - **GB/Z 185-2026**: agent interconnection; UC30's evidence schema can be cited as a record profile for that interconnection layer. ([Zenodo record](https://zenodo.org/search?q=parent.id%3A22456647&f=allversions%3Atrue&l=list&p=1&s=10&sort=version#1))
 
 ## 5. Where UC30 leads / lags (honest)
