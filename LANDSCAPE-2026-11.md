@@ -23,7 +23,7 @@
 
 ## 3 What we do not claim
 
-We do not claim to be ahead of any of the works above. On the axes that matter — standards status, independence vocabulary, regulator-facing documents, reasoning-level audit — we are **behind** several of them, and the table says where. What we can defend is narrower and checkable: eleven submitted contributions, one record schema with three outcomes, forty-three fixtures that run from one command, and a blind pack whose verdicts can be frozen before the answers are read.
+We do not claim to be ahead of any of the works above. On the axes that matter — standards status, independence vocabulary, regulator-facing documents, reasoning-level audit — we are **behind** several of them, and the table says where. What we can defend is narrower and checkable: eleven submitted contributions, one record schema with three outcomes, fifty fixtures that run from one command, and a blind pack whose verdicts can be frozen before the answers are read.
 
 ## 4 Sources and their state
 
