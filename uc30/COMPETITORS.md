@@ -62,3 +62,53 @@
 3. `OUTSIDER.md`: clean-room 11/11, 35/35, negative control.
 4. Open a follow-up: add AI Act Art. 9/12/72 and ISO/IEC 42001/EN 18286 anchors to `LIFECYCLE.md` (documentary only).
 5. Open a follow-up: a formal crosswalk to in-toto eval-result (one row in `claims_map.json`), not a claim of replacement.
+
+
+## 8. Wider FG-TIDA register (77 use cases scanned, 2026-11-29)
+
+Scan: all 77 issues in `fg-tida-wg0/use-cases` (state=all), keyword score over title+body (evidence / lifecycle / authority / medical / record / audit / verification / trust / conformance). Top relevant beyond the seven already compared:
+
+| # | State | Title (short) | Why relevant |
+|---|---|---|---|
+| 58 | open | Verification of Agent Identity, Authority, and Status Across Organizational Trust | authority + status verification; no lifecycle record |
+| 60 | open | Anchoring agent identity in digital identifiers (enterprise delegation) | delegation; identity layer |
+| 52 | open | Cross-Border AI Agent Identity Verification and Binding to Legal Entities | legal-entity binding; no device record |
+| 21 | open | When the controls work but the system fails — six failure scenarios | failure modes; no runnable record set |
+| 27 | open | Layered governance architecture for digital identifiers/registrars | governance layers; not a record schema |
+| 63 | open | Cross-Border Verifier/RP Network Registrar | registrar; no lifecycle stages |
+| 12 | open | Same action, different lineage — representation-to-action descent | lineage; complementary to stage trace |
+| 56 | open | Relying on another organization's declaration before admitting an agent | reliance; policy, not record |
+| 70 | open | Agent Identity Verification and Continuous Trustworthiness Assessment | continuous assessment; no stage model |
+| 53 | open | Evidence-gated release and lifecycle control for a hospital-deployed medical AI | closest medical one; lifecycle named, no 12-stage set |
+| 7 | open | Maintaining agent identity and action-time state across executions | action-time state; narrow |
+| 50 | open | Trusted Agent Ecosystem for International Major Events | ecosystem; no record format |
+
+None of the 12 carries a runnable, negative-controlled, stage-complete record set; #53 is the nearest and is a scenario, not an instrument.
+
+## 9. External standards — current status (2026-11-29)
+
+| Object | Status | What it covers | Relation |
+|---|---|---|---|
+| **SCITT architecture** | **RFC 9943, published 2026-06-30** | signed statements, transparency service, receipts | UC30 can carry a SCITT receipt; SCITT does not model device lifecycle |
+| **SCITT SCRAPI** | draft-ietf-scitt-scrapi (active, #215) | API for transparency service | transport, not record profile |
+| **C2PA** | spec 2.4 published, 2.5 in repo | content provenance manifests | content, not regulated device records |
+| **W3C VC Data Model 2.0** | W3C Recommendation (May 2025) | credential layer | UC30 record can be wrapped; VC does not check evidence |
+| **W3C VC 2.1** | planned April 2027 | next VC revision | future alignment |
+| **in-toto eval-result** | #565 (37 comments), #575 PR, #618 profile | evaluation result predicate + counts | crosswalk drafted; not adopted |
+| **ACS verdict-evidence** | #297 (9 comments), active | verdict predicate | complementary adjudication layer |
+| **NTI-1** | pinned `0b5e126`; conformance corpus | runtime enforcement sidecar | external reference; not lifecycle |
+| **AAF** | framework | accountability framing | not a record format |
+
+## 10. What the latest technology changes for UC30
+
+- **Transparency logs (RFC 9162 / SCITT)**: a UC30 record can be *sealed* by a SCITT receipt; this adds external anchoring without changing the 15 checks.
+- **Verifiable Credentials 2.0**: the grant and the evaluator identity can be carried as VCs; the record stays the relying party's artifact.
+- **C2PA**: relevant only if a device record includes media; not a substitute for the stage record.
+- **AI Act + MDR single evidence matrix**: the strongest external driver for the 12-stage set; Art. 9 / 12 / 72 and Annex IV anchors are now in `LIFECYCLE.md`.
+- **FDA 2026 docket**: lifecycle monitoring + provenance; same direction, no format.
+
+## 11. Updated verdict
+
+- **Lead**: only object in this register with 12/12 lifecycle stages, 35 runnable fixtures, 15 checks, a negative control that fails, and three Python versions green.
+- **Lag**: #44/#77 have more requirement rows (13/14 vs 6); #77 has a direct in-toto link; nobody (including UC30) has an unrelated external run or adoption.
+- **Do not write**: "state of the art", "adopted", "independently verified". Write: "stage-complete record profile, clean-room reproducible, external run still 0".

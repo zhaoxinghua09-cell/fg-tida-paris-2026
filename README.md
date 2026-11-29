@@ -82,13 +82,13 @@ python check_uc30.py --self-test     # ten synthetic records, twelve field check
 python check_uc30.py --metric        # the case's own counting rule: decided vs cannot-determine, plus a histogram
 ```
 
-- `uc30/UC30_field_matrix.pdf` — ten records × twelve checks on one page; **the column that broke**, not an argument about the verdict.
+- `uc30/UC30_field_matrix.pdf` — 35 records × 15 checks on one page; **the column that broke**, not an argument about the verdict.
 - `uc30/UC30_seven_gates.pdf` — which of seven gates we can answer, which are partial, which is empty and why.
 - `uc30/REQUIREMENTS_MAP.md` — R1–R5: what would evidence each, what we hold, what is missing.
 - `uc30/R4_SLOTS_DRAFT.md` — a **draft** map onto EU MDR Annex II §3/§4/§6 and 21 CFR 807.87/807.92, ending at three questions for a regulatory reader. It counts as no evidence until someone answers them.
 - `uc30/RUN_RECORD.md` — the blank form a person outside fills in. Their result is the one number we cannot produce.
 
-Observed today: `self-test 23/23 as expected`; `artefacts 23 | decided 23 | cannot determine 0`. What that does
+Observed today: `self-test 35/35 as expected`; `artefacts 35 | decided 35 | cannot determine 0`. What that does
 **not** show: that any manufacturer's artefacts pass, or that anyone outside has run it. The matrix page says so
 in its own three boxes, and the gate page still prints `none` for the reviewer gate.
 
