@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>UC30 — twelve advantages, each with a test</title>
+<style>
+:root{--ink:#151a21;--mut:#5b636d;--line:#dfe4ea;--bg:#fff;--g:#2f7d4f;--r:#a3160f;--b:#2b5d8c}
+*{box-sizing:border-box}
+body{margin:0;padding:34px 40px 26px;font:14px/1.4 "Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--bg)}
+h1{font-size:27px;margin:0 0 4px;letter-spacing:-.01em}
+.sub{color:var(--mut);font-size:13.5px;margin:0 0 18px}
+.band{display:flex;gap:14px;margin:0 0 20px}
+.law{flex:1;border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.law .n{font-size:11px;letter-spacing:.14em;color:var(--mut);text-transform:uppercase}
+.law .t{font-size:16px;font-weight:700;margin:3px 0 6px}
+.law .c{font-size:12.5px;color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.card{border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:104px}
+.card .id{font-size:11px;font-weight:700;color:var(--b);letter-spacing:.08em}
+.card .t{font-size:13.5px;font-weight:700;margin:2px 0 4px}
+.card .d{font-size:12px;color:var(--mut)}
+.proof{margin-top:7px;font-size:11px;font-family:Consolas,monospace;color:var(--g);border-top:1px dashed var(--line);padding-top:5px}
+.bad{color:var(--r)}
+.foot{display:flex;gap:16px;margin-top:18px;border-top:1px solid var(--line);padding-top:12px;font-size:12px;color:var(--mut)}
+.foot b{color:var(--ink)}
+.kpi{display:flex;gap:18px;margin:0 0 18px;flex-wrap:wrap}
+.kpi div{border:1px solid var(--line);border-radius:8px;padding:10px 14px;min-width:120px}
+.kpi .v{font-size:24px;font-weight:700;line-height:1}
+.kpi .l{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.08em;margin-top:4px}
+</style></head><body>
+<h1>UC30 — twelve advantages, each with a test</h1>
+<p class="sub">LGD three laws applied to a medical-device record set · 45 fixtures · 16 checks · 15 reason codes · 720 field slots · chain root <span style="font-family:Consolas,monospace">sha256:6a80ec83…</span></p>
+<div class="kpi">
+  <div><div class="v">45/45</div><div class="l">fixtures pass as expected</div></div>
+  <div><div class="v">11/11</div><div class="l">suites, one command</div></div>
+  <div><div class="v">12/12</div><div class="l">chain stages linked</div></div>
+  <div><div class="v">100%</div><div class="l">claims mapped to sources</div></div>
+</div>
+<div class="band">
+  <div class="law"><div class="n">Law 1</div><div class="t">有籍 · Registered</div><div class="c">registry_root · member_id · human_owner · grant_id · authority_ref · predecessor_digest</div></div>
+  <div class="law"><div class="n">Law 2</div><div class="t">有证 · Evidenced</div><div class="c">claims + source · artifact_sha256 · stage requirements · stakeholder_evidence</div></div>
+  <div class="law"><div class="n">Law 3</div><div class="t">有门禁 · Gated</div><div class="c">grant expiry · scope covers act · producer enrolled · fail-closed verdict</div></div>
+</div>
+<div class="grid">
+  <div class="card"><div class="id">A1</div><div class="t">Field-by-field verdicts</div><div class="d">Every record is checked field by field, not read as prose.</div><div class="proof">45/45 self-test</div></div>
+  <div class="card"><div class="id">A2</div><div class="t">One silence blocks</div><div class="d">A not-evaluated check blocks a positive outcome.</div><div class="proof">fx_md_class3_pacemaker_vigilance</div></div>
+  <div class="card"><div class="id">A3</div><div class="t">Capability ≠ authority</div><div class="d">Four separate checks: grantee, currency, reference, scope.</div><div class="proof">fx_md_expired_grant</div></div>
+  <div class="card"><div class="id">A4</div><div class="t">Stage evidence is a slot</div><div class="d">12 lifecycle stages, each declares the evidence it must carry.</div><div class="proof">fx_lc_* (12)</div></div>
+  <div class="card"><div class="id">A5</div><div class="t">Party evidence is a slot</div><div class="d">10 ecosystem parties; naming one without evidence fails.</div><div class="proof">fx_eco_cro</div></div>
+  <div class="card"><div class="id">A6</div><div class="t">Predecessor digest</div><div class="d">Every stage is linked to the previous record by digest.</div><div class="proof">verify_chain 12/12</div></div>
+  <div class="card"><div class="id">A7</div><div class="t">One chain root</div><div class="d">The whole lifecycle collapses to one value.</div><div class="proof">sha256:6a80ec83…</div></div>
+  <div class="card"><div class="id">A8</div><div class="t">Negative controls</div><div class="d">The instrument is proven able to fail.</div><div class="proof">tamper rejected</div></div>
+  <div class="card"><div class="id">A9</div><div class="t">Synthetic, reproducible</div><div class="d">No customer data, no real device, no network.</div><div class="proof">every fixture note</div></div>
+  <div class="card"><div class="id">A10</div><div class="t">Three Python versions</div><div class="d">3.10 / 3.12 / 3.13 all 45/45.</div><div class="proof">clean-room run</div></div>
+  <div class="card"><div class="id">A11</div><div class="t">Claims 100% mapped</div><div class="d">Every checkable sentence rests on a source.</div><div class="proof">231/231</div></div>
+  <div class="card"><div class="id">A12</div><div class="t">Carrier to in-toto</div><div class="d">The record can be carried as eval-result; crosswalk is runnable.</div><div class="proof">45/45 statements</div></div>
+</div>
+<div class="foot">
+  <div><b>Not claimed</b> · not a new device standard · not better than ISO 13485 / 14971 / 62304 · not adopted · external independent run (G5) = <span class="bad">0</span></div>
+  <div style="margin-left:auto"><b>Source</b> · uc30/THEORY-ADVANTAGE.md · CHAIN.md · generated 2026-11-29</div>
+</div>
+</body></html>
