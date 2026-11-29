@@ -37,6 +37,10 @@ SOURCES = {
     'uc53_redteam': 'uc53 red-team fixtures and scripts (R1/R2/R3)',
     'blind_pack': 'uc30-blind-cases editions 1/2.2 and runs/external receipts',
     'landscape': 'LANDSCAPE-2026-11.md sections 1-11 (peers, with observation dates)',
+    'wg1_005_text': 'submitted/texts/WG1-005.txt (16 silent-failure modes; scanner 80/100)',
+    'ai_advantage': 'uc30/AI-ADVANTAGE.md (45/45 across three Python versions)',
+    'lifecycle_doc': 'uc30/LIFECYCLE.md (12 stages) and uc30/CHAIN.md (ecosystem parties)',
+    'runs_ai': 'runs/ai receipts (n=12 model review, eight dimensions)',
 }
 
 RULES = [
@@ -44,15 +48,19 @@ RULES = [
     ('uc30_report', r'\b50\b|850|50/50|fixtures|not evaluat|NOT EVALUABLE'),
     ('verify_texts', r'15/15|sha256|SHA-256|b3d57d47|hash'),
     ('sources_md', r'DOI|doi\.org|RFC 9943|draft-|W3C|zenodo'),
-    ('document_control', r'submitted|Filed|receipt|portal'),
+    ('document_control', r'submitted|Filed|receipt|portal|eleven contributions|eleven items|11 contributions'),
     ('charter_wg1', r'CDRA|remote attestation|RA-AAI'),
     ('charter_wg2', r'IBEA|WG2 charter|enforcement'),
     ('peers', r'peer|SCITT architecture|VC 2\.0|OWASP'),
-    ('d4_suite', r'11 executable tests|22 named codes|14 corpus|8 wire vectors|wire\.py|COSE_Sign1'),
+    ('d4_suite', r'11 executable tests|22 named codes|14 corpus|8 wire vectors|wire\.py|COSE_Sign1|14/14|32 requirements|11 tests'),
     ('a18_a22_c45', r'supply chain|lifecycle_demo|score_demo|six dimensions|five findings'),
     ('uc53_redteam', r'red team|redteam|R1/R2|mutation|fuzz'),
     ('blind_pack', r'10/12|12/12|blind|edition 2|blindpack'),
     ('landscape', r'ALAYA|APS|NTI|OAR|agent-evidence|eio-agents|Council of AI|MMR profile'),
+    ('wg1_005_text', r'80 of 100|sixteen ways|silent failure'),
+    ('ai_advantage', r'45/45|three Python versions'),
+    ('lifecycle_doc', r'12 lifecycle stages|lifecycle stage|stage evidence|ecosystem part|parties'),
+    ('runs_ai', r'n=12|eight dimensions'),
 ]
 
 CLAIM_HINT = re.compile(r'PASS|FAIL|NOT EVALUABLE|sha256|SHA-256|DOI|\b(11|23|276|12|15)\b|submitted|Filed', re.I)
