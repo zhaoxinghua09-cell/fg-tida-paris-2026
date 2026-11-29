@@ -1,5 +1,5 @@
 {
- "at": "2026-11-29T19:04:02+0800",
+ "at": "2026-11-29T19:15:27+0800",
  "note": "Per-field results over synthetic fixtures. Field-level \"ne\" is the not-evaluated marker use case 30 asks for (R5); it is produced here, not inferred.",
  "records": [
   {
@@ -68,6 +68,10 @@
      "code": null
     },
     "stakeholder_evidence": {
+     "status": "ok",
+     "code": null
+    },
+    "jurisdiction_evidence": {
      "status": "ok",
      "code": null
     }
@@ -141,6 +145,10 @@
     "stakeholder_evidence": {
      "status": "ok",
      "code": null
+    },
+    "jurisdiction_evidence": {
+     "status": "ok",
+     "code": null
     }
    }
   },
@@ -210,6 +218,10 @@
      "code": null
     },
     "stakeholder_evidence": {
+     "status": "ok",
+     "code": null
+    },
+    "jurisdiction_evidence": {
      "status": "ok",
      "code": null
     }
@@ -283,6 +295,10 @@
     "stakeholder_evidence": {
      "status": "ok",
      "code": null
+    },
+    "jurisdiction_evidence": {
+     "status": "ok",
+     "code": null
     }
    }
   },
@@ -352,6 +368,10 @@
      "code": null
     },
     "stakeholder_evidence": {
+     "status": "ok",
+     "code": null
+    },
+    "jurisdiction_evidence": {
      "status": "ok",
      "code": null
     }
@@ -425,6 +445,10 @@
     "stakeholder_evidence": {
      "status": "ok",
      "code": null
+    },
+    "jurisdiction_evidence": {
+     "status": "ok",
+     "code": null
     }
    }
   },
@@ -494,6 +518,10 @@
      "code": null
     },
     "stakeholder_evidence": {
+     "status": "ok",
+     "code": null
+    },
+    "jurisdiction_evidence": {
      "status": "ok",
      "code": null
     }
@@ -567,6 +595,10 @@
     "stakeholder_evidence": {
      "status": "ok",
      "code": null
+    },
+    "jurisdiction_evidence": {
+     "status": "ok",
+     "code": null
     }
    }
   },
@@ -636,6 +668,10 @@
      "code": null
     },
     "stakeholder_evidence": {
+     "status": "ok",
+     "code": null
+    },
+    "jurisdiction_evidence": {
      "status": "ok",
      "code": null
     }
@@ -709,6 +745,10 @@
     "stakeholder_evidence": {
      "status": "ok",
      "code": null
+    },
+    "jurisdiction_evidence": {
+     "status": "ok",
+     "code": null
     }
    }
   },
@@ -778,6 +818,10 @@
      "code": null
     },
     "stakeholder_evidence": {
+     "status": "ok",
+     "code": null
+    },
+    "jurisdiction_evidence": {
      "status": "ok",
      "code": null
     }
@@ -851,6 +895,10 @@
     "stakeholder_evidence": {
      "status": "ok",
      "code": null
+    },
+    "jurisdiction_evidence": {
+     "status": "ok",
+     "code": null
     }
    }
   },
@@ -920,6 +968,10 @@
      "code": null
     },
     "stakeholder_evidence": {
+     "status": "ok",
+     "code": null
+    },
+    "jurisdiction_evidence": {
      "status": "ok",
      "code": null
     }
@@ -993,6 +1045,10 @@
     "stakeholder_evidence": {
      "status": "ok",
      "code": null
+    },
+    "jurisdiction_evidence": {
+     "status": "ok",
+     "code": null
     }
    }
   },
@@ -1062,6 +1118,10 @@
      "code": null
     },
     "stakeholder_evidence": {
+     "status": "ok",
+     "code": null
+    },
+    "jurisdiction_evidence": {
      "status": "ok",
      "code": null
     }
@@ -1135,6 +1195,10 @@
     "stakeholder_evidence": {
      "status": "ok",
      "code": null
+    },
+    "jurisdiction_evidence": {
+     "status": "ok",
+     "code": null
     }
    }
   },
@@ -1204,6 +1268,10 @@
      "code": null
     },
     "stakeholder_evidence": {
+     "status": "ok",
+     "code": null
+    },
+    "jurisdiction_evidence": {
      "status": "ok",
      "code": null
     }
@@ -1277,6 +1345,10 @@
     "stakeholder_evidence": {
      "status": "ok",
      "code": null
+    },
+    "jurisdiction_evidence": {
+     "status": "ok",
+     "code": null
     }
    }
   },
@@ -1346,6 +1418,10 @@
      "code": null
     },
     "stakeholder_evidence": {
+     "status": "ok",
+     "code": null
+    },
+    "jurisdiction_evidence": {
      "status": "ok",
      "code": null
     }
@@ -1419,6 +1495,10 @@
     "stakeholder_evidence": {
      "status": "ok",
      "code": null
+    },
+    "jurisdiction_evidence": {
+     "status": "ok",
+     "code": null
     }
    }
   },
@@ -1488,6 +1568,10 @@
      "code": null
     },
     "stakeholder_evidence": {
+     "status": "ok",
+     "code": null
+    },
+    "jurisdiction_evidence": {
      "status": "ok",
      "code": null
     }
@@ -1561,6 +1645,10 @@
     "stakeholder_evidence": {
      "status": "ok",
      "code": null
+    },
+    "jurisdiction_evidence": {
+     "status": "ok",
+     "code": null
     }
    }
   },
@@ -1630,6 +1718,10 @@
      "code": null
     },
     "stakeholder_evidence": {
+     "status": "ok",
+     "code": null
+    },
+    "jurisdiction_evidence": {
      "status": "ok",
      "code": null
     }
@@ -1703,6 +1795,10 @@
     "stakeholder_evidence": {
      "status": "ok",
      "code": null
+    },
+    "jurisdiction_evidence": {
+     "status": "ok",
+     "code": null
     }
    }
   },
@@ -1772,6 +1868,10 @@
      "code": null
     },
     "stakeholder_evidence": {
+     "status": "ok",
+     "code": null
+    },
+    "jurisdiction_evidence": {
      "status": "ok",
      "code": null
     }
@@ -1845,6 +1945,10 @@
     "stakeholder_evidence": {
      "status": "ok",
      "code": null
+    },
+    "jurisdiction_evidence": {
+     "status": "ok",
+     "code": null
     }
    }
   },
@@ -1914,6 +2018,10 @@
      "code": null
     },
     "stakeholder_evidence": {
+     "status": "ok",
+     "code": null
+    },
+    "jurisdiction_evidence": {
      "status": "ok",
      "code": null
     }
@@ -1987,6 +2095,10 @@
     "stakeholder_evidence": {
      "status": "ok",
      "code": null
+    },
+    "jurisdiction_evidence": {
+     "status": "ok",
+     "code": null
     }
    }
   },
@@ -2056,6 +2168,10 @@
      "code": null
     },
     "stakeholder_evidence": {
+     "status": "ok",
+     "code": null
+    },
+    "jurisdiction_evidence": {
      "status": "ok",
      "code": null
     }
@@ -2129,6 +2245,10 @@
     "stakeholder_evidence": {
      "status": "ok",
      "code": null
+    },
+    "jurisdiction_evidence": {
+     "status": "ok",
+     "code": null
     }
    }
   },
@@ -2198,6 +2318,10 @@
      "code": null
     },
     "stakeholder_evidence": {
+     "status": "ok",
+     "code": null
+    },
+    "jurisdiction_evidence": {
      "status": "ok",
      "code": null
     }
@@ -2271,6 +2395,10 @@
     "stakeholder_evidence": {
      "status": "ok",
      "code": null
+    },
+    "jurisdiction_evidence": {
+     "status": "ok",
+     "code": null
     }
    }
   },
@@ -2340,6 +2468,10 @@
      "code": null
     },
     "stakeholder_evidence": {
+     "status": "ok",
+     "code": null
+    },
+    "jurisdiction_evidence": {
      "status": "ok",
      "code": null
     }
@@ -2413,6 +2545,10 @@
     "stakeholder_evidence": {
      "status": "ok",
      "code": null
+    },
+    "jurisdiction_evidence": {
+     "status": "ok",
+     "code": null
     }
    }
   },
@@ -2482,6 +2618,10 @@
      "code": "STAGE_TRACE_MISSING"
     },
     "stakeholder_evidence": {
+     "status": "ok",
+     "code": null
+    },
+    "jurisdiction_evidence": {
      "status": "ok",
      "code": null
     }
@@ -2555,6 +2695,10 @@
     "stakeholder_evidence": {
      "status": "ok",
      "code": null
+    },
+    "jurisdiction_evidence": {
+     "status": "ok",
+     "code": null
     }
    }
   },
@@ -2624,6 +2768,10 @@
      "code": null
     },
     "stakeholder_evidence": {
+     "status": "ok",
+     "code": null
+    },
+    "jurisdiction_evidence": {
      "status": "ok",
      "code": null
     }
@@ -2697,6 +2845,10 @@
     "stakeholder_evidence": {
      "status": "ok",
      "code": null
+    },
+    "jurisdiction_evidence": {
+     "status": "ok",
+     "code": null
     }
    }
   },
@@ -2768,6 +2920,10 @@
     "stakeholder_evidence": {
      "status": "fail",
      "code": "STAKEHOLDER_EVIDENCE_MISSING"
+    },
+    "jurisdiction_evidence": {
+     "status": "ok",
+     "code": null
     }
    }
   },
@@ -2837,6 +2993,10 @@
      "code": "STAGE_TRACE_MISSING"
     },
     "stakeholder_evidence": {
+     "status": "ok",
+     "code": null
+    },
+    "jurisdiction_evidence": {
      "status": "ok",
      "code": null
     }
@@ -2910,6 +3070,10 @@
     "stakeholder_evidence": {
      "status": "ok",
      "code": null
+    },
+    "jurisdiction_evidence": {
+     "status": "ok",
+     "code": null
     }
    }
   },
@@ -2979,6 +3143,10 @@
      "code": null
     },
     "stakeholder_evidence": {
+     "status": "ok",
+     "code": null
+    },
+    "jurisdiction_evidence": {
      "status": "ok",
      "code": null
     }
@@ -3052,6 +3220,10 @@
     "stakeholder_evidence": {
      "status": "fail",
      "code": "STAKEHOLDER_EVIDENCE_MISSING"
+    },
+    "jurisdiction_evidence": {
+     "status": "ok",
+     "code": null
     }
    }
   },
@@ -3123,6 +3295,10 @@
     "stakeholder_evidence": {
      "status": "ok",
      "code": null
+    },
+    "jurisdiction_evidence": {
+     "status": "ok",
+     "code": null
     }
    }
   },
@@ -3192,6 +3368,235 @@
      "code": null
     },
     "stakeholder_evidence": {
+     "status": "ok",
+     "code": null
+    },
+    "jurisdiction_evidence": {
+     "status": "ok",
+     "code": null
+    }
+   }
+  },
+  {
+   "case": "fx_multi_regime",
+   "verdict": "PASS",
+   "reason": null,
+   "fields": {
+    "registry_root": {
+     "status": "ok",
+     "code": null
+    },
+    "duplicate_item": {
+     "status": "ok",
+     "code": null
+    },
+    "inclusion": {
+     "status": "ok",
+     "code": null
+    },
+    "claim": {
+     "status": "ok",
+     "code": null
+    },
+    "state_version": {
+     "status": "ok",
+     "code": null
+    },
+    "grantee_enrolled": {
+     "status": "ok",
+     "code": null
+    },
+    "scope_present": {
+     "status": "ok",
+     "code": null
+    },
+    "grant_current": {
+     "status": "ok",
+     "code": null
+    },
+    "producer_enrolled": {
+     "status": "ok",
+     "code": null
+    },
+    "authority_ref": {
+     "status": "ok",
+     "code": null
+    },
+    "scope_covers_act": {
+     "status": "ok",
+     "code": null
+    },
+    "order": {
+     "status": "ok",
+     "code": null
+    },
+    "stage_declared": {
+     "status": "ok",
+     "code": null
+    },
+    "stage_evidence": {
+     "status": "ok",
+     "code": null
+    },
+    "stage_trace": {
+     "status": "ok",
+     "code": null
+    },
+    "stakeholder_evidence": {
+     "status": "ok",
+     "code": null
+    },
+    "jurisdiction_evidence": {
+     "status": "ok",
+     "code": null
+    }
+   }
+  },
+  {
+   "case": "fx_multi_regime_missing_cn",
+   "verdict": "FAIL",
+   "reason": "JURISDICTION_EVIDENCE_MISSING",
+   "fields": {
+    "registry_root": {
+     "status": "ok",
+     "code": null
+    },
+    "duplicate_item": {
+     "status": "ok",
+     "code": null
+    },
+    "inclusion": {
+     "status": "ok",
+     "code": null
+    },
+    "claim": {
+     "status": "ok",
+     "code": null
+    },
+    "state_version": {
+     "status": "ok",
+     "code": null
+    },
+    "grantee_enrolled": {
+     "status": "ok",
+     "code": null
+    },
+    "scope_present": {
+     "status": "ok",
+     "code": null
+    },
+    "grant_current": {
+     "status": "ok",
+     "code": null
+    },
+    "producer_enrolled": {
+     "status": "ok",
+     "code": null
+    },
+    "authority_ref": {
+     "status": "ok",
+     "code": null
+    },
+    "scope_covers_act": {
+     "status": "ok",
+     "code": null
+    },
+    "order": {
+     "status": "ok",
+     "code": null
+    },
+    "stage_declared": {
+     "status": "ok",
+     "code": null
+    },
+    "stage_evidence": {
+     "status": "ok",
+     "code": null
+    },
+    "stage_trace": {
+     "status": "ok",
+     "code": null
+    },
+    "stakeholder_evidence": {
+     "status": "ok",
+     "code": null
+    },
+    "jurisdiction_evidence": {
+     "status": "fail",
+     "code": "JURISDICTION_EVIDENCE_MISSING"
+    }
+   }
+  },
+  {
+   "case": "fx_cross_border_patient",
+   "verdict": "PASS",
+   "reason": null,
+   "fields": {
+    "registry_root": {
+     "status": "ok",
+     "code": null
+    },
+    "duplicate_item": {
+     "status": "ok",
+     "code": null
+    },
+    "inclusion": {
+     "status": "ok",
+     "code": null
+    },
+    "claim": {
+     "status": "ok",
+     "code": null
+    },
+    "state_version": {
+     "status": "ok",
+     "code": null
+    },
+    "grantee_enrolled": {
+     "status": "ok",
+     "code": null
+    },
+    "scope_present": {
+     "status": "ok",
+     "code": null
+    },
+    "grant_current": {
+     "status": "ok",
+     "code": null
+    },
+    "producer_enrolled": {
+     "status": "ok",
+     "code": null
+    },
+    "authority_ref": {
+     "status": "ok",
+     "code": null
+    },
+    "scope_covers_act": {
+     "status": "ok",
+     "code": null
+    },
+    "order": {
+     "status": "ok",
+     "code": null
+    },
+    "stage_declared": {
+     "status": "ok",
+     "code": null
+    },
+    "stage_evidence": {
+     "status": "ok",
+     "code": null
+    },
+    "stage_trace": {
+     "status": "ok",
+     "code": null
+    },
+    "stakeholder_evidence": {
+     "status": "ok",
+     "code": null
+    },
+    "jurisdiction_evidence": {
      "status": "ok",
      "code": null
     }

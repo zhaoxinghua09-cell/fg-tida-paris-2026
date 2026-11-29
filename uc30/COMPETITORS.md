@@ -13,7 +13,7 @@
 
 | # | State | Req rows | Code mentions | What it covers | Relative to UC30 |
 |---|---|---:|---:|---|---|
-| **30 (ours)** | open | 6 | 5 | record-level gated release; 12-stage lifecycle; 45 fixtures; 16 checks | baseline |
+| **30 (ours)** | open | 6 | 5 | record-level gated release; 12-stage lifecycle; 48 fixtures; 17 checks | baseline |
 | 14 | closed | 9 | 2 | agent-team compliance work (earlier version of ours) | superseded by #30 |
 | 25 | closed | 0 | 1 | cross-jurisdiction evidence signals | narrower; no runnable set |
 | 42 | open | 6 | 5 | post-execution evidence gap in metered agent settlement; anchor code in four repos | **ahead on code spread**, narrower lifecycle |
@@ -52,14 +52,14 @@
 
 ## 6. What "超越" means here — and what it does not
 
-- **Means**: UC30 is the only object in this register that covers all 12 lifecycle stages with a runnable, negative-controlled record set (45/45, 16 checks, 3 Python versions).
+- **Means**: UC30 is the only object in this register that covers all 12 lifecycle stages with a runnable, negative-controlled record set (48/48, 17 checks, 3 Python versions).
 - **Does not mean**: better requirements (44/77 have more rows), better standard integration (77), or adoption (nobody has it). Do not write "state of the art" without the qualifier.
 
 ## 7. Changes this scan drives
 
-1. Pages: "45 fixtures · 6 classes · **12 stages**"; checker "16 checks".
-2. `RUN_RECORD.md`: 45 fixtures, 16 checks, 15 reason codes.
-3. `OUTSIDER.md`: clean-room 11/11, 45/45, negative control.
+1. Pages: "48 fixtures · 6 classes · **12 stages**"; checker "17 checks".
+2. `RUN_RECORD.md`: 48 fixtures, 17 checks, 16 reason codes.
+3. `OUTSIDER.md`: clean-room 11/11, 48/48, negative control.
 4. Open a follow-up: add AI Act Art. 9/12/72 and ISO/IEC 42001/EN 18286 anchors to `LIFECYCLE.md` (documentary only).
 5. Open a follow-up: a formal crosswalk to in-toto eval-result (one row in `claims_map.json`), not a claim of replacement.
 
@@ -101,7 +101,7 @@ None of the 12 carries a runnable, negative-controlled, stage-complete record se
 
 ## 10. What the latest technology changes for UC30
 
-- **Transparency logs (RFC 9162 / SCITT)**: a UC30 record can be *sealed* by a SCITT receipt; this adds external anchoring without changing the 16 checks.
+- **Transparency logs (RFC 9162 / SCITT)**: a UC30 record can be *sealed* by a SCITT receipt; this adds external anchoring without changing the 17 checks.
 - **Verifiable Credentials 2.0**: the grant and the evaluator identity can be carried as VCs; the record stays the relying party's artifact.
 - **C2PA**: relevant only if a device record includes media; not a substitute for the stage record.
 - **AI Act + MDR single evidence matrix**: the strongest external driver for the 12-stage set; Art. 9 / 12 / 72 and Annex IV anchors are now in `LIFECYCLE.md`.
@@ -109,6 +109,6 @@ None of the 12 carries a runnable, negative-controlled, stage-complete record se
 
 ## 11. Updated verdict
 
-- **Lead**: only object in this register with 12/12 lifecycle stages, 35 runnable fixtures, 16 checks, a negative control that fails, and three Python versions green.
+- **Lead**: only object in this register with 12/12 lifecycle stages, 35 runnable fixtures, 17 checks, a negative control that fails, and three Python versions green.
 - **Lag**: #44/#77 have more requirement rows (13/14 vs 6); #77 has a direct in-toto link; nobody (including UC30) has an unrelated external run or adoption.
 - **Do not write**: "state of the art", "adopted", "independently verified". Write: "stage-complete record profile, clean-room reproducible, external run still 0".

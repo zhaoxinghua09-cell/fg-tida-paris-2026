@@ -24,7 +24,7 @@ ROOT = os.path.dirname(HERE) if os.path.basename(HERE) == 'uc30' else HERE
 
 # source id -> what a claim citing it can be checked against
 SOURCES = {
-    'uc30_report': 'uc30_report.json (45 records / 720 field slots)',
+    'uc30_report': 'uc30_report.json (48 records / 816 field slots)',
     'run_report': 'demos/run_report.json (11 suites)',
     'verify_texts': 'submitted/verify_texts.py (15/15 hashes)',
     'sources_md': 'SOURCES.md (external citations, with observation point)',
@@ -43,9 +43,12 @@ SOURCES = {
     'wg_sheets': 'pages/wg-sheet-wg0/1/2.html',
     'sources_json': 'runs/*.json (S3/S4/S6 evidence files)',
     'external_ai': 'runs/ai/S6_external_ai.json',
+    'chain': 'uc30/chains/full/chain.json + verify_chain.py',
 }
 
 RULES = [
+    ('chain', r'verify_chain|One chain root|chain root'),
+    ('uc30_report', r'fx_lc_\*|A5 Party evidence'),
     ('wg_sheets', r'Register triage table|Read these three|name it, do not say|That failure was ours'),
     ('c45', r'The score, as measured|Purpose 5\.0'),
     ('wg_sheets', r'Take the stages|coordination terms|What WG0 can test|failure side of every check|silence is the finding|Accounting for that acceptance'),
@@ -74,7 +77,7 @@ RULES = [
     ('document_control', r'eleven contributions|11 contributions|30 Nov|Paris slot|WG2-006'),
     ('peers', r'eight dimensions|peers'),
     ('run_report', r'11/11|PASS 11|11 suites|run_paris_pack'),
-    ('uc30_report', r'\b35\b|525|45/45|fixtures|not evaluat|NOT EVALUABLE'),
+    ('uc30_report', r'\b35\b|525|48/48|fixtures|not evaluat|NOT EVALUABLE'),
     ('verify_texts', r'15/15|sha256|SHA-256|b3d57d47|hash'),
     ('sources_md', r'DOI|doi\.org|RFC 9943|draft-|W3C|zenodo'),
     ('document_control', r'submitted|Filed|receipt|portal'),

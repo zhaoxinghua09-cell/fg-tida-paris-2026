@@ -117,7 +117,9 @@
           "items": {"enum": ["manufacturer", "supplier", "contract_manufacturer", "logistics", "metrology_lab", "hospital",
                              "cro", "sponsor", "notified_body", "regulator", "patient", "distributor", "pharmacy"]}
         },
-        "stakeholder_evidence": {"type": "object", "additionalProperties": {"type": "string", "minLength": 1}}
+        "stakeholder_evidence": {"type": "object", "additionalProperties": {"type": "string", "minLength": 1}},
+        "jurisdictions": {"type": "array", "items": {"enum": ["EU", "US", "CN", "JP", "CA", "AU"]}},
+        "jurisdiction_evidence": {"type": "object", "additionalProperties": {"type": "string", "minLength": 1}}
       }
     }
   }
