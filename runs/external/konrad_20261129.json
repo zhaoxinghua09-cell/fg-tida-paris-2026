@@ -1,13 +1,16 @@
 {
  "receipt": "konrad-blind-run-20261129",
- "runner": "Konrad Gruszka <kontakt@b7n0de.com>",
+ "runner": "Konrad Gruszka (b7n0de) <kontakt@b7n0de.com>",
  "kind": "external",
  "relation": "no employment, funding, co-authorship or affiliation relationship; stated in earlier correspondence",
  "pack": "zhaoxinghua09-cell/uc30-blind-cases",
  "pack_commit": "3e58fae63dcd3f373a6d5a79a93adfffae5cdc06",
  "verdicts_sha256": "7a03c4f830ea065eb2d2e0048a230bc06eb3bc7dda43b90f6e7563f0bf7a8aeb",
  "frozen_at": "2026-11-29T08:01:58Z",
- "environment": {"os": "Linux 6.8.0", "python": "3.10.12"},
+ "environment": {
+  "os": "Linux 6.8.0",
+  "python": "3.10.12"
+ },
  "frozen_before_answers": true,
  "answers_opened": false,
  "blindness_caveat": "The runner had seen the expected outcomes for the same case names in an earlier independent run, so he states he cannot establish which cases in this pack were blind to him. Recorded as stated; not upgraded.",
@@ -19,5 +22,20 @@
   "Result and verdicts announced as following in a second mail; not yet received."
  ],
  "status": "hash received; verdicts pending",
- "received": "2026-11-29T18:17+0800"
+ "received": "2026-11-29T18:17+0800",
+ "edition_2_run": {
+  "pack_commit": "89c0c100",
+  "matched": 12,
+  "total": 12,
+  "blind": false,
+  "statement": "not blind: he knew edition-1 answers for case-08/09 and edition 2 states the rule the way he read them; the 12/12 shows his unchanged verdicts match edition-2 expected hashes, and nothing more",
+  "manifest_check": "sha256sum -c, 16 of 16 lines OK",
+  "verdicts_sha256": "7a03c4f830ea065eb2d2e0048a230bc06eb3bc7dda43b90f6e7563f0bf7a8aeb",
+  "run_at": "2026-11-29T13:06:21Z"
+ },
+ "edition_2_1": {
+  "commit_note": "rule 3 corrected after he pointed out it contradicted case-01; expected hashes unchanged",
+  "rule_3_now": "the verdicts array is informational; the outcome is decided by the record substance"
+ },
+ "g5_reading": "one external runner, two receipts: edition 1 blind-limited 10/12, edition 2 explicitly non-blind 12/12. Neither counts as independent verification of the conclusions; both count as unrelated runs."
 }
