@@ -1,5 +1,5 @@
 {
- "created_at": "2026-11-30T00:36:47+0800",
+ "created_at": "2026-11-30T00:44:05+0800",
  "files": [
   {
    "path": "BENCHMARK.md",
@@ -48,8 +48,8 @@
   },
   {
    "path": "README.md",
-   "bytes": 15646,
-   "sha256": "6116c734967af5673f2f186a0cf4e349dc6994ca3c3027c28e5ecd9296e8e292"
+   "bytes": 15708,
+   "sha256": "37fed2e9ff48f7446a3ae2b142967d0025bb00e1ebcfc35bc91127031ea8aa1e"
   },
   {
    "path": "RERUN-INVITATION.md",
@@ -748,8 +748,8 @@
   },
   {
    "path": "uc30/INTEROP.md",
-   "bytes": 3441,
-   "sha256": "36e23961dfeecf388fd1dc6d2f3bf2130fbec395bfd2b15ffc2e375ebc58caaf"
+   "bytes": 3587,
+   "sha256": "8257b0d2259b2b31f877349b11d4a9a09dc1f02192cdbac45c9b4e44b7a1ffd5"
   },
   {
    "path": "uc30/ITU-COMPLIANCE.md",
@@ -760,6 +760,11 @@
    "path": "uc30/LIFECYCLE.md",
    "bytes": 5352,
    "sha256": "f717f9bd939abed45fd3613cc9b8960b8f3e55eb81a1f7297b6f6d7e693f7b7d"
+  },
+  {
+   "path": "uc30/MCP.md",
+   "bytes": 1936,
+   "sha256": "a8536a5a3540e62a8bc85bb3c33ec31e546d15fec9a86fde5f0fb4a47479a6aa"
   },
   {
    "path": "uc30/MEDICAL_DEVICE_CASES.md",
@@ -1310,6 +1315,11 @@
    "path": "uc30/schema/validate_record.py",
    "bytes": 2919,
    "sha256": "79aa7dac47113a3b62ddd3892e3d34f47c8d93b7b7cb2db358a1cfc5d2354f6c"
+  },
+  {
+   "path": "uc30/uc30_mcp.py",
+   "bytes": 6754,
+   "sha256": "3a614d6321c75f31c3f872b12cdeb11640766dd23ff2b8fdbbb651139a38cc62"
   },
   {
    "path": "uc30/uc30_report.json",
