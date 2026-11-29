@@ -77,4 +77,4 @@ python uc30/check_uc30.py --metric        # decision rate and reason-code histog
 
 - Does not verify signatures, does not connect to any network, does not read production data.
 - It judges "can this record support reliance", not "is the device safe".
-- All 12 cases are synthetic; **no independent third party has run them** (G5 is still 0).
+- All 12 cases are synthetic; **two independent parties have run the minimal check** (G5 = 2 receipts, 2026-11-29), but no adoption.
