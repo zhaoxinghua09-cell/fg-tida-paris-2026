@@ -7,8 +7,8 @@
 
 | File | What it is | Command | Result | Date |
 |---|---|---|---|---|
-| `self/pack_run_report.json` | per-suite results for 15 suites | `python demos/run_paris_pack.py --fetch ./_work` | **PASS 15 / FAIL 0 / SKIP 0**, exit 0 | 2026-11-29 |
-| `self/uc30_report_23.json` | per-field results, 23 cases × 12 fields | `python uc30/check_uc30.py --report` | 50 records / 850 field slots | 2026-11-29 |
+| `self/pack_run_report.json` | per-suite results for 11 suites | `python demos/run_paris_pack.py --fetch ./_work` | **PASS 11 / FAIL 0 / SKIP 0**, exit 0 | 2026-11-29 |
+| `self/uc30_report_23.json` | per-field results, 23 cases × 12 fields | `python uc30/check_uc30.py --report` | 23 records / 276 field slots | 2026-11-29 |
 
 **Proves**: these commands, on this machine and this Python, produced these outputs.
 **Does not prove**: that the conclusions are right, or that another machine would agree — that needs a second receipt in `runs/`.
@@ -32,9 +32,9 @@
 |---|---|---|
 | I ran it myself | the author executed it; result lands in `runs/self/` | **yes** |
 | External AI read | an external model read the material and commented; no execution | **yes** (S6) |
-| Unrelated third-party re-run | a stranger executed it by hand and signed a receipt | **one** (Konrad Gruszka, blind pack 10/12, blindness limited) |
+| Unrelated third-party re-run | a stranger executed it by hand and signed a receipt | **no** (G5 = 0) |
 
-The first two must never be written as the third. The 14/14 in `RUNBOOK.md` is the first kind.
+The first two must never be written as the third. The 11/11 in `RUNBOOK.md` is the first kind.
 
 ## 4 How to add a new one
 
