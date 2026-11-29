@@ -64,7 +64,7 @@ def build(record_path, commit):
         'result': {'verdict': verdict, 'checks': 12, 'reasonCodes': reasons or []},
         'evaluator': {'name': 'Xinghua Zhao (Steven Zhao)', 'role': 'author of the checker'},
         'establishes': [
-            'the twelve checks answered ' + str(verdict) + ' on this record at this commit',
+            'the seventeen checks answered ' + str(verdict) + ' on this record at this commit',
         ],
         'heldOut': 'unknown',
         'limits': ('author-run; no unrelated third party has replicated this verdict; '

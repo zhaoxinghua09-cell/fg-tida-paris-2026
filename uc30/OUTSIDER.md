@@ -27,4 +27,4 @@
 - Linux/macOS; Python 3.11; other Node versions.
 - Visual rendering of `pages/*.pdf`.
 - Independence: the runner is still the author's machine. **G5 remains 0.**
-- One page (`panorama`) was found stale at `12 checks` during this run and fixed on `main` (`a7595caf`); that is evidence the visual check is part of the test, not decoration.
+- One page (`panorama`) was found stale at `17 checks` during this run and fixed on `main` (`a7595caf`); that is evidence the visual check is part of the test, not decoration.
