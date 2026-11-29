@@ -7,22 +7,22 @@ What this folder is: the structure use case 30 never had. The case text exists a
 
 | File | What it answers |
 |---|---|
-| `UC30_field_matrix.pdf` / `uc30_matrix.html` | 50 records × 18 checks, one page — the column that broke, not an argument about the verdict |
+| `UC30_field_matrix.pdf` / `uc30_matrix.html` | Eleven records × twelve checks, one page — the column that broke, not an argument about the verdict |
 | `UC30_format_lane.pdf` / `uc30_format_lane.html` | Ten receipt drafts read from their own text against five questions — a printed sentence with its section under every marked cell |
 | `UC30_CHAIR_QA.pdf` / `uc30_chair_qa.html` | Eight questions a chair asks first, each answered by a file that exists — the last one is answered &ldquo;nobody yet&rdquo; |
 | `UC30_seven_gates.pdf` / `.html` | Which of seven gates we can already answer, which are partial, which are blank |
 | `UC30_vs_peers.pdf` / `uc30_peers.html` | Four use cases side by side: what each one actually hands a reviewer |
-| `uc30_report.json` | 50 records × 15 field slots with `ok` / `fail` / `ne` per field — the per-field not-evaluated marker, produced not inferred |
+| `uc30_report.json` | Eleven records × twelve field slots with `ok` / `fail` / `ne` per field — the per-field not-evaluated marker, produced not inferred |
 | `REQUIREMENTS_MAP.md` | Each of the case's five requirements (R1–R5): what would evidence it, what we hold, what is missing |
 | `R4_SLOTS_DRAFT.md` | A draft slot map from record fields to EU MDR Annex II §3/§4/§6 and 21 CFR 807.87/807.92 — unread by any regulatory reader, counted as no evidence |
 | `check_uc30.py` | A field-by-field discriminator returning PASS / FAIL / NOT EVALUABLE plus a reason code |
-| `fixtures/*.json` | 50 records: 1 valid control, 22 record negatives, 12 stage records (10 pass + 2 deliberate negatives) |
-| `fixtures/EXPECTED.json` | 35 answers, fixed before anybody runs it |
+| `fixtures/*.json` | Eleven records: one valid, ten each broken in exactly one place |
+| `fixtures/EXPECTED.json` | Eleven answers, fixed before anybody runs it |
 | `RUN_RECORD.md` | A blank form for a person who runs it — blank fields are pending inputs, not facts |
 | `RULES_UC30.md` | Two sentences the case was missing: a stopping rule and a four-condition admissibility test |
-| `build_fixtures.py` | Rebuilds the 23 record fixtures; the 12 stage fixtures come from build_lifecycle_fixtures.py |
+| `build_fixtures.py` | Rebuilds the eleven fixtures; digests are computed, never typed |
 | `schema/evidence_record.schema.json` | The record's shape as a draft 2020-12 schema — adoptable without reading our code |
-| `schema/validate_record.py` | Validates any record against it; `--all` writes the 35 verdicts to JSON |
+| `schema/validate_record.py` | Validates any record against it; `--all` writes the eleven verdicts to JSON |
 | `schema/division.py` | Which layer catches what: the schema rejects 2 of 11, the checker 10, plus three shape-only controls |
 | `schema/SCHEMA_DIVISION.pdf` | That division on one page, including the defect the schema found in our own checker |
 
@@ -46,19 +46,19 @@ FAIL           fx_duplicate_item             DUPLICATE_ITEM
 FAIL           fx_registry_drift             REGISTRY_ROOT_MISMATCH
 NOT EVALUABLE  fx_unenrolled_producer        PRODUCER_NOT_ENROLLED
 FAIL           fx_version_wrong_type         STATE_VERSION_MALFORMED
-self-test 50/50 as expected
+self-test 23/23 as expected
 ```
 
-Four modes: `--self-test` (35 answers, including the 12 lifecycle stages), `--report` (900 field slots to JSON, the per-field marker), `--metric` (the case's own counting rule: decided vs cannot-determine,
-plus a reason-code histogram, never a composite score), `--fields` (the 15-column grid as TSV, which is
-what `UC30_field_matrix.pdf` draws). Lifecycle stages and their boundaries: `LIFECYCLE.md`.
+Four modes: `--self-test` (eleven answers), `--report` (120 field slots to JSON, the per-field marker), `--metric` (the case's own counting rule: decided vs cannot-determine,
+plus a reason-code histogram, never a composite score), `--fields` (the twelve-column grid as TSV, which is
+what `UC30_field_matrix.pdf` draws).
 
 Negative control, observed: change one character of one digest in the authorised record and the same command
 returns `FAIL / INCLUSION_MISMATCH`. A discriminator that cannot fail is a rubber stamp.
 
 ## Where the shape came from
 
-Not invented here. A record set of identical shape against one grant, each negative broken in exactly one place, extends
+Not invented here. Eleven records of identical shape against one grant, each broken in exactly one place, extends
 the design use case 9 uses; the caveat that passing a frozen set is *evidence of case consistency only*, not of
 general validity, is use case 12's wording. The record a reader is most likely to wave through — authority
 absent, shape identical — is line three, and it is `NOT EVALUABLE`, not a pass.

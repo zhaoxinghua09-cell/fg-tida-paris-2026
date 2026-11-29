@@ -28,3 +28,22 @@ We do not claim to be ahead of any of the works above. On the axes that matter �
 ## 4 Sources and their state
 
 Five links returned 200 on 2026-11-29 from the home machine. Two Zenodo records (`23716937`, `19602435`) did not resolve here (DNS); they are recorded in `SOURCES.md` as **unverified landing pages**, with the caveat that a DOI or a citation is not the same as a page we read.
+
+## 5 Second pass, same day: six more that arrived in November 2026
+
+| Work | What it says | Where we stand | What we lack |
+|---|---|---|---|
+| **OpenID Foundation — Agent Auth (AAuth) Working Group**, announced 2026-11-24 ([announcement](https://www.openid.net/announcing-the-agent-auth-aauth-working-group/)) | Agent identity with proof of possession on every request, no pre-registration and no shared secrets; separate person identity | Our gate record carries "on whose authority", not a proof-of-possession binding at request time | **No AAuth-compatible binding** between an action and a live possession proof |
+| **draft-sharif-openid-agent-identity** ([datatracker](https://datatracker.ietf.org/doc/draft-sharif-openid-agent-identity/)) | Agent identity claims for autonomous agents, scope strings such as `payments.transfer.initiate` | Our `scope_covers_act` check asserts scope coverage generically | No mapping to a concrete claims vocabulary or scope syntax |
+| **in-toto predicate: EvaluationResult v1** ([councilof.ai](https://councilof.ai/attestations/evaluation-result/v1/)) | The signed outcome of one evaluation run over a named system, with a frozen subject | Same object as our evidence receipts, in the dominant attestation ecosystem | **We emit no in-toto predicate**; our receipts are ours alone |
+| **DIF KYA-OS Task Force** ([DIF blog](https://blog.identity.foundation/kya-os/)) | KYA-OS renamed and stewarded inside DIF's Trusted AI Agents WG | — | No participation, no reference |
+| **ISO/IEC 42001 for AI agents — what auditors ask for** (2026, [Arthur](https://www.arthur.ai/column/iso-42001-ai-agents-auditor-evidence)) | An agent with tool access and autonomy stretches the AIMS boundary; clause 4.3 scoping becomes the hard part | Our device fixtures are engineering evidence, not AIMS artefacts | No mapping from our records to 42001 clauses |
+| **EU AI Act GPAI enforcement since 2026-08-02** ([Taylor Wessing note](https://www.taylorwessing.com.cn/de/insights-and-events/insights/2026/08/gpai-obligations-under-the-eu-ai-act), *unreachable from this machine on 2026-11-29*) | GPAI obligations now enforced through Arts. 88–94 | Not addressed | No statement on whether our scheme helps a GPAI provider |
+
+### What changes in our own materials because of the second pass
+
+- **O16** (new): no AAuth-style proof-of-possession binding — recorded, not fixed.
+- **O17** (new): no in-toto `EvaluationResult` emission — the cheapest interoperable win, and it is not done.
+- **O18** (new): no PCCP-scope mapping for device AI, now that the AI-specific PCCP guidance is final (Aug 2025) and the general one is still a draft ([summary](https://meddeviceguide.com/blog/fda-predetermined-change-control-plan-pccp-ai-ml-guide)).
+
+**None of these is a wording problem.** Two are interoperability gaps (AAuth, in-toto), one is a regulatory-scope gap (PCCP). They are listed so the next version starts from the true edge, not from the sentence we wish were true.

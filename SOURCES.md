@@ -50,3 +50,15 @@
 | PoEP (Zenodo 19602435) | https://zenodo.org/records/19602435 | **unresolved (DNS)** | no — landing page not readable here |
 
 Full narrative and what changed: `LANDSCAPE-2026-11.md`.
+
+### Landscape second pass, 2026-11-29
+
+| Citation | URL | Status | Content matched |
+|---|---|---|---|
+| OpenID AAuth WG announcement | https://www.openid.net/announcing-the-agent-auth-aauth-working-group/ | 200 | yes |
+| draft-sharif-openid-agent-identity | https://datatracker.ietf.org/doc/draft-sharif-openid-agent-identity/ | 200 | yes |
+| in-toto EvaluationResult v1 | https://councilof.ai/attestations/evaluation-result/v1/ | 200 | yes |
+| DIF KYA-OS blog | https://blog.identity.foundation/kya-os/ | 200 | yes |
+| ISO 42001 for agents (Arthur) | https://www.arthur.ai/column/iso-42001-ai-agents-auditor-evidence | 200 | yes |
+| FDA PCCP summary | https://meddeviceguide.com/blog/fda-predetermined-change-control-plan-pccp-ai-ml-guide | 200 | yes |
+| EU AI Act GPAI enforcement note | https://www.taylorwessing.com.cn/de/insights-and-events/insights/2026/08/gpai-obligations-under-the-eu-ai-act | **unresolved from this machine** | no — not read here |
