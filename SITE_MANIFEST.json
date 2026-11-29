@@ -1,5 +1,5 @@
 {
- "created_at": "2026-11-29T21:12:18+0800",
+ "created_at": "2026-11-29T21:52:07+0800",
  "files": [
   {
    "path": "BENCHMARK.md",
@@ -48,8 +48,8 @@
   },
   {
    "path": "README.md",
-   "bytes": 15076,
-   "sha256": "f56a0a2f03a51a5acf228cf35358ef3620c6365ac887312a946fdf19b7d62e11"
+   "bytes": 15081,
+   "sha256": "74a6e28fa50c1f223a055a95ff1b7875c72152ad53928be592129823403af881"
   },
   {
    "path": "RERUN-INVITATION.md",
@@ -713,8 +713,8 @@
   },
   {
    "path": "uc30/COMPETITORS.md",
-   "bytes": 10926,
-   "sha256": "f2838a94fd9632b0f4e1593d38c80f585abc5c1d2b564b212e2b089e840ff432"
+   "bytes": 11168,
+   "sha256": "ed3c69c2c7f503b2d24b98671274b7a85a8726d909b650d0e5d10ccc73f8e61c"
   },
   {
    "path": "uc30/COMPLETION.md",
@@ -738,8 +738,8 @@
   },
   {
    "path": "uc30/INTEROP.md",
-   "bytes": 3063,
-   "sha256": "32dba4823eb34d298d6a3057f467206fe6fa5c763ed453c8a49b157090a7ebbc"
+   "bytes": 3291,
+   "sha256": "4ca27f1c169c8f77c9f24e811c6fba75e5672782285a4307c000972a666cda19"
   },
   {
    "path": "uc30/ITU-COMPLIANCE.md",
@@ -763,8 +763,8 @@
   },
   {
    "path": "uc30/OPEN-ACCESS.md",
-   "bytes": 3136,
-   "sha256": "a13c5e86604b4b8c4b818fd7f14e8d7f3ba2d52f16b9384182342a23358eddef"
+   "bytes": 3143,
+   "sha256": "e838ba19be3d1f8f461b4a410e623b7a9d892c6836ebf2d2c8520f174adc2f7c"
   },
   {
    "path": "uc30/OUTSIDER.md",
@@ -968,8 +968,8 @@
   },
   {
    "path": "uc30/export_record.py",
-   "bytes": 4268,
-   "sha256": "47bab18751b2feabdbfca5a90637672b9947332d2d327c5e05cac9e289b6f2d6"
+   "bytes": 5103,
+   "sha256": "a8cb543c4a905484fce6a4f133e6c18df0ad4c1ed60714df0198ba3aa53bcd64"
   },
   {
    "path": "uc30/fixtures/EXPECTED.json",
