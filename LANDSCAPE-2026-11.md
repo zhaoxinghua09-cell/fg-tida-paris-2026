@@ -112,5 +112,8 @@ Our answer, stated as a rule rather than an opinion:
 3. Revocation is a property of the present, not of the signed bytes: knowing the parent does not tell you whether the
    parent is still valid now. A receipt that verifies says nothing about revocation state (section 7, rule 2).
 
-Status: **not sent.** The reply is drafted at `reports/fg-tida-pack/emails/email-aaf-subset-question.md` and waits for
-the owner's word, because the thread is a W3C CG list and a public post is not reversible.
+Status: **not sent, and it should not be sent blind.** Our copies carry no `To`/`List-Id` header, so the list address is not
+recoverable from the mail itself; guessing it would either bounce or land in the wrong group. The reply stays drafted at
+`reports/fg-tida-pack/emails/email-aaf-subset-question.md` until the address is confirmed. Parallel threads on delegation
+revocation do exist on `public-credentials` ([example](https://lists.w3.org/Archives/Public/public-credentials/2026Jan/0129.html)),
+which is where we would look first.
