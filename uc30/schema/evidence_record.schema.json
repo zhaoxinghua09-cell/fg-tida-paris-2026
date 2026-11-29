@@ -119,7 +119,9 @@
         },
         "stakeholder_evidence": {"type": "object", "additionalProperties": {"type": "string", "minLength": 1}},
         "jurisdictions": {"type": "array", "items": {"enum": ["EU", "US", "CN", "JP", "CA", "AU"]}},
-        "jurisdiction_evidence": {"type": "object", "additionalProperties": {"type": "string", "minLength": 1}}
+        "jurisdiction_evidence": {"type": "object", "additionalProperties": {"type": "string", "minLength": 1}},
+        "subject_id": {"type": "string", "minLength": 1},
+        "passport_root": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"}
       }
     }
   }

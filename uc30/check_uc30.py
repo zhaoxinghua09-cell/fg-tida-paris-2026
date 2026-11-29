@@ -23,7 +23,7 @@ NEED = {'draft-deliverable': 'prepare-deliverable',
 SEQ = ['registry_root', 'duplicate_item', 'inclusion', 'claim', 'state_version',
        'grantee_enrolled', 'scope_present', 'grant_current', 'producer_enrolled',
        'authority_ref', 'scope_covers_act', 'order',
-       'stage_declared', 'stage_evidence', 'stage_trace', 'stakeholder_evidence', 'jurisdiction_evidence']
+       'stage_declared', 'stage_evidence', 'stage_trace', 'stakeholder_evidence', 'jurisdiction_evidence', 'passport_subject']
 
 # Full medical-device lifecycle: each stage declares the evidence it must carry.
 # Standard anchors are documentary only; the check is that the record declares
@@ -136,6 +136,7 @@ def fields(doc):
         out['stage_trace'] = ('ok', None, '')
         out['stakeholder_evidence'] = ('ok', None, '')
         out['jurisdiction_evidence'] = ('ok', None, '')
+        out['passport_subject'] = ('ok', None, '')
     else:
         stage = lc.get('stage')
         req = lc.get('requirements') or []
@@ -177,6 +178,16 @@ def fields(doc):
             out['jurisdiction_evidence'] = ('fail', 'JURISDICTION_EVIDENCE_MISSING',
                                             'jurisdiction %s has no evidence item' % jmiss[0]) \
                 if jmiss else ('ok', None, '')
+        sid, pr = lc.get('subject_id'), lc.get('passport_root')
+        if not sid and not pr:
+            out['passport_subject'] = ('ok', None, '')
+        elif not sid or not pr:
+            out['passport_subject'] = ('fail', 'PASSPORT_MISMATCH',
+                                       'subject_id and passport_root must appear together')
+        elif not re.fullmatch(r'sha256:[0-9a-f]{64}', pr):
+            out['passport_subject'] = ('fail', 'PASSPORT_MISMATCH', 'passport_root is not sha256:<64 hex>')
+        else:
+            out['passport_subject'] = ('ok', None, '')
     return out
 
 

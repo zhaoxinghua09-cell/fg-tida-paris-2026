@@ -240,6 +240,16 @@
    "case": "fx_cross_border_patient",
    "verdict": "PASS",
    "reason": null
+  },
+  {
+   "case": "fx_passport_linked",
+   "verdict": "PASS",
+   "reason": null
+  },
+  {
+   "case": "fx_passport_wrong",
+   "verdict": "FAIL",
+   "reason": "PASSPORT_MISMATCH"
   }
  ],
  "note": "Fixed before running. If any line differs, the instrument is wrong, not the fixture. Row 11 was added on 2026-11-29 after the JSON Schema layer showed a version written as an integer passing the checker. 2026-11-29: eight medical-device fixtures added (change impact, PMS, batch release, IFU scope, sterilization subcontractor, expired grant, UDI without claim, audit-trail order)."
