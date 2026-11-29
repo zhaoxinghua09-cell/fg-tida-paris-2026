@@ -17,7 +17,8 @@
   "wg1_005_text": "submitted/texts/WG1-005.txt (16 silent-failure modes; scanner 80/100)",
   "ai_advantage": "uc30/AI-ADVANTAGE.md (45/45 across three Python versions)",
   "lifecycle_doc": "uc30/LIFECYCLE.md (12 stages) and uc30/CHAIN.md (ecosystem parties)",
-  "runs_ai": "runs/ai receipts (n=12 model review, eight dimensions)"
+  "runs_ai": "runs/ai receipts (n=12 model review, eight dimensions)",
+  "commit_pins": "pinned commits in d4-evidence-authorization, a18/c45/a22 repos (resolvable via GitHub API)"
  },
  "pages": [
   {
@@ -555,7 +556,7 @@
     },
     {
      "sentence": "The pack's own honest score so far is 15 PASS and 0 SKIP; in an earlier run three repositories were unreachable from our network and were counted as SKIP, which is why the recipe lists what a SKIP means.",
-     "source": null,
+     "source": "run_report",
      "kind": "checkable"
     },
     {
@@ -750,12 +751,12 @@
     },
     {
      "sentence": "Fourteen cases: one per step, plus middle deletion, tail insertion, reordering, repeated sequence numbers, empty bundle and missing head, exit 0 only if each fails exactly where it must.",
-     "source": null,
+     "source": "d4_suite",
      "kind": "checkable"
     },
     {
      "sentence": "corpus.py --build writes fourteen cases to disk as data — a bundle plus a pinned expectation each — and corpus.py --grade yours.json scores a verifier somebody else wrote, reporting a missing case as missing rather than passed.",
-     "source": null,
+     "source": "d4_suite",
      "kind": "checkable"
     },
     {
@@ -895,7 +896,7 @@
     },
     {
      "sentence": "Read these three: WG1 sheet · flow · lifecycle demo Sources: WG1 briefing 2026-11-27 (D1–D6, non-goals); a22 @ 9a822384; a18 @ 4279a57b.",
-     "source": null,
+     "source": "commit_pins",
      "kind": "checkable"
     }
    ]
@@ -1367,10 +1368,10 @@
   }
  ],
  "total_claims": 239,
- "mapped_claims": 192,
- "coverage": 0.8033,
+ "mapped_claims": 196,
+ "coverage": 0.8201,
  "narrative_claims": 0,
  "checkable_claims": 239,
- "checkable_mapped": 192,
- "checkable_coverage": 0.8033
+ "checkable_mapped": 196,
+ "checkable_coverage": 0.8201
 }

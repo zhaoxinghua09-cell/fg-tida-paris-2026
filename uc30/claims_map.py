@@ -41,10 +41,11 @@ SOURCES = {
     'ai_advantage': 'uc30/AI-ADVANTAGE.md (45/45 across three Python versions)',
     'lifecycle_doc': 'uc30/LIFECYCLE.md (12 stages) and uc30/CHAIN.md (ecosystem parties)',
     'runs_ai': 'runs/ai receipts (n=12 model review, eight dimensions)',
+    'commit_pins': 'pinned commits in d4-evidence-authorization, a18/c45/a22 repos (resolvable via GitHub API)',
 }
 
 RULES = [
-    ('run_report', r'15/15|PASS 15|15 suites|run_paris_pack'),
+    ('run_report', r'15/15|PASS 15|15 PASS|15 suites|run_paris_pack'),
     ('uc30_report', r'\b50\b|850|50/50|fixtures|not evaluat|NOT EVALUABLE'),
     ('verify_texts', r'15/15|sha256|SHA-256|b3d57d47|hash'),
     ('sources_md', r'DOI|doi\.org|RFC 9943|draft-|W3C|zenodo'),
@@ -52,7 +53,7 @@ RULES = [
     ('charter_wg1', r'CDRA|remote attestation|RA-AAI'),
     ('charter_wg2', r'IBEA|WG2 charter|enforcement'),
     ('peers', r'peer|SCITT architecture|VC 2\.0|OWASP'),
-    ('d4_suite', r'11 executable tests|22 named codes|14 corpus|8 wire vectors|wire\.py|COSE_Sign1|14/14|32 requirements|11 tests'),
+    ('d4_suite', r'11 executable tests|22 named codes|14 corpus|14/14|fourteen cases|8 wire vectors|wire\.py|COSE_Sign1|32 requirements|11 tests'),
     ('a18_a22_c45', r'supply chain|lifecycle_demo|score_demo|six dimensions|five findings'),
     ('uc53_redteam', r'red team|redteam|R1/R2|mutation|fuzz'),
     ('blind_pack', r'10/12|12/12|blind|edition 2|blindpack'),
@@ -61,6 +62,7 @@ RULES = [
     ('ai_advantage', r'45/45|three Python versions'),
     ('lifecycle_doc', r'12 lifecycle stages|lifecycle stage|stage evidence|ecosystem part|parties'),
     ('runs_ai', r'n=12|eight dimensions'),
+    ('commit_pins', r'a22 @|a18 @|@ [0-9a-f]{6,8}\b'),
 ]
 
 CLAIM_HINT = re.compile(r'PASS|FAIL|NOT EVALUABLE|sha256|SHA-256|DOI|\b(11|23|276|12|15)\b|submitted|Filed', re.I)
