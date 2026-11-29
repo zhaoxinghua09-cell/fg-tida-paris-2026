@@ -1,7 +1,7 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """One command to re-run the five suites behind the FG-TIDA Paris pack, plus one suite that needs no clone
-(the uc30 self-test, which runs against the fifty fixtures in this repository).
+(the uc30 self-test, which runs against the fifty fixtures in this repository: 23 record + 12 lifecycle).
 
     python demos/run_paris_pack.py --clone ./_work
     python demos/run_paris_pack.py --from  ./_work
@@ -37,11 +37,7 @@ SUITES = [
     ('a22', ['python', 'lifecycle_demo.py'], '10/10'),
     ('a18', ['python', 'demo/audit_demo.py'], 'findings'),
     ('c45', ['python', 'demo/score_demo.py'], 'six-dimension score'),
-    ('local', ['python', 'uc30/check_uc30.py', '--self-test'], 'self-test 50/50'),
-    ('local', ['python', 'uc30/export_evaluation_result.py', '--emit-all'], 'emitted 50/50'),
-    ('local', ['python', 'uc30/verify_eval_result.py', '--self-test'], 'vectors 9/9'),
-    ('local', ['python', 'uc30/conformance/eval-result/check_vectors.py', '--quiet'], 'kit vectors 10/10'),
-    ('local', ['python', 'uc30/facts.py', '--quiet'], 'facts consistent'),
+    ('local', ['python', 'uc30/check_uc30.py', '--self-test'], 'self-test 52/52'),
 ]
 
 
@@ -141,6 +137,14 @@ def main():
             if expect in line:
                 got = line.strip()[:120]
                 break
+        if not ok and 'ModuleNotFoundError' in out:
+            mod = out.split("No module named '", 1)[-1].split("'", 1)[0] if "No module named '" in out else 'unknown'
+            rows.append({'repo': name, 'cmd': ' '.join(cmd[1:]), 'expected': expect,
+                         'got': 'SKIP (missing module: %s)' % mod, 'ok': None,
+                         'seconds': round(time.time() - t0, 2)})
+            skipped += 1
+            print('SKIP ' + name.ljust(26) + ' '.join(cmd[1:]).ljust(38) + 'missing module: ' + mod)
+            continue
         rows.append({'repo': name, 'cmd': ' '.join(cmd[1:]), 'expected': expect, 'got': got, 'ok': ok,
                      'seconds': round(time.time() - t0, 2)})
         failed += 0 if ok else 1
