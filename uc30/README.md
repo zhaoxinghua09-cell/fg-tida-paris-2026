@@ -8,6 +8,7 @@ What this folder is: the structure use case 30 never had. The case text exists a
 | File | What it answers |
 |---|---|
 | `UC30_field_matrix.pdf` / `uc30_matrix.html` | Eleven records × twelve checks, one page — the column that broke, not an argument about the verdict |
+| `UC30_CHAIR_QA.pdf` / `uc30_chair_qa.html` | Eight questions a chair asks first, each answered by a file that exists — the last one is answered &ldquo;nobody yet&rdquo; |
 | `UC30_seven_gates.pdf` / `.html` | Which of seven gates we can already answer, which are partial, which are blank |
 | `UC30_vs_peers.pdf` / `uc30_peers.html` | Four use cases side by side: what each one actually hands a reviewer |
 | `uc30_report.json` | Eleven records × twelve field slots with `ok` / `fail` / `ne` per field — the per-field not-evaluated marker, produced not inferred |

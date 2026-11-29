@@ -1,5 +1,5 @@
 {
- "created_at": "2026-11-29T10:59:50+0800",
+ "created_at": "2026-11-29T11:06:10+0800",
  "files": [
   {
    "path": "README.md",
@@ -48,8 +48,8 @@
   },
   {
    "path": "index.html",
-   "bytes": 10045,
-   "sha256": "ecc6b36dbaf01559aac5389a66b42edca64de9494765d3a6352ad5c6be007af0"
+   "bytes": 10099,
+   "sha256": "2df89e8ff4d407a5cd6f20974f43fe88e8f1a4608dfb08150f16282b31809d94"
   },
   {
    "path": "pages/beyond-two-cases.html",
@@ -258,8 +258,8 @@
   },
   {
    "path": "uc30/README.md",
-   "bytes": 6169,
-   "sha256": "a50bff455879438ced4cab7c1fbedfc3df17756d4c3f11b3bfba5a8e9ecea7bc"
+   "bytes": 6344,
+   "sha256": "4cc77ee72d885868d27eb170e8c02f3eda31f470cce25ec6b99247552ef39759"
   },
   {
    "path": "uc30/REQUIREMENTS_MAP.md",
@@ -285,6 +285,11 @@
    "path": "uc30/STATUS_UC30.md",
    "bytes": 4846,
    "sha256": "145e2af4a3994959b7559bd6d87da571b98af4d4604e3d1d06083175f8e79dc8"
+  },
+  {
+   "path": "uc30/UC30_CHAIR_QA.pdf",
+   "bytes": 69435,
+   "sha256": "fdf57957994373ea33cc6a02342dafcab3cec0d4ef113ddb9d22e736a581b1c0"
   },
   {
    "path": "uc30/UC30_field_matrix.pdf",
@@ -415,6 +420,11 @@
    "path": "uc30/schema/validate_record.py",
    "bytes": 2877,
    "sha256": "ab7a6e1158f1a3be4da0f8305ea5b7a6d757e826c940cbf96d8bf49fb60d5d5a"
+  },
+  {
+   "path": "uc30/uc30_chair_qa.html",
+   "bytes": 4974,
+   "sha256": "23936d08d067afa5c77f64d16599115d9f0026511be2322663f89a21c357dd6f"
   },
   {
    "path": "uc30/uc30_gates.html",
@@ -602,5 +612,5 @@
    "sha256": "40239f702c8f56adce53bb912eb61458acd6331236073e2a64812cea9bae2c7f"
   }
  ],
- "count": 120
+ "count": 122
 }
