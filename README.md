@@ -87,6 +87,8 @@ python check_uc30.py --metric        # the case's own counting rule: decided vs 
 - `uc30/REQUIREMENTS_MAP.md` — R1–R5: what would evidence each, what we hold, what is missing.
 - `uc30/R4_SLOTS_DRAFT.md` — a **draft** map onto EU MDR Annex II §3/§4/§6 and 21 CFR 807.87/807.92, ending at three questions for a regulatory reader. It counts as no evidence until someone answers them.
 - `uc30/CHAIN.md` — full-lifecycle chain: 12 records linked by digest, one chain root, one command.
+- `uc30/ADVANTAGES.md` — master inventory A1–A31: own theory, record, offline, whole chain.
+- [One page: all advantages](pages/advantages.png) — theory / record / offline / whole chain in four boxes.
 - `uc30/THEORY-ADVANTAGE.md` — LGD three laws × medical practice: every advantage A1–A12 with its test.
 - [One page: twelve advantages](pages/theory-advantage.png) — the A1–A12 sheet, generated from the same files.
 - `uc30/RUN_RECORD.md` — the blank form a person outside fills in. Their result is the one number we cannot produce.
