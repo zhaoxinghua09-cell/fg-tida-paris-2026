@@ -1,5 +1,5 @@
 {
- "at": "2026-11-29T19:50:26+0800",
+ "at": "2026-11-29T11:32:12+0800",
  "seed_doc": "fixtures/fx_authorized.json",
  "rng_seed": 20261129,
  "mutations": 2000,
@@ -147,6 +147,22 @@
     "PASS": 80
    },
    "escapes": null
+  }
+ },
+ "history": {
+  "first_run": {
+   "mutations": 2000,
+   "in_scope_escapes": 80,
+   "by_family": {
+    "grant scope, drop any element": 38,
+    "item kind unknown, any producer": 42
+   }
+  },
+  "triage": "Both families traced to one narrowing: scope coverage was applied only to agent-produced acts. The checker’s own NEED table names three acts, the third being the human release decision; so a human decision outside the grant scope, and an unknown kind on a human item, were passing.",
+  "fix": "scope_covers_act now tests every act in the batch, not only agent-produced ones; fixtures unchanged, self-test still 11/11.",
+  "second_run": {
+   "mutations": 2000,
+   "in_scope_escapes": 0
   }
  }
 }
