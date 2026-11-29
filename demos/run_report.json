@@ -1,5 +1,5 @@
 {
- "at": "2026-11-29T18:56:24+0800",
+ "at": "2026-11-29T18:59:05+0800",
  "source": "D:\\deepseek-harness\\default-workspace\\.tmp-outsider-uc30\\_work",
  "rows": [
   {
@@ -32,7 +32,7 @@
    "expected": "14/14",
    "got": "14/14 cases failed at the step they must fail at, in this order:",
    "ok": true,
-   "seconds": 0.06
+   "seconds": 0.05
   },
   {
    "repo": "d4-evidence-authorization",
@@ -64,7 +64,7 @@
    "expected": "10/10",
    "got": "10/10 项符合预期",
    "ok": true,
-   "seconds": 0.19
+   "seconds": 0.1
   },
   {
    "repo": "a18-skill-supply-chain",
@@ -85,10 +85,10 @@
   {
    "repo": "uc30 (no clone needed)",
    "cmd": "uc30/check_uc30.py --self-test",
-   "expected": "self-test 40/40",
-   "got": "self-test 40/40 as expected",
+   "expected": "self-test 43/43",
+   "got": "self-test 43/43 as expected",
    "ok": true,
-   "seconds": 0.06
+   "seconds": 0.05
   }
  ],
  "summary": {

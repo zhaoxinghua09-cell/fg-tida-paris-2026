@@ -113,7 +113,7 @@
         "standard_refs": {"type": "array", "items": {"type": "string"}},
         "stakeholders": {
           "type": "array",
-          "items": {"enum": ["manufacturer", "supplier", "logistics", "metrology_lab", "hospital",
+          "items": {"enum": ["manufacturer", "supplier", "contract_manufacturer", "logistics", "metrology_lab", "hospital",
                              "cro", "sponsor", "notified_body", "regulator", "patient"]}
         },
         "stakeholder_evidence": {"type": "object", "additionalProperties": {"type": "string", "minLength": 1}}
