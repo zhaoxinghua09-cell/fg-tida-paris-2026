@@ -32,7 +32,7 @@
 |---|---|---|
 | I ran it myself | the author executed it; result lands in `runs/self/` | **yes** |
 | External AI read | an external model read the material and commented; no execution | **yes** (S6) |
-| Unrelated third-party re-run | a stranger executed it by hand and signed a receipt | **no** (G5 = 0) |
+| Unrelated third-party re-run | a stranger executed it by hand and signed a receipt | **one** (Konrad Gruszka, blind pack 10/12, blindness limited) |
 
 The first two must never be written as the third. The 13/13 in `RUNBOOK.md` is the first kind.
 

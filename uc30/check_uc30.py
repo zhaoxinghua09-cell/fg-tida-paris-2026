@@ -156,7 +156,7 @@ def metric():
 
 
 def report():
-    """Write per-field results for the ten fixtures as machine-readable JSON; a field-level not-evaluated is no longer one sentence for the whole record."""
+    """Write per-field results for the twenty-three fixtures as machine-readable JSON; a field-level not-evaluated is no longer one sentence for the whole record."""
     exp = json.load(open(os.path.join(FX, 'EXPECTED.json'), encoding='utf-8'))['expected']
     rows = []
     for row in exp:
