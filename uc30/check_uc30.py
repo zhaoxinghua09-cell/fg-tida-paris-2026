@@ -9,7 +9,9 @@
 纪律：缺授权判 NOT EVALUABLE，不判 PASS；结构坏了判 FAIL；全部字段成立才 PASS。
 不校验签名、不连网、不读生产数据。
 """
-import hashlib, json, os, sys
+import hashlib, json, os, re, sys
+
+STATE_RE = re.compile(r'psv-[0-9]{1,4}')
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FX = os.path.join(HERE, 'fixtures')
@@ -65,9 +67,14 @@ def fields(doc):
     out['claim'] = ('fail', 'CLAIM_UNMAPPED', 'item %s has no written claim with a source' % bad[0]) \
         if bad else ('ok', None, '')
 
-    bad = [e['item_id'] for e in ev if not e.get('state_version')]
-    out['state_version'] = ('fail', 'STATE_VERSION_MISSING', 'item %s carries no process-state version' % bad[0]) \
-        if bad else ('ok', None, '')
+    missing = [e['item_id'] for e in ev if not e.get('state_version')]
+    malformed = [e['item_id'] for e in ev
+                 if e.get('state_version') and not (isinstance(e['state_version'], str)
+                                                   and STATE_RE.fullmatch(e['state_version']))]
+    out['state_version'] = ('fail', 'STATE_VERSION_MISSING', 'item %s carries no process-state version' % missing[0]) \
+        if missing else (('fail', 'STATE_VERSION_MALFORMED',
+                          'item %s carries version %r, which is not of the form psv-NNN' % (malformed[0], ev[0]['state_version']))
+                         if malformed else ('ok', None, ''))
 
     out['grantee_enrolled'] = ('ok', None, '') if g.get('grantee') in ids \
         else ('ne', 'AUTHORITY_NOT_CURRENT', 'grantee is not an enrolled member')

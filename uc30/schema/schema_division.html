@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Schema and checker</title>
+<style>
+@page{size:A4;margin:11mm}
+body{font-family:'Segoe UI','Microsoft YaHei',Arial;color:#16181c;font-size:8pt;margin:0}
+.hd{font-size:7pt;letter-spacing:.7pt;color:#5a6068;text-transform:uppercase}
+h1{font-size:13pt;margin:1.4mm 0 1mm;line-height:1.2}
+.claim{font-size:8.8pt;font-weight:700;border-left:4pt solid #16181c;padding-left:3mm;margin:0 0 2.6mm}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+th{font-size:6.3pt;letter-spacing:.3pt;text-transform:uppercase;color:#5a6068;text-align:left;
+   border-bottom:1.1pt solid #16181c;padding:1mm 1.2mm}
+td{border-bottom:.4pt solid #e8eaee;padding:.9mm 1.2mm;vertical-align:middle;font-size:7.4pt}
+tr.ctl td{background:#fbf7ee}
+td.c{width:32%;font-family:Consolas,monospace;font-size:7.4pt}
+td.s{width:9%;text-align:center;font-family:Consolas,monospace;font-size:7.2pt}
+td.s.ok{color:#16181c}
+td.s.bad{color:#8c1d18;font-weight:700}
+td.w{width:27%;font-family:Consolas,monospace;font-size:6.8pt;color:#5a6068}
+td.r{font-family:Consolas,monospace;font-size:6.9pt;color:#5a6068}
+.box{border:.5pt solid #d6dae0;background:#f7f8fa;padding:2mm 2.4mm;margin-top:2.2mm;font-size:7.5pt;line-height:1.4}
+.box b{display:block;font-size:6.4pt;letter-spacing:.6pt;text-transform:uppercase;color:#5a6068;margin-bottom:.9mm}
+.two{display:flex;gap:4mm}
+.two>div{flex:1}
+.mono{font-family:Consolas,monospace;font-size:7.2pt}
+.foot{color:#5a6068;font-size:6.5pt;border-top:.4pt solid #d6dae0;margin-top:2.2mm;padding-top:1.2mm}
+</style></head><body>
+<div class="hd">Use case 30 &middot; a JSON Schema for the record's shape, next to the checker for its meaning &middot; read 2026-11-29 10:44 +0800</div>
+<h1>Shape catches two, meaning catches ten — and one of the two caught a defect in us</h1>
+<div class="claim">The schema is meant to be adopted without reading our code. The checker is meant to be argued with. Neither replaces the other, and the table says which layer failed what.</div>
+<table>
+<tr><th>record</th><th>schema</th><th>where the shape broke</th><th>checker</th><th>reason code</th></tr>
+<tr class=""><td class="c">fx_authorized</td><td class="s ok">valid</td><td class="w">&mdash;</td><td class="s ok">PASS</td><td class="r">&mdash;</td></tr><tr class=""><td class="c">fx_duplicate_item</td><td class="s ok">valid</td><td class="w">&mdash;</td><td class="s bad">FAIL</td><td class="r">DUPLICATE_ITEM</td></tr><tr class=""><td class="c">fx_order_violation</td><td class="s ok">valid</td><td class="w">&mdash;</td><td class="s bad">FAIL</td><td class="r">ORDER</td></tr><tr class=""><td class="c">fx_registry_drift</td><td class="s ok">valid</td><td class="w">&mdash;</td><td class="s bad">FAIL</td><td class="r">REGISTRY_ROOT_MISMATCH</td></tr><tr class=""><td class="c">fx_scope_not_covering</td><td class="s ok">valid</td><td class="w">&mdash;</td><td class="s bad">FAIL</td><td class="r">SCOPE_NOT_COVERING</td></tr><tr class=""><td class="c">fx_tampered_evidence</td><td class="s ok">valid</td><td class="w">&mdash;</td><td class="s bad">FAIL</td><td class="r">INCLUSION_MISMATCH</td></tr><tr class=""><td class="c">fx_unauthorized_same_shape</td><td class="s ok">valid</td><td class="w">&mdash;</td><td class="s bad">NOT EVALUABLE</td><td class="r">AUTHORITY_NOT_CURRENT</td></tr><tr class=""><td class="c">fx_unclaimed_item</td><td class="s ok">valid</td><td class="w">&mdash;</td><td class="s bad">FAIL</td><td class="r">CLAIM_UNMAPPED</td></tr><tr class=""><td class="c">fx_unenrolled_producer</td><td class="s ok">valid</td><td class="w">&mdash;</td><td class="s bad">NOT EVALUABLE</td><td class="r">PRODUCER_NOT_ENROLLED</td></tr><tr class=""><td class="c">fx_unversioned_item</td><td class="s bad">invalid</td><td class="w">evidence/1 required</td><td class="s bad">FAIL</td><td class="r">STATE_VERSION_MISSING</td></tr><tr class=""><td class="c">fx_version_wrong_type</td><td class="s bad">invalid</td><td class="w">evidence/0/state_version type</td><td class="s bad">FAIL</td><td class="r">STATE_VERSION_MALFORMED</td></tr><tr class="ctl"><td class="c">no committed_at</td><td class="s bad">invalid</td><td class="w">batch required</td><td class="s bad">NOT EVALUABLE</td><td class="r">AUTHORITY_NOT_CURRENT</td></tr><tr class="ctl"><td class="c">state_version as integer</td><td class="s bad">invalid</td><td class="w">evidence/0/state_version type</td><td class="s bad">FAIL</td><td class="r">STATE_VERSION_MALFORMED</td></tr><tr class="ctl"><td class="c">uppercase digest</td><td class="s bad">invalid</td><td class="w">evidence/0/artifact_sha256 pattern</td><td class="s bad">FAIL</td><td class="r">INCLUSION_MISMATCH</td></tr>
+</table>
+<div class="two">
+<div><div class="box"><b>What the schema bought</b>
+Eleven fixtures: the schema rejects 2 (a missing <span class="mono">state_version</span>, and a version written as the integer 7), and it accepts the other nine — correctly, because their defects are all semantic: duplicated items, a drifted roster, an account that is no longer current. A shape check that rejected those would be guessing.<br><br>
+The integer-7 case is the useful one: our checker passed it. The schema found the hole the same day, and the checker now returns <span class="mono">STATE_VERSION_MALFORMED</span>. That is why the two layers are published together rather than one.</div></div>
+<div><div class="box"><b>Why publish the schema at all</b>
+A reader can validate any record from any team against <span class="mono">evidence_record.schema.json</span> without reading a line of our Python, and a registry can refuse malformed records before the question of trust is even raised. Adopting a shape costs a page; adopting a judgement costs an argument.</div>
+<div class="box"><b>The three controls</b>
+Each control deviates from the good record in one shape only: no commit time, an integer version, an uppercase digest. The schema rejects all three. The checker's own view is shown beside each — including the one it used to get wrong.</div></div>
+</div>
+<div class="box"><b>What this page cannot support</b>
+Not that a valid record is trustworthy: the schema says nothing about whether a roster is complete, whether the authority was current at commit time, or whether the artefact is the one in the batch. Those stay with the checker, and the checker stays with us. No third party has run either layer.</div>
+<div class="foot">Schema: <span class="mono">uc30/schema/evidence_record.schema.json</span> (draft 2020-12). Validator: <span class="mono">validate_record.py</span> (jsonschema 4.26). Division runner: <span class="mono">division.py</span>, readings in <span class="mono">division_20261129.json</span>. Fixtures: <span class="mono">uc30/fixtures/</span>, eleven, self-test 11/11. Nothing here is a group decision.</div>
+</body></html>

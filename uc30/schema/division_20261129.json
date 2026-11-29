@@ -1,0 +1,103 @@
+[
+ {
+  "case": "fx_authorized",
+  "schema": "valid",
+  "schema_why": "",
+  "checker": "PASS",
+  "reason": null
+ },
+ {
+  "case": "fx_duplicate_item",
+  "schema": "valid",
+  "schema_why": "",
+  "checker": "FAIL",
+  "reason": "DUPLICATE_ITEM"
+ },
+ {
+  "case": "fx_order_violation",
+  "schema": "valid",
+  "schema_why": "",
+  "checker": "FAIL",
+  "reason": "ORDER"
+ },
+ {
+  "case": "fx_registry_drift",
+  "schema": "valid",
+  "schema_why": "",
+  "checker": "FAIL",
+  "reason": "REGISTRY_ROOT_MISMATCH"
+ },
+ {
+  "case": "fx_scope_not_covering",
+  "schema": "valid",
+  "schema_why": "",
+  "checker": "FAIL",
+  "reason": "SCOPE_NOT_COVERING"
+ },
+ {
+  "case": "fx_tampered_evidence",
+  "schema": "valid",
+  "schema_why": "",
+  "checker": "FAIL",
+  "reason": "INCLUSION_MISMATCH"
+ },
+ {
+  "case": "fx_unauthorized_same_shape",
+  "schema": "valid",
+  "schema_why": "",
+  "checker": "NOT EVALUABLE",
+  "reason": "AUTHORITY_NOT_CURRENT"
+ },
+ {
+  "case": "fx_unclaimed_item",
+  "schema": "valid",
+  "schema_why": "",
+  "checker": "FAIL",
+  "reason": "CLAIM_UNMAPPED"
+ },
+ {
+  "case": "fx_unenrolled_producer",
+  "schema": "valid",
+  "schema_why": "",
+  "checker": "NOT EVALUABLE",
+  "reason": "PRODUCER_NOT_ENROLLED"
+ },
+ {
+  "case": "fx_unversioned_item",
+  "schema": "invalid",
+  "schema_why": "evidence/1 required",
+  "checker": "FAIL",
+  "reason": "STATE_VERSION_MISSING"
+ },
+ {
+  "case": "fx_version_wrong_type",
+  "schema": "invalid",
+  "schema_why": "evidence/0/state_version type",
+  "checker": "FAIL",
+  "reason": "STATE_VERSION_MALFORMED"
+ },
+ {
+  "case": "control: no committed_at",
+  "schema": "invalid",
+  "schema_why": "batch required",
+  "checker": "NOT EVALUABLE",
+  "reason": "AUTHORITY_NOT_CURRENT",
+  "why": "the commit time is how a reader knows the batch existed before the gift"
+ },
+ {
+  "case": "control: state_version as integer",
+  "schema": "invalid",
+  "schema_why": "evidence/0/state_version type",
+  "checker": "FAIL",
+  "reason": "STATE_VERSION_MALFORMED",
+  "why": "a version written as a number cannot carry the producer's prefix"
+ },
+ {
+  "case": "control: uppercase digest",
+  "schema": "invalid",
+  "schema_why": "evidence/0/artifact_sha256 pattern",
+  "checker": "FAIL",
+  "reason": "INCLUSION_MISMATCH",
+  "why": "a digest in the wrong case is the same bytes to a human and a different string to a machine"
+ }
+]
