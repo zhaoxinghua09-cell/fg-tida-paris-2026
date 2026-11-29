@@ -135,3 +135,7 @@ can make for them.
 `uc53/UC53_format_lane.pdf` reads the ten neighbouring IETF formats on 2026-11-29 — nine
 drafts and RFC 9943 — and records, per row, what each commits that we do not and what each
 leaves to a case like ours.
+
+## License and open access
+
+Content is **CC BY 4.0** (`LICENSE`); code is **MIT** (`LICENSE-CODE`). Verification needs no account, no token and no network: `python uc30/check_uc30.py --self-test` runs on the standard library alone. UIBC's `spec`, `vectors` and `uibc-bench` repositories are public and **Apache-2.0**. Details: `uc30/OPEN-ACCESS.md`.
