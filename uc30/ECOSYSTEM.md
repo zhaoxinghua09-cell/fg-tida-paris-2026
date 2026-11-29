@@ -35,7 +35,7 @@
 
 ## Remaining (not a party gap)
 
-1. **External independent run (G5)** is still 0; no fixture can fill it.
+1. **External independent run (G5)**: **2 receipts** (2026-11-29, Linux, minimal 50/50; one full-pack 10/1 fixed in v6); not adoption.
 2. Real deployment, real manufacturer data and a regulator's acceptance are outside a synthetic set by design.
 
 The named party gaps are closed; the external-run gap is not.
