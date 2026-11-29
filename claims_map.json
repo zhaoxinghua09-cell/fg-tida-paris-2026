@@ -110,8 +110,8 @@
      "kind": "checkable"
     },
     {
-     "sentence": "10′ Run the checker --self-test prints 23 lines and a total; each FAIL names the check it violates.",
-     "source": null,
+     "sentence": "10′ Run the checker --self-test prints 50 lines and a total; each FAIL names the check it violates.",
+     "source": "uc30_report",
      "kind": "checkable"
     },
     {
@@ -490,8 +490,8 @@
      "kind": "checkable"
     },
     {
-     "sentence": "Judge reading (as of 2026-11-28): G1 0/4 · G5 0/4 · G9 0/4 · G10 0/4 · G11 0/4 · G2/G3/G4/G6/G7/G8/G12 each 4/4; the nine-requirement page reads 6/9 met; verdict REFUSE.",
-     "source": null,
+     "sentence": "Judge reading (as of 2026-11-30): G1 0/4 · G5 3 receipts · G9 0/4 · G10 0/4 · G11 0/4 · G2/G3/G4/G6/G7/G8/G12 each 4/4; the nine-requirement page reads 6/9 met; verdict REFUSE.",
+     "source": "document_control",
      "kind": "checkable"
     },
     {
@@ -550,7 +550,7 @@
      "kind": "checkable"
     },
     {
-     "sentence": "The pack's own honest score so far is 7 PASS and 3 SKIP, because three repositories were not reachable from our network.",
+     "sentence": "The pack's own honest score so far is 15 PASS and 0 SKIP; in an earlier run three repositories were unreachable from our network and were counted as SKIP, which is why the recipe lists what a SKIP means.",
      "source": null,
      "kind": "checkable"
     },
@@ -1363,10 +1363,10 @@
   }
  ],
  "total_claims": 239,
- "mapped_claims": 170,
- "coverage": 0.7113,
+ "mapped_claims": 172,
+ "coverage": 0.7197,
  "narrative_claims": 0,
  "checkable_claims": 239,
- "checkable_mapped": 170,
- "checkable_coverage": 0.7113
+ "checkable_mapped": 172,
+ "checkable_coverage": 0.7197
 }
