@@ -1,0 +1,46 @@
+{
+ "self_test": "python check_uc53.py --self-test",
+ "expected": [
+  {
+   "case": "fx_good_lifecycle",
+   "verdict": "PASS",
+   "reason": null
+  },
+  {
+   "case": "fx_skipped_verification",
+   "verdict": "FAIL",
+   "reason": "STAGE_SKIPPED"
+  },
+  {
+   "case": "fx_release_without_evidence",
+   "verdict": "FAIL",
+   "reason": "GATE_EVIDENCE_MISSING"
+  },
+  {
+   "case": "fx_evidence_not_in_batch",
+   "verdict": "FAIL",
+   "reason": "INCLUSION_MISMATCH"
+  },
+  {
+   "case": "fx_expired_grant_at_release",
+   "verdict": "NOT EVALUABLE",
+   "reason": "AUTHORITY_NOT_CURRENT"
+  },
+  {
+   "case": "fx_scope_not_covering_monitor",
+   "verdict": "FAIL",
+   "reason": "SCOPE_NOT_COVERING"
+  },
+  {
+   "case": "fx_state_version_reused",
+   "verdict": "FAIL",
+   "reason": "STATE_VERSION_NOT_ADVANCED"
+  },
+  {
+   "case": "fx_withdrawn_then_monitored",
+   "verdict": "FAIL",
+   "reason": "WITHDRAWAL_NOT_TERMINAL"
+  }
+ ],
+ "note": "Fixed before the first run."
+}

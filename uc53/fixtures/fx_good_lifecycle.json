@@ -1,0 +1,134 @@
+{
+ "batch": {
+  "committed_at": "2026-11-27T09:00:00Z",
+  "leaves": [
+   {
+    "artifact_sha256": "e99db1d7de0a57a8aae121a48b1eb8ccaff247e1b0518091405da274c678097e",
+    "item_id": "e1"
+   },
+   {
+    "artifact_sha256": "1a59dd0f9898780755cb91c1446de7b25beff2293449f485a2e396f915d7b877",
+    "item_id": "e2"
+   },
+   {
+    "artifact_sha256": "e5aa2a126d9a7956fdaff55ff555f105675b7794e97260253e4f21174a79271c",
+    "item_id": "e3"
+   },
+   {
+    "artifact_sha256": "77bfbdfcd59536d51214c736bebae8dcf8fef47897a0ffbbce2b5b20e8e9511a",
+    "item_id": "e4"
+   }
+  ]
+ },
+ "case": "fx_good_lifecycle",
+ "evidence": [
+  {
+   "artifact_sha256": "e99db1d7de0a57a8aae121a48b1eb8ccaff247e1b0518091405da274c678097e",
+   "item_id": "e1",
+   "kind": "intake-record",
+   "produced_at": "2026-11-12T09:00:00Z",
+   "produced_by": "a1"
+  },
+  {
+   "artifact_sha256": "1a59dd0f9898780755cb91c1446de7b25beff2293449f485a2e396f915d7b877",
+   "item_id": "e2",
+   "kind": "verification-report",
+   "produced_at": "2026-11-18T14:00:00Z",
+   "produced_by": "a1"
+  },
+  {
+   "artifact_sha256": "e5aa2a126d9a7956fdaff55ff555f105675b7794e97260253e4f21174a79271c",
+   "item_id": "e3",
+   "kind": "release-decision",
+   "produced_at": "2026-11-20T10:30:00Z",
+   "produced_by": "h1"
+  },
+  {
+   "artifact_sha256": "77bfbdfcd59536d51214c736bebae8dcf8fef47897a0ffbbce2b5b20e8e9511a",
+   "item_id": "e4",
+   "kind": "monitoring-log",
+   "produced_at": "2026-11-27T07:00:00Z",
+   "produced_by": "a3"
+  }
+ ],
+ "grant": {
+  "expires_at": "2026-12-20T00:00:00Z",
+  "gate_version": "gate-0.4",
+  "grant_id": "g-3",
+  "granted_by": "h1",
+  "grantee": "a1",
+  "issued_at": "2026-11-10T08:00:00Z",
+  "scope": [
+   "verify",
+   "release",
+   "monitor"
+  ]
+ },
+ "note": "Synthetic fixture for use case 53. No production data, no patient data, no real device. Organisation, people and device names are placeholders. All four stages, evidence, authority and versions hold.",
+ "registry": {
+  "members": [
+   {
+    "human_owner": "h1",
+    "kind": "agent",
+    "member_id": "a1",
+    "role": "verify"
+   },
+   {
+    "human_owner": "h1",
+    "kind": "human",
+    "member_id": "h1",
+    "role": "release"
+   },
+   {
+    "human_owner": "h1",
+    "kind": "agent",
+    "member_id": "a3",
+    "role": "monitor"
+   }
+  ],
+  "registry_root": "sha256:43351cd551c83d9afae82010e06390ca0848a5ab7f4483bcc1816a89c5eba3b5",
+  "team": "team-placeholder"
+ },
+ "stages": [
+  {
+   "authority_ref": "g-3",
+   "entered_at": "2026-11-12T09:00:00Z",
+   "entered_by": "a1",
+   "evidence": [
+    "e1"
+   ],
+   "stage": "candidate",
+   "state_version": 1
+  },
+  {
+   "authority_ref": "g-3",
+   "entered_at": "2026-11-18T14:00:00Z",
+   "entered_by": "a1",
+   "evidence": [
+    "e2"
+   ],
+   "stage": "verified",
+   "state_version": 2
+  },
+  {
+   "authority_ref": "g-3",
+   "entered_at": "2026-11-20T10:30:00Z",
+   "entered_by": "h1",
+   "evidence": [
+    "e3"
+   ],
+   "stage": "released",
+   "state_version": 3
+  },
+  {
+   "authority_ref": "g-3",
+   "entered_at": "2026-11-27T07:00:00Z",
+   "entered_by": "a3",
+   "evidence": [
+    "e4"
+   ],
+   "stage": "monitored",
+   "state_version": 4
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+{
+ "counts": {
+  "BLOCKED": 0,
+  "FAIL": 0,
+  "PASS": 7,
+  "SKIP": 0
+ },
+ "manifest_root": "93c52b636b0be41f7a38a369d19411d79100cc16ffa5864aa625a936632079d8",
+ "note": "Sealed by the author with AITB strict 7/7 over this repository as it stood on 2026-11-29, after use case 53 and the register scan were added. Local paths are omitted from this copy. A run by the author is not independent verification.",
+ "preset": "fg-tida-paris-20261128",
+ "run_id": "20261129T090838",
+ "sealed_at": "2026-11-29T09:08:43",
+ "strict": true
+}

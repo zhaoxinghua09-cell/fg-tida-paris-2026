@@ -1,10 +1,10 @@
 {
- "created_at": "2026-11-29T07:44:48+0800",
+ "created_at": "2026-11-29T09:08:33+0800",
  "files": [
   {
    "path": "README.md",
-   "bytes": 10375,
-   "sha256": "1d66fa3c81e73bdfb03175a28f75aa0be0b1fc1015ed1e85708270061d95af12"
+   "bytes": 12309,
+   "sha256": "28fef88be942f12c90ff7e21f456238836f189723b65463ff06493cea6e4df23"
   },
   {
    "path": "assets/a18-skill-supply-chain.docx",
@@ -48,8 +48,8 @@
   },
   {
    "path": "index.html",
-   "bytes": 7487,
-   "sha256": "f3f61908a087865ff427041882675ce2940cd58bfa29d5ac25722499ac69d8db"
+   "bytes": 8220,
+   "sha256": "6d882cc8c29b2f9d14834733ecbe750a10595026754ce0e536169a48634b48db"
   },
   {
    "path": "pages/evidence-ladder.html",
@@ -222,6 +222,16 @@
    "sha256": "95e76a86b129ddec674a16e904fbc8b0e09827361f045d1e8fecc040a8f3cd94"
   },
   {
+   "path": "register/REGISTER_SCAN.pdf",
+   "bytes": 127787,
+   "sha256": "1616bc801570de082d05d0baf1286aedfc3125eb5377a70e6b37a9e82b792cb6"
+  },
+  {
+   "path": "register/register_scan.html",
+   "bytes": 13873,
+   "sha256": "7472117caefa8d3adf8a75a8047804bc52b11ef61a05836ac14f6b2c41041e0e"
+  },
+  {
    "path": "uc30/ASK_RUN.txt",
    "bytes": 1596,
    "sha256": "2448be2033c85b90f78d7a023263e1d3641e5f5e23013ed9c5e4e8223bdf17d5"
@@ -360,7 +370,82 @@
    "path": "uc30/uc30_report.json",
    "bytes": 10315,
    "sha256": "cda8723473026d94bf4b6c0a46b742675b4a32eb1165ed288457010f8653524d"
+  },
+  {
+   "path": "uc53/README.md",
+   "bytes": 2683,
+   "sha256": "d99d16dcee401ddbe6d8ec1809aa3b24a8fe161c97734209fffdb1a88b1cbc93"
+  },
+  {
+   "path": "uc53/RUN_RECORD.md",
+   "bytes": 2048,
+   "sha256": "d74d367768c8e9fddcd0a5a5f023133cb3842f2c6700f60bd1ad610f8f4fa636"
+  },
+  {
+   "path": "uc53/UC53_lifecycle.pdf",
+   "bytes": 105314,
+   "sha256": "e5bdcf1910c532d31d600338185bcc12abf97a370e6084b4d60b3250d15118a3"
+  },
+  {
+   "path": "uc53/build_fixtures_uc53.py",
+   "bytes": 5272,
+   "sha256": "42d275d826d9aa3550f9f6b22912b0cad63340ab197d4ba1b4b999058035e46d"
+  },
+  {
+   "path": "uc53/check_uc53.py",
+   "bytes": 6810,
+   "sha256": "252b22c6532d275b1a0821534088c13d8163faedb57f54b5c422cf6cbf2ac54e"
+  },
+  {
+   "path": "uc53/fixtures/EXPECTED.json",
+   "bytes": 999,
+   "sha256": "70b34bc16e9d2a11ae235b15e1e64f999be056c4f6e75b3b59e29d85205a81a7"
+  },
+  {
+   "path": "uc53/fixtures/fx_evidence_not_in_batch.json",
+   "bytes": 3272,
+   "sha256": "9185ecd5d965a5ffb70dcd30a4d277091dd1bec75a75f5f6036ee7b738b1c512"
+  },
+  {
+   "path": "uc53/fixtures/fx_expired_grant_at_release.json",
+   "bytes": 3255,
+   "sha256": "0e9b2e52c5fdeb1e54c1d3260ab270c5000682d0f4be432c1c5f336b38a9e770"
+  },
+  {
+   "path": "uc53/fixtures/fx_good_lifecycle.json",
+   "bytes": 3256,
+   "sha256": "4564b02a42ad5dada070a5aedddbe2e3987eee0a4b1a5aea53ca4f6b552f089b"
+  },
+  {
+   "path": "uc53/fixtures/fx_release_without_evidence.json",
+   "bytes": 3279,
+   "sha256": "6264e269a4992b06a87665a2b8f6b664d403b9d77fc7ee9d30521e7b14943027"
+  },
+  {
+   "path": "uc53/fixtures/fx_scope_not_covering_monitor.json",
+   "bytes": 3269,
+   "sha256": "da8579770da1ac8fea53f97540a6af662dc75362c01de6212d9223fa3f02700c"
+  },
+  {
+   "path": "uc53/fixtures/fx_skipped_verification.json",
+   "bytes": 2946,
+   "sha256": "9c78305a3d9abf1a283f01afd6b0eb35f93f862ebe026e1f231f6ff768021f47"
+  },
+  {
+   "path": "uc53/fixtures/fx_state_version_reused.json",
+   "bytes": 3263,
+   "sha256": "71baf01feb6f12176718d755bee81b0a4f044e96ddc9a0b565e58da0d67d90f6"
+  },
+  {
+   "path": "uc53/fixtures/fx_withdrawn_then_monitored.json",
+   "bytes": 3460,
+   "sha256": "61ed3c5f26133d96e8a4130ae979b0e4c7c0d85c46cc50921a9c4eeb7b36772f"
+  },
+  {
+   "path": "uc53/uc53_lifecycle.html",
+   "bytes": 8732,
+   "sha256": "281d4a58e06f3b237b9caf0746cbcff98ce251ffdfbfb421a4f558a9afb48620"
   }
  ],
- "count": 72
+ "count": 89
 }

@@ -91,3 +91,37 @@ python check_uc30.py --metric        # the case's own counting rule: decided vs 
 Observed today: `self-test 10/10 as expected`; `artefacts 10 | decided 10 | cannot determine 0`. What that does
 **not** show: that any manufacturer's artefacts pass, or that anyone outside has run it. The matrix page says so
 in its own three boxes, and the gate page still prints `none` for the reviewer gate.
+
+## Use case 53 — the second one we maintain ourselves
+
+#53 was filed in the register by us and, on 2026-11-29, carried no comments, no group label and a
+title still showing the template's angle brackets. `uc53/` is the material that would make it
+reviewable; **none of it has been posted to the issue**.
+
+The subject is different from #30 — not one batch of three acts, but a sequence of stages and a
+stop: `candidate → verified → released → monitored`, plus `withdrawn` as a terminal stop that
+nothing may follow. Every stage must carry its own gate record, a version that advances, evidence
+whose digest is in the committed batch, an enrolled actor, and a grant that is live at the moment
+of entry. Ten checks; eight reason codes; eight synthetic records, one defect each, expected
+verdicts fixed before the first run.
+
+```bash
+cd uc53
+python build_fixtures_uc53.py
+python check_uc53.py --self-test    # 8/8 as expected
+python check_uc53.py --metric       # artefacts 8 | decided 8 | cannot determine 0
+```
+
+`uc53/UC53_lifecycle.pdf` is the one page: the five stages across the top with the gate each must
+carry, the eight records below with the column that broke. `uc53/RUN_RECORD.md` records the run —
+including the first build's crash, which is kept rather than tidied away.
+
+## The register, read whole
+
+`register/REGISTER_SCAN.pdf` is a read-only snapshot of all fifty issues in `FG-TIDA/use-cases`,
+pulled through the public API on 2026-11-29: 50 cases (6 closed), **16 with no comments at all**
+(15 of them still open), **2 placed with a working group** (#21, #35), **3 titles still truncated
+template text** (#51, #60, #72), and 6 filed by us (#14 #25 #31 closed; #30 #32 #53 open). The page
+names five places where our existing material would attach to somebody else's open question — #71,
+#42, #56, #77, #53 — and stops there: attaching is a comment someone has to post, not a claim we
+can make for them.
