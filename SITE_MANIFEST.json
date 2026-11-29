@@ -1,5 +1,5 @@
 {
- "created_at": "2026-11-29T11:10:45+0800",
+ "created_at": "2026-11-29T11:16:52+0800",
  "files": [
   {
    "path": "README.md",
@@ -48,8 +48,8 @@
   },
   {
    "path": "index.html",
-   "bytes": 10099,
-   "sha256": "2df89e8ff4d407a5cd6f20974f43fe88e8f1a4608dfb08150f16282b31809d94"
+   "bytes": 10460,
+   "sha256": "478680896d06c26af839ea7fc68702cd3227a34d23d394119afcab6e9c8a312f"
   },
   {
    "path": "pages/beyond-two-cases.html",
@@ -160,6 +160,16 @@
    "path": "pages/peers-matrix.pdf",
    "bytes": 278994,
    "sha256": "219360a70777beeb31259792c4b45cfee7e7215f1981f7e0ad27c1786bbec526"
+  },
+  {
+   "path": "pages/remote-brief.html",
+   "bytes": 6267,
+   "sha256": "f17467c5782be16256c46e074bd173a477155b598bfae21b79a744de6f46d40e"
+  },
+  {
+   "path": "pages/remote-brief.pdf",
+   "bytes": 73986,
+   "sha256": "45f7240c8b9a8e273597b29bcca4a6e812dd53108ea11116f14645b7aa425403"
   },
   {
    "path": "pages/wg-sheet-wg0.html",
@@ -612,5 +622,5 @@
    "sha256": "40239f702c8f56adce53bb912eb61458acd6331236073e2a64812cea9bae2c7f"
   }
  ],
- "count": 122
+ "count": 124
 }
