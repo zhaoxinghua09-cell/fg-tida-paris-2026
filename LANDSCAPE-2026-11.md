@@ -112,7 +112,7 @@ Our answer, stated as a rule rather than an opinion:
 3. Revocation is a property of the present, not of the signed bytes: knowing the parent does not tell you whether the
    parent is still valid now. A receipt that verifies says nothing about revocation state (section 7, rule 2).
 
-Status: **not sent, and it should not be sent blind.** Our copies carry no `To`/`List-Id` header, so the list address is not
+Status: **sent 2026-11-29 22:56 to `public-agentprotocol@w3.org`.** The address came from the quoted original in Larry Lewis's reply (his `Cc` line); our own copies carried no `To`/`List-Id`, so it was not guessable from the headers we held. Earlier note, kept for the record: it should not be sent blind. Our copies carry no `To`/`List-Id` header, so the list address is not
 recoverable from the mail itself; guessing it would either bounce or land in the wrong group. The reply stays drafted at
 `reports/fg-tida-pack/emails/email-aaf-subset-question.md` until the address is confirmed. Parallel threads on delegation
 revocation do exist on `public-credentials` ([example](https://lists.w3.org/Archives/Public/public-credentials/2026Jan/0129.html)),
