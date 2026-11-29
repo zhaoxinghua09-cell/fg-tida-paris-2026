@@ -1,0 +1,9 @@
+{
+ "identity": {
+  "subject_id": "dev-ip400",
+  "udi": "(01)09501101530003",
+  "manufacturer": "synthetic-manufacturer",
+  "model": "IP-400"
+ },
+ "passport_root": "sha256:9f8301dc9c27a4846180ee06965104f3c28a9ac1a7caab08d7722fefa61c2439"
+}

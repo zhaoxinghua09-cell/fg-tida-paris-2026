@@ -4,8 +4,8 @@ Blank fields are **pending inputs, not assumed facts**. A field you cannot fill 
 case, not a box to type over. Write `none` only when you have checked that none exists.
 
 Case: FG-TIDA use case 30 — agent-team delivery of regulated medical-device compliance work.
-Instrument: `check_uc30.py` — twelve field checks, three verdicts (PASS / FAIL / NOT EVALUABLE), nine reason codes.
-Fixtures: `fixtures/*.json` — ten records, one valid, nine each broken in exactly one place.
+Instrument: `check_uc30.py` — fifteen checks (12 record + 3 lifecycle), three verdicts (PASS / FAIL / NOT EVALUABLE), seventeen reason codes.
+Fixtures: `fixtures/*.json` — 50 records: 1 valid control, 22 record negatives, 12 stage records (10 pass + 1 deliberate FAIL + 1 deliberate NOT EVALUABLE). Expected answers are fixed in `fixtures/EXPECTED.json`.
 
 ## 1. Who, what, when
 
@@ -24,7 +24,7 @@ Fixtures: `fixtures/*.json` — ten records, one valid, nine each broken in exac
 | Field | Yours |
 |---|---|
 | Command as you typed it (one line, no editing) | |
-| Did `--self-test` pass 10/10 before you ran anything else? | |
+| Did `--self-test` pass 50/50 before you ran anything else? | |
 | Output of `--self-test` (paste, unedited) | |
 | Output of `--metric` (paste, unedited) | |
 
@@ -51,7 +51,7 @@ not something to reconcile quietly.
 | Question | Yours |
 |---|---|
 | Did any record look like a real medical-device deliverable to you? | |
-| Which condition would you have wanted checked that these twelve do not check? | |
+| Which condition would you have wanted checked that these fifteen do not check? | |
 | Did you find a way to get PASS without authority being current? (say how) | |
 | Did you find a way to get FAIL on a legitimately unchanged record? (say how) | |
 | A record can be "not evaluable" as a whole while every field looks fine to you — did that happen, and where? | |

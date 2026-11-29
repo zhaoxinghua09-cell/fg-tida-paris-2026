@@ -78,20 +78,22 @@ that, and it is **runnable from here** — no clone, no credential, no network:
 
 ```bash
 cd uc30
-python check_uc30.py --self-test     # 43 synthetic records, 16 field checks, 15 reason codes
+python check_uc30.py --self-test     # 43 synthetic records, 16 field checks, 17 reason codes
 python check_uc30.py --metric        # the case's own counting rule: decided vs cannot-determine, plus a histogram
 ```
 
-- `uc30/UC30_field_matrix.pdf` — 45 records × 16 checks on one page; **the column that broke**, not an argument about the verdict.
+- `uc30/UC30_field_matrix.pdf` — 50 records × 18 checks on one page; **the column that broke**, not an argument about the verdict.
 - `uc30/UC30_seven_gates.pdf` — which of seven gates we can answer, which are partial, which is empty and why.
 - `uc30/REQUIREMENTS_MAP.md` — R1–R5: what would evidence each, what we hold, what is missing.
 - `uc30/R4_SLOTS_DRAFT.md` — a **draft** map onto EU MDR Annex II §3/§4/§6 and 21 CFR 807.87/807.92, ending at three questions for a regulatory reader. It counts as no evidence until someone answers them.
 - `uc30/CHAIN.md` — full-lifecycle chain: 12 records linked by digest, one chain root, one command.
+- `uc30/ADVANTAGES.md` — master inventory A1–A31: own theory, record, offline, whole chain.
+- [One page: all advantages](pages/advantages.png) — theory / record / offline / whole chain in four boxes.
 - `uc30/THEORY-ADVANTAGE.md` — LGD three laws × medical practice: every advantage A1–A12 with its test.
 - [One page: twelve advantages](pages/theory-advantage.png) — the A1–A12 sheet, generated from the same files.
 - `uc30/RUN_RECORD.md` — the blank form a person outside fills in. Their result is the one number we cannot produce.
 
-Observed today: `self-test 45/45 as expected`; `artefacts 35 | decided 45 | cannot determine 0`. What that does
+Observed today: `self-test 50/50 as expected`; `artefacts 35 | decided 50 | cannot determine 0`. What that does
 **not** show: that any manufacturer's artefacts pass, or that anyone outside has run it. The matrix page says so
 in its own three boxes, and the gate page still prints `none` for the reviewer gate.
 
@@ -105,7 +107,7 @@ The subject is different from #30 — not one batch of three acts, but a sequenc
 stop: `candidate → verified → released → monitored`, plus `withdrawn` as a terminal stop that
 nothing may follow. Every stage must carry its own gate record, a version that advances, evidence
 whose digest is in the committed batch, an enrolled actor, and a grant that is live at the moment
-of entry. 16 checks; 15 reason codes; 43 synthetic records, one defect each, expected verdicts
+of entry. 18 checks; 17 reason codes; 43 synthetic records, one defect each, expected verdicts
 fixed before the first run — two of those records were built by a red team against our own checker,
 which is how two holes were found.
 
@@ -113,7 +115,7 @@ which is how two holes were found.
 cd uc53
 python build_fixtures_uc53.py
 python redteam_uc53.py              # two probes aimed at our own checker
-python check_uc53.py --self-test    # 13/13 as expected
+python check_uc53.py --self-test    # 11/11 as expected
 python check_uc53.py --metric       # artefacts 11 | decided 9 | cannot determine 2
 ```
 
@@ -138,4 +140,4 @@ leaves to a case like ours.
 
 ## License and open access
 
-Content is **CC BY 4.0** (`LICENSE`); code is **MIT** (`LICENSE-CODE`). Verification needs no account, no token and no network: `python uc30/check_uc30.py --self-test` runs on the standard library alone. UIBC's `spec`, `vectors` and `uibc-bench` repositories are public and **Apache-2.0**. Details: `uc30/OPEN-ACCESS.md` · adapters: `uc30/INTEROP.md` · `python uc30/export_record.py --self-test` (45/45 records -> in-toto/CSV/VC).
+Content is **CC BY 4.0** (`LICENSE`); code is **MIT** (`LICENSE-CODE`). Verification needs no account, no token and no network: `python uc30/check_uc30.py --self-test` runs on the standard library alone. UIBC's `spec`, `vectors` and `uibc-bench` repositories are public and **Apache-2.0**. Details: `uc30/OPEN-ACCESS.md` · adapters: `uc30/INTEROP.md` · `python uc30/export_record.py --self-test` (45/50 records -> in-toto/CSV/VC).

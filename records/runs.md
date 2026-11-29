@@ -4,7 +4,7 @@ A run by the author is not independent verification. No unrelated third party ha
 
 | Suite | Repository @ commit | Command | Expected |
 |---|---|---|---|
-| conformance | d4-evidence-authorization @ 03dd47e | `python d4conformance/conformance.py` | 13/13 |
+| conformance | d4-evidence-authorization @ 03dd47e | `python d4conformance/conformance.py` | 11/11 |
 | head commitment | same | `python d4conformance/chain_head.py` | 4/4 |
 | named codes | same | `python d4conformance/error_codes.py` | 22 codes, unique, unmapped 0 |
 | verification order | same | `python d4conformance/verify_order.py` | 14/14 |
