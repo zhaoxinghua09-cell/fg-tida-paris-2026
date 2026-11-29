@@ -1,6 +1,6 @@
 ﻿# -*- coding: utf-8 -*-
 """UC30 mutation self-test: take one valid record, apply 2,000 single-point mutations under a fixed seed,
-and see whether the checker lets "a record that should be stopped" through. Complementary to the twenty-three
+and see whether the checker lets "a record that should be stopped" through. Complementary to the forty-three
 hand-written fixtures: the fixtures show each defect can be named, the mutation run shows the same defects
 
     python fuzz_uc30.py --all     # run all 2,000, write fuzz_20261129.json

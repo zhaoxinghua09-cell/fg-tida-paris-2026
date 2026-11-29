@@ -24,7 +24,7 @@ ROOT = os.path.dirname(HERE) if os.path.basename(HERE) == 'uc30' else HERE
 
 # source id -> what a claim citing it can be checked against
 SOURCES = {
-    'uc30_report': 'uc30_report.json (23 records / 276 field slots)',
+    'uc30_report': 'uc30_report.json (43 records / 516 field slots)',
     'run_report': 'demos/run_report.json (13 suites)',
     'verify_texts': 'submitted/verify_texts.py (15/15 hashes)',
     'sources_md': 'SOURCES.md (external citations, with observation point)',

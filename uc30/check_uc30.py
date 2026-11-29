@@ -1,7 +1,7 @@
 ﻿# -*- coding: utf-8 -*-
 """UC30 checker: decide field by field, then aggregate to PASS / FAIL / NOT EVALUABLE, with a reason code.
 
-    python check_uc30.py --self-test        # 23 fixtures against EXPECTED.json
+    python check_uc30.py --self-test        # 43 fixtures against EXPECTED.json
     python check_uc30.py --metric           # decision rate + reason-code histogram
     python check_uc30.py --fields           # field x fixture matrix (tsv)
     python check_uc30.py fixtures/fx_authorized.json
@@ -156,7 +156,7 @@ def metric():
 
 
 def report():
-    """Write per-field results for the twenty-three fixtures as machine-readable JSON; a field-level not-evaluated is no longer one sentence for the whole record."""
+    """Write per-field results for the forty-three fixtures as machine-readable JSON; a field-level not-evaluated is no longer one sentence for the whole record."""
     exp = json.load(open(os.path.join(FX, 'EXPECTED.json'), encoding='utf-8'))['expected']
     rows = []
     for row in exp:
