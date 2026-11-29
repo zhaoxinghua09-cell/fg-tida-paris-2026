@@ -7,6 +7,7 @@
 | Public call (issue) | https://github.com/zhaoxinghua09-cell/fg-tida-paris-2026/issues/26 | open, no receipt yet |
 | in-toto eval-result profile | https://github.com/in-toto/attestation/pull/618#issuecomment-7256488947 | posted 2026-11-29 13:22 UTC; no reply |
 | in-toto eval-result predicate | https://github.com/in-toto/attestation/pull/575#issuecomment-7256513710 | posted 2026-11-29 13:24 UTC; no reply |
+| ELISA Medical Devices WG | https://lists.elisa.tech/g/medical-devices | subscribed + confirmed 2026-11-29 22:28 CST; post sent 22:31 CST; new-user moderation pending |
 | W3C public-agentprotocol list | https://lists.w3.org/Archives/Public/public-agentprotocol/2026Nov/ | posted 21:41 CST, **not archived**; resubscribed, **resent 22:03 CST**, list echo received (msg 1201); archive pending |
 | GUAC ingest | — | blocked: `ghcr.io/guacsec/guac:v1.1.0` pull produced no image twice |
 | ITU FG-TIDA list | — | not sent: `fg-tida@itu.int` unverified |
