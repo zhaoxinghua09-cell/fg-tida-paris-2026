@@ -1,90 +1,100 @@
 {
- "at": "2026-11-29T07:34:14+0800",
- "source": "<omitted: local path not published>",
+ "at": "2026-11-29T18:56:24+0800",
+ "source": "D:\\deepseek-harness\\default-workspace\\.tmp-outsider-uc30\\_work",
  "rows": [
   {
    "repo": "d4-evidence-authorization",
-   "cmd": "python d4conformance/conformance.py",
+   "cmd": "d4conformance/conformance.py",
    "expected": "11/11",
-   "got": "SKIP",
-   "ok": null
+   "got": "11/11 条测试同时满足「参考过 + 缺陷抓」",
+   "ok": true,
+   "seconds": 0.06
   },
   {
    "repo": "d4-evidence-authorization",
-   "cmd": "python d4conformance/chain_head.py",
+   "cmd": "d4conformance/chain_head.py",
    "expected": "4/4",
-   "got": "SKIP",
-   "ok": null
+   "got": "4/4 cases produced the verdict they must produce",
+   "ok": true,
+   "seconds": 0.05
   },
   {
    "repo": "d4-evidence-authorization",
-   "cmd": "python d4conformance/error_codes.py",
+   "cmd": "d4conformance/error_codes.py",
    "expected": "unmapped 0",
-   "got": "SKIP",
-   "ok": null
+   "got": "ERROR CODES: normative 11 (test coverage 11/11) + informative 11 · unique 22 · unmapped 0",
+   "ok": true,
+   "seconds": 0.05
   },
   {
    "repo": "d4-evidence-authorization",
-   "cmd": "python d4conformance/verify_order.py",
+   "cmd": "d4conformance/verify_order.py",
    "expected": "14/14",
-   "got": "SKIP",
-   "ok": null
+   "got": "14/14 cases failed at the step they must fail at, in this order:",
+   "ok": true,
+   "seconds": 0.06
   },
   {
    "repo": "d4-evidence-authorization",
-   "cmd": "python d4conformance/corpus.py --selfcheck",
+   "cmd": "d4conformance/corpus.py --selfcheck",
    "expected": "SELF 14/14",
-   "got": "SKIP",
-   "ok": null
+   "got": "SELF 14/14 — this line may not be quoted as independent verification",
+   "ok": true,
+   "seconds": 0.05
   },
   {
    "repo": "d4-evidence-authorization",
-   "cmd": "python d4conformance/wire.py",
+   "cmd": "d4conformance/wire.py",
    "expected": "8/8",
-   "got": "SKIP",
-   "ok": null
+   "got": "8/8 vectors behave as specified",
+   "ok": true,
+   "seconds": 0.08
   },
   {
    "repo": "d4-evidence-authorization",
-   "cmd": "node d4conformance/wire.mjs",
+   "cmd": "d4conformance/wire.mjs",
    "expected": "8/8",
-   "got": "SKIP",
-   "ok": null
+   "got": "JS 8/8 vectors agree with the pinned verdicts",
+   "ok": true,
+   "seconds": 0.05
   },
   {
    "repo": "a22-trust-lifecycle",
-   "cmd": "python lifecycle_demo.py",
+   "cmd": "lifecycle_demo.py",
    "expected": "10/10",
-   "got": "SKIP",
-   "ok": null
+   "got": "10/10 项符合预期",
+   "ok": true,
+   "seconds": 0.19
   },
   {
    "repo": "a18-skill-supply-chain",
-   "cmd": "python demo/audit_demo.py",
+   "cmd": "demo/audit_demo.py",
    "expected": "findings",
-   "got": "SKIP",
-   "ok": null
+   "got": "totals: findings 5 | skills carrying at least one 2 of 3",
+   "ok": true,
+   "seconds": 0.04
   },
   {
    "repo": "c45-skill-metrics",
-   "cmd": "python demo/score_demo.py",
-   "expected": "scored",
-   "got": "SKIP",
-   "ok": null
+   "cmd": "demo/score_demo.py",
+   "expected": "six-dimension score",
+   "got": "six-dimension score - FG-TIDA-WG0-004, Chapter 3 rules",
+   "ok": true,
+   "seconds": 0.05
   },
   {
    "repo": "uc30 (no clone needed)",
    "cmd": "uc30/check_uc30.py --self-test",
-   "expected": "self-test 10/10",
-   "got": "self-test 10/10 as expected",
+   "expected": "self-test 40/40",
+   "got": "self-test 40/40 as expected",
    "ok": true,
-   "seconds": 0.23
+   "seconds": 0.06
   }
  ],
  "summary": {
-  "pass": 1,
+  "pass": 11,
   "fail": 0,
-  "skip": 10
+  "skip": 0
  },
  "note": "A run by the author is not independent verification."
 }
