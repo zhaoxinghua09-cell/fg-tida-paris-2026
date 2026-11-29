@@ -6,7 +6,7 @@
 
 - Clone: `git clone --depth 1 https://github.com/zhaoxinghua09-cell/fg-tida-paris-2026.git`
 - HEAD: `2de9404` (code); pages fix `a7595caf`
-- OS: Windows 11 · Python 3.13.15 / 3.12.13 / 3.10.20 · Node v24.21.0
+- OS: Windows 11 · Python 3.13.15 / 3.12.13 / 3.10.20 · Node v24.21.0 (historical run; current release is 50 fixtures)
 - No token, no `_work`, no local UC30 output.
 
 ## Results
