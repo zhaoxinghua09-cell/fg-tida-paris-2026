@@ -61,5 +61,5 @@ Five links returned 200 on 2026-11-29 from the home machine. Two Zenodo records 
 
 ### What changed because of the third pass
 
-- **O17 moved from "not done" to "partial"**: `uc30/export_evaluation_result.py` now emits an in-toto Statement v1 with the published `EvaluationResult/v1` predicateType, a full 40-hex pin, item-set digest, `establishes`, and canonical bytes; self-test 3/3. The predicate **field set is not claimed conformant** — the schema package is not publicly hosted, and saying otherwise would repeat today's W3C mistake in a new place.
+- **O17 moved from "not done" to "partial"**: `uc30/export_evaluation_result.py` now emits an in-toto Statement v1 with the published `EvaluationResult/v1` predicateType, a full 40-hex pin, item-set digest, `establishes`, and canonical bytes; self-test 3/3, plus a three-verdict reader (`uc30/verify_eval_result.py`, 9 local vectors) and both wired into the pack as suites 12 and 13. The predicate **field set is not claimed conformant** — the schema package is not publicly hosted, and saying otherwise would repeat today's W3C mistake in a new place.
 - The predicate's own three verdicts (`VALID` / `INVALID` / `UNCHECKABLE`) are worth borrowing for our receipt vocabulary: `UNCHECKABLE` decided first is exactly what our "not evaluated blocks a pass" means.
