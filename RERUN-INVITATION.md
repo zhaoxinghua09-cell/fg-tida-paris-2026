@@ -18,7 +18,7 @@ python demos/run_paris_pack.py --fetch ./_work
 Expected last line:
 
 ```
-PASS 11 / FAIL 0 / SKIP 0
+PASS 13 / FAIL 0 / SKIP 0
 ```
 
 ## What to send back

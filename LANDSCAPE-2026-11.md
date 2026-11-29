@@ -28,3 +28,56 @@ We do not claim to be ahead of any of the works above. On the axes that matter �
 ## 4 Sources and their state
 
 Five links returned 200 on 2026-11-29 from the home machine. Two Zenodo records (`23716937`, `19602435`) did not resolve here (DNS); they are recorded in `SOURCES.md` as **unverified landing pages**, with the caveat that a DOI or a citation is not the same as a page we read.
+
+## 5 Second pass, same day: six more that arrived in November 2026
+
+| Work | What it says | Where we stand | What we lack |
+|---|---|---|---|
+| **OpenID Foundation — Agent Auth (AAuth) Working Group**, announced 2026-11-24 ([announcement](https://www.openid.net/announcing-the-agent-auth-aauth-working-group/)) | Agent identity with proof of possession on every request, no pre-registration and no shared secrets; separate person identity | Our gate record carries "on whose authority", not a proof-of-possession binding at request time | **No AAuth-compatible binding** between an action and a live possession proof |
+| **draft-sharif-openid-agent-identity** ([datatracker](https://datatracker.ietf.org/doc/draft-sharif-openid-agent-identity/)) | Agent identity claims for autonomous agents, scope strings such as `payments.transfer.initiate` | Our `scope_covers_act` check asserts scope coverage generically | No mapping to a concrete claims vocabulary or scope syntax |
+| **in-toto predicate: EvaluationResult v1** ([councilof.ai](https://councilof.ai/attestations/evaluation-result/v1/)) | The signed outcome of one evaluation run over a named system, with a frozen subject | Same object as our evidence receipts, in the dominant attestation ecosystem | **We emit no in-toto predicate**; our receipts are ours alone |
+| **DIF KYA-OS Task Force** ([DIF blog](https://blog.identity.foundation/kya-os/)) | KYA-OS renamed and stewarded inside DIF's Trusted AI Agents WG | — | No participation, no reference |
+| **ISO/IEC 42001 for AI agents — what auditors ask for** (2026, [Arthur](https://www.arthur.ai/column/iso-42001-ai-agents-auditor-evidence)) | An agent with tool access and autonomy stretches the AIMS boundary; clause 4.3 scoping becomes the hard part | Our device fixtures are engineering evidence, not AIMS artefacts | No mapping from our records to 42001 clauses |
+| **EU AI Act GPAI enforcement since 2026-08-02** ([Taylor Wessing note](https://www.taylorwessing.com.cn/de/insights-and-events/insights/2026/08/gpai-obligations-under-the-eu-ai-act), *unreachable from this machine on 2026-11-29*) | GPAI obligations now enforced through Arts. 88–94 | Not addressed | No statement on whether our scheme helps a GPAI provider |
+
+### What changes in our own materials because of the second pass
+
+- **O16** (new): no AAuth-style proof-of-possession binding — recorded, not fixed.
+- **O17** (new): no in-toto `EvaluationResult` emission — the cheapest interoperable win, and it is not done.
+- **O18** (new): no PCCP-scope mapping for device AI, now that the AI-specific PCCP guidance is final (Aug 2025) and the general one is still a draft ([summary](https://meddeviceguide.com/blog/fda-predetermined-change-control-plan-pccp-ai-ml-guide)).
+
+**None of these is a wording problem.** Two are interoperability gaps (AAuth, in-toto), one is a regulatory-scope gap (PCCP). They are listed so the next version starts from the true edge, not from the sentence we wish were true.
+
+## 6 Third pass: the evaluation-and-attestation lane is getting crowded
+
+| Work | What it adds | Where we stand | What we changed or recorded |
+|---|---|---|---|
+| **agent-evidence-vectors** (Zenodo 23289601, v0.17.7, 2026-10-10; *landing page unreachable here*) | Execute-and-attest: the consumer recomputes the outcome from bytes, instead of trusting a producer's verdict | Our checker is execute-and-attest for records, but our receipts assert the verdict | No change; recorded as a gap family, not a single row |
+| **Agent Passport System (APS)** [draft-pidlisnyi-aps-04](https://datatracker.ietf.org/doc/html/draft-pidlisnyi-aps-04) | Per-record fulfilment codes (`FULFILMENT_ACCEPTED`, `…_SCHEMA_INVALID`, `…_NOT_BOUND_TO_BOUND`, `…_OUTCOME_NOT_FULFILLED`, `…_NOT_YET_ATTESTED`, `…_NOT_APPLICABLE_TO_KIND`) | Our 12 checks carry 11 reason codes, not a fulfilment vocabulary | Recorded: our codes are not alignable as published |
+| **Open Action Record (OAR)** [draft-malhotra-scitt-oar](https://datatracker.ietf.org/doc/draft-malhotra-scitt-oar/) (Nov 2026) | Authority, approval and outcome evidence for agent actions, in SCITT | Same object, SCITT-native | Recorded: we are not SCITT-native |
+| **eio-agents** ([PyPI 0.8.4](https://pypi.org/project/eio-agents/0.8.4/)) | Evaluation claim schema with per-claim predicates and quoted evidence | Overlaps our claim→evidence mapping | Recorded |
+| **Epistemic Continuity** (Zenodo 23897026, 2026-11-02; *unreachable here*) | SSCAR set beside EU AI Act Art. 12, NIST AI RMF, ISO/IEC 42001 | Our compliance mapping is thinner | Recorded |
+| **W3C AI-agent memory interop list** ([2026Nov/0001](https://lists.w3.org/Archives/Public/public-ai-agent-memory-interop/2026Nov/0001.html)) | "Absent evidence must not read as a pass"; retention under 21 CFR 820 / ISO 13485 4.2.5 | Our core rule, independently stated on a W3C list | **Quoted**: the closest external echo of our position we have found |
+
+### What changed because of the third pass
+
+- **O17 moved from "not done" to "partial"**: `uc30/export_evaluation_result.py` now emits an in-toto Statement v1 with the published `EvaluationResult/v1` predicateType, a full 40-hex pin, item-set digest, `establishes`, and canonical bytes; self-test 3/3, plus a three-verdict reader (`uc30/verify_eval_result.py`, 9 local vectors) and both wired into the pack as suites 12 and 13. The predicate **field set is not claimed conformant** — the schema package is not publicly hosted, and saying otherwise would repeat today's W3C mistake in a new place.
+- The predicate's own three verdicts (`VALID` / `INVALID` / `UNCHECKABLE`) are worth borrowing for our receipt vocabulary: `UNCHECKABLE` decided first is exactly what our "not evaluated blocks a pass" means.
+
+## 7 What their verification contract teaches us (read, then applied)
+
+The Council of AI publishes a full how-to-verify ([HOW-TO-VERIFY.md](https://councilof.ai/signed/HOW-TO-VERIFY.md), fetched 200, 2026-11-29). Five rules in it are worth copying, and one of them we had already: absence must not read as a pass.
+
+1. **Three states, never two.** `VALID` / `INVALID` / `UNCHECKABLE`, and `UNCHECKABLE` is decided before anything else runs. An unresolvable key or a refused fetch must never be reported as `INVALID` — "could not check" and "forged" are different facts. Our `verify_eval_result.py` now does exactly this (nine local vectors, including a truncated pin).
+2. **A verifying signature says nothing about revocation now.** Offline verification is a computation over the parameters you hold; whether the key is still valid is a fact about the present. Any verdict we republish must state the date its parameters were fetched.
+3. **Pin the key from the issuer's DID, not from the artefact.** A card carrying its own key proves only self-consistency. We have no DID and no key, which is why our statements are recorded as unsigned (O19) rather than dressed up.
+4. **Canonicalisation is a trap with two rules.** Their estate has artefacts under CPython `json.dumps` (Rule A, `0.0`) and under JavaScript/JCS (Rule B, `0`); applying the wrong one reports an intact chain as broken — 117 of 335 cards. Our statements are Python-canonicalised and self-consistent, and we say which rule we use.
+5. **A 403 is not an invalid card.** Their CDN refuses the default Python user-agent, and their rule is: report `UNCHECKABLE`, never `INVALID`, never a guessed number. This is the same shape as our weather on the day we could not resolve Zenodo.
+
+**Blocked, stated plainly:** the 33-vector conformance corpus (`047d2693…`) and the predicate schema are not in the public tree we can enumerate, so **O17 stays partial** — spec-shaped, self-tested, not conformant. We will not call it conformant without running that corpus.
+
+## 8 What is not obtainable, and one set that is
+
+- The EvaluationResult conformance corpus (`047d2693…`, 33 vectors) and its schema package are **not in the public tree**: the Council of AI repository (`CSOAI-ORG/councilof-ai`, branch `master`, 56,597 files) contains no `gspc-card-verifier` path, and the specification page itself says the package is not publicly hosted. **O17 therefore stays partial**; we will not call the emitter conformant.
+- One runnable set does exist in that tree and is worth reading: `docs/ietf/measurement-capsule-01/test-vectors/` — `vectors.json` plus `check_vectors.py` (a generator and a checker). It is a different object (measurement capsules, not evaluation results), so it does not close O17, but it is the shape of a conformance kit we could mirror for our own statements.
+- Their estate also publishes a full verification recipe with the failure modes we adopted in section 7 (three states, revocation-as-present-tense, two canonicalisation rules, 403-is-not-invalid).
