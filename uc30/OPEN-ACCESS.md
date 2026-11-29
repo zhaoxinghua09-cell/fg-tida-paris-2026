@@ -34,6 +34,8 @@ No token, no login, no `pip install`, no network. A reader can copy the folder t
 | Chain manifest | link a full lifecycle by digest | `uc30/chains/full/chain.json` |
 | Crosswalk emitter | carry the record as in-toto eval-result | `uc30/crosswalk_eval_result.py` |
 | Python import | `from uc30.check_uc30 import fields` | stdlib only |
+| Multi-format export | in-toto / CSV / VC-shaped credential | `uc30/export_record.py` |
+| Adapter matrix | every sub-block x target x blocker | `uc30/INTEROP.md` |
 
 There is **no allowlist, no registration, no vendor SDK and no hosted dependency**. Any implementation — a manufacturer, a hospital, a CRO, an open-source project — can emit a record and be checked without asking us.
 
