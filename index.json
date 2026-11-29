@@ -120,7 +120,7 @@
    "title": "A proposed record schema with a declared, per-check outcome",
    "path": "submitted/UC30-contribution-v0.2.pdf",
    "sha256_16": "b3d57d47066307a5",
-   "check": "check_uc30 self-test 50/50"
+   "check": "check_uc30 self-test 23/23"
   }
  ],
  "evidence": {

@@ -120,6 +120,16 @@
         "stakeholder_evidence": {"type": "object", "additionalProperties": {"type": "string", "minLength": 1}},
         "jurisdictions": {"type": "array", "items": {"enum": ["EU", "US", "CN", "JP", "CA", "AU"]}},
         "jurisdiction_evidence": {"type": "object", "additionalProperties": {"type": "string", "minLength": 1}},
+        "verifier": {
+          "type": "object",
+          "properties": {
+            "implementation": {"type": "string", "minLength": 1},
+            "version": {"type": "string", "minLength": 1},
+            "runtime": {"type": "string"},
+            "crypto_backend": {"type": "string"}
+          },
+          "required": ["implementation", "version"]
+        },
         "subject_id": {"type": "string", "minLength": 1},
         "passport_root": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"}
       }

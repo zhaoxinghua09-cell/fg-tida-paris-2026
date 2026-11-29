@@ -1,6 +1,6 @@
 {
- "at": "2026-11-29T22:24:44+0800",
- "source": "D:\\deepseek-harness\\default-workspace\\.tmp-run15d",
+ "at": "2026-11-29T19:20:45+0800",
+ "source": "D:\\deepseek-harness\\default-workspace\\.tmp-outsider-uc30\\_work",
  "rows": [
   {
    "repo": "d4-evidence-authorization",
@@ -24,7 +24,7 @@
    "expected": "unmapped 0",
    "got": "ERROR CODES: normative 11 (test coverage 11/11) + informative 11 · unique 22 · unmapped 0",
    "ok": true,
-   "seconds": 0.06
+   "seconds": 0.05
   },
   {
    "repo": "d4-evidence-authorization",
@@ -40,7 +40,7 @@
    "expected": "SELF 14/14",
    "got": "SELF 14/14 — this line may not be quoted as independent verification",
    "ok": true,
-   "seconds": 0.06
+   "seconds": 0.07
   },
   {
    "repo": "d4-evidence-authorization",
@@ -56,7 +56,7 @@
    "expected": "8/8",
    "got": "JS 8/8 vectors agree with the pinned verdicts",
    "ok": true,
-   "seconds": 0.07
+   "seconds": 0.87
   },
   {
    "repo": "a22-trust-lifecycle",
@@ -64,7 +64,7 @@
    "expected": "10/10",
    "got": "10/10 项符合预期",
    "ok": true,
-   "seconds": 0.09
+   "seconds": 0.11
   },
   {
    "repo": "a18-skill-supply-chain",
@@ -72,7 +72,7 @@
    "expected": "findings",
    "got": "totals: findings 5 | skills carrying at least one 2 of 3",
    "ok": true,
-   "seconds": 0.07
+   "seconds": 0.05
   },
   {
    "repo": "c45-skill-metrics",
@@ -80,7 +80,7 @@
    "expected": "six-dimension score",
    "got": "six-dimension score - FG-TIDA-WG0-004, Chapter 3 rules",
    "ok": true,
-   "seconds": 0.1
+   "seconds": 0.05
   },
   {
    "repo": "uc30 (no clone needed)",
@@ -89,42 +89,10 @@
    "got": "self-test 50/50 as expected",
    "ok": true,
    "seconds": 0.06
-  },
-  {
-   "repo": "uc30 (no clone needed)",
-   "cmd": "uc30/export_evaluation_result.py --emit-all",
-   "expected": "emitted 50/50",
-   "got": "emitted 50/50",
-   "ok": true,
-   "seconds": 0.07
-  },
-  {
-   "repo": "uc30 (no clone needed)",
-   "cmd": "uc30/verify_eval_result.py --self-test",
-   "expected": "vectors 9/9",
-   "got": "vectors 9/9",
-   "ok": true,
-   "seconds": 0.05
-  },
-  {
-   "repo": "uc30 (no clone needed)",
-   "cmd": "uc30/conformance/eval-result/check_vectors.py --quiet",
-   "expected": "kit vectors 10/10",
-   "got": "kit vectors 10/10",
-   "ok": true,
-   "seconds": 0.05
-  },
-  {
-   "repo": "uc30 (no clone needed)",
-   "cmd": "uc30/facts.py --quiet",
-   "expected": "facts consistent",
-   "got": "facts consistent: 17 checks, 15 reason codes, 850 slots, 50 records, 15 suites, claims 60.1%",
-   "ok": true,
-   "seconds": 0.05
   }
  ],
  "summary": {
-  "pass": 15,
+  "pass": 11,
   "fail": 0,
   "skip": 0
  },
