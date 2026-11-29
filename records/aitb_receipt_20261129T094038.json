@@ -1,0 +1,14 @@
+{
+ "counts": {
+  "BLOCKED": 0,
+  "FAIL": 0,
+  "PASS": 7,
+  "SKIP": 0
+ },
+ "manifest_root": "d628aafef7622316bbd69c8f4a913ce5de9b204a5cff15fe520cea8a446ee882",
+ "note": "Sealed after the nine-requirement page was regenerated from a corrected gate reading (8 of 12 gates, 7 of 9 requirements) and four anonymous repository read-backs were recorded. Local paths omitted. A run by the author is not independent verification.",
+ "preset": "fg-tida-paris-20261128",
+ "run_id": "20261129T094038",
+ "sealed_at": "2026-11-29T09:40:43",
+ "strict": true
+}
