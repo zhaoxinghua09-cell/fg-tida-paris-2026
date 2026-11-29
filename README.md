@@ -143,3 +143,9 @@ leaves to a case like ours.
 ## License and open access
 
 Content is **CC BY 4.0** (`LICENSE`); code is **MIT** (`LICENSE-CODE`). Verification needs no account, no token and no network: `python uc30/check_uc30.py --self-test` runs on the standard library alone. UIBC's `spec`, `vectors` and `uibc-bench` repositories are public and **Apache-2.0**. Details: `uc30/OPEN-ACCESS.md` · adapters: `uc30/INTEROP.md` · `python uc30/export_record.py --self-test` (45/50 records -> in-toto/CSV/VC).
+
+## External review (review-level, not execution)
+
+- **Qwen** (`builtin-llm-qwen35-4b`, via WeKnora), 2026-11-29 — different vendor, retrieval-based, no clone and no run. Verdicts: claims 1/2/3/5 PASS; claim 4 (`claims 240/240`) **UNVERIFIED** because the model did not see the `claims_map.py` output. This is a review, not a conversion of any claim into external evidence; it does not change any evidence level.
+- **G5 (a human with no relation to our accounts runs the repo and pastes the output) is still 0.** Call: [issue #26](https://github.com/zhaoxinghua09-cell/fg-tida-paris-2026/issues/26).
+
