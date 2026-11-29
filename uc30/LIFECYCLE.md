@@ -22,7 +22,7 @@
 
 ## What changed in the instrument
 
-- `lifecycle` is an **optional** object in `schema/evidence_record.schema.json`; records without it remain valid (the original 23 fixtures are unchanged).
+- `lifecycle` is an **optional** object in `schema/evidence_record.schema.json`; records without it remain valid (the original 50 fixtures are unchanged).
 - Three fields appended to `SEQ`: `stage_declared`, `stage_evidence`, `stage_trace`. Total 15 fields.
 - Four new reason codes: `STAGE_EVIDENCE_MISSING`, `STAGE_TRACE_MISSING`, `STAKEHOLDER_EVIDENCE_MISSING`, `PREDECESSOR_DIGEST_MISSING`.
 - `build_lifecycle_fixtures.py` regenerates the twelve fixtures deterministically.
@@ -34,7 +34,7 @@ python uc30/build_lifecycle_fixtures.py
 python uc30/check_uc30.py --self-test     # 50/50
 python uc30/check_uc30.py --metric        # 50 artefacts, reason-code histogram
 python uc30/check_uc30.py --fields        # 45 × 16 grid
-python uc30/check_uc30.py --report        # 900 field slots
+python uc30/check_uc30.py --report        # 850 field slots
 ```
 
 ## Regulatory anchors (2026-11-29, documentary only)
@@ -61,4 +61,4 @@ Also noted: GB/Z 185-2026 (agent interconnection) as a record-profile reference,
 - All twelve are **synthetic**; no real device, no production data.
 - The stage declaration is **self-declared** by the record; the checker verifies presence and trace, not the truth of the declaration.
 - The six class cases plus these twelve stage cases cover the lifecycle **at one decision point per stage**, not every activity inside a stage.
-- Independent third-party re-run (G5) now has **2 receipts** (2026-11-29); named expert review (G1/G11) remains **0**; see `COMPLETION.md` §4.
+- Independent third-party re-run (G5) and named expert review (G1/G11) remain **0**; see `COMPLETION.md` §4.

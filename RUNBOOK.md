@@ -1,6 +1,6 @@
 # RUNBOOK — re-run in five minutes (for FG-TIDA colleagues)
 
-> Goal: take this repository and run all 11 suites with **one command**, no credentials, no git.
+> Goal: take this repository and run all 15 suites with **one command**, no credentials, no git.
 > Tested on Windows 11 / Python 3.13 (3.10+ should work), 2026-11-29.
 
 ## 1 One command
@@ -12,14 +12,14 @@ python demos/run_paris_pack.py --fetch ./_work
 It will:
 
 1. download the four repositories from `codeload.github.com` at their pinned commits, and unpack them with Python's built-in `tarfile`;
-2. run the 11 suites in order;
+2. run the 15 suites in order;
 3. write `demos/run_report.json`;
 4. **exit 0 only if all 11 match**.
 
 Expected last line:
 
 ```
-PASS 11 / FAIL 0 / SKIP 0
+PASS 15 / FAIL 0 / SKIP 0
 ```
 
 ## 2 What you need
@@ -58,9 +58,3 @@ python demos/run_paris_pack.py --from  ./_work   # if you already have a copy
 - The three groups: `pages/wg-sheet-wg0/1/2.html`
 - Gaps: `pages/our-gaps.html`
 - Citations: `SOURCES.md`
-
-## Link check
-
-```bash
-python uc30/check_links.py --write   # 404/410 fail; 403/network warn
-```
