@@ -1,5 +1,5 @@
 {
- "created_at": "2026-11-29T10:22:57+0800",
+ "created_at": "2026-11-29T10:37:39+0800",
  "files": [
   {
    "path": "README.md",
@@ -48,8 +48,8 @@
   },
   {
    "path": "index.html",
-   "bytes": 8859,
-   "sha256": "96c701f86f749ee0b115f94eeb8b4c3b3760791497a19b02054e6a97ef199e1c"
+   "bytes": 9434,
+   "sha256": "8d23d7659f71c934b8185c24eaefce187f623c9f84e64fe65e738dea82dcbea3"
   },
   {
    "path": "pages/beyond-two-cases.html",
@@ -248,8 +248,8 @@
   },
   {
    "path": "uc30/BODY_PATCH_decision.md",
-   "bytes": 2004,
-   "sha256": "ee9f47d91040971965770dc2c035d4147109e0de9660d8e77607a064461786b0"
+   "bytes": 2191,
+   "sha256": "0ded0d81a13aded2e2df72306b23985a8215c5db8f75b58f68f68aa7885c8e4c"
   },
   {
    "path": "uc30/R4_SLOTS_DRAFT.md",
@@ -283,8 +283,8 @@
   },
   {
    "path": "uc30/STATUS_UC30.md",
-   "bytes": 4189,
-   "sha256": "276b485e827be37086db1b36c17e7a46193606f9e1b31813c736a626352efcea"
+   "bytes": 4452,
+   "sha256": "4b58333e55313c6a1b2ee606b57d7870b70703e6c6beab2398420895d145f55b"
   },
   {
    "path": "uc30/UC30_field_matrix.pdf",
@@ -298,8 +298,8 @@
   },
   {
    "path": "uc30/UC30_vs_neighbours.pdf",
-   "bytes": 85320,
-   "sha256": "006d8b2a24da31c6cf3fd4a47d40e5fe1654db8e8f709abe8d329879a86f0867"
+   "bytes": 85114,
+   "sha256": "f33afdadf4a355972045368341d535f602fd959ee6134d764bbdfff18611a54e"
   },
   {
    "path": "uc30/UC30_vs_peers.pdf",
@@ -373,8 +373,13 @@
   },
   {
    "path": "uc30/neighbours/neighbours_20261129.json",
-   "bytes": 2501,
-   "sha256": "d61204b23ea2ef5c0baa7a3718905fed882ee47d189d80a3abfc1f1fcabf0eef"
+   "bytes": 2499,
+   "sha256": "7c87541b64cfd91ae2d6d53350bb4c22078eee30ba568c6e8f87ca64c97204b6"
+  },
+  {
+   "path": "uc30/neighbours_20261129.json",
+   "bytes": 2499,
+   "sha256": "7c87541b64cfd91ae2d6d53350bb4c22078eee30ba568c6e8f87ca64c97204b6"
   },
   {
    "path": "uc30/uc30_gates.html",
@@ -388,8 +393,8 @@
   },
   {
    "path": "uc30/uc30_neighbours.html",
-   "bytes": 7251,
-   "sha256": "6fc94f0b36bf914fcccb87d007bdde3e50391ab6476494ad79cd18c17028f78a"
+   "bytes": 7373,
+   "sha256": "cdfd06cc2aabbab4a7a64ec44b30f3f6d27fc794b4396270705ff4557bc60bdd"
   },
   {
    "path": "uc30/uc30_peers.html",
@@ -535,7 +540,32 @@
    "path": "uc53/uc53_neighbours.html",
    "bytes": 6539,
    "sha256": "212b45bdf1b3921563fefb43cc6a5956a19377298bcd782df661aa66acb83f03"
+  },
+  {
+   "path": "uc_lint/README.md",
+   "bytes": 2694,
+   "sha256": "3edac25c43f798f0b6fa6c99d653cf20235fc847f9c38ebc08bf80944fa1286c"
+  },
+  {
+   "path": "uc_lint/REGISTER_FIELD_AUDIT.pdf",
+   "bytes": 80091,
+   "sha256": "7c9823bde3d8585ff3df06b5879ffe5bfd1a696c6cf34b4a308f889215495f42"
+  },
+  {
+   "path": "uc_lint/lint_20261129.json",
+   "bytes": 77465,
+   "sha256": "4fd2c80f791e38421f95ec655cc6e232d86101eed8a2174611af016064ae3608"
+  },
+  {
+   "path": "uc_lint/lint_uc_template.py",
+   "bytes": 7077,
+   "sha256": "38c29565139790d5f90c0814e2d118343f31b95b0cc6ffaa63d3928602b8aa45"
+  },
+  {
+   "path": "uc_lint/register_field_audit.html",
+   "bytes": 7798,
+   "sha256": "40239f702c8f56adce53bb912eb61458acd6331236073e2a64812cea9bae2c7f"
   }
  ],
- "count": 107
+ "count": 113
 }

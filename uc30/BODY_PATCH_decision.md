@@ -1,29 +1,26 @@
-# #30 body patch — one sentence, not yet sent
+# No patch needed — a claim on our page was withdrawn
 
-**Status: written, unsent.** Edits to a posted issue are external writes. Nothing below has been posted; it runs when Steven says so.
+**Status: nothing to send.** This file used to hold a proposed insertion for issue #30, on the premise that our body never states the decision as a question. That premise was wrong. The record is kept so the error is not silently deleted.
 
-## Why
+## What happened
 
-Reading six neighbours on 2026-11-29 (#42, #44, #77 all do this; #49, #25 do not), three of them put the decision in one sentence before any table. Ours (#30) opens the Requirements section directly. A reader arriving from the register has to assemble the question from six requirement rows. #14, the closed earlier version of this case, does state it.
+On 2026-11-29 we compared #30 against six neighbouring cases (#14, #25, #42, #44, #49, #77) and concluded, from a single-line regex, that our body opens the Requirements section without a decision sentence. The same regex also said #49 lacked one.
 
-## The insertion
+Reading the bodies again with a line-wrapped match disproved both:
 
-Place after the "Residual gap" paragraph and before `## 5. Requirements`:
+- **#30**, character **2,134**: `**Decision required** *(at the moment the agent acts, what does the party on the receiving end have to decide? Write it as a question)*: "May this manufacturer's agent-produced compliance artefact be accepted into the regulatory record as evidence produced under valid, traceable authority?"`
+- **#49**, character **1,797**: `Decision required: May this agent instance perform this specific transaction, for this patient, with this recipient, data set, purpose and time window…?`
 
-> **Decision required:** May this client rely on this batch of machine-produced regulatory evidence for submission, and later, can a regulator confirm which release that batch was gated by — with the authority, the evidence and the authority-check time each named in the record rather than in the vendor's own logs?
+All seven cases in the comparison ask the question. Where they sit, read off the same bodies: #42 at 1,488 · #14 at 1,684 · #77 at 1,715 · #25 at 1,719 · #49 at 1,797 · #30 at 2,134 · #44 at 13,556.
 
-Optionally a second line, so the reader knows what an answer looks like:
+## What survives from the original observation
 
-> An answer is one of: rely (gated, current), rely with conditions (named gap), or not rely (named failure). The instrument in `check_uc30.py` returns exactly these three, and the fixture set shows each.
+A cosmetic point only, smaller than the first version implied: our sentence sits later than the others and inside the template's own bracketed instruction, so a reader meets the bracketed text first. That is a layout preference, not a missing element. No edit to the posted issue is proposed.
 
-## What it does not touch
+## Where the correction is recorded
 
-No requirement row is added, removed or reworded. The eleven fixtures and the twelve field checks are unchanged. If the sentence is not wanted, the page still stands — this is a readability patch, not an evidence claim.
+- `UC30_vs_neighbours.pdf` — box "Corrected the same afternoon", and a column removed because it distinguished nothing.
+- The lint that caught it: `uc_lint/lint_uc_template.py --self-test`, whose assertions now pin `has_decision_question` for #30 and #14.
+- Root page row for use case 30, reworded to say the gap was not real.
 
-## Evidence for the claim that others do this
-
-- #42 body, §2: "**Decision required**: Can a relying party who was not present at settlement time independently confirm what the agent was charged and received, without trusting the gateway's own logs?"
-- #44 body, §2: decision stated as a question before the requirements table.
-- #77 body, §2: "**Decision required:** Which findings can B rely on for the exact package and stated deployment profile…"
-
-Row-by-row comparison and counts: `UC30_vs_neighbours.pdf`.
+A page that claims a gap and then finds the gap was in its own reading is worth more than a page that quietly changes its mind.

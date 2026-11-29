@@ -30,7 +30,7 @@
   "author": "zhaoxinghua09-cell",
   "len": 11174,
   "req_rows": 6,
-  "decision_question": false,
+  "decision_question": true,
   "failure_words": 1,
   "code_mentions": 5,
   "has_placeholders": false
@@ -66,7 +66,7 @@
   "author": "abarbir",
   "len": 5419,
   "req_rows": 0,
-  "decision_question": false,
+  "decision_question": true,
   "failure_words": 1,
   "code_mentions": 0,
   "has_placeholders": false

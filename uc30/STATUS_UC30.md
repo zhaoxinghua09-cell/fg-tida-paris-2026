@@ -52,7 +52,9 @@ would be evidence of case consistency only — that caveat is use case 12's, and
   requirement rows and character counts read off the bodies. Three of them are ahead on one count each: #42 ships
   anchor code in four repositories, #44 tables thirteen requirements, #77 links the in-toto predicate a receiver
   would already hold.
-- **The gap this comparison exposed in us** — #42, #44 and #77 open with the decision as a single question; our posted
-  body does not. The sentence is written in `BODY_PATCH_decision.md` and **unsent**: editing a posted issue is an
-  external write and waits for Steven.
+- **The gap this comparison claimed, and the correction** — the first page said #42, #44 and #77 ask the decision as
+  one question and our posted body does not. A line-wrapped read disproved it: #30 asks it at character 2,134, inside
+  the template's bracketed instruction, and #49 asks it too. The column was removed (all seven ask it, so it
+  distinguished nothing), the correction is printed on the page, `BODY_PATCH_decision.md` now holds the withdrawal
+  instead of a patch, and the new lint pins the assertion in its self-test.
 - No requirement row was added or reworded, no fixture touched, no claim of superiority on the page.
