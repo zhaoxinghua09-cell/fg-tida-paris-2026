@@ -59,6 +59,7 @@ def derived():
     }
 
 
+
 def main():
     quiet = '--quiet' in sys.argv
     truth = derived()

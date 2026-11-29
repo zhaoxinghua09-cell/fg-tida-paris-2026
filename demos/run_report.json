@@ -1,6 +1,6 @@
 {
- "at": "2026-11-29T22:17:07+0800",
- "source": "D:\\deepseek-harness\\default-workspace\\.tmp-run15c",
+ "at": "2026-11-29T22:24:44+0800",
+ "source": "D:\\deepseek-harness\\default-workspace\\.tmp-run15d",
  "rows": [
   {
    "repo": "d4-evidence-authorization",
@@ -8,7 +8,7 @@
    "expected": "11/11",
    "got": "11/11 条测试同时满足「参考过 + 缺陷抓」",
    "ok": true,
-   "seconds": 0.07
+   "seconds": 0.06
   },
   {
    "repo": "d4-evidence-authorization",
@@ -64,7 +64,7 @@
    "expected": "10/10",
    "got": "10/10 项符合预期",
    "ok": true,
-   "seconds": 0.11
+   "seconds": 0.09
   },
   {
    "repo": "a18-skill-supply-chain",
@@ -72,7 +72,7 @@
    "expected": "findings",
    "got": "totals: findings 5 | skills carrying at least one 2 of 3",
    "ok": true,
-   "seconds": 0.05
+   "seconds": 0.07
   },
   {
    "repo": "c45-skill-metrics",
@@ -80,7 +80,7 @@
    "expected": "six-dimension score",
    "got": "six-dimension score - FG-TIDA-WG0-004, Chapter 3 rules",
    "ok": true,
-   "seconds": 0.08
+   "seconds": 0.1
   },
   {
    "repo": "uc30 (no clone needed)",
@@ -88,7 +88,7 @@
    "expected": "self-test 50/50",
    "got": "self-test 50/50 as expected",
    "ok": true,
-   "seconds": 0.05
+   "seconds": 0.06
   },
   {
    "repo": "uc30 (no clone needed)",
@@ -120,7 +120,7 @@
    "expected": "facts consistent",
    "got": "facts consistent: 17 checks, 15 reason codes, 850 slots, 50 records, 15 suites, claims 60.1%",
    "ok": true,
-   "seconds": 0.06
+   "seconds": 0.05
   }
  ],
  "summary": {
