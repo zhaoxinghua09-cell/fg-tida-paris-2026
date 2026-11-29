@@ -50,3 +50,30 @@
 | PoEP (Zenodo 19602435) | https://zenodo.org/records/19602435 | **unresolved (DNS)** | no — landing page not readable here |
 
 Full narrative and what changed: `LANDSCAPE-2026-11.md`.
+
+### Landscape second pass, 2026-11-29
+
+| Citation | URL | Status | Content matched |
+|---|---|---|---|
+| OpenID AAuth WG announcement | https://www.openid.net/announcing-the-agent-auth-aauth-working-group/ | 200 | yes |
+| draft-sharif-openid-agent-identity | https://datatracker.ietf.org/doc/draft-sharif-openid-agent-identity/ | 200 | yes |
+| in-toto EvaluationResult v1 | https://councilof.ai/attestations/evaluation-result/v1/ | 200 | yes |
+| DIF KYA-OS blog | https://blog.identity.foundation/kya-os/ | 200 | yes |
+| ISO 42001 for agents (Arthur) | https://www.arthur.ai/column/iso-42001-ai-agents-auditor-evidence | 200 | yes |
+| FDA PCCP summary | https://meddeviceguide.com/blog/fda-predetermined-change-control-plan-pccp-ai-ml-guide | 200 | yes |
+| EU AI Act GPAI enforcement note | https://www.taylorwessing.com.cn/de/insights-and-events/insights/2026/08/gpai-obligations-under-the-eu-ai-act | **unresolved from this machine** | no — not read here |
+
+### Landscape third pass, 2026-11-29
+
+| Citation | URL | Status | Content matched |
+|---|---|---|---|
+| in-toto EvaluationResult v1 | https://councilof.ai/attestations/evaluation-result/v1/ | 200 | yes — predicateType, 40-hex rule, three verdicts, 33-vector corpus |
+| APS draft-pidlisnyi-aps-04 | https://datatracker.ietf.org/doc/html/draft-pidlisnyi-aps-04 | 200 | yes — fulfilment code list |
+| OAR draft-malhotra-scitt-oar | https://datatracker.ietf.org/doc/draft-malhotra-scitt-oar/ | 200 | yes |
+| eio-agents 0.8.4 | https://pypi.org/project/eio-agents/0.8.4/ | 200 | yes |
+| W3C memory-interop 2026Nov/0001 | https://lists.w3.org/Archives/Public/public-ai-agent-memory-interop/2026Nov/0001.html | 200 | yes — "absent evidence must not read as a pass" |
+| agent-evidence-vectors v0.17.7 (Zenodo 23289601) | https://zenodo.org/records/23289601 | **unresolved (DNS)** | no |
+| Epistemic Continuity (Zenodo 23897026) | https://zenodo.org/records/23897026 | **unresolved (DNS)** | no |
+
+| Council of AI HOW-TO-VERIFY | https://councilof.ai/signed/HOW-TO-VERIFY.md | 200 | yes — three states, revocation limit, two canonicalisation rules, UA-403 rule |
+| CSOAI measurement-capsule test vectors | https://github.com/CSOAI-ORG/councilof-ai/tree/master/docs/ietf/measurement-capsule-01/test-vectors | repo tree read via API (branch master) | yes — vectors.json + check_vectors.py present |

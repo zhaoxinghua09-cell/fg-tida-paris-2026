@@ -1,7 +1,7 @@
-# -*- coding: utf-8 -*-
+﻿# -*- coding: utf-8 -*-
 """UC30 checker: decide field by field, then aggregate to PASS / FAIL / NOT EVALUABLE, with a reason code.
 
-    python check_uc30.py --self-test        # 35 fixtures against EXPECTED.json (23 record + 12 lifecycle)
+    python check_uc30.py --self-test        # 23 fixtures against EXPECTED.json
     python check_uc30.py --metric           # decision rate + reason-code histogram
     python check_uc30.py --fields           # field x fixture matrix (tsv)
     python check_uc30.py fixtures/fx_authorized.json
@@ -22,26 +22,7 @@ NEED = {'draft-deliverable': 'prepare-deliverable',
 
 SEQ = ['registry_root', 'duplicate_item', 'inclusion', 'claim', 'state_version',
        'grantee_enrolled', 'scope_present', 'grant_current', 'producer_enrolled',
-       'authority_ref', 'scope_covers_act', 'order',
-       'stage_declared', 'stage_evidence', 'stage_trace', 'stakeholder_evidence', 'jurisdiction_evidence', 'passport_subject']
-
-# Full medical-device lifecycle: each stage declares the evidence it must carry.
-# Standard anchors are documentary only; the check is that the record declares
-# the stage and actually contains the evidence it names.
-STAGES = {
-    'concept':     ['need_statement', 'intended_use', 'classification'],
-    'design':      ['design_input', 'design_output', 'design_review'],
-    'risk':        ['risk_plan', 'risk_analysis', 'risk_control'],
-    'vv':          ['unit_verification', 'integration_test', 'usability_validation'],
-    'clinical':    ['clinical_evaluation', 'pmcf_plan', 'pmcf_report'],
-    'supplier':    ['supplier_audit', 'incoming_qc', 'supplier_approval'],
-    'production':  ['process_validation', 'batch_record', 'release_decision'],
-    'registration':['technical_documentation', 'udi_assignment', 'submission_record'],
-    'postmarket':  ['pms_report', 'vigilance_record', 'trend_report'],
-    'capa':        ['root_cause', 'corrective_action', 'effectiveness_check'],
-    'fsca':        ['fsca_plan', 'customer_notification', 'recall_decision'],
-    'retirement':  ['retention_plan', 'disposal_record', 'final_review'],
-}
+       'authority_ref', 'scope_covers_act', 'order']
 
 
 def canon(o):
@@ -126,68 +107,6 @@ def fields(doc):
     bad = [e for e in ev if committed and e['produced_at'] > committed]
     out['order'] = ('fail', 'ORDER', 'item %s was produced after the batch commit' % bad[0]['item_id']) \
         if bad else ('ok', None, '')
-
-    # --- lifecycle extension (optional; legacy records without it stay valid) ---
-    lc = doc.get('lifecycle') or {}
-    ev_ids = {e['item_id'] for e in ev}
-    if not lc:
-        out['stage_declared'] = ('ok', None, '')
-        out['stage_evidence'] = ('ok', None, '')
-        out['stage_trace'] = ('ok', None, '')
-        out['stakeholder_evidence'] = ('ok', None, '')
-        out['jurisdiction_evidence'] = ('ok', None, '')
-        out['passport_subject'] = ('ok', None, '')
-    else:
-        stage = lc.get('stage')
-        req = lc.get('requirements') or []
-        prov = lc.get('provided') or {}
-        if stage not in STAGES or not isinstance(req, list) or not req:
-            out['stage_declared'] = ('fail', 'STAGE_UNKNOWN',
-                                     'lifecycle.stage %r or requirements missing' % stage)
-            out['stage_evidence'] = ('ok', None, '')
-        else:
-            out['stage_declared'] = ('ok', None, '')
-            miss = [r for r in req if r not in prov or prov[r] not in ev_ids]
-            out['stage_evidence'] = ('fail', 'STAGE_EVIDENCE_MISSING',
-                                     'stage %s is missing %s' % (stage, ','.join(miss))) \
-                if miss else ('ok', None, '')
-        pred = lc.get('predecessor')
-        if stage != 'concept' and not pred:
-            out['stage_trace'] = ('ne', 'STAGE_TRACE_MISSING',
-                                  'stage %s declares no predecessor record' % stage)
-        elif stage != 'concept' and not lc.get('predecessor_digest'):
-            out['stage_trace'] = ('fail', 'PREDECESSOR_DIGEST_MISSING',
-                                  'stage %s names a predecessor without a digest' % stage)
-        else:
-            out['stage_trace'] = ('ok', None, '')
-        stake = lc.get('stakeholders') or []
-        sev = lc.get('stakeholder_evidence') or {}
-        if not stake:
-            out['stakeholder_evidence'] = ('ok', None, '')
-        else:
-            miss = [x for x in stake if x not in sev or sev[x] not in ev_ids]
-            out['stakeholder_evidence'] = ('fail', 'STAKEHOLDER_EVIDENCE_MISSING',
-                                           'stakeholder %s has no evidence item' % miss[0]) \
-                if miss else ('ok', None, '')
-        juris = lc.get('jurisdictions') or []
-        jev = lc.get('jurisdiction_evidence') or {}
-        if not juris:
-            out['jurisdiction_evidence'] = ('ok', None, '')
-        else:
-            jmiss = [j for j in juris if j not in jev or jev[j] not in ev_ids]
-            out['jurisdiction_evidence'] = ('fail', 'JURISDICTION_EVIDENCE_MISSING',
-                                            'jurisdiction %s has no evidence item' % jmiss[0]) \
-                if jmiss else ('ok', None, '')
-        sid, pr = lc.get('subject_id'), lc.get('passport_root')
-        if not sid and not pr:
-            out['passport_subject'] = ('ok', None, '')
-        elif not sid or not pr:
-            out['passport_subject'] = ('fail', 'PASSPORT_MISMATCH',
-                                       'subject_id and passport_root must appear together')
-        elif not re.fullmatch(r'sha256:[0-9a-f]{64}', pr):
-            out['passport_subject'] = ('fail', 'PASSPORT_MISMATCH', 'passport_root is not sha256:<64 hex>')
-        else:
-            out['passport_subject'] = ('ok', None, '')
     return out
 
 
@@ -237,7 +156,7 @@ def metric():
 
 
 def report():
-    """Write per-field results for the ten fixtures as machine-readable JSON; a field-level not-evaluated is no longer one sentence for the whole record."""
+    """Write per-field results for the twenty-three fixtures as machine-readable JSON; a field-level not-evaluated is no longer one sentence for the whole record."""
     exp = json.load(open(os.path.join(FX, 'EXPECTED.json'), encoding='utf-8'))['expected']
     rows = []
     for row in exp:

@@ -64,7 +64,7 @@ This is the theory's sharpest contribution: a record can be complete and still u
 | A7 | Chain root is one value for the whole lifecycle | `chain.json` `sha256:6a80ec83…` |
 | A8 | Negative controls prove the instrument can fail | tamper control, `fx_eco_cro`, `fx_eco_reverse_logistics` |
 | A9 | Synthetic, reproducible, no customer data | every fixture note |
-| A10 | Runs on Python 3.10/3.12/3.13 | self-test 50/50 × 3 |
+| A10 | Runs on Python 3.10/3.12/3.13 | self-test matrix |
 | A11 | Claims are 100% mapped to sources | `CLAIMS-MAP.md` 231/231 |
 | A12 | Crosswalk to in-toto eval-result is executable | `crosswalk_eval_result.py` 35/35 statements |
 

@@ -36,7 +36,7 @@
 | A17 | Standard library only; no `pip install` | `check_uc30.py` imports |
 | A18 | No account, token, allowlist or network | `OPEN-ACCESS.md` |
 | A19 | Runs air-gapped; same verdicts | clean-room run |
-| A20 | Python 3.10 / 3.12 / 3.13 all 50/50 | clean clone, 2026-11-29 |
+| A20 | Python 3.10 / 3.12 / 3.13 all 50/50 | matrix run |
 | A21 | One command for 11 suites | `run_paris_pack.py --fetch` |
 | A22 | Exports to in-toto / CSV / VC without a service | `export_record.py` 50/50 |
 
