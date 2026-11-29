@@ -1,61 +1,61 @@
-# 医疗器械工程落地包（12 例，按分类）
+# Medical-device engineering package (12 cases by class)
 
-> 这一册是"给人看怎么落地"的说明；可跑的件在 `fixtures/`、`check_uc30.py`、`schema/`。
-> 全部合成数据：无真实器械、无客户数据、无人名机构名。
+> This is the "how it lands in practice" note for readers; the runnable parts are in `fixtures/`, `check_uc30.py` and `schema/`.
+> All data is synthetic: no real device, no customer data, no personal or corporate names.
 
-## 一、这套东西由四层组成
+## 1 The four layers
 
-| 层 | 文件 | 作用 |
+| Layer | File | Purpose |
 |---|---|---|
-| 结构 | `schema/evidence_record.schema.json`（12 字段） | 一条记录该长什么样 |
-| 校验 | `schema/validate_record.py` | 字段级校验；20 例通过、3 例按设计拒收 |
-| 判别 | `check_uc30.py`（12 检查） | 逐字段判定，再汇总 PASS / FAIL / NOT EVALUABLE |
-| 实例 | `fixtures/fx_md_*.json`（12 例，6 个分类） | 每个分类一个到五个真实形态的合成记录 |
+| Structure | `schema/evidence_record.schema.json` (12 fields) | what a record must look like |
+| Validation | `schema/validate_record.py` | field-level validation; 20 pass, 3 rejected by design |
+| Judgement | `check_uc30.py` (12 checks) | per-field verdicts, then PASS / FAIL / NOT EVALUABLE |
+| Instances | `fixtures/fx_md_*.json` (12 cases, 6 classes) | one to five realistic synthetic records per class |
 
-## 二、12 例与分类的对应（工程视角）
+## 2 The 12 cases and what each one exercises
 
-| 分类 | 文件 | 构造上的看点 |
+| Class | File | What it exercises |
 |---|---|---|
-| I | `fx_md_class1_dressing` | 最小记录：三件证据、12 字段全成立 |
-| IIa | `fx_md_batch_release` | 放行链：批次提交 → 放行决定 |
-| IIa | `fx_md_sterilization_subcontractor` | **产出者不在名册** → 不可评估（不是失败） |
-| IIa | `fx_md_audit_trail_order` | **时序倒置**：决定晚于提交 |
-| IIb | `fx_md_change_impact` | 变更影响评估作为受管记录 |
-| IIb | `fx_md_pms_report` | 上市后监督报告（MDR 83） |
-| IIb | `fx_md_ifu_revision_scope` | **越权**：授权范围缺一项 |
-| IIb | `fx_md_expired_grant` | **授权过期**：记录完整但不可依赖 |
-| IIb | `fx_md_udi_without_claim` | **无主张**：有数据无来源 |
-| III | `fx_md_class3_pacemaker_vigilance` | **缺程序版本**：警戒报告未写在行 SOP |
-| IVD | `fx_md_ivd_glucose_supplier` | 外部实验室不在名册 |
-| SaMD | `fx_md_samd_dcr_duplicate` | **变更=新记录**：两个修订共用 item id |
+| I | `fx_md_class1_dressing` | minimal record: three pieces of evidence, all 12 fields hold |
+| IIa | `fx_md_batch_release` | release chain: batch submission → release decision |
+| IIa | `fx_md_sterilization_subcontractor` | **producer not enrolled** → not evaluable (not a failure) |
+| IIa | `fx_md_audit_trail_order` | **order inversion**: decision timestamped before submission |
+| IIb | `fx_md_change_impact` | change-impact assessment as a controlled record |
+| IIb | `fx_md_pms_report` | post-market surveillance report (MDR 83) |
+| IIb | `fx_md_ifu_revision_scope` | **scope too narrow**: the grant lacks one item |
+| IIb | `fx_md_expired_grant` | **expired authority**: a complete record that cannot be relied on |
+| IIb | `fx_md_udi_without_claim` | **claim unmapped**: data without a source |
+| III | `fx_md_class3_pacemaker_vigilance` | **procedure version missing**: vigilance report not tied to the SOP in force |
+| IVD | `fx_md_ivd_glucose_supplier` | external laboratory not enrolled |
+| SaMD | `fx_md_samd_dcr_duplicate` | **change = new record**: two revisions share one item id |
 
-## 三、怎么跑（三条，任选）
+## 3 How to run (any of the three)
 
 ```bash
 python uc30/check_uc30.py --self-test          # 23/23
-python uc30/check_uc30.py --fields             # 逐例 × 12 字段矩阵
-python uc30/check_uc30.py --metric             # 决定率 23/23 + 11 个理由码
+python uc30/check_uc30.py --fields             # case × 12-field matrix
+python uc30/check_uc30.py --metric             # decided 23/23 + 11 reason codes
 ```
 
-单例：
+A single case:
 
 ```bash
 python uc30/check_uc30.py uc30/fixtures/fx_md_sterilization_subcontractor.json
 ```
 
-## 四、怎么加自己的用例（工程流程）
+## 4 Adding your own case (the engineering path)
 
-1. 复制任一 `fx_md_*.json`，改 `case`、`device_class`、`device_context`、`items`；
-2. 证据的 `artifact_sha256` 与 `batch.leaves` 必须一致（脚本会比对）；
-3. 成员名册改动后必须重算 `registry_root`（`build_fixtures.py` 里有算法）；
-4. 在 `fixtures/EXPECTED.json` 加一行预期（verdict + reason）；
-5. 跑 `--self-test`；预期不符时，先怀疑预期，再怀疑判别器。
+1. Copy any `fx_md_*.json`; change `case`, `device_class`, `device_context`, `items`;
+2. the evidence `artifact_sha256` must agree with `batch.leaves` (the checker compares them);
+3. after changing the member roster, recompute `registry_root` (the algorithm is in `build_fixtures.py`);
+4. add a row to `fixtures/EXPECTED.json` (verdict + reason);
+5. run `--self-test`; if the result differs, suspect the expectation before the checker.
 
-## 五、这套实例证明了什么、没证明什么
+## 5 What the package proves — and does not
 
-**证明**：同一个判别器，对 12 种器械分类、4 种典型失效形态（越权 / 不在册 / 过期 / 时序）给出可复算的三种结果，且"不知道"不被四舍五入成通过。
-**没证明**：器械安全；法规合规；真实厂商流程。所有记录是合成的，没有第三方复跑。
+**Proves**: one checker, 12 device classes and four typical failure shapes (scope too narrow / not enrolled / expired / order inversion) produce recomputable three-way outcomes, and "unknown" is never rounded to pass.
+**Does not prove**: device safety; regulatory compliance; any real manufacturer's process. Every record is synthetic and no third party has re-run it.
 
-## 六、与 ITU 提交件的关系
+## 6 Relation to the ITU submission
 
-`UC30` 记录 schema（FG-TIDA-WG0-056）是这 12 例的**规则来源**；12 例是它的**落地演示**。提交件里不写器械实例，避免把"演示"读成"已部署"；实例放在公开仓，供任何人复跑与质疑。
+The UC30 record schema (FG-TIDA-WG0-056) is the **rule source**; these 12 cases are its **landing demonstration**. The submission itself contains no device instances, so that a demonstration cannot be read as a deployment; the instances live in the public repository for anyone to re-run and dispute.

@@ -1,7 +1,7 @@
-<!doctype html><html lang="zh"><head><meta charset="utf-8"><title>对标矩阵 · 四件 ITU 投稿与外部最强件（2026-11-28）</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Comparison matrix · the four ITU contributions against the strongest external peers (2026-11-28)</title>
 <style>
 @page{size:A4 landscape;margin:11mm}
-body{font-family:"Segoe UI","Microsoft YaHei",sans-serif;color:#1b1f24;font-size:10.2pt}
+body{font-family:"Segoe UI",Arial,sans-serif;color:#1b1f24;font-size:10.2pt}
 h1{font-size:16pt;margin:0 0 2mm}
 .sub{color:#666;font-size:9pt;margin-bottom:4mm}
 table{border-collapse:collapse;width:100%;margin:3mm 0}
@@ -16,21 +16,27 @@ li{margin-bottom:1.2mm}
 .foot{font-size:8pt;color:#777;border-top:1px solid #e3e6ea;padding-top:2mm;margin-top:3mm}
 b.bad{color:#b3261e}
 </style></head><body>
-<h1>对标矩阵：四件 ITU 投稿 vs 外部最强的一批</h1>
-<p class="sub">2026-11-28 现探 11 条候选、11 条 200 且命中；原句取自三份关键文档当次抓取。凡未逐条核的格子记 ○ 或 ?，不写成“领先”。</p>
-<table><thead><tr><th style="width:26mm">维度</th><th>OWASP AST10</th><th>OWASP Agentic Top10</th><th>IETF SCITT 架构</th><th>IETF 会话收据草案</th><th>W3C VC 2.0 / DI</th><th>OpenID4VCI 1.0</th><th class='us'>我们（四件）</th></tr></thead><tbody><tr><td class='dim'>威胁面覆盖</td><td class=''>●</td><td class=''>●</td><td class=''>○</td><td class=''>○</td><td class=''>—</td><td class=''>—</td><td class='us'>—</td></tr>
-<tr><td class='dim'>规范地位</td><td class=''>○</td><td class=''>○</td><td class=''>○ WG 草案</td><td class=''>○ WG 个人稿</td><td class=''>● REC</td><td class=''>● 规范</td><td class='us'>— 个人投稿</td></tr>
-<tr><td class='dim'>可核验机制</td><td class=''>—</td><td class=''>—</td><td class=''>● 收据</td><td class=''>● 会话收据</td><td class=''>● 验签算法</td><td class=''>○ 发证流程</td><td class='us'>● 哈希+裁判</td></tr>
-<tr><td class='dim'>多实现互证</td><td class=''>—</td><td class=''>—</td><td class=''>○</td><td class=''>—</td><td class=''>●</td><td class=''>●</td><td class='us'>—</td></tr>
-<tr><td class='dim'>授权与问责</td><td class=''>○</td><td class=''>○</td><td class=''>○</td><td class=''>○</td><td class=''>○</td><td class=''>○</td><td class='us'>● 两轴显式</td></tr>
-<tr><td class='dim'>互操作测试</td><td class=''>—</td><td class=''>—</td><td class=''>○</td><td class=''>—</td><td class=''>●</td><td class=''>● plugfest</td><td class='us'>— 仅自跑</td></tr>
-<tr><td class='dim'>交付形态</td><td class=''>文本</td><td class=''>文本</td><td class=''>文本</td><td class=''>文本</td><td class=''>文本+算法</td><td class=''>文本</td><td class='us'>● 可离线复跑</td></tr>
-<tr><td class='dim'>流程位</td><td class=''>—</td><td class=''>—</td><td class=''>WG 承载</td><td class=''>个人稿</td><td class=''>REC</td><td class=''>基金会</td><td class='us'>— 个人投稿</td></tr>
+<h1>Comparison matrix: the four ITU contributions vs the strongest external set</h1>
+<p class="sub">Probed live on 2026-11-28: 11 candidates, 11 returned 200 and matched; quotes taken from three key documents as fetched that day. Cells not checked item by item are marked ○ or ?, never written as "leading".</p>
+<table><thead><tr><th style="width:26mm">Dimension</th><th>OWASP AST10</th><th>OWASP Agentic Top10</th><th>IETF SCITT architecture</th><th>IETF session-receipt draft</th><th>W3C VC 2.0 / DI</th><th>OpenID4VCI 1.0</th><th class='us'>Ours (four items)</th></tr></thead><tbody>
+<tr><td class='dim'>Threat-surface coverage</td><td>●</td><td>●</td><td>○</td><td>○</td><td>—</td><td>—</td><td class='us'>—</td></tr>
+<tr><td class='dim'>Standards status</td><td>○</td><td>○</td><td>○ WG draft</td><td>○ WG individual draft</td><td>● REC</td><td>● Specification</td><td class='us'>— individual contribution</td></tr>
+<tr><td class='dim'>Verifiable mechanism</td><td>—</td><td>—</td><td>● receipt</td><td>● session receipt</td><td>● signature verification</td><td>○ issuance flow</td><td class='us'>● hash + judge</td></tr>
+<tr><td class='dim'>Multi-implementation evidence</td><td>—</td><td>—</td><td>○</td><td>—</td><td>●</td><td>●</td><td class='us'>—</td></tr>
+<tr><td class='dim'>Authority and accountability</td><td>○</td><td>○</td><td>○</td><td>○</td><td>○</td><td>○</td><td class='us'>● two axes explicit</td></tr>
+<tr><td class='dim'>Interoperability testing</td><td>—</td><td>—</td><td>○</td><td>—</td><td>●</td><td>● plugfest</td><td class='us'>— self-run only</td></tr>
+<tr><td class='dim'>Delivery form</td><td>text</td><td>text</td><td>text</td><td>text</td><td>text + algorithms</td><td>text</td><td class='us'>● offline re-run</td></tr>
+<tr><td class='dim'>Process position</td><td>—</td><td>—</td><td>WG-adopted</td><td>individual draft</td><td>REC</td><td>foundation</td><td class='us'>— individual contribution</td></tr>
 </tbody></table>
-<p class="legend">● 有明文可查（原句或规范章节）　○ 有条目/有章节，未逐条核　— 明确没有　? 未核</p>
-<ul><li><b>IETF SCITT 架构</b>：原句：“This document defines such an architecture for single-issuer signed statement transparency.”；并登记了 `application/scitt-receipt+cose` 媒体类型。</li><li><b>W3C VC 2.0</b>：原句：“This specification describes the extensible data model for verifiable credentials…”；目录含 <b>1.3 Conformance</b>、<b>7.1 Verification</b>、<b>7.2 Problem Details</b>。</li><li><b>OWASP 两页</b>：两页均 200 且命中标题，但正文为模板渲染，本轮只取到导航文本；格子按“有条目、未逐条核”记 ○，不拔高。</li><li><b>我们这一列</b>：威胁面 7 条红队用例（S4）；授权问责见 d4 两轴；可核验是哈希加裁判跑；互操作只有自跑（S5 未过）。</li></ul>
-<p class="legend"><b class="bad">结论：八维里我们只在“交付形态”一维不同，且这一维要外人亲手跑过才算（G5 未过）。</b>威胁面、规范地位、流程位、多实现互证、互操作测试五维落后；可核验与授权问责两维持平。<b>不写“全面超越”，写了就是假的。</b></p>
-<p class="legend">2026-11-28 深夜补记：线上格式已从“无”补到 JCS ＋ COSE_Sign1（alg -8 / Ed25519）＋ CBOR、8 份向量，Python 与 JavaScript 两个独立读器各 8/8 同向；但因未与任何外部 COSE 库互操作、且只有两语言（非它的三语言 80 向量），该维仍记<b>落后</b>，只把“没有”改成“有但更窄”。可核验机制一维已补上“六步按 Bailey 草案同序 + 19 个具名码”（逐条对位见 <i>S3_补页_Bailey六步与具名码对位</i>），但该维仍记<b>持平</b>——自补不改判。多实现互证仍落后：它有三语言实现、80 份向量、14 例外部语料与公开裁判服务，我们只有单实现与自建 8 例。</p>
-<div class="foot">来源：S3_probe_raw.json（11 条现探）· S3_matrix_quotes.json（三份文档原句）· S4_redteam.json（7 条用例）· S6_external_ai.json（外部 AI 4/4）。生成 2026-11-28T21:06+0800。数字可重跑，本页不存结论。</div>
-<footer class="src">来源：各页引用的 FG-TIDA 记录、公开仓提交与 DOI；生成时间见本页脚。<br>2026-11-29 12:30 +0800</footer>
+<p class="legend">● stated in plain text (quote or normative clause)　○ section exists, not checked item by item　— clearly absent　? unchecked</p>
+<ul>
+<li><b>IETF SCITT architecture</b>: quote — "This document defines such an architecture for single-issuer signed statement transparency."; it also registers the `application/scitt-receipt+cose` media type.</li>
+<li><b>W3C VC 2.0</b>: quote — "This specification describes the extensible data model for verifiable credentials…"; table of contents includes <b>1.3 Conformance</b>, <b>7.1 Verification</b>, <b>7.2 Problem Details</b>.</li>
+<li><b>The two OWASP pages</b>: both returned 200 and matched the title, but the body is template-rendered; this round captured navigation text only. Marked ○ ("section exists, not checked item by item"), not upgraded.</li>
+<li><b>Our column</b>: threat surface — seven red-team cases (S4); authority/accountability — the two axes in d4; verifiable — hash plus judge run; interoperability — self-run only (S5 not passed).</li>
+</ul>
+<p class="legend"><b class="bad">Verdict: of eight dimensions we differ on one — delivery form — and even that only counts once an outsider has run it (G5 not passed).</b> Threat surface, standards status, process position, multi-implementation evidence and interoperability testing are behind; verifiable mechanism and authority/accountability are level. <b>"Comprehensively ahead" would be false.</b></p>
+<p class="legend">Late note, 2026-11-28: the wire format has moved from "none" to JCS + COSE_Sign1 (alg -8 / Ed25519) + CBOR, eight vectors, with Python and JavaScript readers both 8/8 in the same direction. But because it has not been inter-operated with any external COSE library, and there are two languages (not three), that dimension is still recorded as <b>behind</b>: "none" became "present but narrower". The verifiable-mechanism dimension now also carries "six steps in the same order as the Bailey draft + 19 named codes" (item-by-item alignment in <i>S3 supplement — Bailey six steps and named codes</i>), but the dimension is still recorded as <b>level</b> — self-repair does not move the verdict. Multi-implementation remains behind: the peer has three languages, 80 vectors, 14 external corpus cases and a public judge; we have one implementation and eight self-built cases.</p>
+<div class="foot">Sources: S3_probe_raw.json (11 live probes) · S3_matrix_quotes.json (quotes from three documents) · S4_redteam.json (seven cases) · S6_external_ai.json (external AI 4/4). Generated 2026-11-28T21:06+0800. Numbers can be re-run; this page stores no conclusions.</div>
+<footer class="src">Source: FG-TIDA records, public-repository commits and DOIs cited on each page; generated 2026-11-29 12:30 +0800.</footer>
 </body></html>

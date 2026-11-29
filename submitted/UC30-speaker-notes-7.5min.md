@@ -1,27 +1,27 @@
-# 逐字口播稿 · 7.5 分钟五段式（定稿）
+# Word-by-word speaker script · 7.5 minutes, five parts (final)
 
-> 依据：Muse 通道回件 `_133`（2026-11-25 23:14）所载 WG0 主席结构；2026-11-26 按 Muse 三条审改更新 P4/P5。**7.5 分钟为硬上限**。
-> 实测（脚本统计英文词数）：**正片 1,040 词**（P1–P5），P6 另有 90 词。正片按 150 wpm 约 **6:56**，按 140 wpm 约 **7:26**。P6 只在 6:50 前讲完时补；否则整段省略——两种都落在 7.5 分钟硬限内。
-> 事实边界：全部出自 `FG-TIDA/use-cases#30`；不新增主张、不引无一手来源的数字。
+> Basis: the WG0 chair structure recorded in Muse channel reply `_133` (2026-11-25 23:14); P4/P5 updated 2026-11-26 under three review notes. **7.5 minutes is a hard ceiling.**
+> Measured (script word count): **1,040 words in the main body** (P1–P5), plus 90 in P6. At 150 wpm the main body runs about **6:56**; at 140 wpm about **7:26**. P6 is used only if you finish before 6:50; otherwise omit it — either way落在 7.5 分钟硬限内。
+> Factual boundary: everything comes from `FG-TIDA/use-cases#30`; no new claims, no numbers without a first-hand source.
 
-## 配比（实测词数）
+## Timing (measured word counts)
 
-| 段 | 页 | 词 | 秒（@150wpm） | 累计 |
+| Part | Slide | Words | Seconds (@150wpm) | Cumulative |
 |---|---|---|---|---|
-| 开场 | P1 | 91 | 36 | 0:36 |
-| 一 · 一句话 + 失败模式 | P2 | 150 | 60 | 1:36 |
-| 二 · 场景 | P3 | 299 | 120 | 3:36 |
-| 三 · 为什么重要 | P4 | 267 | 107 | 5:23 |
-| 四 · 三处落点 + 一个术语 | P5 | 233 | 93 | 6:56 |
-| 五 · 问答备份（仅在 6:50 前讲完时补） | P6 | 90 | 36 | 7:32 → 省略则 6:56 |
+| Opening | P1 | 91 | 36 | 0:36 |
+| 1 · one sentence + failure mode | P2 | 150 | 60 | 1:36 |
+| 2 · the scenario | P3 | 299 | 120 | 3:36 |
+| 3 · why it matters | P4 | 267 | 107 | 5:23 |
+| 4 · three landing points + one term | P5 | 233 | 93 | 6:56 |
+| 5 · Q&A backup (only if finished before 6:50) | P6 | 90 | 36 | 7:32, or 6:56 if omitted |
 
-## P1 · 开场（0:37）
+## P1 · Opening (0:37)
 
 Good morning. I am Steven Zhao, an independent expert. This is use case 30, filed in the WG0 use-cases register. It is a Health-sector case, cross-border between the EU and the US: an agent team carries out regulated medical-device compliance work, and the question I want to put to this group is what an auditor can rely on afterwards.
 
 Put more sharply: the question is not who the agent is. It is whether a relying party can establish that this agent may perform this specific action, under these conditions, at this time.
 
-## P2 · 一｜一句话 + 失败模式（1:37）
+## P2 · 1 | one sentence + failure mode (1:37)
 
 In one sentence: the agent team produces compliance artefacts — a change-impact assessment, a post-market surveillance report, evidence collected for a submission — and a regulator later has to verify that each artefact was produced under valid, traceable authority. Today that chain cannot be reconstructed.
 
@@ -31,7 +31,7 @@ Identity is not authority, and authority is not evidence. The record has to carr
 
 That rounding is the thing I would like this group to make expensive.
 
-## P3 · 二｜场景（3:37）
+## P3 · 2 | the scenario (3:37)
 
 Four actors. The manufacturer is principal and deployer. The agent team is a lead agent plus task agents, one role per workflow step. The regulatory auditor is the relying party. And an attestation service records the authority grants and the evidence-generation events.
 
@@ -41,7 +41,7 @@ Where it breaks: three delegation hops, each able to change the scope that later
 
 What exists today is four facts in four places: identity in an IAM system, the mandate in a signed document, the process state in document control, the evidence events in logs. What does not exist is one record that binds the four, and that a relying party can verify without access to the producer's private state.
 
-## P4 · 三｜为什么重要（5:05）
+## P4 · 3 | why it matters (5:05)
 
 Today's mitigation is human review of every artefact, system logs without cross-agent authority semantics, and manual reconstruction after the fact. That is slow, partial, and not reproducible by a second party — and reproducibility by a second party is exactly the test for reliance.
 
@@ -51,7 +51,7 @@ I want to be exact about the evidence grade. This use case is a scenario drawn f
 
 The stake is the one I said at the start. In a safety context, the failure we cannot see is an inconclusive that reads as a pass. Human review cannot fix that, because the reviewer is looking at the document, not at the record of what was checked.
 
-## P5 · 四｜三处落点，一个术语（6:44）
+## P5 · 4 | three landing points, one term (6:44)
 
 This case asks the group to place four facts where the group already works. It is not an adoption request.
 
@@ -63,17 +63,17 @@ If the group takes one sentence from this session, take this: silence must never
 
 The full text — five requirements, seven checks and the metric — is in use-cases 30, sections 5 and 6, and the contribution filed today carries the revision.
 
-## P6 · 五｜问答备份（0:36 配重，快则补、慢则省）
+## P6 · 5 | Q&A backup (0:36; add if fast, drop if slow)
 
 Three answers I keep short. "Is this just logging?" — logs record what a system did; this record answers what a relying party may rely on, and it has a slot for "not evaluated". "Is it deployed anywhere?" — no; it is a pilot, and I claim no independent validation. "Whose regime does it follow?" — neither one alone; EU MDR documentation and FDA evidence both have to be able to consume it.
 
 Thank you. I am happy to take questions, and the filed case is open for comment in the use-cases repository.
 
-## 讲前必过（三条硬约束）
+## Before you speak (three hard rules)
 
-- [ ] P4 的"scenario, not a documented incident"与"pilot, not a deployment"必须照读，被追问也不改口（`_133` 指令 3）
-- [ ] 全篇不出现任何未在一手来源的百分比、时长、样本量
-- [ ] 掐表：正片 @150 应到 6:56，@140 应到 7:26；主席举牌即跳到 P5 末句收尾，删 P6
+- [ ] In P4, "scenario, not a documented incident" and "pilot, not a deployment" must be read as written, and not softened under questioning (`_133` instruction 3)
+- [ ] No percentage, duration or sample size appears anywhere without a first-hand source
+- [ ] Time it: 6:56 at 150 wpm, 7:26 at 140 wpm; if the chair raises a card, jump to the last sentence of P5 and drop P6
 
 
 

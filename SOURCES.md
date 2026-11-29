@@ -1,33 +1,33 @@
-# SOURCES — 每条外部引用的观测记录
+# SOURCES — the observation record for every external citation
 
-> 本文件是 G7（引用链接直达）的分母。页面本身刻意保持 **0 外链**（G8 要求自包含），引用集中在这里。
-> 观测点：**家机（赵兴华的台式机），2026-11-29 12:10–12:15 +0800**。换机器重测必须改写观测点，不得沿用本表。
+> This file is the denominator for G7 (cited links resolve). The pages themselves deliberately keep **zero external links** (G8 asks for self-containment); citations are centralised here.
+> Observation point: **home machine (Xinghua Zhao's desktop), 2026-11-29 12:10–12:15 +0800**. A re-test on another machine must record its own observation point; this table may not be carried over.
 
-| 引用 | URL | 状态 | 内容命中 | 备注 |
+| Citation | URL | Status | Content matched | Note |
 |---|---|---|---|---|
-| RFC 9943（SCITT 架构） | https://datatracker.ietf.org/doc/rfc9943/ | 200 | 是 | 正文首屏含 "Signed Statements" |
-| draft-ietf-scitt-scrapi-11 | https://www.ietf.org/archive/id/draft-ietf-scitt-scrapi-11.html | 200 | 是 | 草案页 |
-| draft-noa-scitt-ai-agent-receipt-01 | https://www.ietf.org/archive/id/draft-noa-scitt-ai-agent-receipt-01.txt | 200 | 是 | 纯文本 |
-| draft-gruszka-signed-evaluation-receipts-04 | https://www.ietf.org/archive/id/draft-gruszka-signed-evaluation-receipts-04.txt | 200 | 是 | 纯文本 |
-| W3C VC Data Model 2.0 | https://www.w3.org/TR/vc-data-model-2.0/ | 200 | 是 | — |
-| W3C VC 2.0 测试套件 | https://w3c.github.io/vc-data-model-2.0-test-suite/ | 200 | 是 | — |
-| DOI 10.5281/zenodo.24548619（UC30 v0.2 包） | https://doi.org/10.5281/zenodo.24548619 | **handle API 200（responseCode=1）** | **否（本机不可达落页）** | doi.org 解析成功，落页 zenodo.org 在本机 DNS 失败（Errno 11004） |
-| DOI 10.5281/zenodo.24594539（23 向量记录） | https://doi.org/10.5281/zenodo.24594539 | **handle API 200（responseCode=1）** | **否（本机不可达落页）** | 同上 |
-| d4 @ 03dd47e | https://github.com/zhaoxinghua09-cell/d4-evidence-authorization/commit/03dd47e | 200 | 是 | — |
-| a22 @ 9a822384 | https://github.com/zhaoxinghua09-cell/a22-trust-lifecycle/commit/9a822384 | 200 | 是 | — |
-| a18 @ 4279a57b | https://github.com/zhaoxinghua09-cell/a18-skill-supply-chain/commit/4279a57b | 200 | 是 | — |
-| c45 @ bea1738f | https://github.com/zhaoxinghua09-cell/c45-skill-metrics/commit/bea1738f | 200 | 是 | — |
-| 站点首页 | https://zhaoxinghua09-cell.github.io/fg-tida-paris-2026/ | 200 | 是 | 10,515 B |
+| RFC 9943 (SCITT architecture) | https://datatracker.ietf.org/doc/rfc9943/ | 200 | yes | first screen contains "Signed Statements" |
+| draft-ietf-scitt-scrapi-11 | https://www.ietf.org/archive/id/draft-ietf-scitt-scrapi-11.html | 200 | yes | draft page |
+| draft-noa-scitt-ai-agent-receipt-01 | https://www.ietf.org/archive/id/draft-noa-scitt-ai-agent-receipt-01.txt | 200 | yes | plain text |
+| draft-gruszka-signed-evaluation-receipts-04 | https://www.ietf.org/archive/id/draft-gruszka-signed-evaluation-receipts-04.txt | 200 | yes | plain text |
+| W3C VC Data Model 2.0 | https://www.w3.org/TR/vc-data-model-2.0/ | 200 | yes | — |
+| W3C VC 2.0 test suite | https://w3c.github.io/vc-data-model-2.0-test-suite/ | 200 | yes | — |
+| DOI 10.5281/zenodo.24548619 (UC30 v0.2 package) | https://doi.org/10.5281/zenodo.24548619 | **handle API 200 (responseCode=1)** | **no — landing page unreachable from this machine** | doi.org resolves; the zenodo.org landing page fails DNS here (Errno 11004) |
+| DOI 10.5281/zenodo.24594539 (23-vector record) | https://doi.org/10.5281/zenodo.24594539 | **handle API 200 (responseCode=1)** | **no — landing page unreachable** | as above |
+| d4 @ 03dd47e | https://github.com/zhaoxinghua09-cell/d4-evidence-authorization/commit/03dd47e | 200 | yes | — |
+| a22 @ 9a822384 | https://github.com/zhaoxinghua09-cell/a22-trust-lifecycle/commit/9a822384 | 200 | yes | — |
+| a18 @ 4279a57b | https://github.com/zhaoxinghua09-cell/a18-skill-supply-chain/commit/4279a57b | 200 | yes | — |
+| c45 @ bea1738f | https://github.com/zhaoxinghua09-cell/c45-skill-metrics/commit/bea1738f | 200 | yes | — |
+| Site home | https://zhaoxinghua09-cell.github.io/fg-tida-paris-2026/ | 200 | yes | 10,515 B |
 
-## 两条必须写清的弱
+## Two weaknesses that must be stated
 
-1. **Zenodo 落页未在本机验证。** DOI 存在由 doi.org handle API 证明（200/responseCode=1），但落页 `zenodo.org` 在本机无法解析。按 §IA.7，本表记"未命中内容"，不得写成"可达"；需换一台能解析 zenodo 的机器复核落页后再升级。
-2. **本表只覆盖文件级引用。** 页面正文里另有大量 commit/哈希式引用（如 `d4 @ 03dd47e`），已逐条列为 URL；但**段落级主张→具体链接**的映射尚未逐句建立，这是 G7 从 PARTIAL 到 PASS 还差的一步。
+1. **The Zenodo landing page has not been verified on this machine.** The DOI's existence is shown by the doi.org handle API (200 / responseCode=1), but `zenodo.org` does not resolve here. Under §IA.7 this table records "content not matched" and must not be written as "reachable"; the landing page needs re-checking on a machine that can resolve zenodo.
+2. **This table covers file-level citations only.** The page bodies also carry many commit/hash citations (e.g. `d4 @ 03dd47e`), each listed as a URL; but a **sentence-level claim → specific link** map has not yet been built, and that is the step between G7 PARTIAL and PASS.
 
-## 组职责来源（按组页面所引）
+## Sources for the group duties (cited on the per-group pages)
 
-| 用途 | 链接 | 状态 | 观测 |
+| Purpose | Link | Status | Observation |
 |---|---|---|---|
-| WG0 职责（use cases / taxonomy / terminology） | 主席邮件 2026-11-25（Trisha Chakraborty） | 已收 | 正文可核 |
-| WG1 章程（RA-AAI，v0.1 draft，七章） | https://github.com/fg-tida-wg1/wg1-cdra-ra-aai | 200（raw README，2026-11-29） | 七章枚举取自该 README |
-| WG2 章程（IBEA，provisional） | https://github.com/fg-tida-wg2/wg2-ibea-charter | 200（raw README，2026-11-29） | 标注 provisional；每页均标 |
+| WG0 duties (use cases / taxonomy / terminology) | chair's email, 2026-11-25 (Trisha Chakraborty) | received | body checkable |
+| WG1 charter (RA-AAI, v0.1 draft, seven chapters) | https://github.com/fg-tida-wg1/wg1-cdra-ra-aai | 200 (raw README, 2026-11-29) | the seven-chapter enumeration is taken from that README |
+| WG2 charter (IBEA, provisional) | https://github.com/fg-tida-wg2/wg2-ibea-charter | 200 (raw README, 2026-11-29) | marked provisional on every page |

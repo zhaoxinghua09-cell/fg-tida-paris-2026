@@ -1,73 +1,73 @@
-# ITU 要求 vs 我们的 11 件（逐件实测，2026-11-29）
+# ITU requirements vs our eleven items (item-by-item check, 2026-11-29)
 
-> 目的：把"最符合 ITU 要求"变成可核的表，而不是形容词。
-> 方法：11 件全部提取成文本，按模板七段逐件比对；版本号、组别、状态取自 portal 回执。
+> Purpose: turn "best fits ITU requirements" into a checkable table rather than an adjective.
+> Method: all 11 items extracted to text and compared against the seven template sections; version, group and status taken from the portal receipts.
 
-## 一、ITU 的硬要求（有出处）
+## 1 ITU's hard requirements (with sources)
 
-| # | 要求 | 出处 |
+| # | Requirement | Source |
 |---|---|---|
-| 1 | 模板七段，按序：Abstract / History / Authors / Keywords / Foreword / Note / Content | 秘书处 2026-11-25 邮件 |
-| 2 | Word 用 Heading 样式、图片内嵌；RST 包含图片与支持文件 | 同上 |
-| 3 | 版本高于 Datatracker 上最新一版（X.Y）；版本史保留 | 同上 |
-| 4 | 提交字段：Title / Group / Meeting / Status | portal 回执 |
-| 5 | 会议演示：WG0 为 7.5 分钟五段式；入选与场次由 chair 定 | Trisha 2026-11-25；Artur 2026-11-27 |
-| 6 | 截止：2026-11-26 17:00 CET；秘书处另开至 2026-11-27 23:59 UTC | Debora 2026-11-24；秘书处 2026-11-27 |
+| 1 | Seven template sections, in order: Abstract / History / Authors / Keywords / Foreword / Note / Content | Secretariat, 2026-11-25 |
+| 2 | Word: use Heading styles, embed images; RST: include images and supporting files | same |
+| 3 | Version higher than the latest in the Datatracker (X.Y); keep the version history | same |
+| 4 | Submission fields: Title / Group / Meeting / Status | portal receipts |
+| 5 | Presentation: WG0 is a 7.5-minute five-part slot; selection and scheduling by the chairs | Trisha 2026-11-25; Artur 2026-11-27 |
+| 6 | Deadline: 2026-11-26 17:00 CET; the secretariat later reopened to 2026-11-27 23:59 UTC | Debora 2026-11-24; Secretariat 2026-11-27 |
 
-## 二、逐件核对（实测）
+## 2 Item-by-item check (measured)
 
-| 提交件 | 形态 | 七段 | 顺序 | 版本 | 结论 |
+| Item | Form | Seven sections | Order | Version | Verdict |
 |---|---|---|---|---|---|
-| WG0-001 | text | **7/7** | 对 | 0.3 | 达标 |
-| WG0-002（part1） | text | **7/7** | 对 | 0.3 | 达标（part2 为续页，无抬头，正常） |
-| WG1-001 | text | **7/7** | 对 | 0.3 | 达标 |
-| WG1-005 | text | **7/7** | 对 | 0.3 | 达标 |
-| WG2-001 | text | **7/7** | 对 | 0.3 | 达标 |
-| INCUBATION-004 | text | **7/7** | 对 | 无版本号 | 达标（版本待补） |
-| WG0-056 / UC30 | Word→PDF | **7/7** | 对 | 0.2 | 达标（已核 RST 转换结构） |
-| WG1-006（a18） | Word v32 | 5/7（缺 Note、Content） | 对 | 0.1 | **缺段** |
-| WG0-004（c45） | Word v32 | 5/7（缺 Note、Content） | 对 | 0.1 | **缺段** |
-| WG2-006（d4） | Word v32 | 5/7（缺 Note、Content） | 对 | 0.1 | **缺段** |
-| WG1-004（a22） | Word v32 | 6/7（缺 Content，章节化） | 对 | 0.1 | 章节化，可能判合规 |
+| WG0-001 | text | **7/7** | yes | 0.3 | conforms |
+| WG0-002 (part 1) | text | **7/7** | yes | 0.3 | conforms (part 2 is a continuation page, no front matter — normal) |
+| WG1-001 | text | **7/7** | yes | 0.3 | conforms |
+| WG1-005 | text | **7/7** | yes | 0.3 | conforms |
+| WG2-001 | text | **7/7** | yes | 0.3 | conforms |
+| INCUBATION-004 | text | **7/7** | yes | no version | conforms (version to be added) |
+| WG0-056 / UC30 | Word → PDF | **7/7** | yes | 0.2 | conforms (Word→RST structure checked) |
+| WG1-006 (a18) | Word v32 | 5/7 (Note and Content missing) | yes | 0.1 | **missing sections** |
+| WG0-004 (c45) | Word v32 | 5/7 (Note and Content missing) | yes | 0.1 | **missing sections** |
+| WG2-006 (d4) | Word v32 | 5/7 (Note and Content missing) | yes | 0.1 | **missing sections** |
+| WG1-004 (a22) | Word v32 | 6/7 (Content expressed as chapters) | yes | 0.1 | chaptered; may well conform |
 
-## 三、与秘书处"三份不合模板"的对应
+## 3 Matching the secretariat's "three do not conform"
 
-a18 / c45 / d4 三件各缺 **Note 与 Content** 两个抬头 → **正好三份**。a22 只缺 Content（用章节表达），**不在这三份里**。这与秘书处 2026-11-25 的判断完全吻合——当时被判不合规的就是这三份。
+a18 / c45 / d4 each lack the **Note** and **Content** headings — **exactly three items**. a22 lacks only a single Content heading (it uses chapters) and **is not among the three**. This matches the secretariat's 2026-11-25 judgement exactly: those were the three.
 
-**处置**：不追改已提交的 v31/v32（字节冻结），为 Geneva 2027-01 准备 **v33**：补 Note / Content 两个抬头、版本升到 0.2，其余文字不动。
+**Action**: do not alter the filed v31/v32 bytes; prepare **v33** for Geneva 2027-01: add the Note and Content headings and raise the version to 0.2, with no other text change.
 
-## 四、与同行的对比（同一把尺）
+## 4 Comparison with peers (same ruler)
 
-| 维度 | 我们 | 同行（50 个 use case 实测） |
+| Dimension | Us | Peers (50 use cases measured) |
 |---|---|---|
-| 模板七段 | 文本件 **6/6 达标**；Word 3 件缺段 | 无法从正文判断（多数只贴正文） |
-| 可执行命令 | 11 套件，一条命令 | 38% 有命令 |
-| 数据/DOI | 2 个 DOI + 4 仓钉 commit | 12% 有数据 |
-| 版本史 | 每件有 Version/History | 少见 |
-| 状态字段 | 11 封 portal 回执 `Submitted` | — |
+| Seven template sections | text items **6/6 conform**; three Word items miss sections | cannot be judged from the bodies most people post |
+| Runnable command | 11 suites, one command | 38% have a command |
+| Data / DOI | 2 DOIs + 4 pinned commits | 12% have data |
+| Version history | every item has Version/History | rare |
+| Status field | 11 portal receipts marked `Submitted` | — |
 
-结论：**结构合规上我们处在"文本件全达标、Word 件待补"的位置；证据密度上明显高于同场多数。** 不写"最符合"这种无依据的结论。
+Conclusion: **on structure we are "text items fully conforming, three Word items pending"; on evidence density we are clearly above most of the room.** We do not write "best fits" — there is no basis for it.
 
-## 五、要补的三件
+## 5 Three things to fix
 
-1. **v33 修正稿**：a18 / c45 / d4 / a22 补 Note 与 Content 抬头，版本升 0.2；文字不改。
-2. **版本号统一**：Word 0.1 → 0.2（v33），文本保持 0.3；INCUBATION-004 补版本号。
-3. **INCUBATION 编号**：portal 回执写 005、归档写 004；portal 可达时核对一次。
+1. **v33 drafts**: a18 / c45 / d4 / a22 get Note and Content headings, version 0.2; text unchanged.
+2. **Version numbers aligned**: Word 0.1 → 0.2 (v33); text items stay 0.3; INCUBATION-004 needs a version.
+3. **INCUBATION number**: portal receipt says 005, the archive says 004; confirm when the portal is reachable.
 
-## 六、会前可做与不可做
+## 6 What can and cannot be done before the meeting
 
-- **可做**：公开仓里放这份对照表、把 v33 草稿备好（不提交）。
-- **不可做**：改已提交件、再投一次（窗口已关）、在会场声称"已按模板修正"（修正稿尚未提交）。
+- **Can**: publish this table in the repository; have the v33 drafts ready (not filed).
+- **Cannot**: alter filed items, file again (window closed), or claim at the meeting that "the template has been fixed" — the corrected drafts are not filed.
 
-## 七、v33 已备好（2026-11-29 15:55，未提交）
+## 7 v33 ready (2026-11-29 15:55, not filed)
 
-按评审意见只做三件事：补 **Note** 与 **Content** 两个 Heading2、版本由 0.1.0 升 0.2.0、正文一字不动。四件已成稿于 `site/v33/`：
+Per the review, three things only: add the **Note** and **Content** Heading2 sections, raise the version from 0.1.0 to 0.2.0, change nothing else. Four files sit in `v33/`:
 
-| 文件 | 原有 | 补入 | 七段 | 顺序 | 正文变化 |
+| File | Before | Added | Seven sections | Order | Body change |
 |---|---|---|---|---|---|
-| `a18-skill-supply-chain-v0.2.docx` | 5/7 | Note + Content | **7/7** | 对 | 仅两处版本号 |
-| `c45-skill-metrics-v0.2.docx` | 5/7 | Note + Content | **7/7** | 对 | 仅两处版本号 |
-| `d4-evidence-authz-v0.2.docx` | 5/7 | Note + Content | **7/7** | 对 | 仅两处版本号 |
-| `a22-trust-lifecycle-v0.2.docx` | 6/7 | Content（Note 正文已有，补标题） | **7/7** | 对 | 仅两处版本号 |
+| `a18-skill-supply-chain-v0.2.docx` | 5/7 | Note + Content | **7/7** | yes | two version strings only |
+| `c45-skill-metrics-v0.2.docx` | 5/7 | Note + Content | **7/7** | yes | two version strings only |
+| `d4-evidence-authz-v0.2.docx` | 5/7 | Note + Content | **7/7** | yes | two version strings only |
+| `a22-trust-lifecycle-v0.2.docx` | 6/7 | Content (Note body already present; heading added) | **7/7** | yes | two version strings only |
 
-验证方式：解包 `word/document.xml` 取纯文本，与 v32 逐词比对；差异只有 `0.1.0 → 0.2.0` 两处与新增的 `Note`、`Content` 两个标题词。**未提交、未替换已发件**；Geneva 前按秘书处程序提交。
+Verification: unpack `word/document.xml`, take the plain text, compare word by word with v32; the only differences are `0.1.0 → 0.2.0` in two places and the two heading words `Note`, `Content`. **Not filed, filed copies untouched**; to be submitted under the secretariat's procedure before Geneva.

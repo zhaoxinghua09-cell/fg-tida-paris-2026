@@ -1,13 +1,13 @@
 ﻿# -*- coding: utf-8 -*-
-"""UC30 判别器：逐字段判定，再汇总为 PASS / FAIL / NOT EVALUABLE，附理由码。
+"""UC30 checker: decide field by field, then aggregate to PASS / FAIL / NOT EVALUABLE, with a reason code.
 
-    python check_uc30.py --self-test        # 二十三件夹具对照 EXPECTED.json
-    python check_uc30.py --metric           # 用例自己的度量：决定率 + 理由码直方图
-    python check_uc30.py --fields           # 字段 x 夹具 矩阵（tsv）
+    python check_uc30.py --self-test        # 23 fixtures against EXPECTED.json
+    python check_uc30.py --metric           # decision rate + reason-code histogram
+    python check_uc30.py --fields           # field x fixture matrix (tsv)
     python check_uc30.py fixtures/fx_authorized.json
 
-纪律：缺授权判 NOT EVALUABLE，不判 PASS；结构坏了判 FAIL；全部字段成立才 PASS。
-不校验签名、不连网、不读生产数据。
+Discipline: missing authority yields NOT EVALUABLE, never PASS; a broken structure yields FAIL; PASS only when every field holds.
+No signature verification, no network, no production data.
 """
 import hashlib, json, os, re, sys
 

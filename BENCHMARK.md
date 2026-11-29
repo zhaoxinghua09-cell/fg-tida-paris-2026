@@ -1,46 +1,46 @@
-# BENCHMARK — 我们在同类材料里的位置（2026-11-29 实测）
+# BENCHMARK — where we sit among comparable material (measured 2026-11-29)
 
-> 口径：只比**可核**的轴；每条给数字与来源；**不写"全面超越"**——那句话没有可复算的依据，且违反本工作区 §IA.6。
-> 数据：`fg-tida-wg0/use-cases` 现存 50 个 issue（另有 27 个 PR），逐个分类，见 `benchmark_uc_issues_20261129.json`。
+> Convention: compare only **checkable** axes; every row carries a number and a source; **never write "comprehensively ahead"** — that sentence has no recomputable basis and would breach this workspace's §IA.6.
+> Data: the 50 issues currently in `fg-tida-wg0/use-cases` (plus 27 pull requests), classified one by one; see `benchmark_uc_issues_20261129.json`.
 
-## 一、同类材料里，谁能被"拿来跑"？
+## 1 In this room, what can actually be run?
 
-| 项 | 计数 | 占比 |
+| Item | Count | Share |
 |---|---|---|
-| 共 issue | 50 | — |
-| 正文含仓库链接 | 32 | 64% |
-| 正文含可执行命令 | 19 | **38%** |
-| 正文含数据/DOI | 6 | **12%** |
-| 提到 slides/演示稿 | 21 | 42% |
-| 正文含图片 | 2 | 4% |
-| **纯文字（无链接/命令/数据/图）** | 12 | **24%** |
+| Issues in total | 50 | — |
+| Body contains a repository link | 32 | 64% |
+| Body contains a runnable command | 19 | **38%** |
+| Body contains data or a DOI | 6 | **12%** |
+| Mentions slides | 21 | 42% |
+| Body contains an image | 2 | 4% |
+| **Text only (no link, command, data or image)** | 12 | **24%** |
 
-结论：**"有命令可跑"在这一场里是少数（38%），"有数据/DOI"是极少数（12%）。** UC30 属于极少数一档：仓库链接 6 个、有命令、有 DOI、有图表、有逐字稿。
+Finding: **"runnable command" is a minority here (38%), and "data or DOI" a small minority (12%).** UC30 sits in that small minority: six repository links, a command, DOIs, charts and a timed script.
 
-## 二、轴对轴（我们 vs 同类）
+## 2 Axis by axis (us vs the field)
 
-| 轴 | 同类典型 | UC30 现状 | 判定 |
+| Axis | Typical peer | UC30 today | Verdict |
 |---|---|---|---|
-| 可复跑 demo | 38% 有命令 | `--fetch` 一条命令跑 11 套件，11/11 PASS | **领先** |
-| 数据/可核产物 | 12% 有数据或 DOI | 两个 Zenodo DOI + 四仓钉 commit + 11 份 run_report | **领先** |
-| 证据边界（不声称） | 少见 | 第 6 章七条"不声称"+ 页面 `our-gaps` 十二项 | **领先** |
-| 可视化 | 4% 有图 | 18 页可视化 + 逐组 flow | **领先** |
-| 阴性对照 | 少见 | d4 负控、uc30 10 例含 FAIL/未评估、aitb 负控 | **领先** |
-| 讨论热度 | #21 有 71 条评论 | #30 只有 4 条（且全是我们自己） | **落后** |
-| 会场存在感 | 多数现场 | 仅远程；WG0 明确现场-only | **落后** |
-| 外部验证 | 少数有第三方复跑 | 0（G5/G9 仍 0） | **落后** |
-| 席位/编辑权 | 他人有 | 无 | **落后** |
+| Re-runnable demo | 38% have a command | `--fetch` runs 11 suites in one command, 11/11 PASS | **ahead** |
+| Data / checkable artefacts | 12% have data or a DOI | two Zenodo DOIs + four pinned commits + 11 run reports | **ahead** |
+| Stated evidence boundaries | rare | seven "what this does not claim" clauses in ch. 6 + the twelve rows of `our-gaps` | **ahead** |
+| Visualisation | 4% have an image | 18 visual pages + a per-group flow | **ahead** |
+| Negative controls | rare | d4 negative control; uc30 includes FAIL and not-evaluable cases; aitb negative control | **ahead** |
+| Discussion activity | #21 has 71 comments | #30 has 4, all ours | **behind** |
+| Presence in the room | most attend | remote only; WG0 is strictly in-person | **behind** |
+| External validation | a few have a third-party re-run | 0 (G5/G9 still 0) | **behind** |
+| Seat / editorial role | others have one | none | **behind** |
 
-## 三、"做到最好"的准确说法
+## 3 The accurate version of "best"
 
-可以写：
+Can be written:
 
-> 在**可复跑、可核产物、证据边界、可视化、阴性对照**五个可核轴上，本包的材料密度高于同场多数（38% 有命令 / 12% 有数据）；在**讨论热度、会场存在感、外部验证、席位**四个轴上我们落后，且这四个不是写文件能补的。
+> On five checkable axes — re-runnable, checkable artefacts, stated boundaries, visualisation, negative controls — this pack is denser than most of the room (38% have a command; 12% have data). On discussion activity, presence in the room, external validation and seat, we are behind, and none of those four can be fixed by writing files.
 
-不可以写：全面超越、唯一、首创、无人做到。
+Must not be written: comprehensively ahead, unique, first of its kind, nobody else has done it.
 
-## 四、要"拿来就能用"，还差的三件
+## 4 Three things still missing before "take it and use it"
 
-1. **组织者视角的入口**：`RUNBOOK.md`（已写）+ 一页 `FINAL_PACK.md`（已有）。
-2. **每件材料的"一句话用途 + 一条验证命令"**：三张 WG sheet 已有；文本件（WG0-001/002、WG1-001/005、WG2-001、INCUBATION-004）仍只有哈希，**没有可跑验证**——这是同类里最常见的形态，也是我们能再拉开差距的地方。
-3. **第三方复跑**：`OUTSIDER_KIT/` 已有，缺人。
+1. **An organiser's entry point**: `RUNBOOK.md` (written) plus the one-page `FINAL_PACK.md` (present).
+2. **"One line of use + one verification command" per item**: done for the three WG sheets; the six text items (WG0-001/002, WG1-001/005, WG2-001, INCUBATION-004) still have only a hash — **no runnable check**. That is the most common shape in the field, and the place where we can open further distance.
+3. **Third-party re-run**: `OUTSIDER_KIT/` exists; a person is missing.

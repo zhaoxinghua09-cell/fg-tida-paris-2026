@@ -1,46 +1,46 @@
-# RUNS — 自己跑 vs AI 跑，分开放、分开说
+# RUNS — our run versus an AI run, kept apart and described apart
 
-> 两类数据放在不同目录：`runs/self/` 与 `runs/ai/`。**不得混写、不得互相顶替。**
-> 一句话：self-run 是"我们执行的"；ai-run 是一个外部模型**审读**的发现，它不是独立验证，也不是它替我们跑了套件。
+> Two classes of data in two directories: `runs/self/` and `runs/ai/`. **They must not be merged, and neither may stand in for the other.**
+> In one line: self-run is "we executed it"; ai-run is what an external model **read and reported**. It is not independent verification, and it did not run the suites for us.
 
-## 一、self-run（我们执行）
+## 1 self-run (we executed)
 
-| 文件 | 是什么 | 命令 | 结果 | 日期 |
+| File | What it is | Command | Result | Date |
 |---|---|---|---|---|
-| `self/pack_run_report.json` | 11 个套件的逐条结果 | `python demos/run_paris_pack.py --fetch ./_work` | **PASS 11 / FAIL 0 / SKIP 0**，exit 0 | 2026-11-29 |
-| `self/uc30_report_23.json` | 23 例 × 12 字段的逐字段结果 | `python uc30/check_uc30.py --report` | 23 记录 / 276 字段槽 | 2026-11-29 |
+| `self/pack_run_report.json` | per-suite results for 11 suites | `python demos/run_paris_pack.py --fetch ./_work` | **PASS 11 / FAIL 0 / SKIP 0**, exit 0 | 2026-11-29 |
+| `self/uc30_report_23.json` | per-field results, 23 cases × 12 fields | `python uc30/check_uc30.py --report` | 23 records / 276 field slots | 2026-11-29 |
 
-**能证明**：这些命令在这台机器、这个 Python 上产生了这些输出。
-**不能证明**：结论正确；也不能证明别人机器上一致（那要 `runs/` 里出现第二份回执）。
+**Proves**: these commands, on this machine and this Python, produced these outputs.
+**Does not prove**: that the conclusions are right, or that another machine would agree — that needs a second receipt in `runs/`.
 
-## 二、ai-run（外部模型审读，不是执行）
+## 2 ai-run (an external model read the material; it did not execute)
 
-| 文件 | 是什么 | 模型 / 通道 | 日期 |
+| File | What it is | Model / channel | Date |
 |---|---|---|---|
-| `ai/S6_external_ai.json` | 四份 Word 贡献件的对抗性审读（逐条 OVERCLAIM 发现） | `deepseek-ai/DeepSeek-V3`（SiliconFlow，温度 0） | 2026-11-28 |
-| `ai/S6_local_model_20261128.json` | 本地模型的同题审读（仅内部参考，**不计入外部**） | 本地模型 | 2026-11-28 |
-| `ai/S6_ext_read_20261129.json` | 外部模型的第二轮读件记录 | 同 S6 | 2026-11-29 |
-| `ai/external_ITU-WG0-004.json` 等四份 | 逐件的发现清单 | 同 S6 | 2026-11-28 |
-| `ai/external_BLIND-PACK-20261129.json`、`ai/external_CROSSWALK-DOC-20261129.json` | 盲包与 crosswalk 的审读 | 同 S6 | 2026-11-29 |
+| `ai/S6_external_ai.json` | adversarial read of the four Word contributions (item-by-item OVERCLAIM findings) | `deepseek-ai/DeepSeek-V3` (SiliconFlow, temperature 0) | 2026-11-28 |
+| `ai/S6_local_model_20261128.json` | same task by a local model (internal reference only, **not counted as external**) | local model | 2026-11-28 |
+| `ai/S6_ext_read_20261129.json` | second reading pass by the external model | as S6 | 2026-11-29 |
+| `ai/external_ITU-WG0-004.json` and three siblings | per-item finding lists | as S6 | 2026-11-28 |
+| `ai/external_BLIND-PACK-20261129.json`, `ai/external_CROSSWALK-DOC-20261129.json` | read of the blind pack and the crosswalk | as S6 | 2026-11-29 |
 
-**能证明**：一个不属于我方席位的模型读过这些材料，并给出了带原句的反对意见（例如"自称 12 门却不给标准与豁免清单"）。
-**不能证明**：它"跑过"套件（它没有执行环境）；也不能替代独立人类评审（G1/G5 仍为 0）。
+**Proves**: a model outside our seat read the material and produced objections with quoted sentences (for example "claims twelve gates but gives neither the criteria nor the exemption list").
+**Does not prove**: that it "ran" the suites (it has no execution environment), nor that it substitutes for independent human review (G1/G5 remain 0).
 
-## 三、三种"跑"的区分（对外必须写清）
+## 3 Three kinds of "run" (must be distinguished in public)
 
-| 说法 | 含义 | 我们有没有 |
+| Phrase | Meaning | Do we have it |
 |---|---|---|
-| 我自己跑 | 作者执行，结果落 `runs/self/` | **有** |
-| 外部 AI 审读 | 外部模型读材料、提意见，不执行 | **有**（S6） |
-| 无关系第三方复跑 | 陌生人亲手执行并签回执 | **没有**（G5 = 0） |
+| I ran it myself | the author executed it; result lands in `runs/self/` | **yes** |
+| External AI read | an external model read the material and commented; no execution | **yes** (S6) |
+| Unrelated third-party re-run | a stranger executed it by hand and signed a receipt | **no** (G5 = 0) |
 
-前两种都不能写成第三种。`RUNBOOK.md` 里的 11/11 属第一种。
+The first two must never be written as the third. The 11/11 in `RUNBOOK.md` is the first kind.
 
-## 四、怎么加一份新的
+## 4 How to add a new one
 
-1. 跑 `python demos/run_paris_pack.py --fetch ./_work`；
-2. 把 `demos/run_report.json` 放进 `runs/self/`，文件名加你的 handle 与日期（如 `pack_run_report_<handle>_20261201.json`）；
-3. 在 `runs/SHA256SUMS.txt` 追加一行；
-4. 开 issue 附上输出与你的环境（OS / Python / 是否装 node）。
+1. run `python demos/run_paris_pack.py --fetch ./_work`;
+2. put `demos/run_report.json` into `runs/self/`, naming it with your handle and the date (e.g. `pack_run_report_<handle>_20261201.json`);
+3. add a line to `runs/SHA256SUMS.txt`;
+4. open an issue with the output and your environment (OS / Python / node present or not).
 
-这一份的价值高于我们自己的十份：它把"作者跑"变成"别人跑过"。
+That one is worth more than ten of ours: it turns "the author ran it" into "someone else has run it".

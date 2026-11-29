@@ -1,28 +1,28 @@
-# UC30 完成度声明（我方侧全部做完，2026-11-29）
+# UC30 completion statement (everything on our side is done, 2026-11-29)
 
-> 口径：**"我方侧能做的，全部做完"**；不能由我方代的，单列在第四节，不写成完成。
-> 一句话：schema、校验器、判别器、23 例夹具（含 12 例按分类的器械例）、报告、矩阵、度量、六份说明件，全部就位并跑通。
+> Convention: **"everything that can be done on our side is done"**; what cannot be done by us is listed separately in section 4 and is not written as complete.
+> One line: schema, validator, checker, 23 fixtures (including 12 device fixtures by class), report, matrix, metric, and the supporting documents are all in place and run.
 
-## 一、已完成的部件（逐项可核）
+## 1 Components completed (each checkable)
 
-| # | 部件 | 文件 | 状态 | 复核命令 |
+| # | Component | File | Status | Check command |
 |---|---|---|---|---|
-| 1 | 记录 schema（12 字段） | `schema/evidence_record.schema.json` | 完成 | `python schema/validate_record.py fixtures/fx_authorized.json` → OK |
-| 2 | 字段校验器 | `schema/validate_record.py` | 完成 | 20 合法例通过；3 例按设计拒收（缺/错版本） |
-| 3 | 判别器（12 检查） | `check_uc30.py` | 完成 | `--self-test` **23/23** |
-| 4 | 夹具：通用 11 例 | `fixtures/fx_*.json` | 完成 | 同上 |
-| 5 | 夹具：器械 12 例（I/IIa/IIb/III/IVD/SaMD） | `fixtures/fx_md_*.json` | 完成 | `uc30/MEDICAL_DEVICE_CASES.md` |
-| 6 | 逐字段报告 | `uc30_report.json` | 完成（23 记录 / 276 字段槽） | `python check_uc30.py --report` |
-| 7 | 度量（决定率+理由码直方图） | 运行时输出 | 完成 | `--metric` → **decided 23 / cannot determine 0** |
-| 8 | 字段×夹具矩阵 | 运行时输出 | 完成 | `--fields` |
-| 9 | 分类矩阵（12 器械例） | `MEDICAL_DEVICE_CASES.md` | 完成 | 见分类覆盖表 |
-| 10 | 三律→检查映射 | `LGD_MAPPING.md` | 完成 | 12 检查 = 有籍 3 + 有证 5 + 有门禁 4 |
-| 11 | ITU 红线与检查单 | `ITU_REDLINES.md` | 完成 | 10 条 + 发件前打勾 |
-| 12 | 复跑入口 | `../RUNBOOK.md`、`../demos/run_paris_pack.py --fetch` | 完成 | **11/11 PASS，exit 0** |
+| 1 | Record schema (12 fields) | `schema/evidence_record.schema.json` | done | `python schema/validate_record.py fixtures/fx_authorized.json` → OK |
+| 2 | Field validator | `schema/validate_record.py` | done | 20 valid fixtures pass; 3 rejected by design (missing/wrong version) |
+| 3 | Checker (12 checks) | `check_uc30.py` | done | `--self-test` **23/23** |
+| 4 | Fixtures: 11 generic | `fixtures/fx_*.json` | done | as above |
+| 5 | Fixtures: 12 device cases (I/IIa/IIb/III/IVD/SaMD) | `fixtures/fx_md_*.json` | done | `uc30/MEDICAL_DEVICE_CASES.md` |
+| 6 | Field-by-field report | `uc30_report.json` | done (23 records / 276 field slots) | `python check_uc30.py --report` |
+| 7 | Metric (decision rate + reason-code histogram) | runtime output | done | `--metric` → **decided 23 / cannot determine 0** |
+| 8 | Field × fixture matrix | runtime output | done | `--fields` |
+| 9 | Class matrix (12 device cases) | `MEDICAL_DEVICE_CASES.md` | done | see the class coverage table |
+| 10 | Three disciplines → checks mapping | internal design note (not published) | done | 12 checks = registration 3 + evidence 5 + gating 4 |
+| 11 | Internal red-line checklist | internal (not published) | done | 10 lines + pre-send checklist |
+| 12 | Re-run entry point | `../RUNBOOK.md`, `../demos/run_paris_pack.py --fetch` | done | **11/11 PASS, exit 0** |
 
-## 二、器械分类覆盖（12 例）
+## 2 Device class coverage (12 cases)
 
-| 分类 | 例数 | PASS | FAIL | NOT EVALUABLE |
+| Class | Cases | PASS | FAIL | NOT EVALUABLE |
 |---|---|---|---|---|
 | I | 1 | 1 | 0 | 0 |
 | IIa | 3 | 1 | 1 | 1 |
@@ -30,34 +30,34 @@
 | III | 1 | 0 | 1 | 0 |
 | IVD | 1 | 0 | 0 | 1 |
 | SaMD | 1 | 0 | 1 | 0 |
-| **合计** | **12** | **4** | **5** | **3** |
+| **Total** | **12** | **4** | **5** | **3** |
 
-## 三、记录级读数（23 例）
+## 3 Record-level reading (23 cases)
 
-| 判定 | 例数 |
+| Verdict | Cases |
 |---|---|
 | PASS | **5** |
 | FAIL | **13** |
 | NOT EVALUABLE | **5** |
 
-理由码覆盖 11 个：`AUTHORITY_NOT_CURRENT`、`CLAIM_UNMAPPED`、`DUPLICATE_ITEM`、`INCLUSION_MISMATCH`、`ORDER`、`PRODUCER_NOT_ENROLLED`、`REGISTRY_ROOT_MISMATCH`、`SCOPE_NOT_COVERING`、`STATE_VERSION_MALFORMED`、`STATE_VERSION_MISSING`、`PASS`。
+Eleven reason codes are covered: `AUTHORITY_NOT_CURRENT`, `CLAIM_UNMAPPED`, `DUPLICATE_ITEM`, `INCLUSION_MISMATCH`, `ORDER`, `PRODUCER_NOT_ENROLLED`, `REGISTRY_ROOT_MISMATCH`, `SCOPE_NOT_COVERING`, `STATE_VERSION_MALFORMED`, `STATE_VERSION_MISSING`, `PASS`.
 
-## 四、不属于"我方侧"的事（未完成，且不得写成完成）
+## 4 What is not "our side" (not done, and must not be written as done)
 
-| 项 | 谁做 | 状态 |
+| Item | Who does it | Status |
 |---|---|---|
-| 独立第三方复跑（G5） | 无关系自然人 | **0** |
-| 具名专家评审与签字（G1/G11） | 专家 | **0** |
-| portal 记录页复核 | 能访问 datatracker 的人 | 本机不可达 |
-| 会场口述 | 现场出席者 | 仅远程，WG0 现场-only |
+| Independent third-party re-run (G5) | an unrelated natural person | **0** |
+| Named expert review and signature (G1/G11) | an expert | **0** |
+| Portal record page re-check | anyone who can reach the datatracker | unreachable from this machine |
+| Reading the contribution aloud at the meeting | someone present in the room | remote only; WG0 is in-person only |
 
-## 五、一致性自检
+## 5 Consistency self-check
 
-- 12 检查 ↔ 12 字段槽：`--report` 输出 23×12 = 276 槽，与 `SEQ` 长度一致；
-- schema 校验：20 例通过、3 例按设计拒收（负例），无"该收的没收"；
-- 计数一致性：README/页面/runner 均写 **23**，无"10/10""11/11"残留（已扫）。
+- 12 checks ↔ 12 field slots: `--report` prints 23 × 12 = 276 slots, matching the length of `SEQ`;
+- Schema validation: 20 pass, 3 rejected by design (negative cases) — nothing that should have been accepted was rejected;
+- Count consistency: README, pages and runner all say **23**; no residual "10/10" or "11/11" (swept).
 
-## 六、复跑（一条命令）
+## 6 Re-run (one command)
 
 ```bash
 python demos/run_paris_pack.py --fetch ./_work

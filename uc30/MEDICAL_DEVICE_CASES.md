@@ -1,53 +1,53 @@
-# 医疗器械测试实例（按器械分类组织，12 例）
+# Medical-device test cases (organised by device class, 12 cases)
 
-> 分类口径：EU MDR 风险等级（I / IIa / IIb / III）＋ IVD ＋ SaMD。美国侧对应 Class I/II/III 与 21 CFR 820 的适用条款。
-> 全部合成数据：无真实器械、无客户数据、无人名机构名。合计 **23 例**（11 通用 + 12 器械）。
+> Classification: EU MDR risk classes (I / IIa / IIb / III), plus IVD and SaMD. US side: Class I/II/III and the applicable 21 CFR 820 provisions.
+> All data synthetic: no real device, no customer data, no personal or corporate names. Total **23 cases** (11 generic + 12 device).
 
-## Class I —— 低风险
+## Class I — low risk
 
-| 夹具 | 场景 | 判定 | 证明什么 |
+| Fixture | Scenario | Verdict | What it shows |
 |---|---|---|---|
-| `fx_md_class1_dressing` | 非无菌创口敷料，批次放行的三段记录齐全 | **PASS** | 低风险器械也走同一套记录；"三态"不是只会报错 |
+| `fx_md_class1_dressing` | non-sterile wound dressing; the three-part batch-release record is complete | **PASS** | low-risk devices go through the same record; the three-way outcome is not only for errors |
 
-## Class IIa —— 中低风险
+## Class IIa — low-to-medium risk
 
-| 夹具 | 场景 | 判定 | 证明什么 |
+| Fixture | Scenario | Verdict | What it shows |
 |---|---|---|---|
-| `fx_md_batch_release` | 无菌注射器 L-2026-014 批次放行 | **PASS** | 灭菌/放行链在记录里闭环 |
-| `fx_md_sterilization_subcontractor` | 灭菌记录由不在名册的分包方生成 | **NOT EVALUABLE** / `PRODUCER_NOT_ENROLLED` | 主体不在册 ⇒ 不知道，不是不合格 |
-| `fx_md_audit_trail_order` | 放行决定晚于批次提交 | **FAIL** / `ORDER` | 时序倒置是硬错，不是"补一句说明" |
+| `fx_md_batch_release` | sterile syringe L-2026-014 batch release | **PASS** | sterilisation/release chain closes inside the record |
+| `fx_md_sterilization_subcontractor` | sterilisation record produced by a subcontractor not on the roster | **NOT EVALUABLE** / `PRODUCER_NOT_ENROLLED` | producer not enrolled ⇒ unknown, not non-conforming |
+| `fx_md_audit_trail_order` | release decision timestamped after the batch submission | **FAIL** / `ORDER` | order inversion is a hard error, not "add a sentence" |
 
-## Class IIb —— 中高风险
+## Class IIb — medium-to-high risk
 
-| 夹具 | 场景 | 判定 | 证明什么 |
+| Fixture | Scenario | Verdict | What it shows |
 |---|---|---|---|
-| `fx_md_change_impact` | 输液泵 IP-400，软件 v4.2→v4.3 变更影响评估 | **PASS** | 变更影响评估可作为一条受管记录 |
-| `fx_md_pms_report` | 输液泵 IP-400，2026-H1 上市后监督（MDR 第 83 条） | **PASS** | PMS 报告同样落在记录上 |
-| `fx_md_ifu_revision_scope` | IFU v4.3，核验由超出授权范围的 agent 完成 | **FAIL** / `SCOPE_NOT_COVERING` | 越权是最常见的真实越界形态 |
-| `fx_md_expired_grant` | 审计问题在授权到期后才回答 | **NOT EVALUABLE** / `AUTHORITY_NOT_CURRENT` | 记录完整但授权失效 ⇒ 不知道 |
-| `fx_md_udi_without_claim` | UDI-DI 条目无书面主张与来源 | **FAIL** / `CLAIM_UNMAPPED` | 有数据无主张，等于没有依据 |
+| `fx_md_change_impact` | infusion pump IP-400, software v4.2 → v4.3 change-impact assessment | **PASS** | a change-impact assessment can itself be a controlled record |
+| `fx_md_pms_report` | infusion pump IP-400, 2026-H1 post-market surveillance (MDR Art. 83) | **PASS** | a PMS report also lands on the record |
+| `fx_md_ifu_revision_scope` | IFU v4.3, verification performed by an agent beyond its grant | **FAIL** / `SCOPE_NOT_COVERING` | scope overrun is the most common real-world boundary breach |
+| `fx_md_expired_grant` | an audit question answered after the grant expired | **NOT EVALUABLE** / `AUTHORITY_NOT_CURRENT` | record complete but authority stale ⇒ unknown |
+| `fx_md_udi_without_claim` | a UDI-DI entry with no written claim or source | **FAIL** / `CLAIM_UNMAPPED` | data without a claim is no basis at all |
 
-## Class III —— 高风险
+## Class III — high risk
 
-| 夹具 | 场景 | 判定 | 证明什么 |
+| Fixture | Scenario | Verdict | What it shows |
 |---|---|---|---|
-| `fx_md_class3_pacemaker_vigilance` | 植入式起搏器严重事件报告，未写明在行的警戒 SOP 版本 | **FAIL** / `STATE_VERSION_MISSING` | 高风险场景里，"当时的程序版本"是必填 |
+| `fx_md_class3_pacemaker_vigilance` | implantable pacemaker serious-incident report, without the vigilance SOP version in force | **FAIL** / `STATE_VERSION_MISSING` | in high-risk settings, "which procedure version was in force" is mandatory |
 
-## IVD —— 体外诊断
+## IVD — in-vitro diagnostics
 
-| 夹具 | 场景 | 判定 | 证明什么 |
+| Fixture | Scenario | Verdict | What it shows |
 |---|---|---|---|
-| `fx_md_ivd_glucose_supplier` | 血糖试纸批次的供应商性能复核由外部实验室（不在册）出具 | **NOT EVALUABLE** / `PRODUCER_NOT_ENROLLED` | 供应商/外部实验室是同一类"主体不在册"问题 |
+| `fx_md_ivd_glucose_supplier` | supplier performance review for a glucose-strip batch issued by an external laboratory (not enrolled) | **NOT EVALUABLE** / `PRODUCER_NOT_ENROLLED` | supplier and external laboratory are the same "producer not enrolled" problem |
 
-## SaMD —— 软件作为医疗器械
+## SaMD — software as a medical device
 
-| 夹具 | 场景 | 判定 | 证明什么 |
+| Fixture | Scenario | Verdict | What it shows |
 |---|---|---|---|
-| `fx_md_samd_dcr_duplicate` | 诊断 AI 的设计变更记录，两个修订共用同一个 item id | **FAIL** / `DUPLICATE_ITEM` | 变更是一个**新记录**，不是原地改（820.30(i)） |
+| `fx_md_samd_dcr_duplicate` | design-change record for a diagnostic AI; two revisions share one item id | **FAIL** / `DUPLICATE_ITEM` | a change is a **new record**, not an edit in place (820.30(i)) |
 
-## 分类覆盖表
+## Class coverage
 
-| 分类 | 用例数 | PASS | FAIL | NOT EVALUABLE |
+| Class | Cases | PASS | FAIL | NOT EVALUABLE |
 |---|---|---|---|---|
 | I | 1 | 1 | 0 | 0 |
 | IIa | 3 | 1 | 1 | 1 |
@@ -55,26 +55,26 @@
 | III | 1 | 0 | 1 | 0 |
 | IVD | 1 | 0 | 0 | 1 |
 | SaMD | 1 | 0 | 1 | 0 |
-| **合计** | **12** | **4** | **5** | **3** |
+| **Total** | **12** | **4** | **5** | **3** |
 
-## 怎么跑
+## How to run
 
 ```bash
 python uc30/check_uc30.py --self-test     # 23/23
-python uc30/check_uc30.py --fields        # 逐例 × 12 字段矩阵
-python uc30/check_uc30.py --metric        # 决定率与理由码直方图
+python uc30/check_uc30.py --fields        # case × 12-field matrix
+python uc30/check_uc30.py --metric        # decision rate and reason-code histogram
 ```
 
-## 依据（公开来源，仅作场景参照，不代表监管认定）
+## Basis (public sources, used as scenario reference only — not a regulatory finding)
 
-- CAPA 根因区分（系统设计 vs 用户培训）：FDA 警告信 Beta Bionics（2026-01-28）——见 `LGD_MAPPING.md` 的引用表
-- 再处理/返工未记录：FDA 警告信 Peter Schiff Enterprises（2026-08-26）
-- CAPA 根因误判（设计转移）：FDA 警告信 Olympus（2026-10-07）
-- 变更控制：21 CFR 820.30(i)；CAPA：820.100；供应商：820.50
-- 警戒时限：MDR 第 87 条（2 / 10 / 15 天）
+- CAPA root-cause distinction (system design vs user training): FDA warning letter, Beta Bionics (2026-01-28)
+- Reprocessing/rework not recorded: FDA warning letter, Peter Schiff Enterprises (2026-08-26)
+- CAPA root-cause misjudgement (design transfer): FDA warning letter, Olympus (2026-10-07)
+- Change control: 21 CFR 820.30(i); CAPA: 820.100; supplier control: 820.50
+- Vigilance timelines: MDR Art. 87 (2 / 10 / 15 days)
 
-## 边界
+## Boundaries
 
-- 不校验签名、不连网、不读生产数据。
-- 判的是"记录能否支撑依赖"，不是"器械是否安全"。
-- 12 例均为合成；**没有独立第三方跑过**（G5 仍为 0）。
+- Does not verify signatures, does not connect to any network, does not read production data.
+- It judges "can this record support reliance", not "is the device safe".
+- All 12 cases are synthetic; **no independent third party has run them** (G5 is still 0).
