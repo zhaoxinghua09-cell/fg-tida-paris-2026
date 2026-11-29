@@ -44,3 +44,5 @@ The first two must never be written as the third. The 11/11 in `RUNBOOK.md` is t
 4. open an issue with the output and your environment (OS / Python / node present or not).
 
 That one is worth more than ten of ours: it turns "the author ran it" into "someone else has run it".
+
+> Receipts in runs/ai/ are kept verbatim, in the language in which they were produced; they are raw evidence, not reader-facing narrative, and are not translated.

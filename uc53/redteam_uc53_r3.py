@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""第三件红队：授权到期时间写成 +08:00 偏移，与进入时间的 Z 写法做字符串比较。"""
+"""Third red team case: the grant expiry is written with a +08:00 offset and compared as a string against the Z form of the entry time."""
 import json, os
 
 HERE = os.path.dirname(os.path.abspath(__file__))

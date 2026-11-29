@@ -34,7 +34,7 @@ def root_of(members):
 
 
 def fields(doc):
-    """返回 {field: (status, code, detail)}；status ∈ ok / fail / ne。"""
+    """Return {field: (status, code, detail)}; status is one of ok / fail / ne."""
     out = {}
     reg = doc.get('registry') or {}
     members = reg.get('members') or []
@@ -156,7 +156,7 @@ def metric():
 
 
 def report():
-    """把十件夹具的逐字段结果写成机器可读 JSON；字段级 not-evaluated 不再是整卷一句话。"""
+    """Write per-field results for the ten fixtures as machine-readable JSON; a field-level not-evaluated is no longer one sentence for the whole record."""
     exp = json.load(open(os.path.join(FX, 'EXPECTED.json'), encoding='utf-8'))['expected']
     rows = []
     for row in exp:

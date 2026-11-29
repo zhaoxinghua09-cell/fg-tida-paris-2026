@@ -1,19 +1,19 @@
 # -*- coding: utf-8 -*-
-"""FG-TIDA 用例模板的字段自查器（第三版）。
+"""Field self-check for the FG-TIDA use-case template (third revision).
 
-三版的教训都留在注释里，因为这个文件的价值一半在“它错过什么”：
-  一版只看标签在不在 → 把模板自带的提示语算成填了；
-  二版取了标签后一段再剔提示 → 仍用转义星号写标签，撞了站点对路径样式的禁用规则；
-  三版先去掉粗体标记，标签一律写成“词 + 同义括号 + 冒号”，不再出现转义星号；要求与参考只认小节标题。
+The lessons of all three revisions stay in the comments, because half the value of this file is what it got wrong:
+  revision 1 only checked whether a label was present -> it counted the template's own hint text as filled in;
+  revision 2 took the paragraph after the label and stripped hints -> it still wrote labels with escaped asterisks, which tripped the site's path-style ban;
+  revision 3 strips bold markers first, writes labels as "word + synonym in brackets + colon", never uses escaped asterisks, and recognises requirements/references only by subsection heading.
 
-用法：
+Usage:
   python lint_uc_template.py --dir bodies --json lint_20261129.json
   python lint_uc_template.py --file bodies/30.json
   python lint_uc_template.py --self-test
 """
 import argparse, glob, io, json, os, re, sys
 
-# (字段, 标签词形, 是否按小节标题认)
+# (field, label form, whether it is recognised as a subsection heading)
 BASE = [
     ('title', 'Title', False),
     ('submitting_org', 'Submitting (organization|organisation)', False),
@@ -40,7 +40,7 @@ BASE = [
 ]
 LABELS = [(n, [b if sec else b + r'[^:]{0,160}:']) for n, b, sec in BASE]
 
-# 选择型字段（勾选行、表格）字面匹配分不清“填了”与“模板本身”，页面不计分，只点名
+# selection fields (checkbox rows, tables) cannot be told apart literally between "filled" and "template"; the page is not scored, only named
 UNSCORED = ['mandates', 'cross_border', 'embodied', 'action_type', 'org_boundary',
             'risk_level', 'theme_relevance']
 
@@ -78,7 +78,7 @@ def clean(seg):
 
 def lint(body, title=''):
     fields, detail = {}, {}
-    body = body.replace('**', '')  # 粗体标记先去掉，标签按“词+冒号”匹配
+    body = body.replace('**', '')  # strip bold markers first; labels match as "word + colon"
     for name, pats in LABELS:
         seg = None
         for p in pats:

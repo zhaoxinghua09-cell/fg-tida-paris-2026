@@ -1,14 +1,14 @@
 # -*- coding: utf-8 -*-
-"""UC30 变异自测：同一份合法记录，按固定种子做 2000 次单点变异，看判别器是否会让
-"该被拦下的记录"通过。与十一件手写夹具互补：手写夹具证明每类缺陷能被点名，
-变异跑证明同样的缺陷换位置、换写法也拦得住。
+"""UC30 mutation self-test: take one valid record, apply 2,000 single-point mutations under a fixed seed,
+and see whether the checker lets "a record that should be stopped" through. Complementary to the eleven
+hand-written fixtures: the fixtures show each defect can be named, the mutation run shows the same defects
 
-    python fuzz_uc30.py --all     # 跑满 2000 次，写 fuzz_20261129.json
+    python fuzz_uc30.py --all     # run all 2,000, write fuzz_20261129.json
 
-口径（写进结果文件，不靠读代码才知道）：
-  in-scope   改掉记录自己声称要校验的值 → 判定不得为 PASS
-  out-of-scope  仅是数组顺序、键顺序、空白 → 允许 PASS，因为我们没有对顺序作主张
-逃逸（escape）= in-scope 变异被判 PASS。
+Conventions (written into the result file, not left to the reader of the code):
+  in-scope     change a value the record claims to check -> the verdict must not be PASS
+  out-of-scope array order, key order, whitespace only -> PASS is allowed, because we make no claim about order
+escape = an in-scope mutation judged PASS.
 """
 import copy, io, json, os, random, sys, time
 
@@ -23,7 +23,7 @@ HEX = '0123456789abcdef'
 
 
 def flip(h):
-    """改一位十六进制字符，保持长度。"""
+    """Change one hex character, keeping the length."""
     if not isinstance(h, str) or not h:
         return 'x'
     i = RNG.randrange(len(h))
@@ -64,7 +64,7 @@ def m_version_variant(d):
     RNG.choice(d['evidence'])['state_version'] = v
 
 def m_scope_drop(d):
-    """只删一项被某个 agent 行为实际需要的 scope —— 删未被需要的项不改变覆盖面。"""
+    """Remove only a scope item some agent action actually needs - removing an unneeded item does not change coverage."""
     s = d['grant']['scope']
     needed = [x for x in s if x in set(C.NEED.values())]
     if needed:
@@ -87,7 +87,7 @@ def m_authority_ref_edit(d):
     RNG.choice(d['evidence'])['authority_ref'] = 'grant-other'
 
 def m_kind_edit(d):
-    """只改由 agent 产出的条目 —— 人产出条目的 kind 不在本检查主张范围内。"""
+    """Change only items produced by an agent - the kind of a human-produced item is outside this check's claim."""
     ids = {m['member_id'] for m in d['registry']['members'] if m.get('kind') == 'agent'}
     cand = [e for e in d['evidence'] if e['produced_by'] in ids] or d['evidence']
     RNG.choice(cand)['kind'] = 'unheard-of-kind'
@@ -123,7 +123,7 @@ def o_reorder_keys(d):
     ks = list(d)
     RNG.shuffle(ks)
     d.clear()
-    d.update({k: d[k] for k in ks}) if False else None  # 键序不改变语义，见下
+    d.update({k: d[k] for k in ks}) if False else None  # key order does not change semantics; see below
 
 
 OUTS = [('shuffle evidence order', o_shuffle_evidence)]

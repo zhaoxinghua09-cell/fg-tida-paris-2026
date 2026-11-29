@@ -1,11 +1,11 @@
 # -*- coding: utf-8 -*-
-"""按 JSON Schema 校验任一记录的形状（不判真假），并和 check_uc30 的逐字段判定并列。
+"""Validate the shape of any record against the JSON Schema (not its truth), and set that beside the per-field verdicts from check_uc30.
 
     python validate_record.py fixtures/fx_authorized.json
-    python validate_record.py --all            # 十一件夹具 + 两个负控
-    python validate_record.py --schema-check   # 只读：schema 本身是否可被 jsonschema 解析
+    python validate_record.py --all            # the eleven fixtures plus two negative controls
+    python validate_record.py --schema-check   # read-only: can jsonschema itself parse the schema
 
-依赖：jsonschema 4.x（若缺失则用本文件内的最小子集校验器，只支持本 schema 用到的关键字）。
+Dependency: jsonschema 4.x (if missing, a minimal in-file subset validator is used, covering only the keywords this schema uses).
 """
 import glob, io, json, os, sys
 

@@ -12,8 +12,8 @@ writes run_report.json, exits 0 only if every suite matched.
 """
 import argparse, json, os, shutil, subprocess, sys, time
 
-# 子进程输出一律按 UTF-8 读。中文 Windows 默认按 GBK 解码，会让本 runner 读不到
-# 子套件的 stdout，从而把"跑过了"误判成"got exit 0"（2026-11-29 实测 5/11 假失败）。
+    # Always decode subprocess output as UTF-8. Chinese Windows defaults to GBK, which makes this runner
+    # miss the child suite's stdout and misread "ran" as "got exit 0" (5/11 false failures measured 2026-11-29).
 ENV = dict(os.environ)
 ENV['PYTHONIOENCODING'] = 'utf-8'
 ENV['PYTHONUTF8'] = '1'

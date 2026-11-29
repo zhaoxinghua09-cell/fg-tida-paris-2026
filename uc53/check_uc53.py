@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""UC53 判别器：证据门控放行与生命周期控制。逐段判定，汇总为 PASS / FAIL / NOT EVALUABLE。
+"""UC53 checker: evidence-gated release and lifecycle control. Decides section by section, aggregates to PASS / FAIL / NOT EVALUABLE.
 
     python check_uc53.py --self-test
     python check_uc53.py --metric

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""造 UC53 生命周期夹具：一件正常 + 七件各坏一处。全部虚构。"""
+"""Build the UC53 lifecycle fixtures: one normal record plus seven each broken in one place. All synthetic."""
 import copy, datetime, hashlib, json, os
 
 HERE = os.path.dirname(os.path.abspath(__file__))

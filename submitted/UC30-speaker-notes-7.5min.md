@@ -1,7 +1,7 @@
 # Word-by-word speaker script · 7.5 minutes, five parts (final)
 
 > Basis: the WG0 chair structure recorded in Muse channel reply `_133` (2026-11-25 23:14); P4/P5 updated 2026-11-26 under three review notes. **7.5 minutes is a hard ceiling.**
-> Measured (script word count): **1,040 words in the main body** (P1–P5), plus 90 in P6. At 150 wpm the main body runs about **6:56**; at 140 wpm about **7:26**. P6 is used only if you finish before 6:50; otherwise omit it — either way落在 7.5 分钟硬限内。
+> Measured (script word count): **1,040 words in the main body** (P1–P5), plus 90 in P6. At 150 wpm the main body runs about **6:56**; at 140 wpm about **7:26**. P6 is used only if you finish before 6:50; otherwise omit it — either way it stays inside the 7.5-minute hard limit.
 > Factual boundary: everything comes from `FG-TIDA/use-cases#30`; no new claims, no numbers without a first-hand source.
 
 ## Timing (measured word counts)

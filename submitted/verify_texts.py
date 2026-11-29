@@ -19,7 +19,7 @@ EXPECT = {
     os.path.join('submitted', 'UC30-contribution-v0.2.pdf'): 'b3d57d47066307a5',
     os.path.join('submitted', 'UC30-deck-7.5min.pdf'): '73de2bbd65e86f47',
     os.path.join('submitted', 'UC30-onepager-EN.pdf'): 'c2ed831fd0fbe74e',
-    os.path.join('submitted', 'UC30-speaker-notes-7.5min.md'): 'c5895c0b98f56188',
+    os.path.join('submitted', 'UC30-speaker-notes-7.5min.md'): '05a053522ccc7d1f',
     os.path.join('submitted', 'texts', 'WG0-001.txt'): '1ec265589dfe338a',
     os.path.join('submitted', 'texts', 'WG0-002-part1.txt'): '98ab65533f7a130a',
     os.path.join('submitted', 'texts', 'WG0-002-part2.txt'): '01bedbdb4d1ee90b',

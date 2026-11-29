@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
-"""两条层的分工：schema 管形状，check_uc30 管语义。跑十一件夹具 + 三个负控，出一张表。
+"""Division of labour: the schema owns shape, check_uc30 owns semantics. Runs the eleven fixtures plus three negative controls and prints one table.
 
-    python division.py            # 打印并写出 division_20261129.json
+    python division.py            # print and write division_20261129.json
 """
 import glob, importlib.util, io, json, os
 
@@ -38,7 +38,7 @@ for f in sorted(glob.glob(os.path.join(FX, '*.json'))):
                  'schema_why': (list(errs[0].absolute_path) and '/'.join(map(str, errs[0].absolute_path)) + ' ' + errs[0].validator) if errs else '',
                  'checker': v, 'reason': r})
 
-# 三个负控：只坏形状，语义不变
+# three negative controls: shape broken, semantics unchanged
 good = json.load(io.open(os.path.join(FX, 'fx_authorized.json'), encoding='utf-8'))
 ctl = []
 c1 = json.loads(json.dumps(good))

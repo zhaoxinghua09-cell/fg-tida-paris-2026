@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""UC30 夹具工厂：一件正常 + 九件各坏一处，每件只坏一处。全部虚构，无生产数据。
+"""UC30 fixture factory: one normal record plus nine records each broken in exactly one place. All synthetic, no production data.
 
     python build_fixtures.py
 """
