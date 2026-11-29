@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>For WG1 — how to read our material</title>
+<style>
+body{margin:0;padding:28px 34px;font:15px/1.5 "Segoe UI",Arial,sans-serif;color:#151a21;background:#fff}
+h1{font-size:24px;margin:0 0 4px}.lead{color:#5b636d;margin:0 0 18px}
+.box{border:1px solid #dfe4ea;border-left:4px solid #2b5d8c;border-radius:6px;padding:12px 16px;margin:0 0 18px;background:#f5f8fb}
+.box b{display:block;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:#4a5057;margin-bottom:6px}
+table{width:100%;border-collapse:collapse;margin:6px 0 18px;font-size:13.5px}
+th,td{border-bottom:1px solid #e6eaef;padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#f4f6f8;font-weight:600;font-size:12.5px;color:#3b424a}
+td.m{font-family:Consolas,monospace;font-size:12px;color:#2b5d8c}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 0 18px}
+.step{border:1px solid #dfe4ea;border-radius:6px;padding:12px 14px}
+.step .n{font-size:22px;font-weight:700;color:#2b5d8c}
+.claim{border:1px solid #e6d3a8;background:#fdf8ec;border-radius:6px;padding:12px 16px;font-size:13.5px}
+footer{margin-top:20px;padding-top:10px;border-top:1px solid #e6eaef;color:#6a7078;font-size:12px}
+a{color:#0b57a4}
+</style></head><body>
+<h1>For WG1 — the lifecycle behind your roadmap, and what an audit can establish</h1>
+<p class="lead">Continuous and Dynamic Remote Attestation (CDRA) · deliverables D1–D6 · Paris, 30 November 2026</p>
+
+<div class="box"><b>Your group's job</b>
+WG1 = <b>Continuous and Dynamic Remote Attestation for Agentic AI (CDRA)</b>: D1 white paper on RA challenges, D2 requirements, D3 multi-layered architecture, D4 protocol integration, D5 legacy interoperability, D6 governance of changing trust domains. Non-goals include complete protocols, new formats and authorization decisions. Everything below is written to feed D1–D3 without asking for a new format.</div>
+
+<table>
+<tr><th>Our item</th><th>D it feeds</th><th>What your roadmap can take</th><th>How to check</th></tr>
+<tr><td><b>WG1-004</b><br><span style="color:#6a7078">lifecycle</span></td><td><b>D3</b> (also WG2 governance input)</td>
+<td>Five stages — registration, authorisation, operation, re-evaluation, retirement — each with an entry condition, an exit condition, and the silent failure left behind when the exit is not met. A roadmap item can name the stage it governs and keep its own wording.</td>
+<td class="m">a22 @ 9a822384 · python lifecycle_demo.py → 10/10</td></tr>
+<tr><td><b>WG1-005</b><br><span style="color:#6a7078">silent failures</span></td><td><b>D2</b></td>
+<td>Sixteen ways a check passes while nothing is checked, split by what a text-level scan can catch and what needs runtime evidence — usable directly as a risk table under any D2 requirement. Includes a control run where the scanner first passed a placeholder, then failed it once the verdict went fail-closed.</td>
+<td class="m">sha256 6cc628f5</td></tr>
+<tr><td><b>WG1-006</b><br><span style="color:#6a7078">supply-chain audit</span></td><td><b>D2</b> (evidence requirements)</td>
+<td>A written boundary: a static scan establishes what is in a manifest, a prompt and its assets; it does not establish what an agent will do with them. Twelve skills, five findings, two carrying one.</td>
+<td class="m">a18 @ 4279a57b · python demo/audit_demo.py</td></tr>
+<tr><td><b>WG1-001</b><br><span style="color:#6a7078">coordination terms</span></td><td><b>D2 / D1</b></td>
+<td>Registry, Evidence, Gates: three coordination terms, each with a minimal record-completeness check, offered inside the existing use-case work — no new mandate, no preferred technology.</td>
+<td class="m">sha256 3020e0c3</td></tr>
+</table>
+
+<div class="steps">
+  <div class="step"><div class="n">30″</div><b>Take the split</b><br>Behaviour signals vs runtime evidence: one sentence per failure mode, 16 rows.</div>
+  <div class="step"><div class="n">3′</div><b>Take the stages</b><br>Your roadmap names the stage; our page gives the exit condition and the failure it leaves.</div>
+  <div class="step"><div class="n">10′</div><b>Run the two demos</b><br>Lifecycle 10/10 and the audit's five findings, both from pinned commits.</div>
+</div>
+
+<div class="claim"><b>Boundary (ours, stated plainly).</b> WG1-004 / 006 / 001 are not CDRA-core; read them as <i>cross-group inputs</i>. If the group considers them out of scope, return them — we will not argue. We ask for no new format, no protocol, and no position paper beyond what is listed.</div>
+
+<footer>Sources: WG1 briefing (2026-11-27, D1–D6 and non-goals); a22 / a18 repositories at pinned commits. Generated 2026-11-29.</footer>
+</body></html>

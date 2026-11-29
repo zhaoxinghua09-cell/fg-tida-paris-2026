@@ -1,0 +1,76 @@
+﻿<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Start here — FG-TIDA Paris 2026 pack</title>
+<style>
+:root{--ink:#151a21;--mut:#5b636d;--line:#dfe4ea;--bg:#fff;--g:#2f7d4f;--r:#a3160f;--y:#b8860b;--b:#2b5d8c}
+*{box-sizing:border-box}
+body{margin:0;padding:30px 38px 22px;font:15px/1.45 "Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--bg)}
+h1{font-size:26px;margin:0 0 2px;letter-spacing:-.01em}
+.lead{color:var(--mut);margin:0 0 22px;font-size:14.5px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:26px}
+.card{border:1px solid var(--line);border-radius:8px;padding:16px 18px}
+.card .t{font-size:30px;font-weight:700;line-height:1}
+.card .u{color:var(--mut);font-size:13px;margin:6px 0 10px}
+.card a{display:inline-block;font-size:13.5px;color:#0b57a4;text-decoration:none;border-bottom:1px solid #b9d3ee}
+.card a:hover{border-bottom-color:#0b57a4}
+.zoom{border:1px solid var(--line);border-radius:8px;padding:16px 18px 8px;margin-bottom:20px}
+.zoom h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);margin:0 0 10px}
+.legend{display:flex;gap:22px;flex-wrap:wrap;margin:6px 0 0}
+.legend div{font-size:12.5px;color:var(--mut)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+footer{margin-top:18px;padding-top:10px;border-top:1px solid var(--line);color:#6a7078;font-size:12px}
+</style></head><body>
+<h1>Look here first.</h1>
+<p class="lead">Eleven contributions to the first ITU-T FG-TIDA meeting · 30 Nov – 1 Dec 2026 · Paris. Pick your time budget; each path ends in something you can check.</p>
+
+<div class="three">
+  <div class="card"><div class="t">30″</div><div class="u">one screen, the whole thing</div>
+    <a href="pack-map.html">pack-map — eleven in, eleven out</a></div>
+  <div class="card"><div class="t">3′</div><div class="u">one page per working group</div>
+    <a href="for-wg0.html">WG0</a> · <a href="for-wg1.html">WG1</a> · <a href="for-wg2.html">WG2</a></div>
+  <div class="card"><div class="t">30′</div><div class="u">run it and read the gaps</div>
+    <a href="../RUNBOOK.md">RUNBOOK</a> · <a href="panorama.html">panorama</a> · <a href="../uc30/MEDICAL_DEVICE_PACK.md">device pack</a></div>
+</div>
+
+<div class="zoom"><h2>Whole → part, four levels</h2>
+<svg width="100%" height="210" viewBox="0 0 980 210" role="img" aria-label="Four zoom levels: eleven contributions, three working groups plus incubation, eleven items, evidence runs">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9aa3ad"/></marker></defs>
+  <rect x="0" y="26" width="210" height="120" rx="8" fill="#eef4f9" stroke="#c7d6e4"/>
+  <text x="105" y="56" text-anchor="middle" font-size="34" font-weight="700" fill="#1c2128">11</text>
+  <text x="105" y="80" text-anchor="middle" font-size="13" fill="#4a5057">contributions</text>
+  <text x="105" y="100" text-anchor="middle" font-size="12" fill="#6a7078">4 runnable · 1 document · 6 text</text>
+  <text x="105" y="126" text-anchor="middle" font-size="12" fill="#2b5d8c">→ pack-map</text>
+
+  <rect x="256" y="26" width="210" height="120" rx="8" fill="#eef7f1" stroke="#c7e0d0"/>
+  <text x="361" y="56" text-anchor="middle" font-size="34" font-weight="700" fill="#1c2128">3+1</text>
+  <text x="361" y="80" text-anchor="middle" font-size="13" fill="#4a5057">groups</text>
+  <text x="361" y="100" text-anchor="middle" font-size="12" fill="#6a7078">WG0 · WG1 · WG2 · INCUBATION</text>
+  <text x="361" y="126" text-anchor="middle" font-size="12" fill="#2f7d4f">→ wg-sheet / flow</text>
+
+  <rect x="512" y="26" width="210" height="120" rx="8" fill="#fdf6e8" stroke="#e6d3a8"/>
+  <text x="617" y="56" text-anchor="middle" font-size="34" font-weight="700" fill="#1c2128">23</text>
+  <text x="617" y="80" text-anchor="middle" font-size="13" fill="#4a5057">test fixtures</text>
+  <text x="617" y="100" text-anchor="middle" font-size="12" fill="#6a7078">12 medical-device · 6 classes</text>
+  <text x="617" y="126" text-anchor="middle" font-size="12" fill="#b8860b">→ MEDICAL_DEVICE_CASES</text>
+
+  <rect x="768" y="26" width="212" height="120" rx="8" fill="#f4f1fa" stroke="#d5cde6"/>
+  <text x="874" y="56" text-anchor="middle" font-size="34" font-weight="700" fill="#1c2128">5/13/5</text>
+  <text x="874" y="80" text-anchor="middle" font-size="13" fill="#4a5057">PASS / FAIL / not-eval</text>
+  <text x="874" y="100" text-anchor="middle" font-size="12" fill="#6a7078">11 reason codes</text>
+  <text x="874" y="126" text-anchor="middle" font-size="12" fill="#6b4fa1">→ runs/RUNS.md</text>
+
+  <line x1="214" y1="86" x2="250" y2="86" stroke="#9aa3ad" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="470" y1="86" x2="506" y2="86" stroke="#9aa3ad" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="726" y1="86" x2="762" y2="86" stroke="#9aa3ad" stroke-width="1.5" marker-end="url(#a)"/>
+  <text x="0" y="186" font-size="12.5" fill="#5b636d">Each box is a real page or file; each arrow is one click. No step requires an account.</text>
+</svg>
+</div>
+
+<div class="legend">
+  <div><span class="dot" style="background:#2f7d4f"></span>PASS — all declared checks hold</div>
+  <div><span class="dot" style="background:#a3160f"></span>FAIL — a check failed, with a named code</div>
+  <div><span class="dot" style="background:#b8860b"></span>NOT EVALUABLE — something could not be established; it is counted, not rounded to pass</div>
+</div>
+
+<footer>Source: uc30_report.json (23 records / 276 field slots), run_report.json (11 suites), SITE_MANIFEST.json. Generated 2026-11-29 14:00 +0800. This page makes no group decision.</footer>
+</body></html>

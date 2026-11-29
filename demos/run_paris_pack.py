@@ -1,7 +1,7 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """One command to re-run the five suites behind the FG-TIDA Paris pack, plus one suite that needs no clone
-(the uc30 self-test, which runs against the ten fixtures in this repository).
+(the uc30 self-test, which runs against the twenty-three fixtures in this repository).
 
     python demos/run_paris_pack.py --clone ./_work
     python demos/run_paris_pack.py --from  ./_work
@@ -11,6 +11,13 @@ four repositories under their own names. Prints expected vs got per suite,
 writes run_report.json, exits 0 only if every suite matched.
 """
 import argparse, json, os, shutil, subprocess, sys, time
+
+# 子进程输出一律按 UTF-8 读。中文 Windows 默认按 GBK 解码，会让本 runner 读不到
+# 子套件的 stdout，从而把"跑过了"误判成"got exit 0"（2026-11-29 实测 5/11 假失败）。
+ENV = dict(os.environ)
+ENV['PYTHONIOENCODING'] = 'utf-8'
+ENV['PYTHONUTF8'] = '1'
+SUB_KW = dict(capture_output=True, text=True, encoding='utf-8', errors='replace', env=ENV)
 
 REPOS = {
     'd4': ('zhaoxinghua09-cell/d4-evidence-authorization', '03dd47e9d9e2487de81a8adfebaeddae58df8729', 'd4-evidence-authorization'),
@@ -29,8 +36,8 @@ SUITES = [
     ('d4', ['node', 'd4conformance/wire.mjs'], '8/8'),
     ('a22', ['python', 'lifecycle_demo.py'], '10/10'),
     ('a18', ['python', 'demo/audit_demo.py'], 'findings'),
-    ('c45', ['python', 'demo/score_demo.py'], 'scored'),
-    ('local', ['python', 'uc30/check_uc30.py', '--self-test'], 'self-test 10/10'),
+    ('c45', ['python', 'demo/score_demo.py'], 'six-dimension score'),
+    ('local', ['python', 'uc30/check_uc30.py', '--self-test'], 'self-test 23/23'),
 ]
 
 
@@ -43,24 +50,67 @@ def clone_all(dst):
             continue
         url = 'https://github.com/%s.git' % slug
         print('[clone]', url, '@', pin)
-        sub = subprocess.run(['git', 'clone', '--quiet', url, target], capture_output=True, text=True)
+        sub = subprocess.run(['git', 'clone', '--quiet', url, target], **SUB_KW)
         if sub.returncode != 0:
             print('[FAIL] clone', name, sub.stderr.strip()[:200])
             continue
-        subprocess.run(['git', '-C', target, 'checkout', '--quiet', pin], capture_output=True, text=True)
+        subprocess.run(['git', '-C', target, 'checkout', '--quiet', pin], **SUB_KW)
+
+
+def fetch_all(dst):
+    """No git, no credentials: download each repo as a tarball (at the pin when it resolves,
+    else at main), extract with Python's tarfile (works with non-ASCII paths on Windows)."""
+    import tarfile, urllib.request, urllib.error
+    os.makedirs(dst, exist_ok=True)
+    for key, (slug, pin, name) in REPOS.items():
+        target = os.path.join(dst, name)
+        if os.path.isdir(target):
+            print('[skip] already present', name)
+            continue
+        got = None
+        for ref in (pin, 'refs/heads/main'):
+            url = 'https://codeload.github.com/%s/tar.gz/%s' % (slug, ref)
+            print('[fetch]', url)
+            try:
+                tmp = os.path.join(dst, name + '.tar.gz')
+                with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'run_paris_pack'}), timeout=180) as r, open(tmp, 'wb') as f:
+                    shutil.copyfileobj(r, f)
+                stage = os.path.join(dst, '_extract_' + name)
+                if os.path.isdir(stage):
+                    shutil.rmtree(stage)
+                os.makedirs(stage, exist_ok=True)
+                with tarfile.open(tmp, 'r:gz') as t:
+                    t.extractall(stage)
+                children = [d for d in os.listdir(stage) if os.path.isdir(os.path.join(stage, d))]
+                if len(children) != 1:
+                    raise RuntimeError('unexpected tarball layout: %r' % children)
+                os.rename(os.path.join(stage, children[0]), target)
+                shutil.rmtree(stage, ignore_errors=True)
+                got = ref
+                break
+            except Exception as e:
+                print('[retry]', type(e).__name__, str(e)[:80])
+        if got:
+            print('[ok]', name, 'at', got)
+        else:
+            print('[FAIL] fetch', name)
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--clone', metavar='DIR')
+    ap.add_argument('--fetch', metavar='DIR')
     ap.add_argument('--from', dest='src', metavar='DIR')
     ap.add_argument('--python', default=sys.executable)
     a = ap.parse_args()
     if a.clone:
         clone_all(a.clone)
         a.src = a.clone
+    if a.fetch:
+        fetch_all(a.fetch)
+        a.src = a.fetch
     if not a.src:
-        ap.error('give --clone DIR or --from DIR')
+        ap.error('give --clone DIR, --fetch DIR or --from DIR')
     root = os.path.abspath(a.src)
 
     rows, failed, skipped = [], 0, 0
@@ -72,8 +122,14 @@ def main():
             skipped += 1
             continue
         cmd = [a.python if cmd[0] == 'python' else cmd[0]] + cmd[1:]
+        if cmd[0] != a.python and shutil.which(cmd[0]) is None:
+            rows.append({'repo': name, 'cmd': ' '.join(cmd), 'expected': expect,
+                         'got': 'SKIP (command not found: %s)' % cmd[0], 'ok': None})
+            skipped += 1
+            print('SKIP ' + name.ljust(26) + ' '.join(cmd[1:]).ljust(38) + 'command not found: ' + cmd[0])
+            continue
         t0 = time.time()
-        sub = subprocess.run(cmd, cwd=repo_dir, capture_output=True, text=True, timeout=600)
+        sub = subprocess.run(cmd, cwd=repo_dir, timeout=600, **SUB_KW)
         out = (sub.stdout or '') + (sub.stderr or '')
         ok = (sub.returncode == 0) and (expect in out)
         got = 'exit %d' % sub.returncode

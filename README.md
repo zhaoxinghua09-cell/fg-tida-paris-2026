@@ -1,8 +1,3 @@
-> **For the WG0 chairs — 30 seconds.** Use case 30 (`FG-TIDA-WG0-056`) was selected for the 30 November session at 7.5 minutes. The session is in person only and the author cannot attend, so the deck and the timed speaker notes are here for use in the room: [`submitted/UC30-deck-7.5min.pdf`](submitted/UC30-deck-7.5min.pdf) · [`submitted/UC30-speaker-notes-7.5min.md`](submitted/UC30-speaker-notes-7.5min.md) · [`submitted/UC30-onepager-EN.pdf`](submitted/UC30-onepager-EN.pdf) · filed [v0.2](submitted/UC30-contribution-v0.2.pdf).
->
-> **Start here:** [`FINAL_PACK.md`](FINAL_PACK.md) — one page, what to open and how to check it. Content CC BY 4.0, code MIT.
-
-
 # FG-TIDA Paris 2026 — eleven contributions, mapped to each group's work
 
 One page: what we submitted, which group it belongs to, what that group can take from it, and the command that proves it.
@@ -40,7 +35,7 @@ python demos/run_paris_pack.py --clone ./_work     # clones the four repos at th
 python demos/run_paris_pack.py --from ./_work      # if you already cloned them
 ```
 
-One of those suites needs no clone at all: the runner also executes `uc30/check_uc30.py --self-test` against the ten fixtures in this repository, so a reader who only has this folder still gets one suite that runs.
+One of those suites needs no clone at all: the runner also executes `uc30/check_uc30.py --self-test` against the twenty-three fixtures in this repository, so a reader who only has this folder still gets one suite that runs.
 
 It prints one line per suite with `expected` and `got`, writes `run_report.json`, and exits 0 only if every line matches. `SKIP` means a repository was not found — it is not a pass.
 
@@ -93,7 +88,7 @@ python check_uc30.py --metric        # the case's own counting rule: decided vs 
 - `uc30/R4_SLOTS_DRAFT.md` — a **draft** map onto EU MDR Annex II §3/§4/§6 and 21 CFR 807.87/807.92, ending at three questions for a regulatory reader. It counts as no evidence until someone answers them.
 - `uc30/RUN_RECORD.md` — the blank form a person outside fills in. Their result is the one number we cannot produce.
 
-Observed today: `self-test 10/10 as expected`; `artefacts 10 | decided 10 | cannot determine 0`. What that does
+Observed today: `self-test 23/23 as expected`; `artefacts 23 | decided 23 | cannot determine 0`. What that does
 **not** show: that any manufacturer's artefacts pass, or that anyone outside has run it. The matrix page says so
 in its own three boxes, and the gate page still prints `none` for the reviewer gate.
 

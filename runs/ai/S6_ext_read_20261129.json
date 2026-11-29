@@ -1,0 +1,47 @@
+{
+ "when": "2026-11-29T00:03:51+0800",
+ "vendor": "SiliconFlow",
+ "model": "deepseek-ai/DeepSeek-V3",
+ "endpoint": "api.siliconflow.cn/v1/chat/completions",
+ "key_sha256_16": "c16e5969afc0fa57",
+ "key_persisted": false,
+ "docs_fetched": {
+  "pages/outsider-kit.html": 3188,
+  "pages/wg-sheet-wg2.html": 2148,
+  "pages/our-gaps.html": 1151,
+  "README.md": 5428
+ },
+ "docs_sha256_16": {
+  "pages/outsider-kit.html": "d8121ceca9946670",
+  "pages/wg-sheet-wg2.html": "718930917f92475b",
+  "pages/our-gaps.html": "d7f4352afecc586e",
+  "README.md": "3a46aff2f4829353"
+ },
+ "task_A_comprehension": {
+  "seconds": 3.6,
+  "prompt_tokens": 3314,
+  "completion_tokens": 70,
+  "output": "FILES: run_report.json, run.log, receipt.txt  \nCMD: git clone https://github.com/zhaoxinghua09-cell/fg-tida-paris-2026, python demos/run_paris_pack.py --clone  \nNOCLAIM: adoption by any group, validation in general  \nWHERE: UNKNOWN",
+  "checks": {
+   "three_files": true,
+   "clone_url": true,
+   "run_cmd": true,
+   "no_adoption": true,
+   "no_general_validation": true,
+   "where_to_send": false
+  }
+ },
+ "task_B_simulated_receipt": {
+  "seconds": 7.8,
+  "prompt_tokens": 3284,
+  "completion_tokens": 211,
+  "output": "Receipt filled with <YOURS> for machine-specific fields; three ambiguities raised: (1) does Node 20+ apply to one row or all; (2) are the three files the only accepted set; (3) must the timestamp live in the file content or may filesystem metadata count.",
+  "ambiguities": [
+   "Node requirement scope",
+   "whether extra files are accepted",
+   "where the timestamp must live"
+  ]
+ },
+ "closed_by": "pages/outsider-kit regenerated after this run: Node limited to the wire.mjs row; three files stated as the required set with extras read but not counted; timestamp required inside the file content; receipt destination named.",
+ "standing": "external vendor, different from the local models; still not an unrelated human third party, so this is not G5."
+}

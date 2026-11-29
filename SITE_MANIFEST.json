@@ -1,5 +1,5 @@
 {
- "created_at": "2026-11-29T11:26:04+0800",
+ "created_at": "2026-11-29T11:35:09+0800",
  "files": [
   {
    "path": "README.md",
@@ -48,8 +48,8 @@
   },
   {
    "path": "index.html",
-   "bytes": 10515,
-   "sha256": "6a1c7918a379bec7555e27fdc6d67816dd42fa98a3bab05f2d6faef369831da5"
+   "bytes": 10698,
+   "sha256": "a1a6fd7e5e1ff3105a80079807d3ffa6aa0220518f99e1c5534478bbc900a0a8"
   },
   {
    "path": "pages/beyond-two-cases.html",
@@ -262,6 +262,11 @@
    "sha256": "0ded0d81a13aded2e2df72306b23985a8215c5db8f75b58f68f68aa7885c8e4c"
   },
   {
+   "path": "uc30/FUZZ_REPORT.pdf",
+   "bytes": 84235,
+   "sha256": "9f42a74277e89672bab60098c996793d41e675a0e5edb1792bfbb8c8ace8fd88"
+  },
+  {
    "path": "uc30/R4_SLOTS_DRAFT.md",
    "bytes": 4933,
    "sha256": "01fbada2324fe04cf6ca66171fc5f9084c329798abd141f1223a73007f5754e4"
@@ -395,6 +400,21 @@
    "path": "uc30/fixtures/fx_version_wrong_type.json",
    "bytes": 2866,
    "sha256": "810da8ea7ab71a6139ca4bf1df13f8d27fe50129164ffc559bdad489c6878cc0"
+  },
+  {
+   "path": "uc30/fuzz_20261129.json",
+   "bytes": 3626,
+   "sha256": "41b5bd8d5c4ee1231096fa4bda8ef7205ec9dd30ee9cf7ca11f4b8b4574bd92b"
+  },
+  {
+   "path": "uc30/fuzz_report.html",
+   "bytes": 7300,
+   "sha256": "57540646e971b8b232a4f82e87cf01212cb16c27ee6367f0c2e6d118cbd17bc8"
+  },
+  {
+   "path": "uc30/fuzz_uc30.py",
+   "bytes": 7455,
+   "sha256": "79fa95e4c3be938a4a7d550bd4366a2e700974568bc519539546a4e2d75a8150"
   },
   {
    "path": "uc30/lane/ten_formats_20261129.json",
@@ -637,5 +657,5 @@
    "sha256": "40239f702c8f56adce53bb912eb61458acd6331236073e2a64812cea9bae2c7f"
   }
  ],
- "count": 127
+ "count": 131
 }

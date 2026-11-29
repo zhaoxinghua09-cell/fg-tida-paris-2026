@@ -1,0 +1,90 @@
+{
+ "at": "2026-11-29T07:34:14+0800",
+ "source": "<omitted: local path not published>",
+ "rows": [
+  {
+   "repo": "d4-evidence-authorization",
+   "cmd": "python d4conformance/conformance.py",
+   "expected": "11/11",
+   "got": "SKIP",
+   "ok": null
+  },
+  {
+   "repo": "d4-evidence-authorization",
+   "cmd": "python d4conformance/chain_head.py",
+   "expected": "4/4",
+   "got": "SKIP",
+   "ok": null
+  },
+  {
+   "repo": "d4-evidence-authorization",
+   "cmd": "python d4conformance/error_codes.py",
+   "expected": "unmapped 0",
+   "got": "SKIP",
+   "ok": null
+  },
+  {
+   "repo": "d4-evidence-authorization",
+   "cmd": "python d4conformance/verify_order.py",
+   "expected": "14/14",
+   "got": "SKIP",
+   "ok": null
+  },
+  {
+   "repo": "d4-evidence-authorization",
+   "cmd": "python d4conformance/corpus.py --selfcheck",
+   "expected": "SELF 14/14",
+   "got": "SKIP",
+   "ok": null
+  },
+  {
+   "repo": "d4-evidence-authorization",
+   "cmd": "python d4conformance/wire.py",
+   "expected": "8/8",
+   "got": "SKIP",
+   "ok": null
+  },
+  {
+   "repo": "d4-evidence-authorization",
+   "cmd": "node d4conformance/wire.mjs",
+   "expected": "8/8",
+   "got": "SKIP",
+   "ok": null
+  },
+  {
+   "repo": "a22-trust-lifecycle",
+   "cmd": "python lifecycle_demo.py",
+   "expected": "10/10",
+   "got": "SKIP",
+   "ok": null
+  },
+  {
+   "repo": "a18-skill-supply-chain",
+   "cmd": "python demo/audit_demo.py",
+   "expected": "findings",
+   "got": "SKIP",
+   "ok": null
+  },
+  {
+   "repo": "c45-skill-metrics",
+   "cmd": "python demo/score_demo.py",
+   "expected": "scored",
+   "got": "SKIP",
+   "ok": null
+  },
+  {
+   "repo": "uc30 (no clone needed)",
+   "cmd": "uc30/check_uc30.py --self-test",
+   "expected": "self-test 10/10",
+   "got": "self-test 10/10 as expected",
+   "ok": true,
+   "seconds": 0.23
+  }
+ ],
+ "summary": {
+  "pass": 1,
+  "fail": 0,
+  "skip": 10
+ },
+ "note": "A run by the author is not independent verification."
+}

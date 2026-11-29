@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this material, please cite it as below."
+title: "FG-TIDA Paris 2026 — eleven contributions, submitted copies of use case 30, and re-runnable evidence"
+type: software
+version: 0.2.2
+date-released: 2026-11-29
+license: CC-BY-4.0
+url: "https://github.com/zhaoxinghua09-cell/fg-tida-paris-2026"
+repository-code: "https://github.com/zhaoxinghua09-cell/fg-tida-paris-2026"
+authors:
+  - family-names: Zhao
+    given-names: Xinghua
+    orcid: "https://orcid.org/0009-0001-0512-1237"
+    affiliation: "Individual expert, no organisation represented"
+keywords:
+  - ITU-T FG-TIDA
+  - agentic AI
+  - trust
+  - identity
+  - evidence
+  - conformance
+abstract: >-
+  Eleven contributions submitted to the first ITU-T FG-TIDA meeting (Paris, 30 November - 1 December 2026),
+  with the submitted copies of use case 30, a per-check record schema with a declared outcome, and a
+  one-command re-run of eleven suites. Submitted is not adopted; no independent third party has re-run the
+  package.

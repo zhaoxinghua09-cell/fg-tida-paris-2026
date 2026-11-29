@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>For WG2 — how to read our material</title>
+<style>
+body{margin:0;padding:28px 34px;font:15px/1.5 "Segoe UI",Arial,sans-serif;color:#151a21;background:#fff}
+h1{font-size:24px;margin:0 0 4px}.lead{color:#5b636d;margin:0 0 18px}
+.box{border:1px solid #dfe4ea;border-left:4px solid #a3160f;border-radius:6px;padding:12px 16px;margin:0 0 18px;background:#fbf6f6}
+.box b{display:block;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:#4a5057;margin-bottom:6px}
+table{width:100%;border-collapse:collapse;margin:6px 0 18px;font-size:13.5px}
+th,td{border-bottom:1px solid #e6eaef;padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#f4f6f8;font-weight:600;font-size:12.5px;color:#3b424a}
+td.m{font-family:Consolas,monospace;font-size:12px;color:#2b5d8c}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 0 18px}
+.step{border:1px solid #dfe4ea;border-radius:6px;padding:12px 14px}
+.step .n{font-size:22px;font-weight:700;color:#a3160f}
+.claim{border:1px solid #e6d3a8;background:#fdf8ec;border-radius:6px;padding:12px 16px;font-size:13.5px}
+footer{margin-top:20px;padding-top:10px;border-top:1px solid #e6eaef;color:#6a7078;font-size:12px}
+a{color:#0b57a4}
+</style></head><body>
+<h1>For WG2 — the mismatch between identity, behaviour and enforcement</h1>
+<p class="lead">Identity, Behaviour and Enforcement for AI Agents (IBEA, provisional) · charter approval + contributions · Paris, 30 November 2026</p>
+
+<div class="box"><b>Your group's job (charter, provisional)</b>
+WG2 addresses <b>the mismatch between an AI agent's identity, its behaviour, and the enforcement of the authority it acts under</b>. Our two items sit on the enforcement side of that mismatch: what a gate must carry, and why a single confidence number collapses evidence and authority into one.</div>
+
+<table>
+<tr><th>Our item</th><th>Where it lands in the charter</th><th>What the group can take</th><th>How to check</th></tr>
+<tr><td><b>WG2-006</b><br><span style="color:#6a7078">d4: evidence vs authority</span></td>
+<td>Enforcement of authority</td>
+<td>Two judgements recorded separately — what was demonstrated, and by whose authority it was accepted — each with its failure mode. A single confidence number is the collapse we argue against. Behind it: 11 executable tests, 22 named codes, six verification steps in the draft's own order, 14 corpus cases, 8 wire vectors read by a second-language implementation.</td>
+<td class="m">d4 @ 03dd47e · conformance 11/11 · chain_head 4/4 · verify_order 14/14 · corpus 14/14 · wire 8/8 PY and 8/8 JS</td></tr>
+<tr><td><b>WG2-001</b><br><span style="color:#6a7078">the gate record</span></td>
+<td>Enforcement record</td>
+<td>A three-field binding any gate can be asked for after the fact — <i>who acted, on whose authority, what changed</i> — each field with a falsifiable completeness condition. A gate that cannot produce it is a filter, not an enforcement point. No new work item, no mandate, no preferred technology.</td>
+<td class="m">sha256 bb5d7d0b</td></tr>
+</table>
+
+<div class="steps">
+  <div class="step"><div class="n">30″</div><b>Take the pair</b><br>Evidence says what ran; authority says who accepted it. One number stores neither.</div>
+  <div class="step"><div class="n">3′</div><b>Take the gate record</b><br>Three fields, each with a condition that can fail — usable in the charter as an enforcement requirement.</div>
+  <div class="step"><div class="n">10′</div><b>Run d4</b><br>Conformance, order, corpus and wire suites from one pinned commit; each failure names a code.</div>
+</div>
+
+<div class="claim"><b>Boundary.</b> We ask for no charter wording and no work item; the two items are inputs for discussion. The 22 codes exist so that a disagreement can be about a named code rather than about tone. No unrelated third party has re-run the suites; every run cited is ours.</div>
+
+<footer>Sources: WG2 charter (fg-tida-wg2/wg2-ibea-charter, provisional, pushed 2026-11-03); d4 repository at 03dd47e. Generated 2026-11-29.</footer>
+</body></html>

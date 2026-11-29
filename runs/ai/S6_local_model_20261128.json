@@ -1,0 +1,58 @@
+{
+ "when": "2026-11-28T23:50:32+0800",
+ "operator": "same operator, same machine, local model — not an unrelated third party",
+ "models": {
+  "review": "qwen3.5:4b (think=false, num_ctx 8192)",
+  "reader": "qwen2.5:1.5b (num_ctx 8192)"
+ },
+ "unusable": {
+  "qwen3.5:9b": "num_ctx 4096 → GGML_ASSERT bad_alloc; num_ctx 2048 → token repeat limit reached (500)"
+ },
+ "inputs_sha256": {
+  "wg0_sheet": "80306c667306946c",
+  "wg2_sheet": "718930917f92475b",
+  "peers_matrix": "174586944870c818",
+  "our_gaps": "fdf9a341b9d18725"
+ },
+ "review": {
+  "seconds": 16.6,
+  "prompt_sha256": "59577b67c5bf7c7e",
+  "output": "FINDING 1 | PAGE WG0 | \"A paste-ready block of 28 terms\" | Contradicts \"47 candidate entries\" and \"17 excluded\".\nFINDING 2 | PAGE WG0 | \"30 resting on a runnable instance\" | Contradicts \"Six items are described from extracted text\".\nFINDING 3 | PAGE WG2 | \"11 executable tests, 22 named codes\" | Contradicts \"22 codes exist so a disagreement can be about a named code\".\nFINDING 4 | PAGE PEER MATRIX | \"G5/G9 missing ≥2 independent implementations\" | Contradicts WG0 claim of \"30 resting on runnable instance\".\nFINDING 5 | PAGE OUR GAPS | \"O1: No third-party run\" | Contradicts WG0 claim that \"no unrelated third party has re-run these suites\".\nFINDING 6 | PAGE PEER MATRIX | \"G1–G17 gap table\" | Contradicts WG0 claim of only \"19 more as a second tranche\"."
+ },
+ "readability_wg0": {
+  "qwen3.5_4b": {
+   "seconds": 8.6,
+   "output": "<ERROR 500 {\"error\":\"prediction aborted, token repeat limit reached\"}>"
+  },
+  "qwen2.5_1.5b": {
+   "seconds": 5.2,
+   "output": "WG0 can take: the vocabulary, use cases, and metrics. The metrics can be checked with the provided Python script. The record schema can be piloted on a synthetic sample."
+  }
+ },
+ "qwen3.5_9b": {
+  "usable_settings": "num_ctx 4096, think=false, repeat_penalty 1.05, temp 0.3",
+  "failure_modes": [
+   "num_ctx 16384/4096 with temp 0 -> GGML_ASSERT bad_alloc",
+   "repeat_penalty 1.0 -> token repeat limit reached (HTTP 500)"
+  ],
+  "finding": "OUR GAPS O1: the page names \"G5 要第三方签名回执\" as an unmet gap but does not define what that third-party receipt must contain",
+  "resolution": "O1 rewritten: receipt = run_report.json + raw command output + timestamp (GPG or GitHub gist) + clone source and commit; page re-sealed 20261128T235228, strict 7/7, manifest_root dfcefba5…",
+  "assessment": "one usable finding after tuning; not reliable as a reviewer at default settings"
+ },
+ "qwen3.5_4b": {
+  "settings": "think=false, num_ctx 8192, temp 0.15",
+  "output": "6 findings; 5 are false contradictions (numbers from different scopes read as conflicting)",
+  "assessment": "unusable as reviewer; at best a crude reader"
+ },
+ "qwen2.5_1.5b": {
+  "settings": "num_ctx 8192",
+  "output_kept": "TAKE: vocabulary, use cases, metrics; metrics checkable with the given Python script; record schema piloted on a synthetic sample",
+  "assessment": "answers only the first of the three required lines"
+ },
+ "demo_rerun": {
+  "when": "2026-11-28T23:53:57+0800",
+  "method": "--from a workspace where the d4 repo is junctioned as d4-evidence-authorization",
+  "result": "PASS 7 / FAIL 0 / SKIP 3 (a22/a18/c45 absent locally; github.com unreachable)"
+ },
+ "standing": "RUN BY THE SAME OPERATOR ON THE SAME MACHINE: not an unrelated third party, not G5, and not a separate AI vendor for G6."
+}

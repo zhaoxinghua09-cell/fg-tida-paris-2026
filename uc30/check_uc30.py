@@ -1,7 +1,7 @@
-# -*- coding: utf-8 -*-
+﻿# -*- coding: utf-8 -*-
 """UC30 判别器：逐字段判定，再汇总为 PASS / FAIL / NOT EVALUABLE，附理由码。
 
-    python check_uc30.py --self-test        # 十件夹具对照 EXPECTED.json
+    python check_uc30.py --self-test        # 二十三件夹具对照 EXPECTED.json
     python check_uc30.py --metric           # 用例自己的度量：决定率 + 理由码直方图
     python check_uc30.py --fields           # 字段 x 夹具 矩阵（tsv）
     python check_uc30.py fixtures/fx_authorized.json

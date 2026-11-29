@@ -1,0 +1,32 @@
+{
+ "anonymous": true,
+ "repo": "https://github.com/zhaoxinghua09-cell/uc30-blind-cases",
+ "commit": "f609e45",
+ "clone_source": "public",
+ "steps": 3,
+ "steps_rc0": 3,
+ "checked_at": "2026-11-29T09:05:54+0800",
+ "runner": "本机操作者（属 zhaoxinghua09-cell，非无关系第三方）",
+ "runner_collaborator": true,
+ "note": "匿名 git clone rc=0；MANIFEST 14/14 校验通过；README raw 200；expected.json 不在包内。跑的人是我们自己，按证据纪律不得记外人实测，故 runner_collaborator=true，G9 仍判红。",
+ "steps_detail": [
+  {
+   "n": 1,
+   "what": "匿名 git clone（https，credential.helper= 空）",
+   "rc": 0
+  },
+  {
+   "n": 2,
+   "what": "按 MANIFEST.sha256 逐文件核对 sha256",
+   "rc": 0,
+   "ok": 14,
+   "bad": 0
+  },
+  {
+   "n": 3,
+   "what": "匿名 raw.githubusercontent 读 README.md",
+   "rc": 0,
+   "http": 200
+  }
+ ]
+}

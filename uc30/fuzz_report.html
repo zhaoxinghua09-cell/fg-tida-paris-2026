@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>2,000 mutations</title>
+<style>
+@page{size:A4;margin:11mm}
+body{font-family:'Segoe UI','Microsoft YaHei',Arial;color:#16181c;font-size:8pt;margin:0}
+.hd{font-size:6.9pt;letter-spacing:.7pt;color:#5a6068;text-transform:uppercase}
+h1{font-size:13pt;margin:1.3mm 0 1mm;line-height:1.18}
+.claim{font-size:8.8pt;font-weight:700;border-left:4pt solid #16181c;padding-left:3mm;margin:0 0 2.4mm}
+.figs{display:flex;gap:3mm;margin:0 0 2.6mm}
+.fig{flex:1;border:.6pt solid #16181c;padding:2mm 2.4mm}
+.fig b{display:block;font-size:17pt;line-height:1;letter-spacing:-.4pt}
+.fig span{display:block;font-size:6.6pt;color:#5a6068;margin-top:.9mm;text-transform:uppercase;letter-spacing:.4pt}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+th{font-size:6.2pt;letter-spacing:.3pt;text-transform:uppercase;color:#5a6068;text-align:left;
+   border-bottom:1.1pt solid #16181c;padding:.9mm 1mm}
+td{border-bottom:.35pt solid #eceef1;padding:.75mm 1mm;font-size:7pt;line-height:1.25;vertical-align:top}
+tr.out td{background:#f7f8fa;color:#5a6068}
+td.f{width:36%}
+td.s{width:12%;font-size:6.2pt;text-transform:uppercase;letter-spacing:.2pt;color:#5a6068}
+td.n{width:7%;font-family:Consolas,monospace;text-align:right}
+td.c{width:45%;font-family:Consolas,monospace;font-size:6.4pt;color:#2a2f36}
+.two{display:flex;gap:4mm;margin-top:2mm}
+.two>div{flex:1}
+.box{border:.5pt solid #d6dae0;background:#f7f8fa;padding:1.8mm 2.2mm;font-size:7.3pt;line-height:1.4}
+.box b{display:block;font-size:6.4pt;letter-spacing:.6pt;text-transform:uppercase;color:#5a6068;margin-bottom:.8mm}
+.foot{color:#5a6068;font-size:6.4pt;border-top:.4pt solid #d6dae0;margin-top:2.2mm;padding-top:1.1mm;line-height:1.35}
+</style></head><body>
+<div class="hd">Use case 30 &middot; mutation run over one good record &middot; 2026-11-29T11:32:12+0800 &middot; seed 20261129</div>
+<h1>2,000 single-point mutations: eighty looked like escapes, one narrowing caused them, none remain</h1>
+<div class="claim">A hand-written fixture proves a defect can be named. This run asks the other question: put the same
+defect somewhere else, in a different spelling, and does the checker still refuse to pass it?</div>
+<div class="figs">
+<div class="fig"><b>2,000</b><span>mutations, one per run</span></div>
+<div class="fig"><b>1,920</b><span>in scope: must not pass</span></div>
+<div class="fig"><b>0</b><span>escapes, second run</span></div>
+<div class="fig"><b>80 &rarr; 0</b><span>after the fix below</span></div>
+</div>
+<table>
+<tr><th>mutation family</th><th>scope</th><th>runs</th><th>verdict and reason code, all runs</th></tr>
+<tr class="in"><td class="f">drop a roster member</td><td class="s in">in scope</td><td class="n">120</td><td class="c">REGISTRY_ROOT_MISMATCH&nbsp;120</td></tr><tr class="in"><td class="f">registry root, one hex char</td><td class="s in">in scope</td><td class="n">120</td><td class="c">REGISTRY_ROOT_MISMATCH&nbsp;120</td></tr><tr class="in"><td class="f">duplicate an evidence item</td><td class="s in">in scope</td><td class="n">120</td><td class="c">DUPLICATE_ITEM&nbsp;120</td></tr><tr class="in"><td class="f">duplicate a batch leaf</td><td class="s in">in scope</td><td class="n">120</td><td class="c">DUPLICATE_ITEM&nbsp;120</td></tr><tr class="in"><td class="f">evidence digest, one hex char</td><td class="s in">in scope</td><td class="n">120</td><td class="c">INCLUSION_MISMATCH&nbsp;120</td></tr><tr class="in"><td class="f">leaf digest, one hex char</td><td class="s in">in scope</td><td class="n">120</td><td class="c">INCLUSION_MISMATCH&nbsp;120</td></tr><tr class="in"><td class="f">drop a claim or its source</td><td class="s in">in scope</td><td class="n">120</td><td class="c">CLAIM_UNMAPPED&nbsp;120</td></tr><tr class="in"><td class="f">state version, wrong form</td><td class="s in">in scope</td><td class="n">120</td><td class="c">STATE_VERSION_MALFORMED&nbsp;97, STATE_VERSION_MISSING&nbsp;23</td></tr><tr class="in"><td class="f">grant scope, drop a needed element</td><td class="s in">in scope</td><td class="n">120</td><td class="c">SCOPE_NOT_COVERING&nbsp;120</td></tr><tr class="in"><td class="f">grant expired before commit</td><td class="s in">in scope</td><td class="n">120</td><td class="c">AUTHORITY_NOT_CURRENT&nbsp;120</td></tr><tr class="in"><td class="f">item produced after commit</td><td class="s in">in scope</td><td class="n">120</td><td class="c">ORDER&nbsp;120</td></tr><tr class="in"><td class="f">producer not enrolled</td><td class="s in">in scope</td><td class="n">120</td><td class="c">PRODUCER_NOT_ENROLLED&nbsp;120</td></tr><tr class="in"><td class="f">grantee not enrolled</td><td class="s in">in scope</td><td class="n">120</td><td class="c">AUTHORITY_NOT_CURRENT&nbsp;120</td></tr><tr class="in"><td class="f">authority ref points elsewhere</td><td class="s in">in scope</td><td class="n">120</td><td class="c">AUTHORITY_NOT_CURRENT&nbsp;120</td></tr><tr class="in"><td class="f">item kind unknown, agent-produced</td><td class="s in">in scope</td><td class="n">120</td><td class="c">SCOPE_NOT_COVERING&nbsp;120</td></tr><tr class="in"><td class="f">commit time not a time</td><td class="s in">in scope</td><td class="n">120</td><td class="c">AUTHORITY_NOT_CURRENT&nbsp;120</td></tr><tr class="out"><td class="f">shuffle evidence order</td><td class="s out">out of scope</td><td class="n">80</td><td class="c">PASS&nbsp;80</td></tr>
+</table>
+<div class="two">
+<div><div class="box"><b>What the first run found</b>
+Eighty in-scope mutations came back PASS, in two families: dropping a grant-scope element (38), and an unknown
+kind on an item produced by a person (42). Both traced to one narrowing in our own checker: scope coverage was
+tested only for agent-produced acts, while the checker&rsquo;s own table names three acts and the third is a human
+release decision. A person could decide outside the grant&rsquo;s scope and the record still passed.</div></div>
+<div><div class="box"><b>The fix, and what it cost</b>
+Coverage now applies to every act in the batch. Eleven fixtures unchanged, <span style="font-family:Consolas,monospace">--self-test
+11/11</span>, metric unchanged. This is a defect in our instrument, found by our instrument, on the same day it
+was published &mdash; recorded here rather than quietly patched.</div></div>
+</div>
+<div class="box" style="margin-top:2mm"><b>What this page does not cover</b>
+Single-point mutations only: one field at a time, from one good record. No multi-field combinations, no adversarial
+grammar, no records from another team. The fuzzer is ours, so this is not an outsider run; it is a claim that the
+instrument refuses what it says it refuses, reproducible with the seed and the command below.</div>
+<div class="foot">Seed document <span style="font-family:Consolas,monospace">fixtures/fx_authorized.json</span>, RNG seed 20261129,
+<span style="font-family:Consolas,monospace">python fuzz_uc30.py --all</span>, 0.1 s. Full per-family readings in
+<span style="font-family:Consolas,monospace">fuzz_20261129.json</span>; the first run&rsquo;s numbers are kept in that file under <span style="font-family:Consolas,monospace">history</span>.
+A CU30 fixture and this run are both synthetic; neither is evidence from production.</div>
+<footer class="src">来源：各页引用的 FG-TIDA 记录、公开仓提交与 DOI；生成时间 2026-11-29 12:30 +0800。</footer>
+</body></html>

@@ -46,7 +46,7 @@ FAIL           fx_duplicate_item             DUPLICATE_ITEM
 FAIL           fx_registry_drift             REGISTRY_ROOT_MISMATCH
 NOT EVALUABLE  fx_unenrolled_producer        PRODUCER_NOT_ENROLLED
 FAIL           fx_version_wrong_type         STATE_VERSION_MALFORMED
-self-test 11/11 as expected
+self-test 23/23 as expected
 ```
 
 Four modes: `--self-test` (eleven answers), `--report` (120 field slots to JSON, the per-field marker), `--metric` (the case's own counting rule: decided vs cannot-determine,

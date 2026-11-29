@@ -1,0 +1,146 @@
+{
+ "schema": "fg-tida-paris-2026/index@1",
+ "what_this_is": "Eleven contributions submitted to the first ITU-T FG-TIDA meeting (Paris, 2026-11-30/12-01), with the submitted copies of use case 30 and a one-command re-run.",
+ "not_claimed": [
+  "not adopted",
+  "no group decision",
+  "no independent third-party re-run",
+  "no certification"
+ ],
+ "entry_points": {
+  "human_30_seconds": "pages/start.html",
+  "human_guide": "RUNBOOK.md",
+  "machine_index": "index.json",
+  "site": "index.html",
+  "completion": "uc30/COMPLETION.md",
+  "red_lines": "uc30/ITU_REDLINES.md"
+ },
+ "groups": {
+  "WG0": {
+   "sheet": "pages/wg-sheet-wg0.html",
+   "flow": "pages/wg0-flow.html"
+  },
+  "WG1": {
+   "sheet": "pages/wg-sheet-wg1.html",
+   "flow": "pages/wg1-flow.html"
+  },
+  "WG2": {
+   "sheet": "pages/wg-sheet-wg2.html",
+   "flow": "pages/wg2-flow.html"
+  },
+  "INCUBATION": {
+   "sheet": "pages/wg-sheet-wg2.html",
+   "flow": null
+  }
+ },
+ "items": [
+  {
+   "ref": "FG-TIDA-WG2-006",
+   "group": "WG2",
+   "title": "Evidence Quality and Authorization Validity",
+   "path": "submitted/../uc30?",
+   "sha256_16": "acdd4a729827eb87",
+   "check": "d4 conformance 11/11, chain head 4/4, order 14/14, corpus 14/14, wire 8/8 PY+JS"
+  },
+  {
+   "ref": "FG-TIDA-WG1-004",
+   "group": "WG1",
+   "title": "A Trust Lifecycle Framework for Agentic AI",
+   "path": null,
+   "sha256_16": "82292d399d68553f",
+   "check": "lifecycle_demo 10/10"
+  },
+  {
+   "ref": "FG-TIDA-WG1-006",
+   "group": "WG1",
+   "title": "Supply-Chain Security of Agent Skill Ecosystems",
+   "path": null,
+   "sha256_16": "bba06ab85b203f18",
+   "check": "audit_demo: five findings"
+  },
+  {
+   "ref": "FG-TIDA-WG0-004",
+   "group": "WG0",
+   "title": "Metrics for an Agent Skill Ecosystem",
+   "path": null,
+   "sha256_16": "64fa6af90b72889d",
+   "check": "score_demo: three items scored"
+  },
+  {
+   "ref": "FG-TIDA-WG0-001",
+   "group": "WG0",
+   "title": "Three use-case proposals",
+   "path": null,
+   "sha256_16": "1ec265589dfe338a",
+   "check": "text; hash check only"
+  },
+  {
+   "ref": "FG-TIDA-WG0-002",
+   "group": "WG0",
+   "title": "Candidate glossary entries (two parts)",
+   "path": null,
+   "sha256_16": "98ab65533f7a130a",
+   "check": "text; hash check only"
+  },
+  {
+   "ref": "FG-TIDA-WG1-001",
+   "group": "WG1",
+   "title": "Registry / Evidence / Gates coordination terms",
+   "path": null,
+   "sha256_16": "3020e0c3a087a9f6",
+   "check": "text; hash check only"
+  },
+  {
+   "ref": "FG-TIDA-WG1-005",
+   "group": "WG1",
+   "title": "Behavioural Trust Signals (16 silent failures)",
+   "path": null,
+   "sha256_16": "6cc628f53df238f6",
+   "check": "text; hash check only"
+  },
+  {
+   "ref": "FG-TIDA-WG2-001",
+   "group": "WG2",
+   "title": "Binding an Action to an Accountable Actor",
+   "path": null,
+   "sha256_16": "bb5d7d0bbd7ff29d",
+   "check": "text; hash check only"
+  },
+  {
+   "ref": "FG-TIDA-INCUBATION-004",
+   "group": "INCUBATION",
+   "title": "Discovery evidence",
+   "path": null,
+   "sha256_16": "7545e7106a85dc26",
+   "check": "text; hash check only"
+  },
+  {
+   "ref": "FG-TIDA-WG0-056",
+   "group": "WG0",
+   "title": "A proposed record schema with a declared, per-check outcome",
+   "path": "submitted/UC30-contribution-v0.2.pdf",
+   "sha256_16": "b3d57d47066307a5",
+   "check": "check_uc30 self-test 23/23"
+  }
+ ],
+ "evidence": {
+  "self_runs": [
+   "runs/self/pack_run_report.json",
+   "runs/self/uc30_report_23.json"
+  ],
+  "ai_reviews": [
+   "runs/ai/S6_external_ai.json",
+   "runs/ai/external_ITU-WG2-006.json"
+  ],
+  "hashes": "runs/SHA256SUMS.txt",
+  "manifest": "SITE_MANIFEST.json"
+ },
+ "documents": {
+  "changelog": "CHANGELOG.md",
+  "document_control": "DOCUMENT_CONTROL.md",
+  "citation": "CITATION.cff",
+  "contributing": "CONTRIBUTING.md",
+  "sources": "SOURCES.md",
+  "rerun_invitation": "RERUN-INVITATION.md"
+ }
+}

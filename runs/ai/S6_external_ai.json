@@ -1,0 +1,47 @@
+{
+ "model": "deepseek-ai/DeepSeek-V3",
+ "endpoint": "api.siliconflow.cn/v1/chat/completions",
+ "items": 4,
+ "failed": 0,
+ "temperature": 0.0,
+ "at": "2026-11-28T08:30:42+0800",
+ "runner": "seats (author side) — opinion-only, not S1",
+ "prompt_sha16": "7680cd7b2366d0f8",
+ "records": [
+  {
+   "repo": "a22-trust-lifecycle",
+   "ok": true,
+   "sec": 8.2,
+   "chars": 904,
+   "answer": "CLAIMS: The text states checkable claims (five stages with entry/exit conditions, failure modes, runnable demonstration, annex with case set) but does not specify how to verify them (e.g., no test procedures or validation metrics).\n\nSCOPE: The text explicitly states it does not assert consensus or claim adoption, and refers to external material for verification, but does not delineate technical or conceptual boundaries of the framework.\n\nOVERCLAIM: \"Each stage carries an entry condition, an exit condition and the failure it produces when the exit condition is not met\" — this implies completeness of failure modes, but no evidence is shown to confirm all possible failures are covered.\n\nRISKS: (1) Unverified claims due to lack of validation methodology; (2) Potential gaps in failure mode coverage; (3) Ambiguity in how \"authority\" is determined for evidence acceptance (no criteria stated)."
+  },
+  {
+   "repo": "d4-evidence-authorization",
+   "ok": true,
+   "sec": 7.6,
+   "chars": 952,
+   "answer": "CLAIMS: The text claims 32 numbered requirements and an executable conformance suite of eleven tests, but does not show the requirements or tests, so they cannot be checked. The claim that accountability is lost when evidence quality and authorization validity are collapsed is not checkable from the text.\n\nSCOPE: The text does not explicitly state what it does not cover, though it mentions being part of a set with a companion document (*A Trust Lifecycle Framework for Agentic AI*).\n\nOVERCLAIM: \"Reported evidence and the authority behind an action are routinely collapsed into a single confidence judgement, and the collapse is where accountability is lost.\" This is asserted without evidence or references to support the claim.\n\nRISKS: (1) Unverifiable claims due to missing requirements and test details. (2) Potential overgeneralization about accountability loss without evidence. (3) No explicit statement of limitations or non-coverage."
+  },
+  {
+   "repo": "a18-skill-supply-chain",
+   "ok": true,
+   "sec": 7.8,
+   "chars": 1050,
+   "answer": "CLAIMS: The text states checkable claims about static audits of agent skill ecosystems and references a dated run over a fixed sample of twelve skills, but does not detail the methodology or criteria for verification. Cross-referenced documents (FG-TIDA-WG1-004, FG-TIDA-WG0-004) are cited for validation, but their accessibility is not confirmed here.\n\nSCOPE: The text explicitly states what it does not cover (consensus, adoption status) and references limits in \"08_limits_and_what_is_not_claimed,\" though specifics are not provided in this excerpt.\n\nOVERCLAIM: \"A poisoned skill is therefore a supply-chain attack on every agent that loads it\" assumes universal vulnerability without evidence shown in this excerpt (e.g., no mitigation scenarios or agent-specific defenses are discussed).\n\nRISKS: (1) Unverified reliance on cross-referenced documents not provided here. (2) Overgeneralization of supply-chain attack impact without qualifying conditions. (3) Static audit limitations (implied by \"what it cannot support\") are not quantified."
+  },
+  {
+   "repo": "c45-skill-metrics",
+   "ok": true,
+   "sec": 8.2,
+   "chars": 989,
+   "answer": "CLAIMS: The text states checkable claims about a six-dimension score applied to twelve agent skills, but does not provide the methodology or data to verify them. It claims two dimensions were non-discriminatory, but does not show how this was determined.\n\nSCOPE: The text explicitly states what it does not cover in the Foreword (\"it does not assert consensus... and it does not claim that any element has been adopted\") and references a separate chapter (08_limits_and_what_is_not_claimed) for further limitations.\n\nOVERCLAIM: \"A metric is useful only where it discriminates.\" This is an absolute claim without evidence or qualification, implying universality without supporting argument or data.\n\nRISKS: (1) Unverifiable methodology—no details on how the six dimensions were measured. (2) Overgeneralization—claims about metric utility are not backed by evidence. (3) Ambiguity—references to other documents (e.g., FG-TIDA-WG1-006) without providing their content or accessibility."
+  }
+ ],
+ "note": "run on company machine (DESKTOP-IGJBTUB) because the SiliconFlow key exists only there; key used in memory, not printed, not written to disk",
+ "sample_scope": "only contribution/src/doc/index.rst of each repo (entry document), as a stranger would read it first",
+ "review": {
+  "FIND": "4 件各有一处 overstatement/不可验的原句被外部模型点出：a22 阶段完整性、d4 证据与授权坍缩、a18 每条 poisoned skill 皆攻击、c45 指标只在能区分时有用",
+  "items": 4,
+  "failed": 0
+ }
+}

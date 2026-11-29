@@ -1,0 +1,168 @@
+{
+ "at": "2026-11-29T11:32:12+0800",
+ "seed_doc": "fixtures/fx_authorized.json",
+ "rng_seed": 20261129,
+ "mutations": 2000,
+ "in_scope_runs": 1920,
+ "in_scope_escapes": 0,
+ "seconds": 0.1,
+ "policy": {
+  "in": "a mutation of a value the record claims to check must not return PASS",
+  "out": "array order only; PASS is expected, we make no claim about order"
+ },
+ "families": {
+  "drop a roster member": {
+   "scope": "in",
+   "runs": 120,
+   "codes": {
+    "REGISTRY_ROOT_MISMATCH": 120
+   },
+   "escapes": 0
+  },
+  "registry root, one hex char": {
+   "scope": "in",
+   "runs": 120,
+   "codes": {
+    "REGISTRY_ROOT_MISMATCH": 120
+   },
+   "escapes": 0
+  },
+  "duplicate an evidence item": {
+   "scope": "in",
+   "runs": 120,
+   "codes": {
+    "DUPLICATE_ITEM": 120
+   },
+   "escapes": 0
+  },
+  "duplicate a batch leaf": {
+   "scope": "in",
+   "runs": 120,
+   "codes": {
+    "DUPLICATE_ITEM": 120
+   },
+   "escapes": 0
+  },
+  "evidence digest, one hex char": {
+   "scope": "in",
+   "runs": 120,
+   "codes": {
+    "INCLUSION_MISMATCH": 120
+   },
+   "escapes": 0
+  },
+  "leaf digest, one hex char": {
+   "scope": "in",
+   "runs": 120,
+   "codes": {
+    "INCLUSION_MISMATCH": 120
+   },
+   "escapes": 0
+  },
+  "drop a claim or its source": {
+   "scope": "in",
+   "runs": 120,
+   "codes": {
+    "CLAIM_UNMAPPED": 120
+   },
+   "escapes": 0
+  },
+  "state version, wrong form": {
+   "scope": "in",
+   "runs": 120,
+   "codes": {
+    "STATE_VERSION_MISSING": 23,
+    "STATE_VERSION_MALFORMED": 97
+   },
+   "escapes": 0
+  },
+  "grant scope, drop a needed element": {
+   "scope": "in",
+   "runs": 120,
+   "codes": {
+    "SCOPE_NOT_COVERING": 120
+   },
+   "escapes": 0
+  },
+  "grant expired before commit": {
+   "scope": "in",
+   "runs": 120,
+   "codes": {
+    "AUTHORITY_NOT_CURRENT": 120
+   },
+   "escapes": 0
+  },
+  "item produced after commit": {
+   "scope": "in",
+   "runs": 120,
+   "codes": {
+    "ORDER": 120
+   },
+   "escapes": 0
+  },
+  "producer not enrolled": {
+   "scope": "in",
+   "runs": 120,
+   "codes": {
+    "PRODUCER_NOT_ENROLLED": 120
+   },
+   "escapes": 0
+  },
+  "grantee not enrolled": {
+   "scope": "in",
+   "runs": 120,
+   "codes": {
+    "AUTHORITY_NOT_CURRENT": 120
+   },
+   "escapes": 0
+  },
+  "authority ref points elsewhere": {
+   "scope": "in",
+   "runs": 120,
+   "codes": {
+    "AUTHORITY_NOT_CURRENT": 120
+   },
+   "escapes": 0
+  },
+  "item kind unknown, agent-produced": {
+   "scope": "in",
+   "runs": 120,
+   "codes": {
+    "SCOPE_NOT_COVERING": 120
+   },
+   "escapes": 0
+  },
+  "commit time not a time": {
+   "scope": "in",
+   "runs": 120,
+   "codes": {
+    "AUTHORITY_NOT_CURRENT": 120
+   },
+   "escapes": 0
+  },
+  "shuffle evidence order": {
+   "scope": "out",
+   "runs": 80,
+   "codes": {
+    "PASS": 80
+   },
+   "escapes": null
+  }
+ },
+ "history": {
+  "first_run": {
+   "mutations": 2000,
+   "in_scope_escapes": 80,
+   "by_family": {
+    "grant scope, drop any element": 38,
+    "item kind unknown, any producer": 42
+   }
+  },
+  "triage": "Both families traced to one narrowing: scope coverage was applied only to agent-produced acts. The checker’s own NEED table names three acts, the third being the human release decision; so a human decision outside the grant scope, and an unknown kind on a human item, were passing.",
+  "fix": "scope_covers_act now tests every act in the batch, not only agent-produced ones; fixtures unchanged, self-test still 11/11.",
+  "second_run": {
+   "mutations": 2000,
+   "in_scope_escapes": 0
+  }
+ }
+}

@@ -1,0 +1,258 @@
+
+
+===== src/doc/chapters/01_contribution.rst =====
+Behavioural Trust Signals: Sixteen Ways a Check Passes While Nothing Is Checked
+===============================================================================
+
+Abstract
+--------
+
+A behavioural trust signal is worth recording only if the check that produced it could fail. This contribution collects sixteen silent-failure modes, states for each what the check actually observed, and separates those a text-level scan can catch from those that require runtime evidence. It closes with a dated control run on our own scanner, in which the scanner first passed a document carrying a visible placeholder and then failed it once the verdict logic was made fail-closed.
+
+History
+-------
+
+Version: 0.3
+
+.. list-table::
+   :header-rows: 1
+
+   * - Version
+     - Document
+     - Approval
+     - Focus Group
+     - Working Group
+   * - 0.1
+     - FG-TIDA-WG1-005
+     - —
+     - FG-TIDA
+     - WG1
+   * - 0.2
+     - FG-TIDA-WG1-005
+     - —
+     - FG-TIDA
+     - WG1
+   * - 0.3
+     - FG-TIDA-WG1-005
+     - —
+     - FG-TIDA
+     - WG1
+
+Authors
+-------
+
+.. list-table::
+   :header-rows: 1
+
+   * - Name
+     - Role
+     - Email
+   * - Xinghua Zhao (Steven Zhao)
+     - Contributor
+     - zhaoxinghua07@126.com
+
+Keywords
+--------
+
+behavioural trust signals, silent failure, negative controls, conformance, benchmarks, agentic AI
+
+Foreword
+--------
+
+| This contribution is offered to the ITU-T Focus Group on Trust and Identity for
+| Humans and Agentic AI as input to its work. It states a position and proposes
+| interfaces; it does not assert consensus, and it does not claim that any element
+| has been adopted. Where the text refers to published material, that material is
+| identified in the body so that a reader can check the source rather than take the
+| summary on trust. Participation follows the ITU-T and FG-TIDA participation,
+| conduct and intellectual property rights rules.
+
+| DataTracker record: FG-TIDA-WG1-005, version 0.3, state Submitted.
+
+
+Note
+====
+
+This contribution is submitted for discussion. It does not request adoption, and no claim in it has been demonstrated beyond what its text states.
+
+Contents
+========
+
+- 1 Scope
+- 2. What A.2.8 asks, and what this note answers
+- 3. Sixteen modes, with what the check actually observed
+- 4. Which of these a machine can see, and which it cannot
+- 5. A control run on our own scanner, reported as it happened
+- 6. Mapping to the Terms of Reference
+- 7. Request to the Focus Group
+- 8. Limits, and what is not claimed
+
+1 Scope
+=======
+
+| A behavioural trust signal is only worth recording if the check that produced it can fail. This contribution
+| collects sixteen failure modes in which a validation step reports success while nothing has been validated,
+| states for each what the check actually observed, and separates the modes that a text-level pattern scan can
+| catch from the modes that require runtime evidence. It closes with a control run on our own scanner, in which
+| the scanner first passed a document that carried a visible placeholder and then failed it once the verdict
+| logic was made fail-closed.
+
+2. What A.2.8 asks, and what this note answers
+----------------------------------------------
+
+| A.2.8 asks the group to consider behavioural signals as a basis for trust decisions: what an agent did, under
+| what constraints, and whether that record supports the conclusion drawn from it. This note takes one narrow
+| part of that question — whether the signal was produced by a check that could have failed — and answers it
+| with a catalogue rather than a framework.
+
+| No new terminology is introduced. “Silent failure” is used in its ordinary sense: the process completes,
+| the report says the check passed, and no check took place.
+
+3. Sixteen modes, with what the check actually observed
+-------------------------------------------------------
+
+| Each entry states the observable situation and the artifact-level question that exposes it. The identifiers
+| are catalogue references, not clause numbers.
+
++-----------------------+-----------------------------------+-----------------------------------------------------------------------------------------------------------------+
+| **ID**                | **Mode**                          | **What the check actually observed**                                                                            |
++=======================+===================================+=================================================================================================================+
+| SF-001                | Zero items, pass                  | An empty set: the loop ran over nothing and the absence of failures was reported as success                     |
++-----------------------+-----------------------------------+-----------------------------------------------------------------------------------------------------------------+
+| SF-002                | Early return treated as skip      | A branch that exits before validating, recorded as though validation had been waived deliberately               |
++-----------------------+-----------------------------------+-----------------------------------------------------------------------------------------------------------------+
+| SF-003                | Swallowed exception               | An error caught and discarded; the run continued with the value that caused it                                  |
++-----------------------+-----------------------------------+-----------------------------------------------------------------------------------------------------------------+
+| SF-004                | Sentinel value                    | A placeholder standing in for a measurement, counted as data                                                    |
++-----------------------+-----------------------------------+-----------------------------------------------------------------------------------------------------------------+
+| SF-005                | Neutral marker not counted        | A non-committal result (“unknown”, “unclassified”) excluded from the tally and therefore invisible in the total |
++-----------------------+-----------------------------------+-----------------------------------------------------------------------------------------------------------------+
+| SF-006                | Undeclared not checked            | A field absent from the record, treated as satisfying the rule rather than as missing                           |
++-----------------------+-----------------------------------+-----------------------------------------------------------------------------------------------------------------+
+| SF-007                | Empty value is silent             | An empty string or null accepted by a comparison that never distinguished empty from valid                      |
++-----------------------+-----------------------------------+-----------------------------------------------------------------------------------------------------------------+
+| SF-008                | Loading artifact as evidence      | The act of loading a file counted as evidence that its content was examined                                     |
++-----------------------+-----------------------------------+-----------------------------------------------------------------------------------------------------------------+
+| SF-009                | Exposure counted as usage         | A capability being reachable counted as a capability being exercised                                            |
++-----------------------+-----------------------------------+-----------------------------------------------------------------------------------------------------------------+
+| SF-010                | Local green, remote red           | A check run against a local copy, reported as a result about the deployed system                                |
++-----------------------+-----------------------------------+-----------------------------------------------------------------------------------------------------------------+
+| SF-011                | Always-green oracle               | A comparator whose branches both return success                                                                 |
++-----------------------+-----------------------------------+-----------------------------------------------------------------------------------------------------------------+
+| SF-012                | Misattributed failure             | A failure attributed to the wrong component, so the fix lands somewhere else                                    |
++-----------------------+-----------------------------------+-----------------------------------------------------------------------------------------------------------------+
+| SF-013                | Stale copy contaminates the check | A cached or superseded input examined in place of the current one                                               |
++-----------------------+-----------------------------------+-----------------------------------------------------------------------------------------------------------------+
+| SF-014                | Zombie process looks alive        | A process that answers a liveness probe but no longer performs its function                                     |
++-----------------------+-----------------------------------+-----------------------------------------------------------------------------------------------------------------+
+| SF-015                | Stale reference rot               | A citation that resolved when written and no longer resolves, still carried as support                          |
++-----------------------+-----------------------------------+-----------------------------------------------------------------------------------------------------------------+
+| SF-016                | Swallowed failure returned        | A failure converted into a default return value that the caller reads as success                                |
++-----------------------+-----------------------------------+-----------------------------------------------------------------------------------------------------------------+
+
+| The list is not offered as complete. It is offered as a set of cases that a group writing conformance
+| criteria can use as negative controls, because each one produces a passing report that a reviewer can
+| reproduce.
+
+4. Which of these a machine can see, and which it cannot
+--------------------------------------------------------
+
+| A text-level scan can see markers of incompleteness: placeholders, stub values, hedges standing in for
+| a finding, “same as above” repetition, and statements that reveal the author did not have the data.
+
+| A scan cannot see SF-002, SF-008, SF-009, SF-010, SF-011, SF-012, SF-014 and SF-016, because in each of
+| those the artifact is well-formed and the defect lives in what the code did, not in what the text says.
+| Distinguishing them requires runtime evidence: the record of which items the loop actually visited, which
+| comparator returned which branch, which input digest was examined.
+
+| This asymmetry matters for A.2.8 directly. If behavioural signals are to be recorded, then for at least
+| half of these modes the record must carry execution evidence, and a text scan cannot substitute for it.
+
+5. A control run on our own scanner, reported as it happened
+------------------------------------------------------------
+
+| The scanner used here matches six text-level categories: placeholders, empty or stub values, hedge-only
+| statements, no-progress repetition, hallucination markers, and explicit contradictions. On 2026-11-17 it
+| was run against a corpus of 39 local build and patch scripts and returned no findings, which is reported
+| as a negative result only: it says the corpus carries no text-level markers, not that the corpus is correct.
+
+| A positive control was then constructed: a two-line document carrying TODO: in one field and N/A in
+| another. The scanner detected the placeholder and scored 80 of 100 — and still returned verdict: PASS
+| with exit code 0, because the verdict threshold was “score at least 80”. The detector worked and the gate
+| did not: a document with a visible placeholder passed. That is SF-001’s family, produced by our own tool.
+
+| The verdict logic was changed to fail on any hit rather than on a score threshold. Re-run on the same
+| document: quality=80/100 FAIL, one hit listed, exit code 1. Re-run on a clean text file: \`quality=100/100
+| PASS\`, exit code 0. Both controls are dated and reproducible with the command in the note.
+
+| This is the reason the catalogue is worth contributing: we did not find this by reasoning about silent
+| failure, we found it by pointing the tool at something we knew was broken and reading the verdict.
+
+6. Mapping to the Terms of Reference
+------------------------------------
+
+-  | §3.4 (security assessment criteria and benchmarks): the sixteen modes are candidate negative controls
+   | for any benchmark that scores an agentic system’s self-reported checks.
+
+-  | A.2.8 (behavioural trust signals): the split in section 3 states which signals can be inferred from
+   | artifacts and which require execution records, which is the question A.2.8 needs answered before
+   | signals are aggregated.
+
+-  | §4.5 (guidelines, metrics and recommendations): a metric that counts “checks passed” without counting
+   | “checks that could have failed” measures reporting, not behaviour.
+
+7. Request to the Focus Group
+-----------------------------
+
+1. | Consider the sixteen modes as candidate negative controls in whatever conformance criteria the group
+   | adopts.
+
+2. | Consider recording, for each behavioural signal, whether the producing check was capable of returning
+   | failure — one field, not a new framework.
+
+3. | Treat text-level detection as a triage step only; do not accept it as evidence for the eight modes
+   | listed in section 3.
+
+8. Limits, and what is not claimed
+----------------------------------
+
+| The catalogue is empirical and incomplete; sixteen modes were collected from practice, not derived
+| systematically, and a seventeenth will appear. The control run covers one scanner and one corpus on one
+| date, and the corpus is small. Nothing here is a certification method, and nothing here is a claim that
+| a system passing these controls is trustworthy — it is a claim that a system failing them is not
+| evidencing anything.
+
+
+Original front matter
+---------------------
+
+**ITU-T Focus Group document**
+
++---------------------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| **Working group**                                 | Proposed slot (to be confirmed by the FG): WG1 - remote attestation / CDRA                                                                                                                                                                                                                                                                                                                                                                                                                           |
++===================================================+======================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================+
+| **Meeting, date**                                 | 1st FG-TIDA meeting, Paris, 30 November - 1 December 2026                                                                                                                                                                                                                                                                                                                                                                                                                                            |
++---------------------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| **Focus Group**                                   | FG-TIDA - Trust and Identity for Humans and Agentic AI (ITU-T SG17)                                                                                                                                                                                                                                                                                                                                                                                                                                  |
++---------------------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| **Intended type of document (R-C-DOC-ADM-IL-OL)** | C                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
++---------------------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| **Source**                                        | Xinghua Zhao, independent expert (China)                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
++---------------------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| **Title**                                         | Behavioural Trust Signals: Sixteen Ways a Check Passes While Nothing Is Checked                                                                                                                                                                                                                                                                                                                                                                                                                      |
++---------------------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| **Contact**                                       | Name: Xinghua Zhao / Organization: Independent expert / Country: China / E-mail: zhaoxinghua07@126.com                                                                                                                                                                                                                                                                                                                                                                                               |
++---------------------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| **Abstract**                                      | A behavioural trust signal is worth recording only if the check that produced it could fail. This contribution collects sixteen silent-failure modes, states for each what the check actually observed, and separates those a text-level scan can catch from those that require runtime evidence. It closes with a dated control run on our own scanner, in which the scanner first passed a document carrying a visible placeholder and then failed it once the verdict logic was made fail-closed. |
++---------------------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+
+
+===== src/doc/index.rst =====
+History
+=======
+
+.. toctree::
+   :maxdepth: 3
+
+   chapters/01_contribution

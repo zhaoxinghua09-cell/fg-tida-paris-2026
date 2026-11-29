@@ -1,0 +1,33 @@
+{
+ "id": "ITU-WG2-006",
+ "repo": "zhaoxinghua09-cell/d4-evidence-authorization",
+ "anonymous": true,
+ "runner": "anonymous fetch, no Authorization header",
+ "runner_collaborator": false,
+ "steps": 4,
+ "steps_rc0": 4,
+ "checked_at": "2026-11-29T09:27:59+08:00",
+ "method": "api.github.com only (read-back); git clone not attempted: github.com is unreachable from this host",
+ "detail": [
+  {
+   "step": "repo",
+   "code": 200
+  },
+  {
+   "step": "branch",
+   "code": 200
+  },
+  {
+   "step": "tree",
+   "code": 200,
+   "blobs": 71
+  },
+  {
+   "step": "readme",
+   "code": 200,
+   "readme_bytes": 8134,
+   "readme_sha256_16": "9791cd00d28d90a8"
+  }
+ ],
+ "note": "Anonymous read-back by the author, without any credential. Supports \"can be read by a stranger through the API\"; does not support \"can be cloned\"; a third-party run is S5/G5."
+}

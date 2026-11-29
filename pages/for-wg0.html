@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>For WG0 — how to read our material</title>
+<style>
+body{margin:0;padding:28px 34px;font:15px/1.5 "Segoe UI",Arial,sans-serif;color:#151a21;background:#fff}
+h1{font-size:24px;margin:0 0 4px}.lead{color:#5b636d;margin:0 0 18px}
+.box{border:1px solid #dfe4ea;border-left:4px solid #2f7d4f;border-radius:6px;padding:12px 16px;margin:0 0 18px;background:#f7faf8}
+.box b{display:block;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:#4a5057;margin-bottom:6px}
+table{width:100%;border-collapse:collapse;margin:6px 0 18px;font-size:13.5px}
+th,td{border-bottom:1px solid #e6eaef;padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#f4f6f8;font-weight:600;font-size:12.5px;color:#3b424a}
+td.m{font-family:Consolas,monospace;font-size:12px;color:#2b5d8c}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 0 18px}
+.step{border:1px solid #dfe4ea;border-radius:6px;padding:12px 14px}
+.step .n{font-size:22px;font-weight:700;color:#2f7d4f}
+.claim{border:1px solid #e6d3a8;background:#fdf8ec;border-radius:6px;padding:12px 16px;font-size:13.5px}
+footer{margin-top:20px;padding-top:10px;border-top:1px solid #e6eaef;color:#6a7078;font-size:12px}
+a{color:#0b57a4}
+</style></head><body>
+<h1>For WG0 — your job, our material, and how to read it in three minutes</h1>
+<p class="lead">Use Cases, Taxonomy and Terminology · Paris, 30 November 2026 · written form only (the co-chair confirmed the session is in person)</p>
+
+<div class="box"><b>Your group's job (as the co-chair stated it)</b>
+WG0 covers <b>use cases, taxonomy and terminology</b>: the use-case register, the D1 glossary, and requirements phrased for ToR §4.1. Our material is written to land in those three places and nowhere else.</div>
+
+<table>
+<tr><th>Our item</th><th>What it gives WG0</th><th>Where to look</th><th>How to check</th></tr>
+<tr><td><b>WG0-056 / UC30</b><br><span style="color:#6a7078">record schema</span></td>
+<td>A use case in the register, plus the one sentence worth testing: a record for regulated work declares its checks in advance, each check answers pass / fail / not evaluated, and one not-evaluated blocks a pass.</td>
+<td><a href="../submitted/UC30-onepager-EN.pdf">one page</a> · <a href="../submitted/UC30-contribution-v0.2.pdf">filed contribution v0.2</a></td>
+<td class="m">python uc30/check_uc30.py --self-test → 23/23</td></tr>
+<tr><td><b>WG0-002</b><br><span style="color:#6a7078">glossary</span></td>
+<td>A paste-ready block for D1: 28 terms, 19 second tranche, 17 excluded — each with a source and an evidence status, so a reader can tell which entries rest on something that ran.</td>
+<td><a href="mapping.html">mapping page</a></td>
+<td class="m">sha256 98ab6553 / 01bedbdb</td></tr>
+<tr><td><b>WG0-001</b><br><span style="color:#6a7078">use cases</span></td>
+<td>Three use cases in the FG template (delegated record read, gated model update, mid-session revocation), five requirements each, phrased for ToR §4.1 analysis.</td>
+<td><a href="mapping.html">mapping page</a></td>
+<td class="m">sha256 1ec26558</td></tr>
+<tr><td><b>WG0-004</b><br><span style="color:#6a7078">metrics</span></td>
+<td>One ask with its measurement: a metric must show where it discriminates before it is cited as evidence. On 12 skills, three of six dimensions returned the same value for every item.</td>
+<td><a href="mapping.html">mapping page</a></td>
+<td class="m">python demo/score_demo.py</td></tr>
+</table>
+
+<div class="steps">
+  <div class="step"><div class="n">30″</div><b>Take the sentence</b><br>Read the one-pager. If the sentence is acceptable, the rest is implementation detail.</div>
+  <div class="step"><div class="n">3′</div><b>Check the register entry</b><br>Open the mapping page: the use-case entry, the terms, and the hash of each text.</div>
+  <div class="step"><div class="n">10′</div><b>Run the checker</b><br><code>--self-test</code> prints 23 lines and a total; each FAIL names the check it violates.</div>
+</div>
+
+<div class="claim"><b>What we are not asking, and not claiming.</b> We are not asking for adoption, a work item, or a speaking slot. Submitted is not adopted; selection for presentation is not endorsement. No unrelated third party has re-run the package. Where a wording is ours rather than the group's, the page says so.</div>
+
+<footer>Sources: FG-TIDA/WG0 co-chair statement; contribution FG-TIDA-WG0-056 v0.2 (portal receipt 2026-11-26); fixture report uc30_report.json. Generated 2026-11-29.</footer>
+</body></html>
