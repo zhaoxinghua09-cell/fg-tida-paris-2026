@@ -109,6 +109,6 @@ None of the 12 carries a runnable, negative-controlled, stage-complete record se
 
 ## 11. Updated verdict
 
-- **Lead**: only object in this register with 12/12 lifecycle stages, 35 runnable fixtures, 18 checks, a negative control that fails, and three Python versions green.
+- **Lead**: only object in this register with 12/12 lifecycle stages, 50 runnable fixtures, 18 checks, a negative control that fails, and three Python versions green.
 - **Lag**: #44/#77 have more requirement rows (13/14 vs 6); #77 has a direct in-toto link; nobody (including UC30) has an unrelated external run or adoption.
 - **Do not write**: "state of the art", "adopted", "independently verified". Write: "stage-complete record profile, clean-room reproducible, external run still 0".
