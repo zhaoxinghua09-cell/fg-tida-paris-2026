@@ -1,4 +1,4 @@
-# SOURCES — the observation record for every external citation
+﻿# SOURCES — the observation record for every external citation
 
 > This file is the denominator for G7 (cited links resolve). The pages themselves deliberately keep **zero external links** (G8 asks for self-containment); citations are centralised here.
 > Observation point: **home machine (Xinghua Zhao's desktop), 2026-11-29 12:10–12:15 +0800**. A re-test on another machine must record its own observation point; this table may not be carried over.
@@ -31,3 +31,7 @@
 | WG0 duties (use cases / taxonomy / terminology) | chair's email, 2026-11-25 (Trisha Chakraborty) | received | body checkable |
 | WG1 charter (RA-AAI, v0.1 draft, seven chapters) | https://github.com/fg-tida-wg1/wg1-cdra-ra-aai | 200 (raw README, 2026-11-29) | the seven-chapter enumeration is taken from that README |
 | WG2 charter (IBEA, provisional) | https://github.com/fg-tida-wg2/wg2-ibea-charter | 200 (raw README, 2026-11-29) | marked provisional on every page |
+
+## 句子级引用映射（G7 的段落级）
+
+`CLAIMS-MAP.md`（由 `uc30/claims_map.py` 生成，数字每次重算，不手改）给出：公开页 29 个、可核主张 231 条、**映射到来源 144 条 = 62.3%**；未映射 87 条逐条列出，不猜。来源 id 见该文件开头（uc30_report / run_report / verify_texts / SOURCES.md / DOCUMENT_CONTROL / WG1 章程 / WG2 章程 / peers-matrix）。
