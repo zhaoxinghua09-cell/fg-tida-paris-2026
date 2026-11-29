@@ -137,6 +137,14 @@ def main():
             if expect in line:
                 got = line.strip()[:120]
                 break
+        if not ok and 'ModuleNotFoundError' in out:
+            mod = out.split("No module named '", 1)[-1].split("'", 1)[0] if "No module named '" in out else 'unknown'
+            rows.append({'repo': name, 'cmd': ' '.join(cmd[1:]), 'expected': expect,
+                         'got': 'SKIP (missing module: %s)' % mod, 'ok': None,
+                         'seconds': round(time.time() - t0, 2)})
+            skipped += 1
+            print('SKIP ' + name.ljust(26) + ' '.join(cmd[1:]).ljust(38) + 'missing module: ' + mod)
+            continue
         rows.append({'repo': name, 'cmd': ' '.join(cmd[1:]), 'expected': expect, 'got': got, 'ok': ok,
                      'seconds': round(time.time() - t0, 2)})
         failed += 0 if ok else 1

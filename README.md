@@ -48,7 +48,7 @@ Anonymous read of this repository was verified on 2026-11-28 without any credent
 ## What is not in this repository, and why
 
 - **The six extracted texts are not republished here.** Their sha256 prefixes are given above; the texts themselves stay with the group's own submission record. A description is not a republication of someone else's document.
-- **No run here is independent verification.** Every suite was run by the author; the receipt says so in its own field. G5 and G9 remain 0/4 for that reason.
+- **No run here is independent verification by the author.** G9 remains 0/4; **G5 has one independent receipt** (2026-11-29, Linux, W3C thread) but not 4/4.
 - **WG0 is written-only at Paris.** The co-chair has confirmed the presentation is in person only, so no speaking slot is assumed in these pages.
 - **Submitted is not adopted.** Nothing here is a group decision, and the d4 selection is unconfirmed.
 
@@ -148,5 +148,5 @@ Content is **CC BY 4.0** (`LICENSE`); code is **MIT** (`LICENSE-CODE`). Verifica
 ## External review (review-level, not execution)
 
 - **Qwen** (`builtin-llm-qwen35-4b`, via WeKnora), 2026-11-29 — different vendor, retrieval-based, no clone and no run. Verdicts: claims 1/2/3/5 PASS; claim 4 (`claims 240/240`) **UNVERIFIED** because the model did not see the `claims_map.py` output. This is a review, not a conversion of any claim into external evidence; it does not change any evidence level.
-- **G5 (a human with no relation to our accounts runs the repo and pastes the output) is still 0.** Call: [issue #26](https://github.com/zhaoxinghua09-cell/fg-tida-paris-2026/issues/26).
+- **G5: one independent receipt (2026-11-29).** A. P. (no connection to our accounts) ran a clean clone on Linux: minimal `50/50`; full pack `10 PASS / 1 FAIL` because optional `cbor2` was missing, and `11/11` with `cbor2`/`cryptography`/`jcs` installed. That is finding **F-01***: a missing module is now a **SKIP**, not a FAIL (`requirements-d4.txt` lists the optional deps). Receipt: [W3C 0096](https://lists.w3.org/Archives/Public/public-agentprotocol/2026Nov/0096.html).
 
