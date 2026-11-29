@@ -77,7 +77,7 @@ This is the theory's sharpest contribution: a record can be complete and still u
 ## 8. What is not claimed
 
 - Not a new device standard; not "better than ISO".
-- Not adopted by ITU/W3C/in-toto; external independent run (G5) = 0.
+- Not adopted by ITU/W3C/in-toto; external independent run (G5) = 2 receipts (2026-11-29), not adoption.
 - The records are synthetic; real manufacturer data and regulator acceptance are outside this set.
 
 ## 9. The one-line version

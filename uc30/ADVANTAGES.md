@@ -63,7 +63,7 @@
 
 - Not a new device standard; ISO 13485 / 14971 / 62304 remain the references.
 - Not adopted by ITU, W3C, in-toto or any regulator.
-- External independent run (G5) = **0**; the whole set is synthetic.
+- External independent run (G5) = **2 receipts** (2026-11-29, Linux; minimal 50/50 twice; one full-pack 10/1 due missing optional `cbor2`, fixed in v6); still not adoption.
 - "Best" here means **the record-level checkability and the chain**, not the clinical or regulatory judgment.
 
 ## 7. The shortest version
