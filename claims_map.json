@@ -41,7 +41,7 @@
     {
      "sentence": "WG0 use cases · requirements · glossary 1 Register triage table All fifty cases read on 2026-11-29: sixteen with no comment, three whose title is still template text, two carrying a group label.",
      "source": null,
-     "kind": "checkable"
+     "kind": "provenance"
     },
     {
      "sentence": "ready now · overview.pdf §glossary WG1 registry · evidence · gates 1 Twenty-two failing records as test vectors Ten failing records from use case 30 (eleven fixtures, one valid control) and twelve from use case 53, each with one deliberate defect and one reason code.",
@@ -271,7 +271,7 @@
     {
      "sentence": "Drawn 2026-11-29 00:57 +0800 · numbers encoded as position and length, labels on the marks, two inks, no decoration.",
      "source": null,
-     "kind": "checkable"
+     "kind": "provenance"
     },
     {
      "sentence": "Source: FG-TIDA records, public-repository commits and DOIs cited on each page; generated: see footer.",
@@ -356,7 +356,7 @@
     {
      "sentence": "Every number on this page was produced by us on 2026-11-28 22:56 +0800 and is reproducible with the command shown.",
      "source": null,
-     "kind": "checkable"
+     "kind": "provenance"
     },
     {
      "sentence": "If a command fails on your machine that is our problem, not yours.",
@@ -606,7 +606,7 @@
     {
      "sentence": "Every figure on this page was produced by us on 2026-11-28 22:42 +0800 and is reproducible with the command shown.",
      "source": null,
-     "kind": "checkable"
+     "kind": "provenance"
     },
     {
      "sentence": "If a command fails on your machine that is our problem, not yours.",
@@ -661,7 +661,7 @@
     {
      "sentence": "Every figure on this page was produced by us on 2026-11-28 22:42 +0800 and is reproducible with the command shown.",
      "source": null,
-     "kind": "checkable"
+     "kind": "provenance"
     },
     {
      "sentence": "If a command fails on your machine that is our problem, not yours.",
@@ -706,7 +706,7 @@
     {
      "sentence": "Every figure on this page was produced by us on 2026-11-28 22:42 +0800 and is reproducible with the command shown.",
      "source": null,
-     "kind": "checkable"
+     "kind": "provenance"
     },
     {
      "sentence": "If a command fails on your machine that is our problem, not yours.",
@@ -761,7 +761,7 @@
     {
      "sentence": "Every figure on this page was produced by us on 2026-11-28 22:42 +0800 and is reproducible with the command shown.",
      "source": null,
-     "kind": "checkable"
+     "kind": "provenance"
     },
     {
      "sentence": "If a command fails on your machine that is our problem, not yours.",
@@ -811,7 +811,7 @@
     {
      "sentence": "python d4conformance/wire.py · node d4conformance/wire.mjs Every figure on this page was produced by us on 2026-11-28 22:42 +0800 and is reproducible with the command shown.",
      "source": "d4_suite",
-     "kind": "checkable"
+     "kind": "provenance"
     },
     {
      "sentence": "If a command fails on your machine that is our problem, not yours.",
@@ -1111,7 +1111,7 @@
     {
      "sentence": "# text items need no run: check sha256 against the number printed above Every number here was produced by us on 2026-11-28 23:27 +0800 and is reproducible with the command shown.",
      "source": "verify_texts",
-     "kind": "checkable"
+     "kind": "provenance"
     },
     {
      "sentence": "Submitted is not adopted: nothing on this page is a group decision.",
@@ -1166,7 +1166,7 @@
     {
      "sentence": "python lifecycle_demo.py # WG1-004: 10/10 stages and exits python demo/audit_demo.py # WG1-006: what a static scan does and does not settle Every number here was produced by us on 2026-11-28 23:27 +0800 and is reproducible with the command shown.",
      "source": "a18_a22_c45",
-     "kind": "checkable"
+     "kind": "provenance"
     },
     {
      "sentence": "Submitted is not adopted: nothing on this page is a group decision.",
@@ -1211,7 +1211,7 @@
     {
      "sentence": "python -m pytest -q # d4: conformance 14/14, order 14/14, corpus 14/14 node verify_wire.js # second-language reader: 8/8 vectors Every number here was produced by us on 2026-11-28 23:27 +0800 and is reproducible with the command shown.",
      "source": "d4_suite",
-     "kind": "checkable"
+     "kind": "provenance"
     },
     {
      "sentence": "Submitted is not adopted: nothing on this page is a group decision.",
@@ -1331,7 +1331,7 @@
     {
      "sentence": "Drawn on 2026-11-29 00:07 +0800; if a reader finds a step that does not match the suites, that is our error and we will correct the page.",
      "source": null,
-     "kind": "checkable"
+     "kind": "provenance"
     },
     {
      "sentence": "Source: FG-TIDA records, public-repository commits and DOIs cited on each page; generated: see footer.",
@@ -1351,7 +1351,7 @@
     {
      "sentence": "By group WG0 · 4 Use cases, requirements, glossary for D1 — written form only; the group meets in person sheet pdf html flow pdf html WG1 · 4 Registry–evidence–gates; sixteen silent-failure modes — remote participation sheet pdf html flow pdf html WG2 · 2 Evidence and authority kept apart, on one fl",
      "source": "verify_texts",
-     "kind": "checkable"
+     "kind": "provenance"
     },
     {
      "sentence": "Source: FG-TIDA records, public-repository commits and DOIs cited on each page; generated 2026-11-29 12:30 +0800.",

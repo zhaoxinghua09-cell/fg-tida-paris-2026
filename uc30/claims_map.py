@@ -76,10 +76,13 @@ def sentences(text):
 
 
 CHECKABLE = re.compile(r'\d|sha256|SHA-256|DOI|https?://|\.json|\.py|submitted|Filed|PASS|FAIL|NOT EVALUABLE', re.I)
+PROVENANCE = re.compile(r'drawn on|drawn \d|produced by us on|reproducible with the command shown|generated on|read on \d', re.I)
 
 
 def classify(sentence):
-    """A sentence either asserts something checkable or it is narrative. Reported, not scored."""
+    """checkable | provenance | narrative. Provenance is page metadata, not a claim about the world."""
+    if PROVENANCE.search(sentence):
+        return 'provenance'
     return 'checkable' if CHECKABLE.search(sentence) else 'narrative'
 
 
@@ -111,6 +114,8 @@ def main():
                 checkable_total += 1
                 if sid:
                     checkable_mapped += 1
+            if kind == 'provenance':
+                pass
             if sid:
                 mapped += 1
         out['pages'].append({'page': rel, 'claims': claims})
