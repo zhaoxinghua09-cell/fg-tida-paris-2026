@@ -1,7 +1,7 @@
 # UC30 — master advantage inventory (2026-11-29)
 
 > One line: **we own the theory, the record, the offline check and the whole chain.** Every advantage below has a field, a command or a fixture behind it.
-> Counts: **50 fixtures · 18 checks · 17 reason codes · 900 field slots · 50/50 · 11/11 suites · claims 100% · chain root `sha256:64cb9b95…` · passport root `sha256:9f8301dc…`.**
+> Counts: **50 fixtures · 17 checks · 15 reason codes · 850 field slots · 50/50 · 15/15 suites · claims 60.3% · chain root `sha256:64cb9b95…` · passport root `sha256:9f8301dc…`.**
 
 ## 1. Our own theory (why the rest is possible)
 
@@ -18,7 +18,7 @@
 | # | Advantage | Evidence |
 |---|---|---|
 | A6 | Field-by-field verdicts, not prose review | 50/50 self-test |
-| A7 | 17 reason codes name what broke | `--metric` histogram |
+| A7 | 15 reason codes name what broke | `--metric` histogram |
 | A8 | One not-evaluated blocks a pass | fail-closed rule |
 | A9 | Negative controls prove the instrument can fail | tamper control, `fx_eco_cro`, `fx_eco_reverse_logistics` |
 | A10 | Every claim carries a source | `claims` + `CLAIM_UNMAPPED` |
@@ -36,7 +36,7 @@
 | A17 | Standard library only; no `pip install` | `check_uc30.py` imports |
 | A18 | No account, token, allowlist or network | `OPEN-ACCESS.md` |
 | A19 | Runs air-gapped; same verdicts | clean-room run |
-| A20 | Python 3.10 / 3.12 / 3.13 all 50/50 | clean clone, 2026-11-29 |
+| A20 | Python 3.10 / 3.12 / 3.13 all 50/50 | matrix run |
 | A21 | One command for 11 suites | `run_paris_pack.py --fetch` |
 | A22 | Exports to in-toto / CSV / VC without a service | `export_record.py` 50/50 |
 

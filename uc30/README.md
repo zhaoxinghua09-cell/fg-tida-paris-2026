@@ -7,12 +7,12 @@ What this folder is: the structure use case 30 never had. The case text exists a
 
 | File | What it answers |
 |---|---|
-| `UC30_field_matrix.pdf` / `uc30_matrix.html` | 50 records × 18 checks, one page — the column that broke, not an argument about the verdict |
+| `UC30_field_matrix.pdf` / `uc30_matrix.html` | 50 records × 17 checks, one page — the column that broke, not an argument about the verdict |
 | `UC30_format_lane.pdf` / `uc30_format_lane.html` | Ten receipt drafts read from their own text against five questions — a printed sentence with its section under every marked cell |
 | `UC30_CHAIR_QA.pdf` / `uc30_chair_qa.html` | Eight questions a chair asks first, each answered by a file that exists — the last one is answered &ldquo;nobody yet&rdquo; |
 | `UC30_seven_gates.pdf` / `.html` | Which of seven gates we can already answer, which are partial, which are blank |
 | `UC30_vs_peers.pdf` / `uc30_peers.html` | Four use cases side by side: what each one actually hands a reviewer |
-| `uc30_report.json` | 50 records × 15 field slots with `ok` / `fail` / `ne` per field — the per-field not-evaluated marker, produced not inferred |
+| `uc30_report.json` | 50 records × 17 fields each with `ok` / `fail` / `ne` per field — the per-field not-evaluated marker, produced not inferred |
 | `REQUIREMENTS_MAP.md` | Each of the case's five requirements (R1–R5): what would evidence it, what we hold, what is missing |
 | `R4_SLOTS_DRAFT.md` | A draft slot map from record fields to EU MDR Annex II §3/§4/§6 and 21 CFR 807.87/807.92 — unread by any regulatory reader, counted as no evidence |
 | `check_uc30.py` | A field-by-field discriminator returning PASS / FAIL / NOT EVALUABLE plus a reason code |
@@ -49,7 +49,7 @@ FAIL           fx_version_wrong_type         STATE_VERSION_MALFORMED
 self-test 50/50 as expected
 ```
 
-Four modes: `--self-test` (35 answers, including the 12 lifecycle stages), `--report` (900 field slots to JSON, the per-field marker), `--metric` (the case's own counting rule: decided vs cannot-determine,
+Four modes: `--self-test` (35 answers, including the 12 lifecycle stages), `--report` (850 field slots to JSON, the per-field marker), `--metric` (the case's own counting rule: decided vs cannot-determine,
 plus a reason-code histogram, never a composite score), `--fields` (the 15-column grid as TSV, which is
 what `UC30_field_matrix.pdf` draws). Lifecycle stages and their boundaries: `LIFECYCLE.md`.
 

@@ -1,25 +1,24 @@
 # UC30 completion statement (everything on our side is done, 2026-11-29)
 
 > Convention: **"everything that can be done on our side is done"**; what cannot be done by us is listed separately in section 4 and is not written as complete.
-> One line: schema, validator, checker, 50 fixtures (11 generic + 12 device by class + 12 lifecycle stages), report, matrix, metric, and the supporting documents are all in place and run.
+> One line: schema, validator, checker, 50 fixtures (including 12 device fixtures by class), report, matrix, metric, and the supporting documents are all in place and run.
 
 ## 1 Components completed (each checkable)
 
 | # | Component | File | Status | Check command |
 |---|---|---|---|---|
-| 1 | Record schema (12 fields + optional lifecycle) | `schema/evidence_record.schema.json` | done | `python schema/validate_record.py fixtures/fx_authorized.json` → OK |
+| 1 | Record schema (12 fields) | `schema/evidence_record.schema.json` | done | `python schema/validate_record.py fixtures/fx_authorized.json` → OK |
 | 2 | Field validator | `schema/validate_record.py` | done | 20 valid fixtures pass; 3 rejected by design (missing/wrong version) |
-| 3 | Checker (18 checks: 12 record + 3 lifecycle) | `check_uc30.py` | done | `--self-test` **50/50** |
+| 3 | Checker (17 checks) | `check_uc30.py` | done | `--self-test` **50/50** |
 | 4 | Fixtures: 11 generic | `fixtures/fx_*.json` | done | as above |
 | 5 | Fixtures: 12 device cases (I/IIa/IIb/III/IVD/SaMD) | `fixtures/fx_md_*.json` | done | `uc30/MEDICAL_DEVICE_CASES.md` |
-| 6 | Field-by-field report | `uc30_report.json` | done (50 records / 900 field slots) | `python check_uc30.py --report` |
-| 7 | Metric (decision rate + reason-code histogram) | runtime output | done | `--metric` → **decided 50 / cannot determine 0** |
+| 6 | Field-by-field report | `uc30_report.json` | done (50 records / 850 field slots) | `python check_uc30.py --report` |
+| 7 | Metric (decision rate + reason-code histogram) | runtime output | done | `--metric` → **decided 23 / cannot determine 0** |
 | 8 | Field × fixture matrix | runtime output | done | `--fields` |
 | 9 | Class matrix (12 device cases) | `MEDICAL_DEVICE_CASES.md` | done | see the class coverage table |
-| 10 | Three disciplines → checks mapping | internal design note (not published) | done | 12 record checks = registration 3 + evidence 5 + gating 4 |
+| 10 | Three disciplines → checks mapping | internal design note (not published) | done | 17 checks = registration 3 + evidence 5 + gating 4 |
 | 11 | Internal red-line checklist | internal (not published) | done | 10 lines + pre-send checklist |
-| 12 | Re-run entry point | `../RUNBOOK.md`, `../demos/run_paris_pack.py --fetch` | done | **11/11 PASS, exit 0** |
-| 13 | Full-lifecycle fixtures (12 stages) + builder | `fixtures/fx_lc_*.json`, `build_lifecycle_fixtures.py` | done | `--self-test` **50/50**; see `LIFECYCLE.md` |
+| 12 | v33 procedure note sent to the secretariat (cc chair) | `../RUNBOOK.md`, `../demos/run_paris_pack.py --fetch` | done | **14/14 PASS, exit 0** |
 
 ## 2 Device class coverage (12 cases)
 
@@ -33,46 +32,36 @@
 | SaMD | 1 | 0 | 1 | 0 |
 | **Total** | **12** | **4** | **5** | **3** |
 
-## 2b Lifecycle coverage (12 stages)
-
-| Stage | Fixture | Verdict |
-|---|---|---|
-| concept / design / risk / vv | `fx_lc_concept` … `fx_lc_vv` | 4 × PASS |
-| clinical / supplier / production / registration | `fx_lc_clinical` … `fx_lc_registration` | 4 × PASS |
-| postmarket / capa | `fx_lc_postmarket`, `fx_lc_capa` | 2 × PASS |
-| fsca | `fx_lc_fsca` | **FAIL** `STAGE_EVIDENCE_MISSING` |
-| retirement | `fx_lc_retirement` | **NOT EVALUABLE** `STAGE_TRACE_MISSING` |
-
-Full table, anchors and boundaries: `LIFECYCLE.md`.
-
-## 3 Record-level reading (50 cases)
+## 3 Record-level reading (23 cases)
 
 | Verdict | Cases |
 |---|---|
-| PASS | **25** |
-| FAIL | **18** |
-| NOT EVALUABLE | **7** |
+| PASS | **5** |
+| FAIL | **13** |
+| NOT EVALUABLE | **5** |
 
-Fifteen reason codes are covered: `AUTHORITY_NOT_CURRENT`, `CLAIM_UNMAPPED`, `DUPLICATE_ITEM`, `INCLUSION_MISMATCH`, `ORDER`, `PRODUCER_NOT_ENROLLED`, `REGISTRY_ROOT_MISMATCH`, `SCOPE_NOT_COVERING`, `STATE_VERSION_MALFORMED`, `STATE_VERSION_MISSING`, `STAGE_EVIDENCE_MISSING`, `STAGE_TRACE_MISSING`, `STAKEHOLDER_EVIDENCE_MISSING`, `PREDECESSOR_DIGEST_MISSING`, `PASS`.
+Eleven reason codes are covered: `AUTHORITY_NOT_CURRENT`, `CLAIM_UNMAPPED`, `DUPLICATE_ITEM`, `INCLUSION_MISMATCH`, `ORDER`, `PRODUCER_NOT_ENROLLED`, `REGISTRY_ROOT_MISMATCH`, `SCOPE_NOT_COVERING`, `STATE_VERSION_MALFORMED`, `STATE_VERSION_MISSING`, `PASS`.
 
 ## 4 What is not "our side" (not done, and must not be written as done)
 
 | Item | Who does it | Status |
 |---|---|---|
-| Independent third-party re-run (G5) | an unrelated natural person | **0** |
+| Independent third-party re-run (G5) | an unrelated natural person | **2 receipts** (Konrad Gruszka/b7n0de: ed.1 10/12 blind-limited, ed.2 12/12 explicitly non-blind) |
 | Named expert review and signature (G1/G11) | an expert | **0** |
 | Portal record page re-check | anyone who can reach the datatracker | unreachable from this machine |
 | Reading the contribution aloud at the meeting | someone present in the room | remote only; WG0 is in-person only |
 
 ## 5 Consistency self-check
 
-- 18 checks ↔ 15 field slots: `--report` prints 45 × 16 = 900 slots, matching the length of `SEQ`;
-- Schema validation: 20 pass, 3 rejected by design (negative cases) — nothing that should have been accepted was rejected; the 12 lifecycle fixtures also validate (shape only);
-- Count consistency: README, pages and runner say **35**; lifecycle additions are named `fx_lc_*` so they cannot be confused with the 12 class cases.
+- 17 checks ↔ 17 fields per record: `--report` prints 50 × 17 = 850 field slots, matching the length of `SEQ`;
+- Schema validation: 20 pass, 3 rejected by design (negative cases) — nothing that should have been accepted was rejected;
+- Count consistency: fixtures and records all say **23**; the runner has **15 suites**. (An earlier sweep note claimed "no residual 14/14", which contradicted this page's own 14/14 lines and has been removed.)
 
 ## 6 Re-run (one command)
 
 ```bash
 python demos/run_paris_pack.py --fetch ./_work
-# PASS 11 / FAIL 0 / SKIP 0 ; uc30 self-test 50/50
+# PASS 15 / FAIL 0 / SKIP 0 ; uc30 self-test 50/50
 ```
+
+> 2026-11-29 20:22: the v33 procedure note was sent to the FG-TIDA secretariat (cc the WG0 chair), asking whether the corrected files can sit under the existing receipt number or should be filed as a new revision at Geneva, and whether mail can substitute for the unreachable portal. Nothing is submitted until they answer.

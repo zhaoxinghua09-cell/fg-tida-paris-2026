@@ -12,7 +12,7 @@
 | Chain | manifest + verifier | `chains/full/chain.json`, `verify_chain.py` |
 | Stage/stakeholder model | optional `lifecycle` object | schema + `LIFECYCLE.md`, `ECOSYSTEM.md` |
 | in-toto carrier | Statement v1 + eval-result predicate | `crosswalk_eval_result.py` |
-| Multi-format export | in-toto / **DSSE** / CSV / VC | `export_record.py` |
+| Multi-format export | in-toto / CSV / VC | `export_record.py` |
 | UIBC (external) | Apache-2.0 spec, vectors, bench | `UIBC/spec`, `UIBC/vectors`, `UIBC/uibc-bench` |
 | AITB (external) | Apache-2.0 bench | `AITB-Bench/aitb-bench` |
 
@@ -24,7 +24,6 @@
 | CSV / spreadsheet / QMS import | export | **runnable** | `export_record.py --format csv` | none |
 | W3C VC Data Model 2.0 | export | **shape only** | `export_record.py --format vc` | no issuer DID/key is shipped; `proof: null` |
 | SCITT (RFC 9943) | export | **shape only** | statement shape via in-toto export | no public transparency-service account; submission would need one |
-| GUAC (OpenSSF) | export | **runnable (structure)** | `export_record.py --format dsse` | DSSE envelope only; signatures empty; GUAC ingestion not executed |
 | ACS verdict-evidence | mapping | **draft** | field names in `CROSSWALK-IN-TOTO.md` | predicate not merged |
 | NTI-1 conformance corpus | mapping | **draft** | `COMPETITORS.md` / matrix pack | their runner format owns the interface |
 | C2PA | — | **not applicable** | — | only relevant if a record carries media |
@@ -33,7 +32,7 @@
 ## 3. What "best adaptability" means here
 
 - **No lock-in**: the record is JSON; the schema is public; the checker is stdlib; the CSV export imports into any QMS/Excel.
-- **Multiple shapes**: one record → in-toto statement, DSSE envelope, flat CSV, VC-shaped credential; the chain adds a root digest for a whole lifecycle.
+- **Multiple shapes**: one record → in-toto statement, flat CSV, VC-shaped credential; the chain adds a root digest for a whole lifecycle.
 - **No gatekeeping**: no account, allowlist, SDK or hosted service in the verification path.
 - **Blockers are explicit**: SCITT write access, VC issuer key, FHIR mapping are listed as blockers/gaps — if a third party will not let us in, we say so instead of pretending the adapter exists.
 
