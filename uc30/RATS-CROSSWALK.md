@@ -1,0 +1,33 @@
+# UC30 ↔ RATS AI model admission — field crosswalk (draft, 2026-11-30)
+
+> Reference: `draft-elekula-rats-ai-model-admission-00` (Kayode Oluwole Elekula, 2026-11-29).
+> Status: **crosswalk only.** UC30 is not a RATS profile, does not send CBOR/COSE, and does not implement challenge/epoch/status services. This maps what exists and what is missing.
+
+| RATS object (draft) | UC30 field | Status | Note |
+|---|---|---|---|
+| Source artifact / model package | `batch.leaves[].artifact_sha256` + `evidence[].artifact_sha256` | partial | we hash artefacts; no deterministic package manifest |
+| Admitted representation digest | `batch.leaves[]` + `batch_root` | partial | per-item digest, not a manifest/path tree |
+| Transformation chain | `lifecycle.predecessor_digest` | partial | links records, not model transformations |
+| Runtime / measured components | none | **gap** | UC30 has no runtime measurement |
+| Evidence (EAT/CWT) | `evidence[]` + `claims` | shape only | JSON fields, not signed EAT |
+| Admission Authorization Statement (AAS) | `grant` (`grant_id`, `scope`, `expires_at`, `granted_by`) | shape only | grant is a record field, not a signed CBOR token |
+| Attestation Result (Verifier) | `check_uc30.py` verdict + `uc30_report.json` | shape only | local checker output, not a signed Verifier result |
+| Verifier identity/policy | `lifecycle.verifier` (`implementation`, `version`, `runtime`, `crypto_backend`) | **added 2026-11-29** | optional; no policy identifier yet |
+| Status / epoch / revocation | `grant.expires_at`; no epoch | **gap** | no monotonic epoch, no status service, no revocation object |
+| Challenge / nonce / replay | none | **gap** | no protocol exchange |
+| Relying-party admission decision | `result` (PASS/FAIL/NE) | partial | record-level verdict, not an RP admission |
+| Negative tests | 52 fixtures incl. tamper/expiry | partial | JSON fixtures, not RATS test vectors |
+
+## What this means
+
+- **Carry, not conform**: UC30 can be *carried* as a record inside a RATS deployment, but it is not a RATS profile and must not be described as one.
+- **Two useful contributions to RATS**:
+  1. `lifecycle.verifier` — a concrete shape for verifier identity at the record level.
+  2. `fx_verifier_declared` / `fx_verifier_incomplete` — a positive/negative pair for "verifier identity missing".
+- **Three gaps RATS exposes in UC30**: no runtime measurement, no epoch/status object, no signed COSE/EAT envelope.
+
+## Boundary
+
+- Not an implementation of the draft; no CBOR, COSE, EAT, AAS, status statement, or RP protocol.
+- No claim that the draft should adopt this mapping.
+- Review comments sent to the author on 2026-11-30; this file is the technical backup for that note.
