@@ -12,16 +12,13 @@ Formats:
 
 None of these is an adoption claim. `vc` is a shape only: no proof, no DID, no registry.
 """
-import argparse, base64, csv, glob, io, json, os, sys
+import argparse, csv, glob, io, json, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FX = os.path.join(HERE, 'fixtures')
 sys.path.insert(0, HERE)
 try:
-    try:
-        from .crosswalk_eval_result import statement as _stmt
-    except ImportError:
-        from crosswalk_eval_result import statement as _stmt
+    from crosswalk_eval_result import statement as _stmt
 except Exception:
     _stmt = None
 
@@ -30,16 +27,6 @@ def in_toto(doc):
     if _stmt is None:
         raise SystemExit('crosswalk_eval_result.py not importable')
     return _stmt(doc)
-
-
-def dsse(doc):
-    st = in_toto(doc)
-    payload = json.dumps(st, ensure_ascii=False, sort_keys=True, separators=(',', ':')).encode('utf-8')
-    return {
-        'payloadType': 'application/vnd.in-toto+json',
-        'payload': base64.b64encode(payload).decode('ascii'),
-        'signatures': [],
-    }
 
 
 def flat(doc):
@@ -83,8 +70,6 @@ def self_test():
         doc = json.load(open(f, encoding='utf-8'))
         st = in_toto(doc)
         assert st['predicate']['result'] in ('pass', 'fail', 'cannotDetermine')
-        env = dsse(doc)
-        assert env['payloadType'] == 'application/vnd.in-toto+json' and env['payload'] and env['signatures'] == []
         rows = flat(doc)
         assert rows and all(r['case'] for r in rows)
         c = vc(doc)
@@ -94,14 +79,14 @@ def self_test():
         csv.DictWriter(buf, fieldnames=list(rows[0].keys())).writerows(rows)
         assert buf.getvalue().count('\n') >= 2
         ok += 1
-    print('interop self-test %d/%d records -> in-toto + dsse + csv + vc' % (ok, len(cases)))
+    print('interop self-test %d/%d records -> in-toto + csv + vc' % (ok, len(cases)))
     return 0 if ok == len(cases) else 1
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--case', default='')
-    ap.add_argument('--format', default='in-toto', choices=['in-toto', 'dsse', 'csv', 'vc'])
+    ap.add_argument('--format', default='in-toto', choices=['in-toto', 'csv', 'vc'])
     ap.add_argument('--out', default='')
     ap.add_argument('--self-test', action='store_true')
     a = ap.parse_args()
@@ -113,13 +98,9 @@ def main():
     doc = json.load(open(a.case, encoding='utf-8'))
     if a.format == 'in-toto':
         out = json.dumps(in_toto(doc), ensure_ascii=False, indent=1)
-    elif a.format == 'dsse':
-        out = json.dumps(dsse(doc), ensure_ascii=False, indent=1)
     elif a.format == 'vc':
         out = json.dumps(vc(doc), ensure_ascii=False, indent=1)
     else:
-        env = dsse(doc)
-        assert env['payloadType'] == 'application/vnd.in-toto+json' and env['payload'] and env['signatures'] == []
         rows = flat(doc)
         buf = io.StringIO()
         w = csv.DictWriter(buf, fieldnames=list(rows[0].keys()))
