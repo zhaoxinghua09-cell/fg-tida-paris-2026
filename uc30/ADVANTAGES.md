@@ -45,7 +45,7 @@
 | # | Advantage | Evidence |
 |---|---|---|
 | A23 | 12 lifecycle stages, concept → retirement | `LIFECYCLE.md` |
-| A24 | 10 parties: supplier, contract mfr, logistics, metrology, hospital, CRO, regulator, patient, distributor, reverse logistics | `ECOSYSTEM.md` |
+| A24 | 12 roles: manufacturer, supplier, contract manufacturer, logistics, metrology lab, hospital, CRO, regulator, patient, distributor, sponsor, notified body | `ECOSYSTEM.md` |
 | A25 | Multi-regulation: EU MDR, US 820, CN NMPA, ISO, AI Act | `fx_multi_regime` |
 | A26 | Multi-country: open `jurisdictions` enum, cross-border patient fixture | `fx_cross_border_patient` |
 | A27 | Passport + chain: one device from concept to retirement | `PASSPORT.md`, `CHAIN.md` |
