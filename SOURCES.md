@@ -23,3 +23,11 @@
 
 1. **Zenodo 落页未在本机验证。** DOI 存在由 doi.org handle API 证明（200/responseCode=1），但落页 `zenodo.org` 在本机无法解析。按 §IA.7，本表记"未命中内容"，不得写成"可达"；需换一台能解析 zenodo 的机器复核落页后再升级。
 2. **本表只覆盖文件级引用。** 页面正文里另有大量 commit/哈希式引用（如 `d4 @ 03dd47e`），已逐条列为 URL；但**段落级主张→具体链接**的映射尚未逐句建立，这是 G7 从 PARTIAL 到 PASS 还差的一步。
+
+## 组职责来源（按组页面所引）
+
+| 用途 | 链接 | 状态 | 观测 |
+|---|---|---|---|
+| WG0 职责（use cases / taxonomy / terminology） | 主席邮件 2026-11-25（Trisha Chakraborty） | 已收 | 正文可核 |
+| WG1 章程（RA-AAI，v0.1 draft，七章） | https://github.com/fg-tida-wg1/wg1-cdra-ra-aai | 200（raw README，2026-11-29） | 七章枚举取自该 README |
+| WG2 章程（IBEA，provisional） | https://github.com/fg-tida-wg2/wg2-ibea-charter | 200（raw README，2026-11-29） | 标注 provisional；每页均标 |
