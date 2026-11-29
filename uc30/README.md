@@ -46,12 +46,12 @@ FAIL           fx_duplicate_item             DUPLICATE_ITEM
 FAIL           fx_registry_drift             REGISTRY_ROOT_MISMATCH
 NOT EVALUABLE  fx_unenrolled_producer        PRODUCER_NOT_ENROLLED
 FAIL           fx_version_wrong_type         STATE_VERSION_MALFORMED
-self-test 23/23 as expected
+self-test 35/35 as expected
 ```
 
-Four modes: `--self-test` (eleven answers), `--report` (120 field slots to JSON, the per-field marker), `--metric` (the case's own counting rule: decided vs cannot-determine,
-plus a reason-code histogram, never a composite score), `--fields` (the twelve-column grid as TSV, which is
-what `UC30_field_matrix.pdf` draws).
+Four modes: `--self-test` (35 answers, including the 12 lifecycle stages), `--report` (525 field slots to JSON, the per-field marker), `--metric` (the case's own counting rule: decided vs cannot-determine,
+plus a reason-code histogram, never a composite score), `--fields` (the 15-column grid as TSV, which is
+what `UC30_field_matrix.pdf` draws). Lifecycle stages and their boundaries: `LIFECYCLE.md`.
 
 Negative control, observed: change one character of one digest in the authorised record and the same command
 returns `FAIL / INCLUSION_MISMATCH`. A discriminator that cannot fail is a rubber stamp.
