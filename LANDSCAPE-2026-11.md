@@ -47,3 +47,19 @@ Five links returned 200 on 2026-11-29 from the home machine. Two Zenodo records 
 - **O18** (new): no PCCP-scope mapping for device AI, now that the AI-specific PCCP guidance is final (Aug 2025) and the general one is still a draft ([summary](https://meddeviceguide.com/blog/fda-predetermined-change-control-plan-pccp-ai-ml-guide)).
 
 **None of these is a wording problem.** Two are interoperability gaps (AAuth, in-toto), one is a regulatory-scope gap (PCCP). They are listed so the next version starts from the true edge, not from the sentence we wish were true.
+
+## 6 Third pass: the evaluation-and-attestation lane is getting crowded
+
+| Work | What it adds | Where we stand | What we changed or recorded |
+|---|---|---|---|
+| **agent-evidence-vectors** (Zenodo 23289601, v0.17.7, 2026-10-10; *landing page unreachable here*) | Execute-and-attest: the consumer recomputes the outcome from bytes, instead of trusting a producer's verdict | Our checker is execute-and-attest for records, but our receipts assert the verdict | No change; recorded as a gap family, not a single row |
+| **Agent Passport System (APS)** [draft-pidlisnyi-aps-04](https://datatracker.ietf.org/doc/html/draft-pidlisnyi-aps-04) | Per-record fulfilment codes (`FULFILMENT_ACCEPTED`, `…_SCHEMA_INVALID`, `…_NOT_BOUND_TO_BOUND`, `…_OUTCOME_NOT_FULFILLED`, `…_NOT_YET_ATTESTED`, `…_NOT_APPLICABLE_TO_KIND`) | Our 12 checks carry 11 reason codes, not a fulfilment vocabulary | Recorded: our codes are not alignable as published |
+| **Open Action Record (OAR)** [draft-malhotra-scitt-oar](https://datatracker.ietf.org/doc/draft-malhotra-scitt-oar/) (Nov 2026) | Authority, approval and outcome evidence for agent actions, in SCITT | Same object, SCITT-native | Recorded: we are not SCITT-native |
+| **eio-agents** ([PyPI 0.8.4](https://pypi.org/project/eio-agents/0.8.4/)) | Evaluation claim schema with per-claim predicates and quoted evidence | Overlaps our claim→evidence mapping | Recorded |
+| **Epistemic Continuity** (Zenodo 23897026, 2026-11-02; *unreachable here*) | SSCAR set beside EU AI Act Art. 12, NIST AI RMF, ISO/IEC 42001 | Our compliance mapping is thinner | Recorded |
+| **W3C AI-agent memory interop list** ([2026Nov/0001](https://lists.w3.org/Archives/Public/public-ai-agent-memory-interop/2026Nov/0001.html)) | "Absent evidence must not read as a pass"; retention under 21 CFR 820 / ISO 13485 4.2.5 | Our core rule, independently stated on a W3C list | **Quoted**: the closest external echo of our position we have found |
+
+### What changed because of the third pass
+
+- **O17 moved from "not done" to "partial"**: `uc30/export_evaluation_result.py` now emits an in-toto Statement v1 with the published `EvaluationResult/v1` predicateType, a full 40-hex pin, item-set digest, `establishes`, and canonical bytes; self-test 3/3. The predicate **field set is not claimed conformant** — the schema package is not publicly hosted, and saying otherwise would repeat today's W3C mistake in a new place.
+- The predicate's own three verdicts (`VALID` / `INVALID` / `UNCHECKABLE`) are worth borrowing for our receipt vocabulary: `UNCHECKABLE` decided first is exactly what our "not evaluated blocks a pass" means.

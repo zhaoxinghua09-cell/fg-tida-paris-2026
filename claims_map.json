@@ -388,6 +388,10 @@
      "source": null
     },
     {
+     "sentence": "O17 An in-toto EvaluationResult predicate emitted by our receipts Partial Emitter added 2026-11-29 (`uc30/export_evaluation_result.py`, self-test 3/3): Statement v1, published predicateType, 40-hex pin, item-set digest, `establishes` present, canonical bytes.",
+     "source": "document_control"
+    },
+    {
      "sentence": "Judge reading (as of 2026-11-28): G1 0/4 · G5 0/4 · G9 0/4 · G10 0/4 · G11 0/4 · G2/G3/G4/G6/G7/G8/G12 each 4/4; the nine-requirement page reads 6/9 met; verdict REFUSE.",
      "source": null
     },
@@ -837,6 +841,39 @@
    ]
   },
   {
+   "page": "pages/theory-advantage.html",
+   "claims": [
+    {
+     "sentence": "UC30 — twelve advantages, each with a test UC30 — twelve advantages, each with a test LGD three laws applied to a medical-device record set · 45 fixtures · 16 checks · 15 reason codes · 720 field slots · chain root sha256:6a80ec83… 45/45 fixtures pass as expected 11/11 suites, one command 12/12 chai",
+     "source": "run_report"
+    },
+    {
+     "sentence": "fx_md_expired_grant A4 Stage evidence is a slot 12 lifecycle stages, each declares the evidence it must carry.",
+     "source": null
+    },
+    {
+     "sentence": "fx_lc_* (12) A5 Party evidence is a slot 10 ecosystem parties; naming one without evidence fails.",
+     "source": null
+    },
+    {
+     "sentence": "verify_chain 12/12 A7 One chain root The whole lifecycle collapses to one value.",
+     "source": null
+    },
+    {
+     "sentence": "sha256:6a80ec83… A8 Negative controls The instrument is proven able to fail.",
+     "source": "verify_texts"
+    },
+    {
+     "sentence": "every fixture note A10 Three Python versions 3.10 / 3.12 / 3.13 all 45/45.",
+     "source": null
+    },
+    {
+     "sentence": "45/45 statements Not claimed · not a new device standard · not better than ISO 13485 / 14971 / 62304 · not adopted · external independent run (G5) = 0 Source · uc30/THEORY-ADVANTAGE.md · CHAIN.md · generated 2026-11-29",
+     "source": null
+    }
+   ]
+  },
+  {
    "page": "pages/wg-sheet-wg0.html",
    "claims": [
     {
@@ -1084,7 +1121,7 @@
    ]
   }
  ],
- "total_claims": 233,
- "mapped_claims": 145,
- "coverage": 0.6223
+ "total_claims": 241,
+ "mapped_claims": 148,
+ "coverage": 0.6141
 }

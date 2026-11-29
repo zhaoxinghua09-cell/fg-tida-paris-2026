@@ -62,3 +62,15 @@ Full narrative and what changed: `LANDSCAPE-2026-11.md`.
 | ISO 42001 for agents (Arthur) | https://www.arthur.ai/column/iso-42001-ai-agents-auditor-evidence | 200 | yes |
 | FDA PCCP summary | https://meddeviceguide.com/blog/fda-predetermined-change-control-plan-pccp-ai-ml-guide | 200 | yes |
 | EU AI Act GPAI enforcement note | https://www.taylorwessing.com.cn/de/insights-and-events/insights/2026/08/gpai-obligations-under-the-eu-ai-act | **unresolved from this machine** | no — not read here |
+
+### Landscape third pass, 2026-11-29
+
+| Citation | URL | Status | Content matched |
+|---|---|---|---|
+| in-toto EvaluationResult v1 | https://councilof.ai/attestations/evaluation-result/v1/ | 200 | yes — predicateType, 40-hex rule, three verdicts, 33-vector corpus |
+| APS draft-pidlisnyi-aps-04 | https://datatracker.ietf.org/doc/html/draft-pidlisnyi-aps-04 | 200 | yes — fulfilment code list |
+| OAR draft-malhotra-scitt-oar | https://datatracker.ietf.org/doc/draft-malhotra-scitt-oar/ | 200 | yes |
+| eio-agents 0.8.4 | https://pypi.org/project/eio-agents/0.8.4/ | 200 | yes |
+| W3C memory-interop 2026Nov/0001 | https://lists.w3.org/Archives/Public/public-ai-agent-memory-interop/2026Nov/0001.html | 200 | yes — "absent evidence must not read as a pass" |
+| agent-evidence-vectors v0.17.7 (Zenodo 23289601) | https://zenodo.org/records/23289601 | **unresolved (DNS)** | no |
+| Epistemic Continuity (Zenodo 23897026) | https://zenodo.org/records/23897026 | **unresolved (DNS)** | no |
