@@ -54,6 +54,10 @@ CASES = {
                                          map_all=True, predecessor=True, subject='contract-manufacturer release authority and batch record'),
     'fx_eco_reverse_logistics': dict(stage='fsca', klass='III', stakeholders=['logistics', 'hospital', 'regulator'],
                                      map_all=False, predecessor=True, subject='reverse logistics and field-action execution record'),
+    'fx_eco_secondary_distributor': dict(stage='postmarket', klass='IIa', stakeholders=['distributor', 'pharmacy'],
+                                         map_all=True, predecessor=True, subject='secondary distributor to pharmacy handover and stock record'),
+    'fx_eco_notified_body_audit': dict(stage='registration', klass='III', stakeholders=['manufacturer', 'notified_body'],
+                                       map_all=True, predecessor=True, subject='notified-body audit trail beyond certificate scope'),
 }
 
 

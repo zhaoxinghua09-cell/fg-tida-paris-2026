@@ -115,7 +115,7 @@
         "stakeholders": {
           "type": "array",
           "items": {"enum": ["manufacturer", "supplier", "contract_manufacturer", "logistics", "metrology_lab", "hospital",
-                             "cro", "sponsor", "notified_body", "regulator", "patient"]}
+                             "cro", "sponsor", "notified_body", "regulator", "patient", "distributor", "pharmacy"]}
         },
         "stakeholder_evidence": {"type": "object", "additionalProperties": {"type": "string", "minLength": 1}}
       }

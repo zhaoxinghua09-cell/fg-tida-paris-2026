@@ -1,5 +1,5 @@
 {
- "at": "2026-11-29T19:01:16+0800",
+ "at": "2026-11-29T19:04:02+0800",
  "note": "Per-field results over synthetic fixtures. Field-level \"ne\" is the not-evaluated marker use case 30 asks for (R5); it is produced here, not inferred.",
  "records": [
   {
@@ -3052,6 +3052,148 @@
     "stakeholder_evidence": {
      "status": "fail",
      "code": "STAKEHOLDER_EVIDENCE_MISSING"
+    }
+   }
+  },
+  {
+   "case": "fx_eco_secondary_distributor",
+   "verdict": "PASS",
+   "reason": null,
+   "fields": {
+    "registry_root": {
+     "status": "ok",
+     "code": null
+    },
+    "duplicate_item": {
+     "status": "ok",
+     "code": null
+    },
+    "inclusion": {
+     "status": "ok",
+     "code": null
+    },
+    "claim": {
+     "status": "ok",
+     "code": null
+    },
+    "state_version": {
+     "status": "ok",
+     "code": null
+    },
+    "grantee_enrolled": {
+     "status": "ok",
+     "code": null
+    },
+    "scope_present": {
+     "status": "ok",
+     "code": null
+    },
+    "grant_current": {
+     "status": "ok",
+     "code": null
+    },
+    "producer_enrolled": {
+     "status": "ok",
+     "code": null
+    },
+    "authority_ref": {
+     "status": "ok",
+     "code": null
+    },
+    "scope_covers_act": {
+     "status": "ok",
+     "code": null
+    },
+    "order": {
+     "status": "ok",
+     "code": null
+    },
+    "stage_declared": {
+     "status": "ok",
+     "code": null
+    },
+    "stage_evidence": {
+     "status": "ok",
+     "code": null
+    },
+    "stage_trace": {
+     "status": "ok",
+     "code": null
+    },
+    "stakeholder_evidence": {
+     "status": "ok",
+     "code": null
+    }
+   }
+  },
+  {
+   "case": "fx_eco_notified_body_audit",
+   "verdict": "PASS",
+   "reason": null,
+   "fields": {
+    "registry_root": {
+     "status": "ok",
+     "code": null
+    },
+    "duplicate_item": {
+     "status": "ok",
+     "code": null
+    },
+    "inclusion": {
+     "status": "ok",
+     "code": null
+    },
+    "claim": {
+     "status": "ok",
+     "code": null
+    },
+    "state_version": {
+     "status": "ok",
+     "code": null
+    },
+    "grantee_enrolled": {
+     "status": "ok",
+     "code": null
+    },
+    "scope_present": {
+     "status": "ok",
+     "code": null
+    },
+    "grant_current": {
+     "status": "ok",
+     "code": null
+    },
+    "producer_enrolled": {
+     "status": "ok",
+     "code": null
+    },
+    "authority_ref": {
+     "status": "ok",
+     "code": null
+    },
+    "scope_covers_act": {
+     "status": "ok",
+     "code": null
+    },
+    "order": {
+     "status": "ok",
+     "code": null
+    },
+    "stage_declared": {
+     "status": "ok",
+     "code": null
+    },
+    "stage_evidence": {
+     "status": "ok",
+     "code": null
+    },
+    "stage_trace": {
+     "status": "ok",
+     "code": null
+    },
+    "stakeholder_evidence": {
+     "status": "ok",
+     "code": null
     }
    }
   }
