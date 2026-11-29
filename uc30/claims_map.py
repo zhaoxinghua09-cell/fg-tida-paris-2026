@@ -42,6 +42,8 @@ SOURCES = {
     'lifecycle_doc': 'uc30/LIFECYCLE.md (12 stages) and uc30/CHAIN.md (ecosystem parties)',
     'runs_ai': 'runs/ai receipts (n=12 model review, eight dimensions)',
     'commit_pins': 'pinned commits in d4-evidence-authorization, a18/c45/a22 repos (resolvable via GitHub API)',
+    'uc53_record': 'uc53/RUN_RECORD.md (lifecycle record, 120-hour vs 24-hour retention case)',
+    'nine_gates': 'runs/RUNS.md (nine requirements x twelve gates mapping)',
 }
 
 RULES = [
@@ -63,6 +65,8 @@ RULES = [
     ('lifecycle_doc', r'12 lifecycle stages|lifecycle stage|stage evidence|ecosystem part|parties'),
     ('runs_ai', r'n=12|eight dimensions'),
     ('commit_pins', r'a22 @|a18 @|@ [0-9a-f]{6,8}\b'),
+    ('uc53_record', r'120 hours|uc53 lifecycle'),
+    ('nine_gates', r'twelve gates|nine requirements|nine-to-gate'),
 ]
 
 CLAIM_HINT = re.compile(r'PASS|FAIL|NOT EVALUABLE|sha256|SHA-256|DOI|\b(11|23|276|12|15)\b|submitted|Filed', re.I)
