@@ -16,7 +16,7 @@ python check_uc30.py --self-test
 python check_uc30.py --report
 ```
 
-The first should print `self-test 23/23 as expected`. The second writes `uc30_report.json`. There are ten
+The first should print `self-test 10/10 as expected`. The second writes `uc30_report.json`. There are ten
 synthetic records and twelve field checks; nine reason codes, one per defect. I expect it to pass, because I
 wrote both the records and the checks — that is exactly why your run matters more than mine.
 

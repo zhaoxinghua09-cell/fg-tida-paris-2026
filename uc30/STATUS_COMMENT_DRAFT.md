@@ -9,13 +9,13 @@ Posting this is external publication on a public issue. It waits for Steven's wo
 > **UC30 status, 2026-11-29 — the reviewable structure the case never had**
 >
 > Filed 2026-10-15. Four comments so far, all from me, zero replies. Rather than ask again in prose, this
-> folder now carries the structure: **ten synthetic records, twelve field checks, nine reason codes**, and one
+> folder now carries the structure: **43 synthetic records, 16 field checks, 15 reason codes**, and one
 > page showing which column of which record breaks.
 >
 > Run it without an account, a clone, or a network:
 >
 > ```
-> cd uc30 && python check_uc30.py --self-test    # -> self-test 23/23 as expected
+> cd uc30 && python check_uc30.py --self-test    # -> self-test 35/35 as expected
 > python check_uc30.py --report                  # -> 120 field slots, ok / fail / ne per field
 > ```
 >
