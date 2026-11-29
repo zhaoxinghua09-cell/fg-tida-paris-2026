@@ -364,6 +364,10 @@
      "source": "uc30_report"
     },
     {
+     "sentence": "What we cannot produce Status Why the criterion does not move O1 An unrelated third party who has run the four suites on their own machine 1 receipt G5 now has **one** checkable receipt: Konrad Gruszka ran the blind pack on Linux/Python 3.10.12, froze verdicts at 08:01:58Z, compared at 10:20:57Z and",
+     "source": "document_control"
+    },
+    {
      "sentence": "O3 Named expert final review with a verifiable signature 0/4 G1/G11 require a real name bound to the artefact sha256; signing on someone's behalf would be fabrication.",
      "source": "verify_texts"
     },
@@ -815,7 +819,7 @@
      "source": "uc30_report"
     },
     {
-     "sentence": "PASS — all declared checks hold FAIL — a check failed, with a named code NOT EVALUABLE — something could not be established; it is counted, not rounded to pass Third-party verification: none yet — that cell stays open.",
+     "sentence": "PASS — all declared checks hold FAIL — a check failed, with a named code NOT EVALUABLE — something could not be established; it is counted, not rounded to pass Third-party verification: one receipt (Konrad Gruszka, 10/12 on the blind pack, blindness limited) — the cell is no longer empty.",
      "source": "uc30_report"
     },
     {
@@ -1101,7 +1105,7 @@
    ]
   }
  ],
- "total_claims": 236,
- "mapped_claims": 142,
- "coverage": 0.6017
+ "total_claims": 237,
+ "mapped_claims": 143,
+ "coverage": 0.6034
 }

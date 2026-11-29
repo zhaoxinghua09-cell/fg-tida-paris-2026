@@ -28,7 +28,7 @@ Finding: **"runnable command" is a minority here (38%), and "data or DOI" a smal
 | Negative controls | rare | d4 negative control; uc30 includes FAIL and not-evaluable cases; aitb negative control | **ahead** |
 | Discussion activity | #21 has 71 comments | #30 has 4, all ours | **behind** |
 | Presence in the room | most attend | remote only; WG0 is strictly in-person | **behind** |
-| External validation | a few have a third-party re-run | 0 (G5/G9 still 0) | **behind** |
+| External validation | a few have a third-party re-run | 1 receipt (10/12, blindness limited); G9 still 0 | **behind** |
 | Seat / editorial role | others have one | none | **behind** |
 
 ## 3 The accurate version of "best"

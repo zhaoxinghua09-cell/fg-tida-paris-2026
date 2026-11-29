@@ -46,7 +46,7 @@ Eleven reason codes are covered: `AUTHORITY_NOT_CURRENT`, `CLAIM_UNMAPPED`, `DUP
 
 | Item | Who does it | Status |
 |---|---|---|
-| Independent third-party re-run (G5) | an unrelated natural person | **0** |
+| Independent third-party re-run (G5) | an unrelated natural person | **1** (Konrad Gruszka, blind pack 10/12, blindness limited) |
 | Named expert review and signature (G1/G11) | an expert | **0** |
 | Portal record page re-check | anyone who can reach the datatracker | unreachable from this machine |
 | Reading the contribution aloud at the meeting | someone present in the room | remote only; WG0 is in-person only |
