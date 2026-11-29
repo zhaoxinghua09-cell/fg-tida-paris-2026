@@ -46,6 +46,14 @@ SOURCES = {
 }
 
 RULES = [
+    ('wg_sheets', r'Register triage table|Read these three|name it, do not say|That failure was ours'),
+    ('c45', r'The score, as measured|Purpose 5\.0'),
+    ('wg_sheets', r'Take the stages|coordination terms|What WG0 can test|failure side of every check|silence is the finding|Accounting for that acceptance'),
+    ('d4', r'Run d4|32 requirements|11 tests'),
+    ('a18', r'scanner|placeholder|80/100|sixteen ways'),
+    ('a22', r'3′|stopping rule|not-evaluable check'),
+    ('sources_json', r'Drawn|Diagram idiom'),
+    ('rerun', r'if a reader finds a step|Every claim below is paired'),
     ('sources_json', r'S3_probe_raw|S3_matrix_quotes|S4_redteam|S6_external'),
     ('external_ai', r'external model|DeepSeek-V3|SiliconFlow'),
     ('run_report', r'7 PASS and 3 SKIP|honest score'),
