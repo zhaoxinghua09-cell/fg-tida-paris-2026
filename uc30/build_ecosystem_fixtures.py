@@ -48,6 +48,12 @@ CASES = {
                        map_all=False, predecessor=True, subject='clinical investigation site agreement and monitoring report'),
     'fx_eco_regulator': dict(stage='registration', klass='III', stakeholders=['manufacturer', 'notified_body'],
                              map_all=True, predecessor=False, subject='notified-body certificate scope and registration record'),
+    'fx_eco_patient': dict(stage='clinical', klass='IIb', stakeholders=['patient', 'manufacturer'],
+                           map_all=True, predecessor=True, subject='patient consent, withdrawal and delegated authority record'),
+    'fx_eco_contract_manufacturer': dict(stage='production', klass='IIb', stakeholders=['manufacturer', 'contract_manufacturer'],
+                                         map_all=True, predecessor=True, subject='contract-manufacturer release authority and batch record'),
+    'fx_eco_reverse_logistics': dict(stage='fsca', klass='III', stakeholders=['logistics', 'hospital', 'regulator'],
+                                     map_all=False, predecessor=True, subject='reverse logistics and field-action execution record'),
 }
 
 
@@ -106,6 +112,8 @@ def main():
                 row = {'case': name, 'verdict': 'FAIL', 'reason': 'STAKEHOLDER_EVIDENCE_MISSING'}
             elif name == 'fx_eco_regulator':
                 row = {'case': name, 'verdict': 'NOT EVALUABLE', 'reason': 'STAGE_TRACE_MISSING'}
+            elif name == 'fx_eco_reverse_logistics':
+                row = {'case': name, 'verdict': 'FAIL', 'reason': 'STAKEHOLDER_EVIDENCE_MISSING'}
             else:
                 row = {'case': name, 'verdict': 'PASS', 'reason': None}
             exp['expected'].append(row)

@@ -13,7 +13,7 @@
 
 | # | State | Req rows | Code mentions | What it covers | Relative to UC30 |
 |---|---|---:|---:|---|---|
-| **30 (ours)** | open | 6 | 5 | record-level gated release; 12-stage lifecycle; 40 fixtures; 16 checks | baseline |
+| **30 (ours)** | open | 6 | 5 | record-level gated release; 12-stage lifecycle; 43 fixtures; 16 checks | baseline |
 | 14 | closed | 9 | 2 | agent-team compliance work (earlier version of ours) | superseded by #30 |
 | 25 | closed | 0 | 1 | cross-jurisdiction evidence signals | narrower; no runnable set |
 | 42 | open | 6 | 5 | post-execution evidence gap in metered agent settlement; anchor code in four repos | **ahead on code spread**, narrower lifecycle |
@@ -52,14 +52,14 @@
 
 ## 6. What "超越" means here — and what it does not
 
-- **Means**: UC30 is the only object in this register that covers all 12 lifecycle stages with a runnable, negative-controlled record set (40/40, 16 checks, 3 Python versions).
+- **Means**: UC30 is the only object in this register that covers all 12 lifecycle stages with a runnable, negative-controlled record set (43/43, 16 checks, 3 Python versions).
 - **Does not mean**: better requirements (44/77 have more rows), better standard integration (77), or adoption (nobody has it). Do not write "state of the art" without the qualifier.
 
 ## 7. Changes this scan drives
 
-1. Pages: "40 fixtures · 6 classes · **12 stages**"; checker "16 checks".
-2. `RUN_RECORD.md`: 40 fixtures, 16 checks, 13 reason codes.
-3. `OUTSIDER.md`: clean-room 11/11, 40/40, negative control.
+1. Pages: "43 fixtures · 6 classes · **12 stages**"; checker "16 checks".
+2. `RUN_RECORD.md`: 43 fixtures, 16 checks, 13 reason codes.
+3. `OUTSIDER.md`: clean-room 11/11, 43/43, negative control.
 4. Open a follow-up: add AI Act Art. 9/12/72 and ISO/IEC 42001/EN 18286 anchors to `LIFECYCLE.md` (documentary only).
 5. Open a follow-up: a formal crosswalk to in-toto eval-result (one row in `claims_map.json`), not a claim of replacement.
 

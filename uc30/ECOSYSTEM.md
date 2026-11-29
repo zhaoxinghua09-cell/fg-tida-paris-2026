@@ -1,20 +1,22 @@
 # UC30 ecosystem map — stakeholders and where the record set touches them (2026-11-29)
 
 > Question: does UC30 cover the whole medical-device chain — not only the manufacturer's lifecycle, but every party whose record a relying party must read?
-> Answer: **not before 2026-11-29.** The lifecycle set covered stages, not parties. Five stakeholder fixtures were added; one party (patient) is still named as a gap.
+> Answer: **not before 2026-11-29.** The lifecycle set covered stages, not parties. Eight stakeholder fixtures now cover the named parties; a secondary distributor remains the named gap.
 
 ## Stakeholder matrix
 
 | Party | Role in the chain | Evidence the record must carry | Fixture(s) | Status |
 |---|---|---|---|---|
 | Manufacturer | design, production, registration | design/risk/V&V, batch release, technical file | `fx_lc_design`, `fx_lc_risk`, `fx_lc_vv`, `fx_lc_production`, `fx_lc_registration` | covered |
-| Supplier / contract manufacturer | components, sterilisation, external lab | supplier audit, incoming QC, approval, sterilisation record | `fx_lc_supplier`, `fx_md_sterilization_subcontractor`, `fx_md_ivd_glucose_supplier` | covered |
+| Supplier | components, sterilisation, external lab | supplier audit, incoming QC, approval, sterilisation record | `fx_lc_supplier`, `fx_md_sterilization_subcontractor`, `fx_md_ivd_glucose_supplier` | covered |
+| **Contract manufacturer** | own release authority for a batch | release authority, batch record, delegation | **`fx_eco_contract_manufacturer`** | **added** |
 | **Logistics / distributor** | cold chain, serialisation, chain of custody | temperature excursion, serial/UDI, handover | **`fx_eco_logistics`** | **added** |
 | **Metrology / calibration lab** | measurement traceability | calibration certificate, uncertainty budget, traceability chain | **`fx_eco_metrology`** | **added** |
 | **Hospital / clinical site** | acceptance, clinical use, incident | acceptance test, use record, incident report | **`fx_eco_hospital`** | **added** |
 | **CRO / sponsor** | clinical investigation, monitoring | site agreement, monitoring report, delegation record | **`fx_eco_cro`** (deliberate FAIL) | **added** |
 | **Notified body / regulator** | conformity assessment, certificate scope, vigilance | certificate scope, assessment record, registration | **`fx_eco_regulator`** (NE: no predecessor) + `fx_md_class3_pacemaker_vigilance` | **added / partial** |
-| Patient / principal | consent, withdrawal, delegation | consent, withdrawal, delegated authority | — | **gap (named, not built)** |
+| **Patient / principal** | consent, withdrawal, delegation | consent, withdrawal, delegated authority | **`fx_eco_patient`** | **added** |
+| **Reverse logistics / field action** | recall execution, return, reconciliation | return record, reconciliation, regulator notice | **`fx_eco_reverse_logistics`** (deliberate FAIL) | **added** |
 | Waste / retirement | disposal, data retention | retention plan, disposal record, final review | `fx_lc_retirement` | covered |
 
 ## What each new fixture proves
@@ -27,8 +29,7 @@
 
 ## What is still not covered
 
-1. **Patient/principal** as a named party: the record has holder/principal semantics but no patient fixture (consent, withdrawal, delegated authority).
-2. **Distributor after hospital**: reverse logistics and field action execution are only partially in `fx_lc_fsca`.
-3. **Contract manufacturer ≠ supplier**: the set has supplier, not a separate contract-manufacturer record with its own release authority.
+1. **Secondary distributor** (wholesaler → pharmacy) is not a separate fixture; primary logistics and reverse logistics are covered.
+2. A **notified-body audit trail** beyond certificate scope is still partial.
 
 These are named as gaps, not claimed as covered.

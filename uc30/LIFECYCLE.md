@@ -31,10 +31,10 @@
 
 ```bash
 python uc30/build_lifecycle_fixtures.py
-python uc30/check_uc30.py --self-test     # 40/40
-python uc30/check_uc30.py --metric        # 40 artefacts, reason-code histogram
-python uc30/check_uc30.py --fields        # 40 × 16 grid
-python uc30/check_uc30.py --report        # 640 field slots
+python uc30/check_uc30.py --self-test     # 43/43
+python uc30/check_uc30.py --metric        # 43 artefacts, reason-code histogram
+python uc30/check_uc30.py --fields        # 43 × 16 grid
+python uc30/check_uc30.py --report        # 688 field slots
 ```
 
 ## Regulatory anchors (2026-11-29, documentary only)

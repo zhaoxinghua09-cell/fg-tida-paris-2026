@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """One command to re-run the five suites behind the FG-TIDA Paris pack, plus one suite that needs no clone
-(the uc30 self-test, which runs against the forty fixtures in this repository: 23 record + 12 lifecycle).
+(the uc30 self-test, which runs against the forty-three fixtures in this repository: 23 record + 12 lifecycle).
 
     python demos/run_paris_pack.py --clone ./_work
     python demos/run_paris_pack.py --from  ./_work
@@ -37,7 +37,7 @@ SUITES = [
     ('a22', ['python', 'lifecycle_demo.py'], '10/10'),
     ('a18', ['python', 'demo/audit_demo.py'], 'findings'),
     ('c45', ['python', 'demo/score_demo.py'], 'six-dimension score'),
-    ('local', ['python', 'uc30/check_uc30.py', '--self-test'], 'self-test 40/40'),
+    ('local', ['python', 'uc30/check_uc30.py', '--self-test'], 'self-test 43/43'),
 ]
 
 
