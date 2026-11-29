@@ -1,6 +1,6 @@
 # UC53 run record — 2026-11-29
 
-Eleven records, eleven field checks, ten reason codes. Nine records were designed from the case; two
+Twelve records, eleven field checks, ten reason codes. Nine records were designed from the case; three
 were built by a red team against our own instrument.
 
 ## The eleven
@@ -18,8 +18,9 @@ were built by a red team against our own instrument.
 | 9 | `fx_stale_authority_check` | release relies on a check 120 hours old; policy allows 24 | FAIL | STALE_AUTHORITY_CHECK |
 | 10 | `rt_evidence_from_unenrolled` | evidence producer not in the roster, while every stage entrant is | NOT EVALUABLE | PRODUCER_NOT_ENROLLED |
 | 11 | `rt_version_as_boolean` | `true` standing in for `state_version` 1 | FAIL | STATE_VERSION_NOT_ADVANCED |
+| 12 | `rt_offset_expiry` | grant expires 18:00+08:00 (10:00Z), release entered 12:00Z | NOT EVALUABLE | AUTHORITY_NOT_CURRENT |
 
-Self-test: **11/11 as expected**. Metric: `artefacts 11 | decided 9 | cannot determine 2`.
+Self-test: **12/12 as expected**. Metric: `artefacts 12 | decided 9 | cannot determine 3`.
 
 ## What the red team actually broke
 
@@ -30,6 +31,10 @@ they existed:
 - **R1 — evidence producer unchecked.** The instrument checked who *entered* a stage, not who *produced*
   its evidence. A verification report signed by an unenrolled party passed. Fixed: the roster check now
   covers evidence producers as well, and an evidence id that does not resolve in the record fails too.
+- **R3 — string order for times.** A grant expiry written as 18:00+08:00 was compared as text against
+  `12:00Z` entries, which sorts the other way. The verdict (not evaluable) was right, but the stage named
+  was `monitored` instead of `released` — a reader would have checked the wrong transition. Fixed: every
+  time comparison parses to UTC first; the failure now names `released`.
 - **R2 — boolean as version.** `state_version: true` satisfied `isinstance(v, int)` because `True == 1`
   in Python, and `[true, 2, 3, 4]` looked like a strictly advancing sequence. Fixed: `type(v) is int`.
 

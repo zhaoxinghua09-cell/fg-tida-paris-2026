@@ -39,12 +39,12 @@ stages and a stop. Reusing case 30's twelve fields here would have been copying,
 ```
 python build_fixtures_uc53.py          # nine records designed from the case + EXPECTED.json
 python redteam_uc53.py                 # two probes aimed at our own checker
-python check_uc53.py --self-test       # 11/11 as expected
-python check_uc53.py --metric          # artefacts 11 | decided 9 | cannot determine 2
+python check_uc53.py --self-test       # 12/12 as expected
+python check_uc53.py --metric          # artefacts 12 | decided 9 | cannot determine 3
 python check_uc53.py --fields          # eleven-field matrix, TSV
 ```
 
-One page for reading: `UC53_lifecycle.pdf` (stages on top, eleven records below, and what the red
+One page for reading: `UC53_lifecycle.pdf` (stages on top, twelve records below, and what the red
 team broke). A second page, `UC53_vs_neighbours.pdf`, puts the case against three neighbours from
 the same register and says, row by row, where each of them is ahead — one requirement from #71 was
 copied into the checker the same day, two are named as gaps that stay open.

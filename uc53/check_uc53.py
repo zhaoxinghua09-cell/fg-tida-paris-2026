@@ -24,6 +24,17 @@ def canon(o):
     return json.dumps(o, sort_keys=True, separators=(',', ':'), ensure_ascii=False)
 
 
+def dt(s):
+    """ISO-8601 with Z, +08:00 or naive — return an aware UTC datetime, or None."""
+    try:
+        d = datetime.datetime.fromisoformat(str(s))
+    except ValueError:
+        return None
+    if d.tzinfo is None:
+        d = d.replace(tzinfo=datetime.timezone.utc)
+    return d.astimezone(datetime.timezone.utc)
+
+
 def root_of(m):
     return 'sha256:' + hashlib.sha256(canon(m).encode('utf-8')).hexdigest()
 
@@ -44,7 +55,8 @@ def fields(doc):
     names = [s['stage'] for s in st]
     seq = [n for n in names if n in STAGE_ORDER]
     gap = [i for i, n in enumerate(seq) if n != STAGE_ORDER[i]]
-    order_bad = bool(gap) or any(st[i]['entered_at'] >= st[i + 1]['entered_at'] for i in range(len(st) - 1))
+    times = [dt(s['entered_at']) for s in st]
+    order_bad = bool(gap) or any(a is None or b is None or a >= b for a, b in zip(times, times[1:]))
     out['stage_order'] = ('fail', 'STAGE_SKIPPED', 'stages are %s; expected %s in order' % (names, STAGE_ORDER)) \
         if order_bad else ('ok', None, '')
 
@@ -104,7 +116,8 @@ def fields(doc):
     out['check_age'] = ('fail', 'STALE_AUTHORITY_CHECK', '%s relied on a check %s' % (stale[0][0], stale[0][1])) \
         if stale else ('ok', None, '')
 
-    bad = [s['stage'] for s in st if not (g.get('expires_at') and s['entered_at'] < g['expires_at'])]
+    exp = dt(g.get('expires_at')) if g.get('expires_at') else None
+    bad = [s['stage'] for s in st if not (exp and dt(s['entered_at']) and dt(s['entered_at']) < exp)]
     out['grant_current'] = ('ne', 'AUTHORITY_NOT_CURRENT',
                             'grant expires %s, stage %s entered %s' % (g.get('expires_at'), bad[0],
                                                                        [s for s in st if s['stage'] == bad[0]][0]['entered_at'])) \

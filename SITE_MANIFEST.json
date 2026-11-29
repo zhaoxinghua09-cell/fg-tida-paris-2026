@@ -1,5 +1,5 @@
 {
- "created_at": "2026-11-29T09:46:39+0800",
+ "created_at": "2026-11-29T09:52:02+0800",
  "files": [
   {
    "path": "README.md",
@@ -48,8 +48,8 @@
   },
   {
    "path": "index.html",
-   "bytes": 8331,
-   "sha256": "d329c26acc233d39a1a183712ca6b6b7ab64bbbd45654826c01e2b71be1d60ef"
+   "bytes": 8332,
+   "sha256": "d75181831c0f3cae82a75e98ac779696251d8f395b8e9729be37e3bb2cf94a8d"
   },
   {
    "path": "pages/evidence-ladder.html",
@@ -374,12 +374,12 @@
   {
    "path": "uc53/README.md",
    "bytes": 3047,
-   "sha256": "5744ff4ab1e521cb03f58f59a7fe2b5fcae2be5400ec372cfb754163e606e888"
+   "sha256": "3270277ef1613342b6ec0ad08d3ee18196d90df64300c593a5e224c77f2f1f62"
   },
   {
    "path": "uc53/RUN_RECORD.md",
-   "bytes": 3661,
-   "sha256": "95a8ead351b3f28a26ad8b5fdf810b3cbbe852df96579246026dbae6bf418e80"
+   "bytes": 4182,
+   "sha256": "fae02a8dbf8fbd907f0e939dbf54a442ce9e051b65550e5938451f9a0b2e340b"
   },
   {
    "path": "uc53/UC53_format_lane.pdf",
@@ -388,8 +388,8 @@
   },
   {
    "path": "uc53/UC53_lifecycle.pdf",
-   "bytes": 124113,
-   "sha256": "d6703a2520e34552b52fade24b2d5ca494bf7bc509946e0b482fbfdecda5b10b"
+   "bytes": 128452,
+   "sha256": "943c66724185448da8a11a214a312c7a5e6a6d0bf1bade14b4b0a9b2e2c32462"
   },
   {
    "path": "uc53/UC53_vs_neighbours.pdf",
@@ -403,13 +403,13 @@
   },
   {
    "path": "uc53/check_uc53.py",
-   "bytes": 8008,
-   "sha256": "eeb4bcc3b57d67b8bf872d09a37b2393169a0d28c269b903639b3c1b2272b6a3"
+   "bytes": 8440,
+   "sha256": "529da4a13ccadffe75eee66201a56f1154da77293af1a81d0010acbc36323f14"
   },
   {
    "path": "uc53/fixtures/EXPECTED.json",
-   "bytes": 1763,
-   "sha256": "09e504afefdd971478c60f2394fe47582b61ae9331b448b3578ff89defbeb048"
+   "bytes": 1956,
+   "sha256": "8d8989231fffedf257d24639b9cf80f61f2eeec7694628b79901acc067fb03ce"
   },
   {
    "path": "uc53/fixtures/fx_evidence_not_in_batch.json",
@@ -462,6 +462,11 @@
    "sha256": "7141aea104ed2db2a6c3f98ded264d3ca0dc44e440839c704414faefc74ee718"
   },
   {
+   "path": "uc53/fixtures/rt_offset_expiry.json",
+   "bytes": 3637,
+   "sha256": "92d154e7458df3368b9fa80f56da030a96f751a93c14b093a12243e104531a95"
+  },
+  {
    "path": "uc53/fixtures/rt_version_as_boolean.json",
    "bytes": 3568,
    "sha256": "5600a138bd0f0c077a2842ebff8cdfa1df98eff76de621d92fb78db5a00065ee"
@@ -472,9 +477,19 @@
    "sha256": "917a546d012976336c0bcb64609e98b82893a7386c88fdb24b78cf5f512c9fd0"
   },
   {
+   "path": "uc53/redteam_receipt.json",
+   "bytes": 967,
+   "sha256": "f3c113dc0850d5e469b3d20e5f76b95d8624ab30df322994160c7e04c17a6691"
+  },
+  {
    "path": "uc53/redteam_uc53.py",
    "bytes": 1357,
    "sha256": "00ae826cb66df8acc9ebef5f1691e8253243b3f33ffe5fcf11e4369994c81560"
+  },
+  {
+   "path": "uc53/redteam_uc53_r3.py",
+   "bytes": 878,
+   "sha256": "402c0778043a2005f1806071d9afeb2d7070afa1dbd5d1f41d2448eeaf0af89e"
   },
   {
    "path": "uc53/uc53_lane.html",
@@ -483,8 +498,8 @@
   },
   {
    "path": "uc53/uc53_lifecycle.html",
-   "bytes": 10775,
-   "sha256": "e224abba972ff044dc6604b77c131e7ed3674b7645c11e7c084d39cb88bd0358"
+   "bytes": 11247,
+   "sha256": "bfd396d3da795fedc198eccdf16017335674b3e389216d9b282336450811481b"
   },
   {
    "path": "uc53/uc53_neighbours.html",
@@ -492,5 +507,5 @@
    "sha256": "212b45bdf1b3921563fefb43cc6a5956a19377298bcd782df661aa66acb83f03"
   }
  ],
- "count": 98
+ "count": 101
 }

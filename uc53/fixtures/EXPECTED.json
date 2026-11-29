@@ -55,6 +55,11 @@
    "case": "rt_version_as_boolean",
    "verdict": "FAIL",
    "reason": "STATE_VERSION_NOT_ADVANCED"
+  },
+  {
+   "case": "rt_offset_expiry",
+   "verdict": "NOT EVALUABLE",
+   "reason": "AUTHORITY_NOT_CURRENT"
   }
  ],
  "note": "Fixed before the first run.",
@@ -62,8 +67,9 @@
   "built_by": "redteam_uc53.py",
   "what_was_probed": [
    "evidence producer not in the roster, while every stage entrant is",
-   "a JSON boolean standing in for state_version 1"
+   "a JSON boolean standing in for state_version 1",
+   "grant expiry written as +08:00 while entry times are Z (string order lies)"
   ],
-  "order": "Probes were built and run against the instrument before any expectation was written; both returned PASS, which is how the two holes were found. Expectations were written after that read and before the fix run. The fix run returns the verdicts recorded here."
+  "order": "Three probes were built and run before any expectation was written. R1 and R2 came back PASS; R3 came back NOT EVALUABLE but named the wrong stage, because timestamps were compared as strings. Expectations were written after those reads and before each fix run."
  }
 }

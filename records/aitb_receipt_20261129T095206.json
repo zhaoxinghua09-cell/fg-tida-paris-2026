@@ -1,0 +1,14 @@
+{
+ "counts": {
+  "BLOCKED": 0,
+  "FAIL": 0,
+  "PASS": 7,
+  "SKIP": 0
+ },
+ "manifest_root": "f775e1cfe04e91f7cc104ee28e0398905c60f67ffb4fa2f5cdb8a2d4f0d799e6",
+ "note": "Sealed after a third red-team probe (time-zone string order) was added and fixed, taking use case 53 to twelve records with a machine-shaped S4 receipt. Local paths omitted. A run by the author is not independent verification.",
+ "preset": "fg-tida-paris-20261128",
+ "run_id": "20261129T095206",
+ "sealed_at": "2026-11-29T09:52:11",
+ "strict": true
+}

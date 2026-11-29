@@ -1,0 +1,39 @@
+{
+ "S4": {
+  "attacks": 3,
+  "hits_fixed": 3,
+  "fixed": 3
+ },
+ "at": "2026-11-29",
+ "owner": "author (internal action; red team need not be third-party)",
+ "items": [
+  {
+   "id": "R1",
+   "attack": "evidence producer not in the roster while every stage entrant is",
+   "before": "PASS",
+   "fixed": true,
+   "code_after": "PRODUCER_NOT_ENROLLED"
+  },
+  {
+   "id": "R2",
+   "attack": "state_version true standing in for 1",
+   "before": "PASS",
+   "fixed": true,
+   "code_after": "STATE_VERSION_NOT_ADVANCED"
+  },
+  {
+   "id": "R3",
+   "attack": "grant expiry 18:00+08:00 (10:00Z) against a 12:00Z release entry",
+   "before": "NOT EVALUABLE, wrong stage named (string order)",
+   "fixed": true,
+   "code_after": "AUTHORITY_NOT_CURRENT (release)"
+  }
+ ],
+ "evidence": [
+  "redteam_uc53.py",
+  "redteam_uc53_r3.py",
+  "fixtures/rt_*.json",
+  "RUN_RECORD.md"
+ ],
+ "note": "Self-test 12/12 after fixes; expectations written after each probe read and before each fix."
+}
