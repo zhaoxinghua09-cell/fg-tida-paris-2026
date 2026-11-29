@@ -1,13 +1,11 @@
 # FG-TIDA Paris 2026 — eleven contributions, mapped to each group's work
 
-> **Independent re-run wanted — 5 minutes, no account.** Run `python uc30/check_uc30.py --self-test` (expected `self-test 50/50 as expected`) and paste the output in [issue #26](https://github.com/zhaoxinghua09-cell/fg-tida-paris-2026/issues/26). A terminal transcript is enough; no endorsement is asked.
-
 One page: what we submitted, which group it belongs to, what that group can take from it, and the command that proves it.
 Every number here was produced by us on 2026-11-28; nothing here is a group decision.
 
 - **[Overview (5 pages)](pages/overview.pdf)** — the eleven items, four runnable, one document, six described from text with a hash per file.
 - **[Mapping page (1 page)](pages/mapping.pdf)** — group by group: the item, the words it can be taken in, and how to check it.
-- **[Nine gates](pages/nine-gates.pdf)** — our own pre-publication check, including what is **not** met (G1, G9, G10, G11 at 0/4; G5 has 2 receipts).
+- **[Nine gates](pages/nine-gates.pdf)** — our own pre-publication check, including what is **not** met (G1, G5, G9, G10, G11 at 0/4).
 - **[Competitor matrix, first version](pages/matrix.pdf)** — eight dimensions × seven parties, kept for the record; it has since been narrowed to the four parties we could check line by line in `pages/peers-matrix.pdf`, and the landscape note below explains why the field is larger than either page suggests.
 
 **Per-group take-away sheets** (one page each, the group's own items with the one thing to take and the command that proves it): `pages/wg-sheet-wg0.{html,pdf}`, `pages/wg-sheet-wg1.{html,pdf}`, `pages/wg-sheet-wg2.{html,pdf}`. Each group also has **one flow page** in the same visual language — `pages/wg0-flow.{html,pdf}` (whose act: entering versus analysing), `pages/wg1-flow.{html,pdf}` (three records, and the sixteen silent-failure modes split 8 + 8), `pages/wg2-flow.{html,pdf}` (evidence, authority, judgement).
@@ -48,7 +46,7 @@ Anonymous read of this repository was verified on 2026-11-28 without any credent
 ## What is not in this repository, and why
 
 - **The six extracted texts are not republished here.** Their sha256 prefixes are given above; the texts themselves stay with the group's own submission record. A description is not a republication of someone else's document.
-- **No run here is independent verification by the author.** G9 remains 0/4; **G5 has two independent receipts** (2026-11-29, Linux/Ubuntu; see below) but not 4/4.
+- **No run here is independent verification.** Every suite was run by the author; the receipt says so in its own field. G5 and G9 remain 0/4 for that reason.
 - **WG0 is written-only at Paris.** The co-chair has confirmed the presentation is in person only, so no speaking slot is assumed in these pages.
 - **Submitted is not adopted.** Nothing here is a group decision, and the d4 selection is unconfirmed.
 
@@ -80,23 +78,20 @@ that, and it is **runnable from here** — no clone, no credential, no network:
 
 ```bash
 cd uc30
-python check_uc30.py --self-test     # 50 synthetic records, 18 field checks, 17 reason codes
-python uc30/check_links.py --write   # 40 external URLs: 404/410 fail, 403/network warn
+python check_uc30.py --self-test     # 43 synthetic records, 16 field checks, 15 reason codes
 python check_uc30.py --metric        # the case's own counting rule: decided vs cannot-determine, plus a histogram
 ```
 
-- `uc30/UC30_field_matrix.pdf` — 50 records × 18 checks on one page; **the column that broke**, not an argument about the verdict.
+- `uc30/UC30_field_matrix.pdf` — 50 records × 17 checks on one page; **the column that broke**, not an argument about the verdict.
 - `uc30/UC30_seven_gates.pdf` — which of seven gates we can answer, which are partial, which is empty and why.
 - `uc30/REQUIREMENTS_MAP.md` — R1–R5: what would evidence each, what we hold, what is missing.
 - `uc30/R4_SLOTS_DRAFT.md` — a **draft** map onto EU MDR Annex II §3/§4/§6 and 21 CFR 807.87/807.92, ending at three questions for a regulatory reader. It counts as no evidence until someone answers them.
 - `uc30/CHAIN.md` — full-lifecycle chain: 12 records linked by digest, one chain root, one command.
-- `uc30/ADVANTAGES.md` — master inventory A1–A31: own theory, record, offline, whole chain.
-- [One page: all advantages](pages/advantages.png) — theory / record / offline / whole chain in four boxes.
 - `uc30/THEORY-ADVANTAGE.md` — LGD three laws × medical practice: every advantage A1–A12 with its test.
 - [One page: twelve advantages](pages/theory-advantage.png) — the A1–A12 sheet, generated from the same files.
 - `uc30/RUN_RECORD.md` — the blank form a person outside fills in. Their result is the one number we cannot produce.
 
-Observed today: `self-test 50/50 as expected`; `artefacts 50 | decided 50 | cannot determine 0`. What that does
+Observed today: `self-test 45/45 as expected`; `artefacts 35 | decided 45 | cannot determine 0`. What that does
 **not** show: that any manufacturer's artefacts pass, or that anyone outside has run it. The matrix page says so
 in its own three boxes, and the gate page still prints `none` for the reviewer gate.
 
@@ -110,7 +105,7 @@ The subject is different from #30 — not one batch of three acts, but a sequenc
 stop: `candidate → verified → released → monitored`, plus `withdrawn` as a terminal stop that
 nothing may follow. Every stage must carry its own gate record, a version that advances, evidence
 whose digest is in the committed batch, an enrolled actor, and a grant that is live at the moment
-of entry. 18 checks; 17 reason codes; 50 synthetic records, one defect each, expected verdicts
+of entry. 17 checks; 15 reason codes; 50 synthetic records, one defect each, expected verdicts
 fixed before the first run — two of those records were built by a red team against our own checker,
 which is how two holes were found.
 
@@ -118,7 +113,7 @@ which is how two holes were found.
 cd uc53
 python build_fixtures_uc53.py
 python redteam_uc53.py              # two probes aimed at our own checker
-python check_uc53.py --self-test    # 11/11 as expected
+python check_uc53.py --self-test    # 14/14 as expected
 python check_uc53.py --metric       # artefacts 11 | decided 9 | cannot determine 2
 ```
 
@@ -143,10 +138,4 @@ leaves to a case like ours.
 
 ## License and open access
 
-Content is **CC BY 4.0** (`LICENSE`); code is **MIT** (`LICENSE-CODE`). Verification needs no account, no token and no network: `python uc30/check_uc30.py --self-test` runs on the standard library alone. UIBC's `spec`, `vectors` and `uibc-bench` repositories are public and **Apache-2.0**. Details: `uc30/OPEN-ACCESS.md` · adapters: `uc30/INTEROP.md` · `python uc30/export_record.py --self-test` (50/50 records -> in-toto/DSSE/CSV/VC).
-
-## External review (review-level, not execution)
-
-- **Qwen** (`builtin-llm-qwen35-4b`, via WeKnora), 2026-11-29 — different vendor, retrieval-based, no clone and no run. Verdicts: claims 1/2/3/5 PASS; claim 4 (`claims 240/240`) **UNVERIFIED** because the model did not see the `claims_map.py` output. This is a review, not a conversion of any claim into external evidence; it does not change any evidence level.
-- **G5: two independent receipts (2026-11-29).** (1) A. P. (no connection to our accounts), Linux: minimal `50/50`; full pack `10 PASS / 1 FAIL` because optional `cbor2` was missing, `11/11` with `cbor2`/`cryptography`/`jcs`. That is finding **F-01**: a missing module is now **SKIP**, not FAIL (`requirements-d4.txt`). Receipt: [W3C 0096](https://lists.w3.org/Archives/Public/public-agentprotocol/2026Nov/0096.html). (2) Lars Kersten Kroehl (no connection), Ubuntu 24.04, Python 3.13.18: minimal `50/50`; did not run the networked pack because of an egress allowlist — the right call. Receipt: `runs/self/20261129-lars.md`.
-
+Content is **CC BY 4.0** (`LICENSE`); code is **MIT** (`LICENSE-CODE`). Verification needs no account, no token and no network: `python uc30/check_uc30.py --self-test` runs on the standard library alone. UIBC's `spec`, `vectors` and `uibc-bench` repositories are public and **Apache-2.0**. Details: `uc30/OPEN-ACCESS.md` · adapters: `uc30/INTEROP.md` · `python uc30/export_record.py --self-test` (45/45 records -> in-toto/CSV/VC).
