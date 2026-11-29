@@ -1,0 +1,34 @@
+{
+ "chain": "full-lifecycle",
+ "stages": [
+  "concept",
+  "design",
+  "risk",
+  "vv",
+  "clinical",
+  "supplier",
+  "production",
+  "registration",
+  "postmarket",
+  "capa",
+  "fsca",
+  "retirement"
+ ],
+ "records": [
+  "sha256:67a5786445fa961d6c53f8c4ff93564dd0571210fd9ee35acdb9aec79a9cb314",
+  "sha256:e3e7df23cf34b4cf6f42d3ba1130e5c0176cdb870f5a34d22606bad072232bb4",
+  "sha256:82b6c697aa0c31f5ab9a67be4db53d4a030ea93891ff7901b520100ce2fafe39",
+  "sha256:412a1f9f6a0adb563ec3b5c4134adff5c8abeced6b5f67ded49dd2dd2ae52c73",
+  "sha256:52c5fe8d0bb18b936a9c5358c5d213ec3abe64392ed3c7ceefa98ad2919d49bc",
+  "sha256:5c449bd088ee2b215aaf83af04d4f8206794c31b491b45e2efc22f9d49832a8b",
+  "sha256:2a48fba447e0d1275603e361226c568ddb4e53ee522d876c086be42227bd4d8c",
+  "sha256:1369b830c204ba0d29625b77fa7d8d9feeb8ed840c5e9223ae0bbb736d057524",
+  "sha256:4d47041618afc02e44194b7119e6eb165a97e052d15bb7dde2401d3cb3160d1b",
+  "sha256:10a22d0a4e490d4e8bcc8c42981deda9750589c175c96d57fd854be6663675c9",
+  "sha256:c8dd8d767c63e77c19d4d27b2e0154ed0f8f4480b26fd5b5f3d981a9a9e3a2ba",
+  "sha256:af6facc3f4764e5e3e19e47a2c07bd5efd8c22780ff435476aa51e014bc6ec89"
+ ],
+ "chain_root": "sha256:64cb9b95a0a506e212d4e7d436940c37a134bd79cb6e7d0c9908150c88e27389",
+ "subject_id": "dev-ip400",
+ "passport_root": "sha256:9f8301dc9c27a4846180ee06965104f3c28a9ac1a7caab08d7722fefa61c2439"
+}
