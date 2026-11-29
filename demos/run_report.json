@@ -1,5 +1,5 @@
 {
- "at": "2026-11-29T18:59:05+0800",
+ "at": "2026-11-29T19:01:29+0800",
  "source": "D:\\deepseek-harness\\default-workspace\\.tmp-outsider-uc30\\_work",
  "rows": [
   {
@@ -8,7 +8,7 @@
    "expected": "11/11",
    "got": "11/11 条测试同时满足「参考过 + 缺陷抓」",
    "ok": true,
-   "seconds": 0.06
+   "seconds": 0.05
   },
   {
    "repo": "d4-evidence-authorization",
@@ -48,7 +48,7 @@
    "expected": "8/8",
    "got": "8/8 vectors behave as specified",
    "ok": true,
-   "seconds": 0.08
+   "seconds": 0.07
   },
   {
    "repo": "d4-evidence-authorization",
@@ -64,7 +64,7 @@
    "expected": "10/10",
    "got": "10/10 项符合预期",
    "ok": true,
-   "seconds": 0.1
+   "seconds": 0.09
   },
   {
    "repo": "a18-skill-supply-chain",

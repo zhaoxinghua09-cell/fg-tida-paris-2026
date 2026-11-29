@@ -86,6 +86,7 @@ def build(name, c):
           'stakeholders': stake, 'stakeholder_evidence': sev}
     if c['predecessor']:
         lc['predecessor'] = 'uc30://record/predecessor-' + c['stage']
+        lc['predecessor_digest'] = 'sha256:' + h('uc30-predecessor-' + c['stage'])
     return {
         'case': name, 'device_context': 'synthetic-ecosystem-device', 'subject': c['subject'],
         'batch': batch, 'claims': claims, 'evidence': evidence,

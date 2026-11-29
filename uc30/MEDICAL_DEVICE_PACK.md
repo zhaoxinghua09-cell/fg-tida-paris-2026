@@ -34,7 +34,7 @@
 ```bash
 python uc30/check_uc30.py --self-test          # 43/43
 python uc30/check_uc30.py --fields             # case × 12-field matrix
-python uc30/check_uc30.py --metric             # decided 43/43 + 13 reason codes
+python uc30/check_uc30.py --metric             # decided 43/43 + 15 reason codes
 ```
 
 A single case:

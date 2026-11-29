@@ -81,6 +81,7 @@
  },
  "lifecycle": {
   "predecessor": "uc30://record/predecessor-postmarket",
+  "predecessor_digest": "sha256:e1f130ea225a2487c7ac96b6bed9084339cbd85f1b926fa70e467d63c6598147",
   "provided": {
    "pms_report": "d1",
    "trend_report": "d3",

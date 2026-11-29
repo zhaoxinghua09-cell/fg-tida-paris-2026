@@ -24,7 +24,7 @@
 
 - `lifecycle` is an **optional** object in `schema/evidence_record.schema.json`; records without it remain valid (the original 23 fixtures are unchanged).
 - Three fields appended to `SEQ`: `stage_declared`, `stage_evidence`, `stage_trace`. Total 15 fields.
-- Two new reason codes: `STAGE_EVIDENCE_MISSING` (a named evidence item is absent), `STAGE_TRACE_MISSING` (no predecessor).
+- Four new reason codes: `STAGE_EVIDENCE_MISSING`, `STAGE_TRACE_MISSING`, `STAKEHOLDER_EVIDENCE_MISSING`, `PREDECESSOR_DIGEST_MISSING`.
 - `build_lifecycle_fixtures.py` regenerates the twelve fixtures deterministically.
 
 ## Run

@@ -81,6 +81,7 @@
  },
  "lifecycle": {
   "predecessor": "uc30://record/predecessor-production",
+  "predecessor_digest": "sha256:2c9d4a5fc09ade1a46fc0e1d5ad466c0195192c56edc3a877d6331e91af9eada",
   "provided": {
    "batch_record": "d2",
    "process_validation": "d1",

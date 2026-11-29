@@ -4,7 +4,7 @@ Blank fields are **pending inputs, not assumed facts**. A field you cannot fill 
 case, not a box to type over. Write `none` only when you have checked that none exists.
 
 Case: FG-TIDA use case 30 — agent-team delivery of regulated medical-device compliance work.
-Instrument: `check_uc30.py` — fifteen checks (12 record + 3 lifecycle), three verdicts (PASS / FAIL / NOT EVALUABLE), thirteen reason codes.
+Instrument: `check_uc30.py` — fifteen checks (12 record + 3 lifecycle), three verdicts (PASS / FAIL / NOT EVALUABLE), fifteen reason codes.
 Fixtures: `fixtures/*.json` — 43 records: 1 valid control, 22 record negatives, 12 stage records (10 pass + 1 deliberate FAIL + 1 deliberate NOT EVALUABLE). Expected answers are fixed in `fixtures/EXPECTED.json`.
 
 ## 1. Who, what, when

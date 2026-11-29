@@ -150,9 +150,14 @@ def fields(doc):
                                      'stage %s is missing %s' % (stage, ','.join(miss))) \
                 if miss else ('ok', None, '')
         pred = lc.get('predecessor')
-        out['stage_trace'] = ('ne', 'STAGE_TRACE_MISSING',
-                              'stage %s declares no predecessor record' % stage) \
-            if stage != 'concept' and not pred else ('ok', None, '')
+        if stage != 'concept' and not pred:
+            out['stage_trace'] = ('ne', 'STAGE_TRACE_MISSING',
+                                  'stage %s declares no predecessor record' % stage)
+        elif stage != 'concept' and not lc.get('predecessor_digest'):
+            out['stage_trace'] = ('fail', 'PREDECESSOR_DIGEST_MISSING',
+                                  'stage %s names a predecessor without a digest' % stage)
+        else:
+            out['stage_trace'] = ('ok', None, '')
         stake = lc.get('stakeholders') or []
         sev = lc.get('stakeholder_evidence') or {}
         if not stake:
