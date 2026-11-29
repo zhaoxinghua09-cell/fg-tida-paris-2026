@@ -8,7 +8,7 @@
 | M2 | **Capability ≠ Authority** | `grant_current`, `grantee_enrolled`, `authority_ref`, `scope_covers_act` | `fx_md_expired_grant`, `fx_md_ifu_revision_scope`, `fx_unauthorized_same_shape` | checks authority at the record, not real delegation law |
 | M3 | **Fail-closed / evidence-gated release** | three verdicts; one `ne` blocks | `fx_md_class3_pacemaker_vigilance` | no composite score by design |
 | M4 | **Lifecycle stage governance** | 12 stages + `requirements/provided` | `fx_lc_*` | stages are a model, not a regulatory pathway |
-| M5 | **Ecosystem stakeholder mapping** | `stakeholders` + `stakeholder_evidence` | `fx_eco_*` (10 parties) | synthetic parties; no PII |
+| M5 | **Ecosystem stakeholder mapping** | `stakeholders` + `stakeholder_evidence` | `fx_eco_*` (12 roles) | synthetic parties; no PII |
 | M6 | **Record chain + passport** | `predecessor_digest`, `passport_root`, `verify_chain.py` | 12/12 chain; tamper rejected | links records, not real-world custody |
 | M7 | **Claims → source mapping** | `claims_map.py`, `CLAIMS-MAP.md` | 240/240 mapped | maps sentences to files, not truth |
 | M8 | **Pre-release review P1–P17** | `docs/PRE-RELEASE-REVIEW.md` | B1–B7; 404-block link ledger | process, not a certification |
