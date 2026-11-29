@@ -86,6 +86,7 @@ python check_uc30.py --metric        # the case's own counting rule: decided vs 
 - `uc30/UC30_seven_gates.pdf` — which of seven gates we can answer, which are partial, which is empty and why.
 - `uc30/REQUIREMENTS_MAP.md` — R1–R5: what would evidence each, what we hold, what is missing.
 - `uc30/R4_SLOTS_DRAFT.md` — a **draft** map onto EU MDR Annex II §3/§4/§6 and 21 CFR 807.87/807.92, ending at three questions for a regulatory reader. It counts as no evidence until someone answers them.
+- `uc30/CHAIN.md` — full-lifecycle chain: 12 records linked by digest, one chain root, one command.
 - `uc30/RUN_RECORD.md` — the blank form a person outside fills in. Their result is the one number we cannot produce.
 
 Observed today: `self-test 45/45 as expected`; `artefacts 35 | decided 45 | cannot determine 0`. What that does
