@@ -48,7 +48,7 @@ Anonymous read of this repository was verified on 2026-11-28 without any credent
 ## What is not in this repository, and why
 
 - **The six extracted texts are not republished here.** Their sha256 prefixes are given above; the texts themselves stay with the group's own submission record. A description is not a republication of someone else's document.
-- **No run here is independent verification by the author.** G9 remains 0/4; **G5 has one independent receipt** (2026-11-29, Linux, W3C thread) but not 4/4.
+- **No run here is independent verification by the author.** G9 remains 0/4; **G5 has two independent receipts** (2026-11-29, Linux/Ubuntu; see below) but not 4/4.
 - **WG0 is written-only at Paris.** The co-chair has confirmed the presentation is in person only, so no speaking slot is assumed in these pages.
 - **Submitted is not adopted.** Nothing here is a group decision, and the d4 selection is unconfirmed.
 
