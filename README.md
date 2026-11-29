@@ -2,6 +2,8 @@
 
 > **Independent re-run wanted — 5 minutes, no account.** Run `python uc30/check_uc30.py --self-test` (expected `self-test 52/52 as expected`) and paste the output in [issue #26](https://github.com/zhaoxinghua09-cell/fg-tida-paris-2026/issues/26). A terminal transcript is enough; no endorsement is asked.
 
+- **PyPI**: `pip install uc30==0.1.0` · **Release**: [uc30-release-20261130-v10](https://github.com/zhaoxinghua09-cell/fg-tida-paris-2026/releases/tag/uc30-release-20261130-v10) · `uc30-mcp --stdio`.
+
 - The methods behind the results, with their boundaries: [uc30/METHODOLOGY.md](uc30/METHODOLOGY.md).
 - MCP server (read-only, stdio): [uc30/MCP.md](uc30/MCP.md) — `pip install uc30==0.1.0`, then `uc30-mcp`.
 
