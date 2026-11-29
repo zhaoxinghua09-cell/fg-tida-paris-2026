@@ -15,7 +15,7 @@ Posting this is external publication on a public issue. It waits for Steven's wo
 > Run it without an account, a clone, or a network:
 >
 > ```
-> cd uc30 && python check_uc30.py --self-test    # -> self-test 23/23 as expected
+> cd uc30 && python check_uc30.py --self-test    # -> self-test 35/35 as expected
 > python check_uc30.py --report                  # -> 120 field slots, ok / fail / ne per field
 > ```
 >
