@@ -21,7 +21,7 @@ Finding: **"runnable command" is a minority here (38%), and "data or DOI" a smal
 
 | Axis | Typical peer | UC30 today | Verdict |
 |---|---|---|---|
-| Re-runnable demo | 38% have a command | `--fetch` runs 13 suites in one command, 13/13 PASS | **ahead** |
+| Re-runnable demo | 38% have a command | `--fetch` runs 14 suites in one command, 14/14 PASS | **ahead** |
 | Data / checkable artefacts | 12% have data or a DOI | two Zenodo DOIs + four pinned commits + 11 run reports | **ahead** |
 | Stated evidence boundaries | rare | seven "what this does not claim" clauses in ch. 6 + the twelve rows of `our-gaps` | **ahead** |
 | Visualisation | 4% have an image | 18 visual pages + a per-group flow | **ahead** |

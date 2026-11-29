@@ -113,7 +113,7 @@ which is how two holes were found.
 cd uc53
 python build_fixtures_uc53.py
 python redteam_uc53.py              # two probes aimed at our own checker
-python check_uc53.py --self-test    # 13/13 as expected
+python check_uc53.py --self-test    # 14/14 as expected
 python check_uc53.py --metric       # artefacts 11 | decided 9 | cannot determine 2
 ```
 

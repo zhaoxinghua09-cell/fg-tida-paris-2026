@@ -40,6 +40,7 @@ SUITES = [
     ('local', ['python', 'uc30/check_uc30.py', '--self-test'], 'self-test 23/23'),
     ('local', ['python', 'uc30/export_evaluation_result.py', '--emit-all'], 'emitted 23/23'),
     ('local', ['python', 'uc30/verify_eval_result.py', '--self-test'], 'vectors 9/9'),
+    ('local', ['python', 'uc30/conformance/eval-result/check_vectors.py', '--quiet'], 'kit vectors 10/10'),
 ]
 
 

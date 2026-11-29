@@ -41,7 +41,7 @@ a18 / c45 / d4 each lack the **Note** and **Content** headings — **exactly thr
 | Dimension | Us | Peers (50 use cases measured) |
 |---|---|---|
 | Seven template sections | text items **6/6 conform**; three Word items miss sections | cannot be judged from the bodies most people post |
-| Runnable command | 13 suites, one command | 38% have a command |
+| Runnable command | 14 suites, one command | 38% have a command |
 | Data / DOI | 2 DOIs + 4 pinned commits | 12% have data |
 | Version history | every item has Version/History | rare |
 | Status field | 11 portal receipts marked `Submitted` | — |

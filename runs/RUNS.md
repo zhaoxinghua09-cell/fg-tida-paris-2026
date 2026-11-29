@@ -7,7 +7,7 @@
 
 | File | What it is | Command | Result | Date |
 |---|---|---|---|---|
-| `self/pack_run_report.json` | per-suite results for 13 suites | `python demos/run_paris_pack.py --fetch ./_work` | **PASS 13 / FAIL 0 / SKIP 0**, exit 0 | 2026-11-29 |
+| `self/pack_run_report.json` | per-suite results for 14 suites | `python demos/run_paris_pack.py --fetch ./_work` | **PASS 14 / FAIL 0 / SKIP 0**, exit 0 | 2026-11-29 |
 | `self/uc30_report_23.json` | per-field results, 23 cases × 12 fields | `python uc30/check_uc30.py --report` | 23 records / 276 field slots | 2026-11-29 |
 
 **Proves**: these commands, on this machine and this Python, produced these outputs.
@@ -34,7 +34,7 @@
 | External AI read | an external model read the material and commented; no execution | **yes** (S6) |
 | Unrelated third-party re-run | a stranger executed it by hand and signed a receipt | **one** (Konrad Gruszka, blind pack 10/12, blindness limited) |
 
-The first two must never be written as the third. The 13/13 in `RUNBOOK.md` is the first kind.
+The first two must never be written as the third. The 14/14 in `RUNBOOK.md` is the first kind.
 
 ## 4 How to add a new one
 

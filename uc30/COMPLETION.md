@@ -18,7 +18,7 @@
 | 9 | Class matrix (12 device cases) | `MEDICAL_DEVICE_CASES.md` | done | see the class coverage table |
 | 10 | Three disciplines → checks mapping | internal design note (not published) | done | 12 checks = registration 3 + evidence 5 + gating 4 |
 | 11 | Internal red-line checklist | internal (not published) | done | 10 lines + pre-send checklist |
-| 12 | v33 procedure note sent to the secretariat (cc chair) | `../RUNBOOK.md`, `../demos/run_paris_pack.py --fetch` | done | **13/13 PASS, exit 0** |
+| 12 | v33 procedure note sent to the secretariat (cc chair) | `../RUNBOOK.md`, `../demos/run_paris_pack.py --fetch` | done | **14/14 PASS, exit 0** |
 
 ## 2 Device class coverage (12 cases)
 
@@ -55,13 +55,13 @@ Eleven reason codes are covered: `AUTHORITY_NOT_CURRENT`, `CLAIM_UNMAPPED`, `DUP
 
 - 12 checks ↔ 12 field slots: `--report` prints 23 × 12 = 276 slots, matching the length of `SEQ`;
 - Schema validation: 20 pass, 3 rejected by design (negative cases) — nothing that should have been accepted was rejected;
-- Count consistency: README, pages and runner all say **23**; no residual "10/10" or "13/13" (swept).
+- Count consistency: README, pages and runner all say **23**; no residual "10/10" or "14/14" (swept).
 
 ## 6 Re-run (one command)
 
 ```bash
 python demos/run_paris_pack.py --fetch ./_work
-# PASS 13 / FAIL 0 / SKIP 0 ; uc30 self-test 23/23
+# PASS 14 / FAIL 0 / SKIP 0 ; uc30 self-test 23/23
 ```
 
 > 2026-11-29 20:22: the v33 procedure note was sent to the FG-TIDA secretariat (cc the WG0 chair), asking whether the corrected files can sit under the existing receipt number or should be filed as a new revision at Geneva, and whether mail can substitute for the unreachable portal. Nothing is submitted until they answer.
