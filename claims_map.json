@@ -1,7 +1,7 @@
 {
  "generated_for": "FG-TIDA Paris 2026 pack",
  "sources": {
-  "uc30_report": "uc30_report.json (43 records / 688 field slots)",
+  "uc30_report": "uc30_report.json (45 records / 720 field slots)",
   "run_report": "demos/run_report.json (11 suites)",
   "verify_texts": "submitted/verify_texts.py (15/15 hashes)",
   "sources_md": "SOURCES.md (external citations, with observation point)",
@@ -76,7 +76,7 @@
      "source": "uc30_report"
     },
     {
-     "sentence": "one page · filed contribution v0.2 python uc30/check_uc30.py --self-test → 43/43 WG0-002 glossary A paste-ready block for D1: 28 terms, 19 second tranche, 17 excluded — each with a source and an evidence status, so a reader can tell which entries rest on something that ran.",
+     "sentence": "one page · filed contribution v0.2 python uc30/check_uc30.py --self-test → 45/45 WG0-002 glossary A paste-ready block for D1: 28 terms, 19 second tranche, 17 excluded — each with a source and an evidence status, so a reader can tell which entries rest on something that ran.",
      "source": "uc30_report"
     },
     {
@@ -755,7 +755,7 @@
      "source": "external_ai"
     },
     {
-     "sentence": "Sources: DOCUMENT_CONTROL.md (11 submitted items), uc30_report.json (43 records), run_report.json (11 suites), runs/RUNS.md.",
+     "sentence": "Sources: DOCUMENT_CONTROL.md (11 submitted items), uc30_report.json (45 records), run_report.json (11 suites), runs/RUNS.md.",
      "source": "run_report"
     },
     {
@@ -818,7 +818,7 @@
    "page": "pages/start.html",
    "claims": [
     {
-     "sentence": "Read it in this order and you will have the whole argument: 30 seconds — the three numbers on this screen: 11 contributions, 3+1 groups, 43 cases.",
+     "sentence": "Read it in this order and you will have the whole argument: 30 seconds — the three numbers on this screen: 11 contributions, 3+1 groups, 45 cases.",
      "source": "document_control"
     },
     {
@@ -830,7 +830,7 @@
      "source": "our_gaps"
     },
     {
-     "sentence": "Source: uc30_report.json (43 records / 688 field slots), run_report.json (11 suites), SITE_MANIFEST.json.",
+     "sentence": "Source: uc30_report.json (45 records / 720 field slots), run_report.json (11 suites), SITE_MANIFEST.json.",
      "source": "run_report"
     },
     {

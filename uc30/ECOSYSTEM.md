@@ -1,7 +1,7 @@
 # UC30 ecosystem map — stakeholders and where the record set touches them (2026-11-29)
 
 > Question: does UC30 cover the whole medical-device chain — not only the manufacturer's lifecycle, but every party whose record a relying party must read?
-> Answer: **not before 2026-11-29.** The lifecycle set covered stages, not parties. Eight stakeholder fixtures now cover the named parties; a secondary distributor remains the named gap.
+> Answer: **not before 2026-11-29.** The lifecycle set covered stages, not parties. Ten stakeholder fixtures now cover the named parties; no party gap remains in the set.
 
 ## Stakeholder matrix
 
@@ -17,6 +17,8 @@
 | **Notified body / regulator** | conformity assessment, certificate scope, vigilance | certificate scope, assessment record, registration | **`fx_eco_regulator`** (NE: no predecessor) + `fx_md_class3_pacemaker_vigilance` | **added / partial** |
 | **Patient / principal** | consent, withdrawal, delegation | consent, withdrawal, delegated authority | **`fx_eco_patient`** | **added** |
 | **Reverse logistics / field action** | recall execution, return, reconciliation | return record, reconciliation, regulator notice | **`fx_eco_reverse_logistics`** (deliberate FAIL) | **added** |
+| **Secondary distributor** | wholesaler → pharmacy | stock record, handover, recall reach | **`fx_eco_secondary_distributor`** | **added** |
+| **Notified-body audit trail** | audit beyond certificate scope | audit record, findings, closure | **`fx_eco_notified_body_audit`** | **added** |
 | Waste / retirement | disposal, data retention | retention plan, disposal record, final review | `fx_lc_retirement` | covered |
 
 ## What each new fixture proves
@@ -27,9 +29,9 @@
 - `fx_eco_cro`: **negative control** — naming the CRO without an evidence item fails (`STAKEHOLDER_EVIDENCE_MISSING`), which is the whole point of naming parties.
 - `fx_eco_regulator`: certificate scope without a predecessor is `NOT EVALUABLE`, not a pass.
 
-## What is still not covered
+## Remaining (not a party gap)
 
-1. **Secondary distributor** (wholesaler → pharmacy) is not a separate fixture; primary logistics and reverse logistics are covered.
-2. A **notified-body audit trail** beyond certificate scope is still partial.
+1. **External independent run (G5)** is still 0; no fixture can fill it.
+2. Real deployment, real manufacturer data and a regulator's acceptance are outside a synthetic set by design.
 
-These are named as gaps, not claimed as covered.
+The named party gaps are closed; the external-run gap is not.
