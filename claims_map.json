@@ -18,7 +18,9 @@
   "ai_advantage": "uc30/AI-ADVANTAGE.md (45/45 across three Python versions)",
   "lifecycle_doc": "uc30/LIFECYCLE.md (12 stages) and uc30/CHAIN.md (ecosystem parties)",
   "runs_ai": "runs/ai receipts (n=12 model review, eight dimensions)",
-  "commit_pins": "pinned commits in d4-evidence-authorization, a18/c45/a22 repos (resolvable via GitHub API)"
+  "commit_pins": "pinned commits in d4-evidence-authorization, a18/c45/a22 repos (resolvable via GitHub API)",
+  "uc53_record": "uc53/RUN_RECORD.md (lifecycle record, 120-hour vs 24-hour retention case)",
+  "nine_gates": "runs/RUNS.md (nine requirements x twelve gates mapping)"
  },
  "pages": [
   {
@@ -56,7 +58,7 @@
     },
     {
      "sentence": "Our fixture fails at 120 hours against 24.",
-     "source": null,
+     "source": "uc53_record",
      "kind": "checkable"
     },
     {
@@ -426,7 +428,7 @@
    "claims": [
     {
      "sentence": "Nine requirements for joining an international organisation × twelve gates · current reading Nine requirements for joining an international organisation × twelve gates · current reading Four ITU FG-TIDA contributions (WG2-006 / WG1-004 / WG1-006 / WG0-004) · numbers read live from gate_reading.json ",
-     "source": null,
+     "source": "nine_gates",
      "kind": "checkable"
     },
     {
@@ -441,7 +443,7 @@
     },
     {
      "sentence": "The nine-to-gate mapping follows the 2026-11-27 machine mapping; no new gate, no loosened criterion.",
-     "source": null,
+     "source": "nine_gates",
      "kind": "checkable"
     },
     {
@@ -1368,10 +1370,10 @@
   }
  ],
  "total_claims": 239,
- "mapped_claims": 196,
- "coverage": 0.8201,
+ "mapped_claims": 199,
+ "coverage": 0.8326,
  "narrative_claims": 0,
  "checkable_claims": 239,
- "checkable_mapped": 196,
- "checkable_coverage": 0.8201
+ "checkable_mapped": 199,
+ "checkable_coverage": 0.8326
 }
