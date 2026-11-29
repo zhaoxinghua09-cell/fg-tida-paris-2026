@@ -1,5 +1,5 @@
 {
- "created_at": "2026-11-29T11:06:10+0800",
+ "created_at": "2026-11-29T11:10:45+0800",
  "files": [
   {
    "path": "README.md",
@@ -58,8 +58,8 @@
   },
   {
    "path": "pages/beyond-two-cases.pdf",
-   "bytes": 73963,
-   "sha256": "d8ebc46ee6395c2532e70a36f8dfcd2fe4d058045f5aaf4f1c000d067c74c03b"
+   "bytes": 73965,
+   "sha256": "96435664ddf54ad08d0f231302439001a492013cb6c3b94067049e7d3d8a1235"
   },
   {
    "path": "pages/evidence-ladder.html",
@@ -288,8 +288,8 @@
   },
   {
    "path": "uc30/UC30_CHAIR_QA.pdf",
-   "bytes": 69435,
-   "sha256": "fdf57957994373ea33cc6a02342dafcab3cec0d4ef113ddb9d22e736a581b1c0"
+   "bytes": 69434,
+   "sha256": "ef878a4bfb66ae43e065fa59ba115b27edb5daf43bb79308ce3211feaa90b4b1"
   },
   {
    "path": "uc30/UC30_field_matrix.pdf",
