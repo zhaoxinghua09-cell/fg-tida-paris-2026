@@ -31,3 +31,10 @@
 - Not an implementation of the draft; no CBOR, COSE, EAT, AAS, status statement, or RP protocol.
 - No claim that the draft should adopt this mapping.
 - Review comments sent to the author on 2026-11-30; this file is the technical backup for that note.
+## Why the three gaps are out of scope, not forgotten
+
+- **Runtime measurement**: requires a RATS Attester and a measured environment (TEE/TPM). UC30 is a record profile; it can carry a runtime reference, not produce a measurement.
+- **Epoch / status / revocation service**: requires a live status service with monotonic sequences. UC30 is a snapshot record with `grant.expires_at`; a future crosswalk could map our grant to an AAS and use the RATS status object, but that is a protocol deployment, not a record field.
+- **COSE / EAT envelope**: that is transport/signing. The in-toto and SCITT crosswalks carry the record; UC30 does not need to re-implement CBOR.
+
+Naming them as gaps means a reader can see the boundary; it does not mean the next commit should add them.
