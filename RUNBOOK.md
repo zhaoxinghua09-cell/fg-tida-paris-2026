@@ -58,3 +58,9 @@ python demos/run_paris_pack.py --from  ./_work   # if you already have a copy
 - The three groups: `pages/wg-sheet-wg0/1/2.html`
 - Gaps: `pages/our-gaps.html`
 - Citations: `SOURCES.md`
+
+## Link check
+
+```bash
+python uc30/check_links.py --write   # 404/410 fail; 403/network warn
+```

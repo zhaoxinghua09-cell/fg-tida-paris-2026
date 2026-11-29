@@ -1,0 +1,359 @@
+{
+ "checked_at": "2026-11-29T13:09:09Z",
+ "policy": {
+  "fail_on": [
+   404,
+   410
+  ],
+  "warn_on": [
+   403,
+   405,
+   429,
+   "network"
+  ]
+ },
+ "counts": {
+  "total": 40,
+  "warn": 14,
+  "fail": 0
+ },
+ "links": [
+  {
+   "url": "http://www.w3.org/2000/svg",
+   "status": 200,
+   "state": "ok",
+   "sources": [
+    "pages/evidence-ladder.html",
+    "pages/pack-map.html",
+    "pages/wg0-flow.html",
+    "pages/wg1-flow.html",
+    "pages/wg2-flow.html"
+   ]
+  },
+  {
+   "url": "https://arxiv.org/abs/2609.35659",
+   "status": 200,
+   "state": "ok",
+   "sources": [
+    "LANDSCAPE-2026-11.md",
+    "SOURCES.md"
+   ]
+  },
+  {
+   "url": "https://councilof.ai/attestations/evaluation-result/v1/",
+   "status": 200,
+   "state": "ok",
+   "sources": [
+    "uc30/COMPETITORS.md"
+   ]
+  },
+  {
+   "url": "https://datatracker.ietf.org/doc/rfc9943/",
+   "status": 200,
+   "state": "ok",
+   "sources": [
+    "SOURCES.md",
+    "pages/peers-matrix.html"
+   ]
+  },
+  {
+   "url": "https://doi.org/10.5281/zenodo.24548619",
+   "status": "URLError",
+   "state": "warn",
+   "sources": [
+    "SOURCES.md"
+   ]
+  },
+  {
+   "url": "https://doi.org/10.5281/zenodo.24594539",
+   "status": "URLError",
+   "state": "warn",
+   "sources": [
+    "SOURCES.md"
+   ]
+  },
+  {
+   "url": "https://downloads.regulations.gov/FDA-2026-N-7874-0054/attachment_1.pdf",
+   "status": 403,
+   "state": "warn",
+   "sources": [
+    "uc30/COMPETITORS.md"
+   ]
+  },
+  {
+   "url": "https://github.com/fg-tida-wg1/wg1-cdra-ra-aai",
+   "status": 200,
+   "state": "ok",
+   "sources": [
+    "SOURCES.md"
+   ]
+  },
+  {
+   "url": "https://github.com/fg-tida-wg2/wg2-ibea-charter",
+   "status": 200,
+   "state": "ok",
+   "sources": [
+    "SOURCES.md"
+   ]
+  },
+  {
+   "url": "https://github.com/in-toto/attestation/pull/575",
+   "status": 200,
+   "state": "ok",
+   "sources": [
+    "uc30/COMPETITORS.md"
+   ]
+  },
+  {
+   "url": "https://github.com/in-toto/attestation/pull/618",
+   "status": 200,
+   "state": "ok",
+   "sources": [
+    "uc30/COMPETITORS.md"
+   ]
+  },
+  {
+   "url": "https://github.com/zhaoxinghua09-cell/a18-skill-supply-chain/commit/4279a57b",
+   "status": "URLError",
+   "state": "warn",
+   "sources": [
+    "SOURCES.md"
+   ]
+  },
+  {
+   "url": "https://github.com/zhaoxinghua09-cell/a22-trust-lifecycle/commit/9a822384",
+   "status": "URLError",
+   "state": "warn",
+   "sources": [
+    "SOURCES.md"
+   ]
+  },
+  {
+   "url": "https://github.com/zhaoxinghua09-cell/c45-skill-metrics/commit/bea1738f",
+   "status": "URLError",
+   "state": "warn",
+   "sources": [
+    "SOURCES.md"
+   ]
+  },
+  {
+   "url": "https://github.com/zhaoxinghua09-cell/d4-evidence-authorization/commit/03dd47e",
+   "status": "URLError",
+   "state": "warn",
+   "sources": [
+    "SOURCES.md"
+   ]
+  },
+  {
+   "url": "https://github.com/zhaoxinghua09-cell/fg-tida-paris-2026",
+   "status": "TimeoutError",
+   "state": "warn",
+   "sources": [
+    "pages/handout.html",
+    "pages/outsider-kit.html"
+   ]
+  },
+  {
+   "url": "https://github.com/zhaoxinghua09-cell/fg-tida-paris-2026.git",
+   "status": "URLError",
+   "state": "warn",
+   "sources": [
+    "RERUN-INVITATION.md"
+   ]
+  },
+  {
+   "url": "https://github.com/zhaoxinghua09-cell/fg-tida-paris-2026.git`",
+   "status": "URLError",
+   "state": "warn",
+   "sources": [
+    "uc30/OUTSIDER.md"
+   ]
+  },
+  {
+   "url": "https://github.com/zhaoxinghua09-cell/fg-tida-paris-2026/issues/26",
+   "status": "URLError",
+   "state": "warn",
+   "sources": [
+    "README.md"
+   ]
+  },
+  {
+   "url": "https://meddeviceguide.com/blog/eu-ai-act-mdr-single-evidence-matrix-ai-medical-device-guide",
+   "status": 200,
+   "state": "ok",
+   "sources": [
+    "uc30/COMPETITORS.md"
+   ]
+  },
+  {
+   "url": "https://pharmacystandards.org/caidra-examination/section-24-5-deliverable-ai-audit-readiness-checklist/",
+   "status": 200,
+   "state": "ok",
+   "sources": [
+    "LANDSCAPE-2026-11.md"
+   ]
+  },
+  {
+   "url": "https://spec.c2pa.org/specifications/specifications/2.5/specs/C2PA_Specification.html",
+   "status": 200,
+   "state": "ok",
+   "sources": [
+    "uc30/COMPETITORS.md"
+   ]
+  },
+  {
+   "url": "https://w3c.github.io/ecommerce-for-humans-and-AI-Agents-workshop/position_statement/KYA-OS_Position_Statement.pdf",
+   "status": 200,
+   "state": "ok",
+   "sources": [
+    "LANDSCAPE-2026-11.md",
+    "SOURCES.md"
+   ]
+  },
+  {
+   "url": "https://w3c.github.io/vc-data-model-2.0-test-suite/",
+   "status": 200,
+   "state": "ok",
+   "sources": [
+    "SOURCES.md",
+    "pages/peers-matrix.html"
+   ]
+  },
+  {
+   "url": "https://www.asphalion.com/wp-content/uploads/2026/10/Flyer-AI-in-Medical-Devices-MedTech-Week-1.pdf",
+   "status": 200,
+   "state": "ok",
+   "sources": [
+    "uc30/COMPETITORS.md"
+   ]
+  },
+  {
+   "url": "https://www.biometricupdate.com/202611/nist-sets-10-principles-for-ai-agent-identity-and-authorization",
+   "status": 200,
+   "state": "ok",
+   "sources": [
+    "LANDSCAPE-2026-11.md",
+    "SOURCES.md"
+   ]
+  },
+  {
+   "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-H/part-807/subpart-E/section-807.87",
+   "status": 200,
+   "state": "ok",
+   "sources": [
+    "uc30/R4_SLOTS_DRAFT.md"
+   ]
+  },
+  {
+   "url": "https://www.ietf.org/archive/id/draft-chueayen-attestation-receipts-05.txt",
+   "status": 200,
+   "state": "ok",
+   "sources": [
+    "LANDSCAPE-2026-11.md",
+    "SOURCES.md"
+   ]
+  },
+  {
+   "url": "https://www.ietf.org/archive/id/draft-gruszka-signed-evaluation-receipts-04.txt",
+   "status": 200,
+   "state": "ok",
+   "sources": [
+    "SOURCES.md",
+    "pages/peers-matrix.html"
+   ]
+  },
+  {
+   "url": "https://www.ietf.org/archive/id/draft-ietf-scitt-scrapi-11.html",
+   "status": 200,
+   "state": "ok",
+   "sources": [
+    "SOURCES.md",
+    "pages/peers-matrix.html"
+   ]
+  },
+  {
+   "url": "https://www.ietf.org/archive/id/draft-noa-scitt-ai-agent-receipt-01.txt",
+   "status": 200,
+   "state": "ok",
+   "sources": [
+    "LANDSCAPE-2026-11.md",
+    "SOURCES.md",
+    "pages/peers-matrix.html"
+   ]
+  },
+  {
+   "url": "https://www.legislation.gov.uk/eur/2017/745/annex/II/adopted?view=extent",
+   "status": 202,
+   "state": "ok",
+   "sources": [
+    "uc30/R4_SLOTS_DRAFT.md"
+   ]
+  },
+  {
+   "url": "https://www.rfc-editor.org/info/rfc9943/",
+   "status": 200,
+   "state": "ok",
+   "sources": [
+    "uc30/COMPETITORS.md"
+   ]
+  },
+  {
+   "url": "https://www.secureworld.io/industry-news/nists-10-tenets-agentic-ai-identity",
+   "status": 200,
+   "state": "ok",
+   "sources": [
+    "LANDSCAPE-2026-11.md",
+    "SOURCES.md"
+   ]
+  },
+  {
+   "url": "https://www.w3.org/TR/2026/WD-vc-data-model-2.1-20261022/",
+   "status": 200,
+   "state": "ok",
+   "sources": [
+    "uc30/COMPETITORS.md"
+   ]
+  },
+  {
+   "url": "https://www.w3.org/TR/vc-data-model-2.0/",
+   "status": 200,
+   "state": "ok",
+   "sources": [
+    "SOURCES.md",
+    "pages/peers-matrix.html"
+   ]
+  },
+  {
+   "url": "https://zenodo.org/records/19602435",
+   "status": "URLError",
+   "state": "warn",
+   "sources": [
+    "SOURCES.md"
+   ]
+  },
+  {
+   "url": "https://zenodo.org/records/23716937",
+   "status": "URLError",
+   "state": "warn",
+   "sources": [
+    "SOURCES.md"
+   ]
+  },
+  {
+   "url": "https://zenodo.org/search?q=parent.id%3A22456647&f=allversions%3Atrue&l=list&p=1&s=10&sort=version#1",
+   "status": "URLError",
+   "state": "warn",
+   "sources": [
+    "uc30/COMPETITORS.md"
+   ]
+  },
+  {
+   "url": "https://zhaoxinghua09-cell.github.io/fg-tida-paris-2026/",
+   "status": 200,
+   "state": "ok",
+   "sources": [
+    "SOURCES.md"
+   ]
+  }
+ ]
+}
