@@ -94,7 +94,8 @@ None of the 12 carries a runnable, negative-controlled, stage-complete record se
 | **C2PA** | [spec 2.5](https://spec.c2pa.org/specifications/specifications/2.5/specs/C2PA_Specification.html), October 2026 (2.4 superseded) | content provenance manifests | content, not regulated device records |
 | **W3C VC Data Model 2.0** | W3C Recommendation (May 2025) | credential layer | UC30 record can be wrapped; VC does not check evidence |
 | **W3C VC 2.1** | [WD 2026-10-22](https://www.w3.org/TR/2026/WD-vc-data-model-2.1-20261022/) (not final) | next VC revision | future alignment |
-| **in-toto eval-result** | [#575](https://github.com/in-toto/attestation/pull/575) (open), [#618](https://github.com/in-toto/attestation/pull/618) (profile, open); third-party summary [EvaluationResult v1](https://councilof.ai/attestations/evaluation-result/v1/) | evaluation result predicate + counts | crosswalk drafted; not adopted |
+| **in-toto eval-result** | [#575](https://github.com/in-toto/attestation/pull/575) (open), [#618](https://github.com/in-toto/attestation/pull/618) (profile, open); third-party summary [EvaluationResult v1](https://councilof.ai/attestations/evaluation-result/v1/) |
+| **RATS AI model admission** | [draft-elekula-rats-ai-model-admission-00](https://datatracker.ietf.org/doc/draft-elekula-rats-ai-model-admission/) (2026-11-29) | model → admitted representation → measured runtime → execution domain; verifier policy/keys | carries admission; UC30's `verifier` field is a record-level sample; review sent 2026-11-30 | evaluation result predicate + counts | crosswalk drafted; not adopted |
 | **ACS verdict-evidence** | #297 (9 comments), active | verdict predicate | complementary adjudication layer |
 | **NTI-1** | pinned `0b5e126`; conformance corpus | runtime enforcement sidecar | external reference; not lifecycle |
 | **AAF** | framework | accountability framing | not a record format |
