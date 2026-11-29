@@ -20,7 +20,7 @@ A proactive agent acts before being asked. The record therefore has to prove **w
 
 - No model, vendor or runtime field exists in the schema. Any producer with a `member_id` can write a record.
 - The checker is stdlib-only; it does not import a model, an SDK or a hosted service.
-- One record exports to **in-toto / CSV / VC-shaped credential** (`export_record.py`, 45/45 → 52/52 self-test).
+- One record exports to **in-toto / CSV / VC-shaped credential** (`export_record.py`, 45/45 → 50/50 self-test).
 - UIBC `spec` / `vectors` / `uibc-bench` are **Apache-2.0**, so any implementation can plug in without a partnership.
 
 **Advantage**: swap the model, keep the record. The contract is the JSON, not the vendor.
@@ -50,7 +50,7 @@ New check: **`jurisdiction_evidence`** — if a record declares `jurisdictions: 
 | Claim | Evidence |
 |---|---|
 | AI proactivity is gated | `fx_md_expired_grant`, `fx_unauthorized_same_shape` |
-| AI is pluggable | schema has no model field; `export_record.py` 52/52 |
+| AI is pluggable | schema has no model field; `export_record.py` 50/50 |
 | Multi-regulation | `fx_multi_regime` (EU+US+CN) |
 | Multi-country | `fx_cross_border_patient` (EU+CN) |
 | Missing jurisdiction evidence fails | `fx_multi_regime_missing_cn` |

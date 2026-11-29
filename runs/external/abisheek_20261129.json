@@ -1,0 +1,29 @@
+{
+ "receipt": "abisheek-pack-run-20261129",
+ "runner": "Abisheak P <abisheakp197@gmail.com>",
+ "kind": "external",
+ "relation": "correspondent on the NTI line, states no connection to the GitHub accounts; not a stranger, recorded with that caveat",
+ "pack": "zhaoxinghua09-cell/fg-tida-paris-2026",
+ "clone": "clean clone of the public repository",
+ "environment": {"os": "Linux 6.8.0-1055-gke x86_64 (container)", "python": "3.13.15", "node": "v24.22.2"},
+ "run_1": {
+  "command": "python uc30/check_uc30.py --self-test",
+  "exit": 0,
+  "last_line": "self-test 50/50 as expected",
+  "matches": true
+ },
+ "run_2": {
+  "command": "python demos/run_paris_pack.py --fetch ./_work",
+  "exit": 0,
+  "result": "PASS 10 / FAIL 1 / SKIP 0",
+  "difference": "d4-evidence-authorization d4conformance/wire.py expected 8/8 got exit 1",
+  "root_cause": "ModuleNotFoundError: cbor2; with cbor2, cryptography and jcs installed in a fresh venv, 8/8 vectors pass, exit 0",
+  "runner_diagnosis": "harness gap, not a disagreement: dependencies are documented in WIRE_FORMAT.md but not machine-readable, so the pack scored a missing dependency as FAIL instead of SKIP"
+ },
+ "fixes_made": [
+  "d4-evidence-authorization: d4conformance/requirements.txt added (cbor2, cryptography, jcs) and WIRE_FORMAT.md points at it",
+  "run_paris_pack.py: before d4 wire.py runs, probes the three imports and reports SKIP (missing <module>) instead of FAIL"
+ ],
+ "caveats": "He is a correspondent on another thread, not a stranger; his statement that he has no connection to the accounts is quoted, not verified. The FAIL was environmental and he said so himself.",
+ "g5_reading": "third unrelated run; the only external run that produced a real harness defect, and the first to score a missing dependency as a failure instead of a skip"
+}

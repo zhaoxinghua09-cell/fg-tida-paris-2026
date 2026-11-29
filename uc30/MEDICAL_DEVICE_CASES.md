@@ -1,7 +1,7 @@
 # Medical-device test cases (organised by device class, 12 cases)
 
 > Classification: EU MDR risk classes (I / IIa / IIb / III), plus IVD and SaMD. US side: Class I/II/III and the applicable 21 CFR 820 provisions.
-> All data synthetic: no real device, no customer data, no personal or corporate names. Total **52 cases** (11 generic + 12 device by class + 12 lifecycle stages; the lifecycle set is in `LIFECYCLE.md`).
+> All data synthetic: no real device, no customer data, no personal or corporate names. Total **23 cases** (11 generic + 12 device).
 
 ## Class I — low risk
 
@@ -60,7 +60,7 @@
 ## How to run
 
 ```bash
-python uc30/check_uc30.py --self-test     # 52/52
+python uc30/check_uc30.py --self-test     # 23/23
 python uc30/check_uc30.py --fields        # case × 12-field matrix
 python uc30/check_uc30.py --metric        # decision rate and reason-code histogram
 ```
@@ -77,4 +77,4 @@ python uc30/check_uc30.py --metric        # decision rate and reason-code histog
 
 - Does not verify signatures, does not connect to any network, does not read production data.
 - It judges "can this record support reliance", not "is the device safe".
-- All 12 cases are synthetic; **two independent parties have run the minimal check** (G5 = 2 receipts, 2026-11-29), but no adoption.
+- All 12 cases are synthetic; **no independent third party has run them** (G5 is still 0).
