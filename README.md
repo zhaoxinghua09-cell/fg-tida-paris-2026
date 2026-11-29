@@ -37,7 +37,7 @@ python demos/run_paris_pack.py --clone ./_work     # clones the four repos at th
 python demos/run_paris_pack.py --from ./_work      # if you already cloned them
 ```
 
-One of those suites needs no clone at all: the runner also executes `uc30/check_uc30.py --self-test` against the twenty-three fixtures in this repository, so a reader who only has this folder still gets one suite that runs.
+One of those suites needs no clone at all: the runner also executes `uc30/check_uc30.py --self-test` against the fifty fixtures in this repository, so a reader who only has this folder still gets one suite that runs.
 
 It prints one line per suite with `expected` and `got`, writes `run_report.json`, and exits 0 only if every line matches. `SKIP` means a repository was not found — it is not a pass.
 
@@ -80,7 +80,7 @@ that, and it is **runnable from here** — no clone, no credential, no network:
 
 ```bash
 cd uc30
-python check_uc30.py --self-test     # 43 synthetic records, 16 field checks, 17 reason codes
+python check_uc30.py --self-test     # 50 synthetic records, 18 field checks, 17 reason codes
 python check_uc30.py --metric        # the case's own counting rule: decided vs cannot-determine, plus a histogram
 ```
 
@@ -95,7 +95,7 @@ python check_uc30.py --metric        # the case's own counting rule: decided vs 
 - [One page: twelve advantages](pages/theory-advantage.png) — the A1–A12 sheet, generated from the same files.
 - `uc30/RUN_RECORD.md` — the blank form a person outside fills in. Their result is the one number we cannot produce.
 
-Observed today: `self-test 50/50 as expected`; `artefacts 35 | decided 50 | cannot determine 0`. What that does
+Observed today: `self-test 50/50 as expected`; `artefacts 50 | decided 50 | cannot determine 0`. What that does
 **not** show: that any manufacturer's artefacts pass, or that anyone outside has run it. The matrix page says so
 in its own three boxes, and the gate page still prints `none` for the reviewer gate.
 
@@ -109,7 +109,7 @@ The subject is different from #30 — not one batch of three acts, but a sequenc
 stop: `candidate → verified → released → monitored`, plus `withdrawn` as a terminal stop that
 nothing may follow. Every stage must carry its own gate record, a version that advances, evidence
 whose digest is in the committed batch, an enrolled actor, and a grant that is live at the moment
-of entry. 18 checks; 17 reason codes; 43 synthetic records, one defect each, expected verdicts
+of entry. 18 checks; 17 reason codes; 50 synthetic records, one defect each, expected verdicts
 fixed before the first run — two of those records were built by a red team against our own checker,
 which is how two holes were found.
 
