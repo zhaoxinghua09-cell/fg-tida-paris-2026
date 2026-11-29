@@ -29,6 +29,10 @@
 - `fx_eco_cro`: **negative control** — naming the CRO without an evidence item fails (`STAKEHOLDER_EVIDENCE_MISSING`), which is the whole point of naming parties.
 - `fx_eco_regulator`: certificate scope without a predecessor is `NOT EVALUABLE`, not a pass.
 
+## Full-chain artifact
+
+`uc30/CHAIN.md` links all 12 stage records by predecessor digest and names the parties in each; `python uc30/verify_chain.py --self-test` returns 12/12 and rejects a tampered chain.
+
 ## Remaining (not a party gap)
 
 1. **External independent run (G5)** is still 0; no fixture can fill it.

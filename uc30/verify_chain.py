@@ -1,0 +1,97 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Verify a full-lifecycle record chain: 12 stages, one each, each linked to its predecessor by digest.
+
+    python uc30/verify_chain.py --chain uc30/chains/full
+    python uc30/verify_chain.py --self-test      # includes a tamper negative control
+"""
+import argparse, copy, hashlib, json, os, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+STAGES = ['concept', 'design', 'risk', 'vv', 'clinical', 'supplier', 'production',
+          'registration', 'postmarket', 'capa', 'fsca', 'retirement']
+
+
+def canon(o):
+    return json.dumps(o, sort_keys=True, separators=(',', ':'), ensure_ascii=False)
+
+
+def h(o):
+    return 'sha256:' + hashlib.sha256(canon(o).encode('utf-8')).hexdigest()
+
+
+def load_chain(d):
+    recs = {}
+    for s in STAGES:
+        p = os.path.join(d, s + '.json')
+        if not os.path.exists(p):
+            return None, 'missing stage file: ' + p
+        recs[s] = json.load(open(p, encoding='utf-8'))
+    return recs, None
+
+
+def verify(d):
+    recs, err = load_chain(d)
+    if err:
+        return False, err, []
+    rows, prev, prev_digest = [], None, None
+    for s in STAGES:
+        r = recs[s]
+        lc = r.get('lifecycle') or {}
+        if lc.get('stage') != s:
+            return False, 'record %s declares stage %r' % (s, lc.get('stage')), rows
+        if s == 'concept':
+            if lc.get('predecessor'):
+                return False, 'concept must not have a predecessor', rows
+        else:
+            if lc.get('predecessor_digest') != prev_digest:
+                return False, '%s predecessor digest does not match %s' % (s, prev), rows
+            if lc.get('predecessor') != 'chains/full/%s.json' % prev:
+                return False, '%s predecessor path is %r' % (s, lc.get('predecessor')), rows
+        rows.append((s, h(r), 'concept' if not prev else 'linked to ' + prev))
+        prev, prev_digest = s, h(r)
+    root = 'sha256:' + hashlib.sha256('|'.join(x[1] for x in rows).encode('utf-8')).hexdigest()
+    return True, root, rows
+
+
+def self_test():
+    d = os.path.join(HERE, 'chains', 'full')
+    ok, root, rows = verify(d)
+    print('chain: %d stages, root %s' % (len(rows), root))
+    for s, dg, note in rows:
+        print('  %-12s %s  %s' % (s, dg[:18], note))
+    if not ok:
+        print('FAIL', root); return 1
+    # tamper negative control: change one artefact hash in vv, check must fail
+    recs, _ = load_chain(d)
+    tampered = copy.deepcopy(recs['vv'])
+    tampered['evidence'][0]['artifact_sha256'] = '0' * 64
+    tmp = os.path.join(HERE, '.tmp-chain-tamper')
+    os.makedirs(tmp, exist_ok=True)
+    for s in STAGES:
+        doc = tampered if s == 'vv' else recs[s]
+        json.dump(doc, open(os.path.join(tmp, s + '.json'), 'w', encoding='utf-8'), ensure_ascii=False)
+    ok2, msg, _ = verify(tmp)
+    for f in os.listdir(tmp):
+        os.remove(os.path.join(tmp, f))
+    os.rmdir(tmp)
+    if ok2:
+        print('NEGATIVE CONTROL FAILED: tampered chain passed'); return 1
+    print('negative control: tampered chain rejected (%s)' % msg)
+    return 0
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--chain', default=os.path.join(HERE, 'chains', 'full'))
+    ap.add_argument('--self-test', action='store_true')
+    a = ap.parse_args()
+    if a.self_test:
+        return self_test()
+    ok, root, rows = verify(a.chain)
+    print('chain: %d stages, root %s' % (len(rows), root))
+    return 0 if ok else 1
+
+
+if __name__ == '__main__':
+    sys.exit(main())
