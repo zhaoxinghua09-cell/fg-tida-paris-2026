@@ -1,7 +1,7 @@
 # UC30 — master advantage inventory (2026-11-29)
 
 > One line: **we own the theory, the record, the offline check and the whole chain.** Every advantage below has a field, a command or a fixture behind it.
-> Counts: **50 fixtures · 17 checks · 15 reason codes · 850 field slots · 50/50 · 15/15 suites · claims 60.3% · chain root `sha256:64cb9b95…` · passport root `sha256:9f8301dc…`.**
+> Counts: **50 fixtures · 17 checks · 15 reason codes · 850 field slots · 50/50 · 15/15 suites · claims 60.1% · chain root `sha256:64cb9b95…` · passport root `sha256:9f8301dc…`.**
 
 ## 1. Our own theory (why the rest is possible)
 
@@ -37,7 +37,7 @@
 | A18 | No account, token, allowlist or network | `OPEN-ACCESS.md` |
 | A19 | Runs air-gapped; same verdicts | clean-room run |
 | A20 | Python 3.10 / 3.12 / 3.13 all 50/50 | matrix run |
-| A21 | One command for 11 suites | `run_paris_pack.py --fetch` |
+| A21 | One command for 15 suites | `run_paris_pack.py --fetch` |
 | A22 | Exports to in-toto / CSV / VC without a service | `export_record.py` 50/50 |
 
 ## 4. Full ecosystem chain (全生态链)
