@@ -13,7 +13,11 @@
   "a18_a22_c45": "external demos: a18 audit_demo, a22 lifecycle_demo, c45 score_demo (pinned commits)",
   "uc53_redteam": "uc53 red-team fixtures and scripts (R1/R2/R3)",
   "blind_pack": "uc30-blind-cases editions 1/2.2 and runs/external receipts",
-  "landscape": "LANDSCAPE-2026-11.md sections 1-11 (peers, with observation dates)"
+  "landscape": "LANDSCAPE-2026-11.md sections 1-11 (peers, with observation dates)",
+  "wg1_005_text": "submitted/texts/WG1-005.txt (16 silent-failure modes; scanner 80/100)",
+  "ai_advantage": "uc30/AI-ADVANTAGE.md (45/45 across three Python versions)",
+  "lifecycle_doc": "uc30/LIFECYCLE.md (12 stages) and uc30/CHAIN.md (ecosystem parties)",
+  "runs_ai": "runs/ai receipts (n=12 model review, eight dimensions)"
  },
  "pages": [
   {
@@ -196,7 +200,7 @@
    "claims": [
     {
      "sentence": "FG-TIDA Paris 2026 — one sheet FG-TIDA · Paris · 30 Nov – 1 Dec 2026 · one sheet for the room Eleven contributions, three groups, and the one thing each group can use today 11 items · 39 sealed files · 7/7 our bench · 0 outside runs WG0 · 4 items in person only Written form only.",
-     "source": null,
+     "source": "document_control",
      "kind": "checkable"
     },
     {
@@ -251,7 +255,7 @@
     },
     {
      "sentence": "the same pack, from above The pack on one page, and where it honestly stands front: what each group can take · back: the whole, and the gap Eleven in, eleven pages out Eleven contributions, all with bodies bar length = count, one scale (4 = 132 px) WG0 4 WG1 4 WG2 2 INC 1 11 items · gaps 0 · 39 file",
-     "source": "peers",
+     "source": "document_control",
      "kind": "checkable"
     },
     {
@@ -286,7 +290,7 @@
    "claims": [
     {
      "sentence": "Where each contribution lands Where each contribution lands, group by group FG-TIDA Paris, 30 Nov – 1 Dec 2026 · our eleven items mapped to each group's own work · generated 2026-11-28 22:56 +0800 One sentence: for each group, the one thing it can take, the words it can take it in, and the command t",
-     "source": null,
+     "source": "document_control",
      "kind": "checkable"
     },
     {
@@ -396,7 +400,7 @@
     },
     {
      "sentence": "Verdict: of eight dimensions we differ on one — delivery form — and even that only counts once an outsider has run it (G5 not passed).",
-     "source": null,
+     "source": "runs_ai",
      "kind": "checkable"
     },
     {
@@ -511,7 +515,7 @@
    "claims": [
     {
      "sentence": "Re-run this pack yourself — a third-party note Re-run this pack yourself FG-TIDA Paris 2026 · eleven contributions · a note for someone who is not us · generated 2026-11-29 00:04 +0800 Why this page exists.",
-     "source": null,
+     "source": "document_control",
      "kind": "checkable"
     },
     {
@@ -571,7 +575,7 @@
     },
     {
      "sentence": "d4-evidence-authorization @ 03dd47e python d4conformance/conformance.py python d4conformance/chain_head.py python d4conformance/error_codes.py python d4conformance/verify_order.py 14/14 · 4/4 · 22 codes · 14/14 · SELF 14/14 · wire 8/8 (PY + JS) — exit 0 FG-TIDA-WG1-004 WG1 A five-stage trust lifecyc",
-     "source": null,
+     "source": "d4_suite",
      "kind": "checkable"
     },
     {
@@ -631,7 +635,7 @@
     },
     {
      "sentence": "The score, as measured (mean and observed range, n=12) 0 1 2 3 4 5 Purpose 5.0 same for all 12 — nothing measured Usage 2.0 same for all 12 — nothing measured Behavioural 5.0 same for all 12 — nothing measured Fields 1.5 1.0–3.0 Conciseness 4.0 1.0–5.0 Context 1.9 1.0–2.0 bar = observed 1.0–5.0 rang",
-     "source": null,
+     "source": "runs_ai",
      "kind": "checkable"
     },
     {
@@ -681,7 +685,7 @@
     },
     {
      "sentence": "Each stage has an entry condition, an exit condition and the silent failure listed under it — that third column is the part a roadmap item can reuse even if it renames everything else.",
-     "source": null,
+     "source": "wg1_005_text",
      "kind": "checkable"
     },
     {
@@ -696,7 +700,7 @@
     },
     {
      "sentence": "WG1-001 (Registry, Evidence, Gates) and WG1-005 (sixteen ways a check passes while nothing is checked) both have text in hand since 28 Nov; both are described on p.5, and the candidate-mapping page's citation of WG1-005 can now be read against its own abstract instead of a line.",
-     "source": null,
+     "source": "wg1_005_text",
      "kind": "checkable"
     },
     {
@@ -736,7 +740,7 @@
     },
     {
      "sentence": "The README marks the annex not a D4 requirement ; the 32 requirements and the 11 tests are unchanged and both suites were re-run today.",
-     "source": null,
+     "source": "d4_suite",
      "kind": "checkable"
     },
     {
@@ -961,7 +965,7 @@
     },
     {
      "sentence": "What is genuinely competitive is the delivery form — eleven items at once + one page per group + one command to re-run — and that only counts once an outsider has run it (G5/G9 not passed).",
-     "source": null,
+     "source": "document_control",
      "kind": "checkable"
     },
     {
@@ -976,7 +980,7 @@
    "claims": [
     {
      "sentence": "Tomorrow, from a distance FG-TIDA Paris · 30 Nov – 1 Dec 2026 · remote attendance · prepared 2026-11-29 11:16 +0800 Eleven items, four questions for the room, three things we will not claim We are not in the room.",
-     "source": null,
+     "source": "document_control",
      "kind": "checkable"
     },
     {
@@ -1006,7 +1010,7 @@
    "claims": [
     {
      "sentence": "Read it in this order and you will have the whole argument: 30 seconds — the three numbers on this screen: 11 contributions, 3+1 groups, 23 cases.",
-     "source": null,
+     "source": "document_control",
      "kind": "checkable"
     },
     {
@@ -1041,12 +1045,12 @@
     },
     {
      "sentence": "fx_md_expired_grant A4 Stage evidence is a slot 12 lifecycle stages, each declares the evidence it must carry.",
-     "source": null,
+     "source": "lifecycle_doc",
      "kind": "checkable"
     },
     {
      "sentence": "fx_lc_* (12) A5 Party evidence is a slot 10 ecosystem parties; naming one without evidence fails.",
-     "source": null,
+     "source": "lifecycle_doc",
      "kind": "checkable"
     },
     {
@@ -1061,7 +1065,7 @@
     },
     {
      "sentence": "every fixture note A10 Three Python versions 3.10 / 3.12 / 3.13 all 45/45.",
-     "source": null,
+     "source": "ai_advantage",
      "kind": "checkable"
     },
     {
@@ -1131,7 +1135,7 @@
     },
     {
      "sentence": "What we have for this group Our item What this group can take, in its own terms How to check it WG1-004 (lifecycle) Five stages — registration, authorisation, operation, re-evaluation, retirement — each with an entry condition, an exit condition, and the silent failure left behind when the exit is n",
-     "source": null,
+     "source": "wg1_005_text",
      "kind": "checkable"
     },
     {
@@ -1206,7 +1210,7 @@
     },
     {
      "sentence": "python -m pytest -q # d4: conformance 14/14, order 14/14, corpus 14/14 node verify_wire.js # second-language reader: 8/8 vectors Every number here was produced by us on 2026-11-28 23:27 +0800 and is reproducible with the command shown.",
-     "source": null,
+     "source": "d4_suite",
      "kind": "checkable"
     },
     {
@@ -1261,7 +1265,7 @@
    "claims": [
     {
      "sentence": "Three records, and the sixteen ways a check passes while nothing is checked Three records, and the sixteen ways a check passes while nothing is checked WG1 · 001 / 004 / 005 / 006 · remote participation · generated 2026-11-29 00:49 +0800 An agent acts across a boundary Which record exists?",
-     "source": null,
+     "source": "wg1_005_text",
      "kind": "checkable"
     },
     {
@@ -1276,7 +1280,7 @@
     },
     {
      "sentence": "Our own scanner scored 80 of 100 on a document with a visible placeholder and still said PASS; fail-closed, it said FAIL.",
-     "source": null,
+     "source": "wg1_005_text",
      "kind": "checkable"
     },
     {
@@ -1291,7 +1295,7 @@
     },
     {
      "sentence": "Then we ran the split against our own scanner and it failed the test: 80 of 100, verdict PASS, on a document carrying a visible placeholder.",
-     "source": null,
+     "source": "wg1_005_text",
      "kind": "checkable"
     },
     {
@@ -1363,10 +1367,10 @@
   }
  ],
  "total_claims": 239,
- "mapped_claims": 172,
- "coverage": 0.7197,
+ "mapped_claims": 192,
+ "coverage": 0.8033,
  "narrative_claims": 0,
  "checkable_claims": 239,
- "checkable_mapped": 172,
- "checkable_coverage": 0.7197
+ "checkable_mapped": 192,
+ "checkable_coverage": 0.8033
 }
