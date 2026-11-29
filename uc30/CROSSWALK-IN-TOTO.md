@@ -28,7 +28,7 @@
 
 ## 3. What does not map
 
-- UC30's **18 checks** are not the predicate's counts; do not collapse them into `total`.
+- UC30's **15 checks** are not the predicate's counts; do not collapse them into `total`.
 - The predicate's `exclusionPolicy` has no UC30 equivalent; a UC30 record with a missing stage evidence is **not** an exclusion, it is `STAGE_EVIDENCE_MISSING`.
 - `subject` in in-toto is one statement per subject; UC30's batch can carry many leaves. The carrier must emit one statement per leaf or one subject list — that choice is **not made here**.
 
@@ -44,8 +44,8 @@ Until 1–2 happen, this file is a **proposal for discussion**, not evidence.
 ## 5. Runnable mapping (draft)
 
 ```bash
-python uc30/crosswalk_eval_result.py --self-test          # 50/50 statements
+python uc30/crosswalk_eval_result.py --self-test          # 35/35 statements
 python uc30/crosswalk_eval_result.py --case uc30/fixtures/fx_lc_design.json --out /tmp/s.json
 ```
 
-The emitter follows the field mapping above and marks `lifecycleStage` / `predecessor` as extensions. `--self-test` checks required statement fields and verdict mapping over all 50 fixtures; it does **not** validate against the in-toto predicate schema (none is shipped here).
+The emitter follows the field mapping above and marks `lifecycleStage` / `predecessor` as extensions. `--self-test` checks required statement fields and verdict mapping over all 35 fixtures; it does **not** validate against the in-toto predicate schema (none is shipped here).

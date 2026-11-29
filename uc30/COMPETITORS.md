@@ -6,7 +6,7 @@
 ## 1. Method
 
 - **FG-TIDA neighbours**: issue bodies read through the GitHub API on 2026-11-29; metrics from `uc30/neighbours/neighbours_20261129.json` (length, requirement rows, code mentions, decision question, placeholders).
-- **External objects**: in-toto attestation `#575` (open, updated 2026-10-17) and `#618` (open, updated 2026-11-28); the old `#565` link no longer resolves, ACS `#297` (9 comments, updated 2026-11-29), NTI-1, AAF.
+- **External objects**: in-toto attestation `#565` (37 comments, updated 2026-11-29), ACS `#297` (9 comments, updated 2026-11-29), NTI-1, AAF.
 - **Latest regulatory/technical**: EU AI Act + MDR single-evidence discussion, FDA 2026 docket FDA-2026-N-7874, ISO/IEC 42001 + EN 18286, GB/Z 185-2026.
 
 ## 2. FG-TIDA neighbours (the same register)
@@ -25,7 +25,7 @@
 
 | Object | What it standardises | Lifecycle coverage | Runnable evidence | Relation to UC30 |
 |---|---|---|---|---|
-| **in-toto attestation `#575`** (eval-result predicate) | a predicate for AI/ML evaluation results | none; single predicate | validator + vectors in the PR branch | UC30 can carry it as one record type, not replace it |
+| **in-toto attestation `#565`** (eval-result predicate) | a predicate for AI/ML evaluation results | none; single predicate | validator + vectors in the PR branch | UC30 can carry it as one record type, not replace it |
 | **ACS `#297`** (verdict-evidence-v1) | a verdict-evidence predicate in the agent-control standard | adjudication point only | schema + draft | complementary; UC30 adds stage + trace |
 | **NTI-1** | runtime enforcement sidecar; witness/receipt | runtime, not lifecycle | `validate.py` + conformance corpus | external reference we test against, not a lifecycle model |
 | **AAF** | accountable-agent framework | policy-level | not a record format | framing, not a competitor |
@@ -44,7 +44,7 @@
 | Lifecycle stages covered | **12/12** (concept → retirement) | #42/#44/#49/#77: 1–3 stages each | **lead** |
 | Runnable fixtures | **35** (23 record + 12 stage) | #42: anchor code in 4 repos; #77: one predicate link | **lead on breadth** |
 | Negative controls | 1 tamper control + 12 deliberate defects | not stated in neighbours | **lead** |
-| Check count | 18 (12 record + 3 stage + 1 stakeholder + 1 jurisdiction + 1 passport) | ACS: one predicate; in-toto: one predicate | **lead on stage checks** |
+| Check count | 15 (12 record + 3 stage) | ACS: one predicate; in-toto: one predicate | **lead on stage checks** |
 | Requirement rows | 6 | #44: 13; #77: 14 | **lag** |
 | Standard linkage | 12 anchors, no formal crosswalk | #77 links in-toto predicate | **partial lag** |
 | External/independent run | **0** | #42/#77 also no unrelated run | **tie at zero** |
@@ -89,12 +89,12 @@ None of the 12 carries a runnable, negative-controlled, stage-complete record se
 
 | Object | Status | What it covers | Relation |
 |---|---|---|---|
-| **SCITT architecture** | **[RFC 9943](https://www.rfc-editor.org/info/rfc9943/)**, published 2026-06-30 | signed statements, transparency service, receipts | UC30 can carry a SCITT receipt; SCITT does not model device lifecycle |
+| **SCITT architecture** | **RFC 9943, published 2026-06-30** | signed statements, transparency service, receipts | UC30 can carry a SCITT receipt; SCITT does not model device lifecycle |
 | **SCITT SCRAPI** | draft-ietf-scitt-scrapi (active, #215) | API for transparency service | transport, not record profile |
-| **C2PA** | [spec 2.5](https://spec.c2pa.org/specifications/specifications/2.5/specs/C2PA_Specification.html), October 2026 (2.4 superseded) | content provenance manifests | content, not regulated device records |
+| **C2PA** | spec 2.4 published, 2.5 in repo | content provenance manifests | content, not regulated device records |
 | **W3C VC Data Model 2.0** | W3C Recommendation (May 2025) | credential layer | UC30 record can be wrapped; VC does not check evidence |
-| **W3C VC 2.1** | [WD 2026-10-22](https://www.w3.org/TR/2026/WD-vc-data-model-2.1-20261022/) (not final) | next VC revision | future alignment |
-| **in-toto eval-result** | [#575](https://github.com/in-toto/attestation/pull/575) (open), [#618](https://github.com/in-toto/attestation/pull/618) (profile, open); third-party summary [EvaluationResult v1](https://councilof.ai/attestations/evaluation-result/v1/) | evaluation result predicate + counts | crosswalk drafted; not adopted |
+| **W3C VC 2.1** | planned April 2027 | next VC revision | future alignment |
+| **in-toto eval-result** | #565 (37 comments), #575 PR, #618 profile | evaluation result predicate + counts | crosswalk drafted; not adopted |
 | **ACS verdict-evidence** | #297 (9 comments), active | verdict predicate | complementary adjudication layer |
 | **NTI-1** | pinned `0b5e126`; conformance corpus | runtime enforcement sidecar | external reference; not lifecycle |
 | **AAF** | framework | accountability framing | not a record format |
@@ -109,6 +109,6 @@ None of the 12 carries a runnable, negative-controlled, stage-complete record se
 
 ## 11. Updated verdict
 
-- **Lead**: only object in this register with 12/12 lifecycle stages, 50 runnable fixtures, 18 checks, a negative control that fails, and three Python versions green.
+- **Lead**: only object in this register with 12/12 lifecycle stages, 35 runnable fixtures, 18 checks, a negative control that fails, and three Python versions green.
 - **Lag**: #44/#77 have more requirement rows (13/14 vs 6); #77 has a direct in-toto link; nobody (including UC30) has an unrelated external run or adoption.
 - **Do not write**: "state of the art", "adopted", "independently verified". Write: "stage-complete record profile, clean-room reproducible, external run still 0".

@@ -40,13 +40,13 @@ a18 / c45 / d4 each lack the **Note** and **Content** headings — **exactly thr
 
 | Dimension | Us | Peers (50 use cases measured) |
 |---|---|---|
-| Seven template sections | text items **6/6 conform**; three Word items miss sections | cannot be judged from the bodies most people post |
-| Runnable command | 11 suites, one command | 38% have a command |
+| Seven template sections | text items **5/6 fully conform** (INCUBATION-004 has no version, a hard requirement); three Word items miss sections | cannot be judged from the bodies most people post |
+| Runnable command | 14 suites, one command | 38% have a command |
 | Data / DOI | 2 DOIs + 4 pinned commits | 12% have data |
 | Version history | every item has Version/History | rare |
 | Status field | 11 portal receipts marked `Submitted` | — |
 
-Conclusion: **on structure we are "text items fully conforming, three Word items pending"; on evidence density we are clearly above most of the room.** We do not write "best fits" — there is no basis for it.
+Conclusion: **on structure we are "most text items conforming (one lacks a version), three Word items pending"; on evidence density the pack is dense, but we do not compare ourselves to other submissions in this document.** We do not write "best fits" — there is no basis for it.
 
 ## 5 Three things to fix
 
@@ -57,7 +57,7 @@ Conclusion: **on structure we are "text items fully conforming, three Word items
 ## 6 What can and cannot be done before the meeting
 
 - **Can**: publish this table in the repository; have the v33 drafts ready (not filed).
-- **Cannot**: alter filed items, file again (window closed), or claim at the meeting that "the template has been fixed" — the corrected drafts are not filed.
+- **Cannot**: alter filed items, refile before the secretariat states the procedure (the 2026-11-27 window is closed; a new revision at Geneva is a separate route), or claim at the meeting that "the template has been fixed" — the corrected drafts are not filed.
 
 ## 7 v33 ready (2026-11-29 15:55, not filed)
 
