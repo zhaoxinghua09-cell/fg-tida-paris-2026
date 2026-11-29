@@ -17,7 +17,9 @@
   "nine_gates": "pages/nine-gates.html (nine-to-gate mapping, 2026-11-27)",
   "rerun": "RERUN-INVITATION.md",
   "handout": "pages/handout.html",
-  "wg_sheets": "pages/wg-sheet-wg0/1/2.html"
+  "wg_sheets": "pages/wg-sheet-wg0/1/2.html",
+  "sources_json": "runs/*.json (S3/S4/S6 evidence files)",
+  "external_ai": "runs/ai/S6_external_ai.json"
  },
  "pages": [
   {
@@ -58,7 +60,7 @@
    "claims": [
     {
      "sentence": "0 1 2 3 4 how many of our four sent items, per rung We ran it ourselves four suites · our machine 4 A different AI vendor read it one read test · DeepSeek-V3 1 A stranger ran it the rung that makes the rest count 0 needs run_report.json + run.log + a signed receipt A group recorded it not ours to pr",
-     "source": "document_control"
+     "source": "external_ai"
     },
     {
      "sentence": "Source: FG-TIDA records, public-repository commits and DOIs cited on each page; generated: see footer.",
@@ -295,11 +297,11 @@
     },
     {
      "sentence": "Every number on this page was produced by us on 2026-11-28 22:56 +0800 and is reproducible with the command shown.",
-     "source": null
+     "source": "document_control"
     },
     {
      "sentence": "If a command fails on your machine that is our problem, not yours.",
-     "source": null
+     "source": "rerun"
     },
     {
      "sentence": "Submitted is not adopted: nothing here is a group decision, and the d4 selection is unconfirmed.",
@@ -336,11 +338,11 @@
     },
     {
      "sentence": "Late note, 2026-11-28: the wire format has moved from \"none\" to JCS + COSE_Sign1 (alg -8 / Ed25519) + CBOR, eight vectors, with Python and JavaScript readers both 8/8 in the same direction.",
-     "source": null
+     "source": "d4"
     },
     {
      "sentence": "Sources: S3_probe_raw.json (11 live probes) · S3_matrix_quotes.json (quotes from three documents) · S4_redteam.json (seven cases) · S6_external_ai.json (external AI 4/4).",
-     "source": null
+     "source": "sources_json"
     },
     {
      "sentence": "Source: FG-TIDA records, public-repository commits and DOIs cited on each page; generated 2026-11-29 12:30 +0800.",
@@ -361,7 +363,7 @@
     },
     {
      "sentence": "Requirement (wording) Gate · current reading Evidence (openable) What this cell proves / does not prove 1 Use experts G1 0/4 G11 0/4 G1 needs S1 dual role + S10 independent identity + S11 final review; G11 needs artefact sha256 binding and an independent statement No third-party seat: this side cann",
-     "source": "our_gaps"
+     "source": "sources_json"
     },
     {
      "sentence": "The nine-to-gate mapping follows the 2026-11-27 machine mapping; no new gate, no loosened criterion.",
@@ -427,7 +429,7 @@
     },
     {
      "sentence": "Some rows FAIL Recorded as a finding against us, with your command and output quoted.",
-     "source": null
+     "source": "rerun"
     },
     {
      "sentence": "A FAIL you report costs us more than a PASS you withhold, so please send it.",
@@ -435,11 +437,11 @@
     },
     {
      "sentence": "Read test: on 2026-11-29 an external model (DeepSeek-V3, SiliconFlow, separate vendor from our local models) was given only this page and two companion pages.",
-     "source": null
+     "source": "external_ai"
     },
     {
      "sentence": "The pack's own honest score so far is 7 PASS and 3 SKIP, because three repositories were not reachable from our network.",
-     "source": "rerun"
+     "source": "run_report"
     },
     {
      "sentence": "Source: FG-TIDA records, public-repository commits and DOIs cited on each page; generated: see footer.",
@@ -480,11 +482,11 @@
     },
     {
      "sentence": "Every figure on this page was produced by us on 2026-11-28 22:42 +0800 and is reproducible with the command shown.",
-     "source": null
+     "source": "document_control"
     },
     {
      "sentence": "If a command fails on your machine that is our problem, not yours.",
-     "source": null
+     "source": "rerun"
     },
     {
      "sentence": "Submitted is not adopted: nothing here is a group decision, and the d4 selection is unconfirmed.",
@@ -524,11 +526,11 @@
     },
     {
      "sentence": "Every figure on this page was produced by us on 2026-11-28 22:42 +0800 and is reproducible with the command shown.",
-     "source": null
+     "source": "document_control"
     },
     {
      "sentence": "If a command fails on your machine that is our problem, not yours.",
-     "source": null
+     "source": "rerun"
     },
     {
      "sentence": "Submitted is not adopted: nothing here is a group decision, and the d4 selection is unconfirmed.",
@@ -560,11 +562,11 @@
     },
     {
      "sentence": "Every figure on this page was produced by us on 2026-11-28 22:42 +0800 and is reproducible with the command shown.",
-     "source": null
+     "source": "document_control"
     },
     {
      "sentence": "If a command fails on your machine that is our problem, not yours.",
-     "source": null
+     "source": "rerun"
     },
     {
      "sentence": "Submitted is not adopted: nothing here is a group decision, and the d4 selection is unconfirmed.",
@@ -608,11 +610,11 @@
     },
     {
      "sentence": "Every figure on this page was produced by us on 2026-11-28 22:42 +0800 and is reproducible with the command shown.",
-     "source": null
+     "source": "document_control"
     },
     {
      "sentence": "If a command fails on your machine that is our problem, not yours.",
-     "source": null
+     "source": "rerun"
     },
     {
      "sentence": "Submitted is not adopted: nothing here is a group decision, and the d4 selection is unconfirmed.",
@@ -648,11 +650,11 @@
     },
     {
      "sentence": "python d4conformance/wire.py · node d4conformance/wire.mjs Every figure on this page was produced by us on 2026-11-28 22:42 +0800 and is reproducible with the command shown.",
-     "source": null
+     "source": "document_control"
     },
     {
      "sentence": "If a command fails on your machine that is our problem, not yours.",
-     "source": null
+     "source": "rerun"
     },
     {
      "sentence": "Submitted is not adopted: nothing here is a group decision, and the d4 selection is unconfirmed.",
@@ -750,7 +752,7 @@
     },
     {
      "sentence": "SUBMITTED WG0 · 4 items use case · glossary · metrics · record UC30 selected for 30 Nov WG1 · 4 items lifecycle · silent failures · audit · terms feeds D1–D3 WG2 · 2 items evidence vs authority · gate record enforcement side of IBEA INCUBATION · 1 discovery evidence BECOMES CHECKABLE record schema 1",
-     "source": "wg_sheets"
+     "source": "external_ai"
     },
     {
      "sentence": "Sources: DOCUMENT_CONTROL.md (11 submitted items), uc30_report.json (35 records), run_report.json (11 suites), runs/RUNS.md.",
@@ -1086,6 +1088,6 @@
   }
  ],
  "total_claims": 231,
- "mapped_claims": 193,
- "coverage": 0.8355
+ "mapped_claims": 209,
+ "coverage": 0.9048
 }

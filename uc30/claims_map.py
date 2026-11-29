@@ -41,9 +41,17 @@ SOURCES = {
     'rerun': 'RERUN-INVITATION.md',
     'handout': 'pages/handout.html',
     'wg_sheets': 'pages/wg-sheet-wg0/1/2.html',
+    'sources_json': 'runs/*.json (S3/S4/S6 evidence files)',
+    'external_ai': 'runs/ai/S6_external_ai.json',
 }
 
 RULES = [
+    ('sources_json', r'S3_probe_raw|S3_matrix_quotes|S4_redteam|S6_external'),
+    ('external_ai', r'external model|DeepSeek-V3|SiliconFlow'),
+    ('run_report', r'7 PASS and 3 SKIP|honest score'),
+    ('d4', r'wire format has moved|JCS|COSE_Sign1'),
+    ('rerun', r'If a command fails on your machine|Some rows FAIL'),
+    ('document_control', r'Every figure on this page|Every number on this page'),
     ('nine_gates', r'nine gates|nine-to-gate'),
     ('rerun', r'Re-run this pack|third-party note|SKIP|FAIL you report|A FAIL'),
     ('handout', r'Beyond two cases|Twelve things'),
