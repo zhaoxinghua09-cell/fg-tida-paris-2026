@@ -1,0 +1,14 @@
+{
+ "counts": {
+  "BLOCKED": 0,
+  "FAIL": 0,
+  "PASS": 7,
+  "SKIP": 0
+ },
+ "manifest_root": "da38481ea97db3f103d132e43b9258e55d57db29626427b9e0b2409fd0070471",
+ "note": "Sealed after use case 30 was put next to six neighbours on one page (three ahead on one count each, one gap written up as an unsent body patch) and use case 53 reached twelve records with three probes. No local paths. A run by the author is not independent verification.",
+ "preset": "fg-tida-paris-20261128",
+ "run_id": "20261129T100616",
+ "sealed_at": "2026-11-29T10:06:22",
+ "strict": true
+}

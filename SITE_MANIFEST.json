@@ -1,5 +1,5 @@
 {
- "created_at": "2026-11-29T10:01:40+0800",
+ "created_at": "2026-11-29T10:06:12+0800",
  "files": [
   {
    "path": "README.md",
@@ -48,8 +48,18 @@
   },
   {
    "path": "index.html",
-   "bytes": 8484,
-   "sha256": "b7bd05e7b6beba1abe521e99f6580116eb93e7b6c4cc988fa209a5118a39b2da"
+   "bytes": 8859,
+   "sha256": "96c701f86f749ee0b115f94eeb8b4c3b3760791497a19b02054e6a97ef199e1c"
+  },
+  {
+   "path": "pages/beyond-two-cases.html",
+   "bytes": 6940,
+   "sha256": "9e1dd782a6d7fe2edb3cd361c144916f3cc084ea1ddbc2015ac3217c5849c1fc"
+  },
+  {
+   "path": "pages/beyond-two-cases.pdf",
+   "bytes": 73845,
+   "sha256": "c70315869114d4f2cfbc6014383505b2ac280b2f47c3f534b52e0503a34c7296"
   },
   {
    "path": "pages/evidence-ladder.html",
@@ -527,5 +537,5 @@
    "sha256": "212b45bdf1b3921563fefb43cc6a5956a19377298bcd782df661aa66acb83f03"
   }
  ],
- "count": 105
+ "count": 107
 }
