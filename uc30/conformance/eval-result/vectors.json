@@ -1,0 +1,324 @@
+{
+ "name": "uc30 eval-result vectors",
+ "version": 1,
+ "predicateType": "https://councilof.ai/attestations/evaluation-result/v1",
+ "note": "Our own vectors for the reader we publish. They are NOT the official 33-vector corpus (9 VALID / 17 INVALID / 7 UNCHECKABLE), which is not publicly hosted; passing these does not make the emitter conformant. They test the rule that matters: UNCHECKABLE is decided before INVALID, and a truncated pin is never INVALID.",
+ "vectors": [
+  {
+   "id": "01-valid",
+   "expect": "VALID",
+   "why": "the shape the emitter produces",
+   "statement": {
+    "_type": "https://in-toto.io/Statement/v1",
+    "subject": [
+     {
+      "name": "fx_authorized",
+      "digest": {
+       "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+     }
+    ],
+    "predicateType": "https://councilof.ai/attestations/evaluation-result/v1",
+    "predicate": {
+     "harness": {
+      "name": "uc30/check_uc30.py",
+      "commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+     },
+     "itemSet": {
+      "name": "uc30 fixtures",
+      "digest": {
+       "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+      }
+     },
+     "result": {
+      "verdict": "PASS"
+     },
+     "establishes": [
+      "the checks hold"
+     ]
+    }
+   }
+  },
+  {
+   "id": "02-wrong-statement-type",
+   "expect": "UNCHECKABLE",
+   "why": "not an in-toto Statement v1",
+   "statement": {
+    "_type": "https://example/Statement/v0",
+    "subject": [
+     {
+      "name": "fx_authorized",
+      "digest": {
+       "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+     }
+    ],
+    "predicateType": "https://councilof.ai/attestations/evaluation-result/v1",
+    "predicate": {
+     "harness": {
+      "name": "uc30/check_uc30.py",
+      "commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+     },
+     "itemSet": {
+      "name": "uc30 fixtures",
+      "digest": {
+       "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+      }
+     },
+     "result": {
+      "verdict": "PASS"
+     },
+     "establishes": [
+      "the checks hold"
+     ]
+    }
+   }
+  },
+  {
+   "id": "03-unknown-predicate",
+   "expect": "UNCHECKABLE",
+   "why": "predicateType is not the published one",
+   "statement": {
+    "_type": "https://in-toto.io/Statement/v1",
+    "subject": [
+     {
+      "name": "fx_authorized",
+      "digest": {
+       "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+     }
+    ],
+    "predicateType": "https://example/pred/v1",
+    "predicate": {
+     "harness": {
+      "name": "uc30/check_uc30.py",
+      "commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+     },
+     "itemSet": {
+      "name": "uc30 fixtures",
+      "digest": {
+       "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+      }
+     },
+     "result": {
+      "verdict": "PASS"
+     },
+     "establishes": [
+      "the checks hold"
+     ]
+    }
+   }
+  },
+  {
+   "id": "04-truncated-pin",
+   "expect": "UNCHECKABLE",
+   "why": "a truncated pin is not a pin (8 hex, not 40)",
+   "statement": {
+    "_type": "https://in-toto.io/Statement/v1",
+    "subject": [
+     {
+      "name": "fx_authorized",
+      "digest": {
+       "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+     }
+    ],
+    "predicateType": "https://councilof.ai/attestations/evaluation-result/v1",
+    "predicate": {
+     "harness": {
+      "name": "uc30/check_uc30.py",
+      "commit": "bbbbbbbb"
+     },
+     "itemSet": {
+      "name": "uc30 fixtures",
+      "digest": {
+       "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+      }
+     },
+     "result": {
+      "verdict": "PASS"
+     },
+     "establishes": [
+      "the checks hold"
+     ]
+    }
+   }
+  },
+  {
+   "id": "05-subject-missing",
+   "expect": "INVALID",
+   "why": "no subject to bind the result to",
+   "statement": {
+    "_type": "https://in-toto.io/Statement/v1",
+    "subject": [],
+    "predicateType": "https://councilof.ai/attestations/evaluation-result/v1",
+    "predicate": {
+     "harness": {
+      "name": "uc30/check_uc30.py",
+      "commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+     },
+     "itemSet": {
+      "name": "uc30 fixtures",
+      "digest": {
+       "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+      }
+     },
+     "result": {
+      "verdict": "PASS"
+     },
+     "establishes": [
+      "the checks hold"
+     ]
+    }
+   }
+  },
+  {
+   "id": "06-subject-digest-bad",
+   "expect": "INVALID",
+   "why": "subject digest is not sha256",
+   "statement": {
+    "_type": "https://in-toto.io/Statement/v1",
+    "subject": [
+     {
+      "name": "fx_authorized",
+      "digest": {
+       "sha256": "zz"
+      }
+     }
+    ],
+    "predicateType": "https://councilof.ai/attestations/evaluation-result/v1",
+    "predicate": {
+     "harness": {
+      "name": "uc30/check_uc30.py",
+      "commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+     },
+     "itemSet": {
+      "name": "uc30 fixtures",
+      "digest": {
+       "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+      }
+     },
+     "result": {
+      "verdict": "PASS"
+     },
+     "establishes": [
+      "the checks hold"
+     ]
+    }
+   }
+  },
+  {
+   "id": "07-item-set-digest-bad",
+   "expect": "INVALID",
+   "why": "item-set digest is not sha256",
+   "statement": {
+    "_type": "https://in-toto.io/Statement/v1",
+    "subject": [
+     {
+      "name": "fx_authorized",
+      "digest": {
+       "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+     }
+    ],
+    "predicateType": "https://councilof.ai/attestations/evaluation-result/v1",
+    "predicate": {
+     "harness": {
+      "name": "uc30/check_uc30.py",
+      "commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+     },
+     "itemSet": {
+      "name": "uc30 fixtures",
+      "digest": {
+       "sha256": "x"
+      }
+     },
+     "result": {
+      "verdict": "PASS"
+     },
+     "establishes": [
+      "the checks hold"
+     ]
+    }
+   }
+  },
+  {
+   "id": "08-no-establishes",
+   "expect": "INVALID",
+   "why": "a result that declares nothing about its own limits",
+   "statement": {
+    "_type": "https://in-toto.io/Statement/v1",
+    "subject": [
+     {
+      "name": "fx_authorized",
+      "digest": {
+       "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+     }
+    ],
+    "predicateType": "https://councilof.ai/attestations/evaluation-result/v1",
+    "predicate": {
+     "harness": {
+      "name": "uc30/check_uc30.py",
+      "commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+     },
+     "itemSet": {
+      "name": "uc30 fixtures",
+      "digest": {
+       "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+      }
+     },
+     "result": {
+      "verdict": "PASS"
+     }
+    }
+   }
+  },
+  {
+   "id": "09-predicate-not-object",
+   "expect": "UNCHECKABLE",
+   "why": "nothing to read",
+   "statement": {
+    "_type": "https://in-toto.io/Statement/v1",
+    "subject": [
+     {
+      "name": "fx_authorized",
+      "digest": {
+       "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+     }
+    ],
+    "predicateType": "https://councilof.ai/attestations/evaluation-result/v1",
+    "predicate": "x"
+   }
+  },
+  {
+   "id": "10-subject-not-list",
+   "expect": "INVALID",
+   "why": "subject must be a list of subject entries",
+   "statement": {
+    "_type": "https://in-toto.io/Statement/v1",
+    "subject": "fx_authorized",
+    "predicateType": "https://councilof.ai/attestations/evaluation-result/v1",
+    "predicate": {
+     "harness": {
+      "name": "uc30/check_uc30.py",
+      "commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+     },
+     "itemSet": {
+      "name": "uc30 fixtures",
+      "digest": {
+       "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+      }
+     },
+     "result": {
+      "verdict": "PASS"
+     },
+     "establishes": [
+      "the checks hold"
+     ]
+    }
+   }
+  }
+ ]
+}

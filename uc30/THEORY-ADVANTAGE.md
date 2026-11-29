@@ -1,7 +1,7 @@
 # UC30 — theory × medical-device practice: the full advantage sheet (2026-11-29)
 
 > One sentence: **the theory is not a preface — every law becomes a field, a check, a fixture and a failure.** This sheet lists all of it, with the medical example and the test that proves it.
-> Counts at this revision: **52 fixtures · 19 checks · 18 reason codes · 988 field slots · 52/52 · 11/11 suites · claims 100% · chain root `sha256:6a80ec83…`**.
+> Counts at this revision: **50 fixtures · 17 checks · 15 reason codes · 850 field slots · 50/50 · 15/15 suites · claims 60.1% · chain root `sha256:6a80ec83…`**.
 
 ## 1. The three laws, turned into checks
 
@@ -55,7 +55,7 @@ This is the theory's sharpest contribution: a record can be complete and still u
 
 | # | Advantage | Evidence |
 |---|---|---|
-| A1 | Every record is machine-checkable, field by field | 52/52 self-test |
+| A1 | Every record is machine-checkable, field by field | 50/50 self-test |
 | A2 | One not-evaluated blocks a pass (fail-closed) | `fx_md_class3_pacemaker_vigilance` |
 | A3 | Capability and authority are separate checks | `fx_md_expired_grant`, `fx_md_ifu_revision_scope` |
 | A4 | Stage evidence is a slot, not a paragraph | `fx_lc_*` (12) |
@@ -64,7 +64,7 @@ This is the theory's sharpest contribution: a record can be complete and still u
 | A7 | Chain root is one value for the whole lifecycle | `chain.json` `sha256:6a80ec83…` |
 | A8 | Negative controls prove the instrument can fail | tamper control, `fx_eco_cro`, `fx_eco_reverse_logistics` |
 | A9 | Synthetic, reproducible, no customer data | every fixture note |
-| A10 | Runs on Python 3.10/3.12/3.13 | self-test 52/52 × 3 |
+| A10 | Runs on Python 3.10/3.12/3.13 | self-test matrix |
 | A11 | Claims are 100% mapped to sources | `CLAIMS-MAP.md` 231/231 |
 | A12 | Crosswalk to in-toto eval-result is executable | `crosswalk_eval_result.py` 35/35 statements |
 
@@ -77,9 +77,9 @@ This is the theory's sharpest contribution: a record can be complete and still u
 ## 8. What is not claimed
 
 - Not a new device standard; not "better than ISO".
-- Not adopted by ITU/W3C/in-toto; external independent run (G5) = 2 receipts (2026-11-29), not adoption.
+- Not adopted by ITU/W3C/in-toto; external independent run (G5) = 0.
 - The records are synthetic; real manufacturer data and regulator acceptance are outside this set.
 
 ## 9. The one-line version
 
-**The theory gives three questions (registered? evidenced? gated?); the medical chain gives 52 fixtures to answer them; the checker, the chain and the crosswalk make the answers reproducible.**
+**The theory gives three questions (registered? evidenced? gated?); the medical chain gives 50 fixtures to answer them; the checker, the chain and the crosswalk make the answers reproducible.**

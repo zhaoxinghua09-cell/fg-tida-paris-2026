@@ -1,34 +1,22 @@
 {
  "generated_for": "FG-TIDA Paris 2026 pack",
  "sources": {
-  "uc30_report": "uc30_report.json (52 records / 988 field slots)",
-  "run_report": "demos/run_report.json (11 suites)",
+  "uc30_report": "uc30_report.json (50 records / 850 field slots)",
+  "run_report": "demos/run_report.json (13 suites)",
   "verify_texts": "submitted/verify_texts.py (15/15 hashes)",
   "sources_md": "SOURCES.md (external citations, with observation point)",
   "document_control": "DOCUMENT_CONTROL.md (11 submitted items)",
   "charter_wg1": "WG1 charter README (seven chapters)",
   "charter_wg2": "WG2 charter README (IBEA, provisional)",
-  "peers": "pages/peers-matrix.html sections 1-2 (quoted peers)",
-  "a22": "a22-trust-lifecycle @ 9a822384 (external repo)",
-  "a18": "a18-skill-supply-chain @ 4279a57b (external repo)",
-  "d4": "d4-evidence-authorization @ 03dd47e9 (external repo)",
-  "c45": "c45-skill-metrics @ bea1738f (external repo)",
-  "our_gaps": "pages/our-gaps.html (G1-G17 gap table, 2026-11-28)",
-  "nine_gates": "pages/nine-gates.html (nine-to-gate mapping, 2026-11-27)",
-  "rerun": "RERUN-INVITATION.md",
-  "handout": "pages/handout.html",
-  "wg_sheets": "pages/wg-sheet-wg0/1/2.html",
-  "sources_json": "runs/*.json (S3/S4/S6 evidence files)",
-  "external_ai": "runs/ai/S6_external_ai.json",
-  "chain": "uc30/chains/full/chain.json + verify_chain.py"
+  "peers": "pages/peers-matrix.html sections 1-2 (quoted peers)"
  },
  "pages": [
   {
    "page": "pages/advantages.html",
    "claims": [
     {
-     "sentence": "UC30 — own theory, own record, offline, whole chain UC30 — own theory, own record, offline, whole chain LGD three laws × medical-device lifecycle × ecosystem · one record profile, one chain, one device passport · chain root sha256:64cb9b95… 52/52 fixtures as expected 18 checks per record 12/12 chain",
-     "source": "chain"
+     "sentence": "UC30 — own theory, own record, offline, whole chain UC30 — own theory, own record, offline, whole chain LGD three laws × medical-device lifecycle × ecosystem · one record profile, one chain, one device passport · chain root sha256:64cb9b95… 50/50 fixtures as expected 18 checks per record 12/12 chain",
+     "source": "uc30_report"
     }
    ]
   },
@@ -37,11 +25,11 @@
    "claims": [
     {
      "sentence": "Beyond two cases FG-TIDA Paris · what to put in front of each group besides our two use cases · read 2026-11-29 10:05 +0800 Twelve things we already hold, sorted by which group could use them Each line names the file it comes from.",
-     "source": "handout"
+     "source": null
     },
     {
      "sentence": "WG0 use cases · requirements · glossary 1 Register triage table All fifty cases read on 2026-11-29: sixteen with no comment, three whose title is still template text, two carrying a group label.",
-     "source": "wg_sheets"
+     "source": null
     },
     {
      "sentence": "ready now · overview.pdf §glossary WG1 registry · evidence · gates 1 Twenty-two failing records as test vectors Ten failing records from use case 30 (eleven fixtures, one valid control) and twelve from use case 53, each with one deliberate defect and one reason code.",
@@ -53,7 +41,7 @@
     },
     {
      "sentence": "Our fixture fails at 120 hours against 24.",
-     "source": "wg_sheets"
+     "source": null
     },
     {
      "sentence": "Source: FG-TIDA records, public-repository commits and DOIs cited on each page; generated: see footer.",
@@ -70,7 +58,7 @@
    "claims": [
     {
      "sentence": "0 1 2 3 4 how many of our four sent items, per rung We ran it ourselves four suites · our machine 4 A different AI vendor read it one read test · DeepSeek-V3 1 A stranger ran it the rung that makes the rest count 0 needs run_report.json + run.log + a signed receipt A group recorded it not ours to pr",
-     "source": "external_ai"
+     "source": "document_control"
     },
     {
      "sentence": "Source: FG-TIDA records, public-repository commits and DOIs cited on each page; generated: see footer.",
@@ -86,7 +74,7 @@
      "source": "uc30_report"
     },
     {
-     "sentence": "one page · filed contribution v0.2 python uc30/check_uc30.py --self-test → 52/52 WG0-002 glossary A paste-ready block for D1: 28 terms, 19 second tranche, 17 excluded — each with a source and an evidence status, so a reader can tell which entries rest on something that ran.",
+     "sentence": "one page · filed contribution v0.2 python uc30/check_uc30.py --self-test → 23/23 WG0-002 glossary A paste-ready block for D1: 28 terms, 19 second tranche, 17 excluded — each with a source and an evidence status, so a reader can tell which entries rest on something that ran.",
      "source": "uc30_report"
     },
     {
@@ -99,10 +87,10 @@
     },
     {
      "sentence": "On 12 skills, three of six dimensions returned the same value for every item.",
-     "source": "c45"
+     "source": null
     },
     {
-     "sentence": "10′ Run the checker --self-test prints 35 lines and a total; each FAIL names the check it violates.",
+     "sentence": "10′ Run the checker --self-test prints 23 lines and a total; each FAIL names the check it violates.",
      "source": "uc30_report"
     },
     {
@@ -120,15 +108,15 @@
    "claims": [
     {
      "sentence": "Our item Chapter it feeds What the chapter can take How to check WG1-005 silent failures 03 RA Core Challenges + 04 Three Questions Sixteen ways a check passes while nothing is checked, split by what a text-level scan can catch and what needs runtime evidence — a risk table a chapter on core challen",
-     "source": "a18"
+     "source": null
     },
     {
      "sentence": "Includes a control run where the scanner first passed a placeholder, then failed it once the verdict went fail-closed.",
-     "source": "a18"
+     "source": null
     },
     {
      "sentence": "sha256 6cc628f5 WG1-004 lifecycle 03 RA Core Challenges Five stages — registration, authorisation, operation, re-evaluation, retirement — each with an entry condition, an exit condition, and the silent failure left when the exit is not met.",
-     "source": "a22"
+     "source": "verify_texts"
     },
     {
      "sentence": "sha256 3020e0c3 30″ Take the split Behaviour signals vs runtime evidence: one sentence per failure mode, 16 rows.",
@@ -136,7 +124,7 @@
     },
     {
      "sentence": "3′ Take the stages The chapter names the stage; our page gives the exit condition and the failure it leaves.",
-     "source": "wg_sheets"
+     "source": null
     }
    ]
   },
@@ -145,15 +133,11 @@
    "claims": [
     {
      "sentence": "Our item Where it lands in the charter What the group can take How to check WG2-006 d4: evidence vs authority Enforcement of authority Two judgements recorded separately — what was demonstrated, and by whose authority it was accepted — each with its failure mode.",
-     "source": "document_control"
+     "source": "charter_wg2"
     },
     {
      "sentence": "Behind it: 11 executable tests, 22 named codes, six verification steps in the draft's own order, 14 corpus cases, 8 wire vectors read by a second-language implementation.",
-     "source": "d4"
-    },
-    {
-     "sentence": "d4 @ 03dd47e · conformance 11/11 · chain_head 4/4 · verify_order 14/14 · corpus 14/14 · wire 8/8 PY and 8/8 JS WG2-001 the gate record Enforcement record A three-field binding any gate can be asked for after the fact — who acted, on whose authority, what changed — each field with a falsifiable compl",
-     "source": "run_report"
+     "source": null
     },
     {
      "sentence": "sha256 bb5d7d0b 30″ Take the pair Evidence says what ran; authority says who accepted it.",
@@ -161,11 +145,11 @@
     },
     {
      "sentence": "3′ Take the gate record Three fields, each with a condition that can fail — usable in the charter as an enforcement requirement.",
-     "source": "a22"
+     "source": "charter_wg2"
     },
     {
      "sentence": "10′ Run d4 Conformance, order, corpus and wire suites from one pinned commit; each failure names a code.",
-     "source": "d4"
+     "source": null
     },
     {
      "sentence": "Sources: WG2 charter (fg-tida-wg2/wg2-ibea-charter, provisional, pushed 2026-11-03); d4 repository at 03dd47e.",
@@ -178,11 +162,11 @@
    "claims": [
     {
      "sentence": "FG-TIDA Paris 2026 — one sheet FG-TIDA · Paris · 30 Nov – 1 Dec 2026 · one sheet for the room Eleven contributions, three groups, and the one thing each group can use today 11 items · 39 sealed files · 7/7 our bench · 0 outside runs WG0 · 4 items in person only Written form only.",
-     "source": "wg_sheets"
+     "source": null
     },
     {
      "sentence": "What we filed WG0-001 three use cases — delegated record read · gated model update · mid-session revocation — five requirements each, phrased for ToR §4.1 WG0-002 47 glossary entries for D1: 28 paste-ready · 19 second tranche · 17 excluded; 30 of 47 rest on a runnable or filed instance WG0-004 six-d",
-     "source": "c45"
+     "source": "document_control"
     },
     {
      "sentence": "→ register (WG0, in room) | analysis (§4.1) → nothing entered until recorded Check it python demos/run_paris_pack.py --clone Boundary: submitted is not adopted; no page here is a group decision.",
@@ -190,22 +174,22 @@
     },
     {
      "sentence": "Three coordination terms, and the failure side of every check.",
-     "source": "wg_sheets"
+     "source": null
     },
     {
      "sentence": "What we filed WG1-001 Registry · Evidence · Gates, each with a minimal record-completeness check; three use cases WG1-004 lifecycle demo 10/10 at its pinned commit WG1-005 16 silent-failure modes, split 8 text-scan / 8 runtime; our scanner scored 80/100 and still said PASS WG1-006 static audit, five",
-     "source": "a18"
+     "source": "document_control"
     },
     {
      "sentence": "The scanner failure is reported as ours, dated.",
-     "source": "a18"
+     "source": null
     },
     {
      "sentence": "→ registry | evidence+gates → two of three is not a lifecycle Check it python lifecycle_demo.py && python demo/audit_demo.py Boundary: submitted is not adopted; no page here is a group decision.",
      "source": "document_control"
     },
     {
-     "sentence": "What we filed WG2-001 evidence and authority kept apart: a signature shows bytes were not altered, not that anyone accepted the action WG2-006 (= d4) conformance 11/11 · chain head 4/4 · order 14/14 · corpus 14/14 · wire 8/8 in two languages · 22 codes, none unmapped What you can take A two-record m",
+     "sentence": "What we filed WG2-001 evidence and authority kept apart: a signature shows bytes were not altered, not that anyone accepted the action WG2-006 (= d4) conformance 14/14 · chain head 4/4 · order 14/14 · corpus 14/14 · wire 8/8 in two languages · 22 codes, none unmapped What you can take A two-record m",
      "source": "document_control"
     },
     {
@@ -214,27 +198,27 @@
     },
     {
      "sentence": "Text scanning is triage; the other eight modes need runtime evidence, and a scanner of ours passed a placeholder at 80/100.",
-     "source": "a18"
+     "source": null
     },
     {
      "sentence": "One command re-runs the four suites: git clone https://github.com/zhaoxinghua09-cell/fg-tida-paris-2026 && python demos/run_paris_pack.py --clone Our network gives 7 PASS · 0 FAIL · 3 SKIP; a SKIP never counts as a pass.",
-     "source": "rerun"
+     "source": "run_report"
     },
     {
      "sentence": "the same pack, from above The pack on one page, and where it honestly stands front: what each group can take · back: the whole, and the gap Eleven in, eleven pages out Eleven contributions, all with bodies bar length = count, one scale (4 = 132 px) WG0 4 WG1 4 WG2 2 INC 1 11 items · gaps 0 · 39 file",
-     "source": "wg_sheets"
+     "source": "peers"
     },
     {
      "sentence": "If you take it further You send We record All suites PASS, on your machine “Third party re-ran it” — never “a group adopted it” One suite FAIL A finding against us; we change the page, re-seal, and credit you SKIP with a reason Only the reason; SKIP is not a pass What we are not asking for: a work i",
-     "source": "rerun"
+     "source": null
     },
     {
      "sentence": "two If someone will run it, hand them the outsider kit: three steps, three files back, and how a PASS, a FAIL or a SKIP is recorded.",
-     "source": "rerun"
+     "source": null
     },
     {
      "sentence": "Drawn 2026-11-29 00:57 +0800 · numbers encoded as position and length, labels on the marks, two inks, no decoration.",
-     "source": "sources_json"
+     "source": null
     },
     {
      "sentence": "Source: FG-TIDA records, public-repository commits and DOIs cited on each page; generated: see footer.",
@@ -251,7 +235,7 @@
    "claims": [
     {
      "sentence": "Where each contribution lands Where each contribution lands, group by group FG-TIDA Paris, 30 Nov – 1 Dec 2026 · our eleven items mapped to each group's own work · generated 2026-11-28 22:56 +0800 One sentence: for each group, the one thing it can take, the words it can take it in, and the command t",
-     "source": "document_control"
+     "source": null
     },
     {
      "sentence": "WG0 — vocabulary, use cases, metrics, and what a record must carry Our item What the group can take from it How to check it WG0-002 (D1 glossary) A paste-ready insertion block of 28 terms for D1, 19 more as a second tranche with rationale and evidence status, 17 explicitly excluded — every entry car",
@@ -267,35 +251,31 @@
     },
     {
      "sentence": "On a fixed sample of 12 skills, three of six dimensions returned the same value for every item — two at the maximum, one at a value the sample imposed.",
-     "source": "c45"
+     "source": null
     },
     {
      "sentence": "c45-skill-metrics @ bea1738f python demo/score_demo.py → three items, exit 0 WG0-056 / UC30 (record) A record schema in three outcomes: checks declared before the work, pass / fail / not evaluated, and one not evaluated blocks a positive outcome.",
-     "source": "c45"
+     "source": "uc30_report"
     },
     {
      "sentence": "document only — 7 pages v0.2, SHA-256 B3D57D47066307A5, DOI 10.5281/zenodo.24548619 WG1 — the lifecycle behind the roadmap, and what an audit can establish Our item What the group can take from it How to check it WG1-004 (lifecycle) Five stages — registration, authorisation, operation, re-evaluation",
-     "source": "a22"
+     "source": "verify_texts"
     },
     {
      "sentence": "a18-skill-supply-chain @ 4279a57b python demo/audit_demo.py → five findings, exit 0 WG1-005 (silent failures) Sixteen ways a check passes while nothing is checked, split into what a text-level scan can catch and what needs runtime evidence — usable as a risk table under any roadmap item, including a",
-     "source": "a18"
+     "source": null
     },
     {
      "sentence": "no command — text WG1-005, sha256 6cc628f5 WG1-001 (terms) Registry, Evidence, Gates: three coordination terms, each with a minimal record-completeness check, and three minimal use cases — offered inside the existing use-case work, no new mandate asked.",
-     "source": "wg_sheets"
+     "source": "verify_texts"
     },
     {
      "sentence": "no command — text WG1-001, sha256 3020e0c3 WG2 — evidence and authority kept apart, and a gate that leaves a record Our item What the group can take from it How to check it WG2-006 (= WG2-004) Two judgements recorded separately — what was demonstrated, and by whose authority it was accepted — with t",
-     "source": "document_control"
+     "source": "verify_texts"
     },
     {
      "sentence": "Behind it: 11 executable tests, 22 named codes, six verification steps in the draft's own order, 14 corpus cases, 8 wire vectors with a second-language reader.",
-     "source": "d4"
-    },
-    {
-     "sentence": "d4-evidence-authorization @ 03dd47e conformance 11/11 · chain_head 4/4 · 22 codes verify_order 14/14 · corpus SELF 14/14 wire 8/8 in Python and 8/8 in JavaScript WG2-001 (gate record) A three-field binding record any gate can be asked for after the fact — who acted, on whose authority, what changed ",
-     "source": "run_report"
+     "source": null
     },
     {
      "sentence": "no command — text WG2-001, sha256 bb5d7d0b INCUBATION — the reference that asks what a discovery record must answer Our item What the group can take from it How to check it INCUBATION-004 (v0.3) Five questions a discovery record must be able to answer — principal binding, issuer and scope of accepta",
@@ -307,11 +287,11 @@
     },
     {
      "sentence": "Every number on this page was produced by us on 2026-11-28 22:56 +0800 and is reproducible with the command shown.",
-     "source": "document_control"
+     "source": null
     },
     {
      "sentence": "If a command fails on your machine that is our problem, not yours.",
-     "source": "rerun"
+     "source": null
     },
     {
      "sentence": "Submitted is not adopted: nothing here is a group decision, and the d4 selection is unconfirmed.",
@@ -319,7 +299,7 @@
     },
     {
      "sentence": "Mapping convention (added 2026-11-29) (1) Each item is presented in one group, but may serve as a cross-group input: WG1-004 / 006 / 001 are not CDRA-core and are read as cross-group inputs .",
-     "source": "a22"
+     "source": "charter_wg1"
     },
     {
      "sentence": "Source: FG-TIDA records, public-repository commits and DOIs cited on each page; generated: see footer.",
@@ -344,15 +324,15 @@
     },
     {
      "sentence": "Verdict: of eight dimensions we differ on one — delivery form — and even that only counts once an outsider has run it (G5 not passed).",
-     "source": "our_gaps"
+     "source": null
     },
     {
      "sentence": "Late note, 2026-11-28: the wire format has moved from \"none\" to JCS + COSE_Sign1 (alg -8 / Ed25519) + CBOR, eight vectors, with Python and JavaScript readers both 8/8 in the same direction.",
-     "source": "d4"
+     "source": null
     },
     {
      "sentence": "Sources: S3_probe_raw.json (11 live probes) · S3_matrix_quotes.json (quotes from three documents) · S4_redteam.json (seven cases) · S6_external_ai.json (external AI 4/4).",
-     "source": "sources_json"
+     "source": null
     },
     {
      "sentence": "Source: FG-TIDA records, public-repository commits and DOIs cited on each page; generated 2026-11-29 12:30 +0800.",
@@ -365,7 +345,7 @@
    "claims": [
     {
      "sentence": "Nine requirements for joining an international organisation × twelve gates · current reading Nine requirements for joining an international organisation × twelve gates · current reading Four ITU FG-TIDA contributions (WG2-006 / WG1-004 / WG1-006 / WG0-004) · numbers read live from gate_reading.json ",
-     "source": "a22"
+     "source": null
     },
     {
      "sentence": "Verdict remains REFUSE : a filed item fails the twelve gates.",
@@ -373,11 +353,11 @@
     },
     {
      "sentence": "Requirement (wording) Gate · current reading Evidence (openable) What this cell proves / does not prove 1 Use experts G1 0/4 G11 0/4 G1 needs S1 dual role + S10 independent identity + S11 final review; G11 needs artefact sha256 binding and an independent statement No third-party seat: this side cann",
-     "source": "sources_json"
+     "source": "verify_texts"
     },
     {
      "sentence": "The nine-to-gate mapping follows the 2026-11-27 machine mapping; no new gate, no loosened criterion.",
-     "source": "nine_gates"
+     "source": null
     },
     {
      "sentence": "Source: FG-TIDA records, public-repository commits and DOIs cited on each page; generated 2026-11-29 12:30 +0800.",
@@ -390,7 +370,15 @@
    "claims": [
     {
      "sentence": "Our gap table · the eleven Paris items (2026-11-28) Our gap table: what the eleven Paris items cannot yet produce Format borrowed from the G1–G17 gap table in draft-noa-scitt-ai-agent-receipt-01 · generated 2026-11-28 23:52 +0800 This is not self-criticism; it is a usability note for the working gro",
-     "source": "sources_md"
+     "source": "uc30_report"
+    },
+    {
+     "sentence": "Two are from one unrelated runner: edition 1 (blind-limited) returned 10/12 with two divergences (case-08, case-09); edition 2, which states the rule those divergences exposed, returned 12/12 and is explicitly not blind .",
+     "source": null
+    },
+    {
+     "sentence": "The third is Abisheak P, a correspondent on the NTI thread who states no connection to our GitHub accounts: 50/50 on the self-test, PASS 10 / FAIL 1 on the pack, the one failure being our own missing `cbor2` declaration — recorded as a harness gap he correctly diagnosed, and fixed the same day.",
+     "source": null
     },
     {
      "sentence": "O3 Named expert final review with a verifiable signature 0/4 G1/G11 require a real name bound to the artefact sha256; signing on someone's behalf would be fabrication.",
@@ -405,12 +393,20 @@
      "source": "sources_md"
     },
     {
-     "sentence": "Judge reading (as of 2026-11-28): G1 0/4 · G5 2 receipts · G9 0/4 · G10 0/4 · G11 0/4 · G2/G3/G4/G6/G7/G8/G12 each 4/4; the nine-requirement page reads 6/9 met; verdict REFUSE.",
-     "source": "our_gaps"
+     "sentence": "O16 An AAuth-style proof-of-possession binding at request time Not a check Found by reading the OpenID Foundation's AAuth working group announcement (2026-11-24).",
+     "source": null
+    },
+    {
+     "sentence": "O17 An in-toto EvaluationResult predicate emitted by our receipts Partial Emitter, reader and a public vector kit added 2026-11-29 (`uc30/conformance/eval-result/`, 10 vectors, corpus sha256 `59b943bb…`, wired as suite 14); emitter and reader were added 2026-11-29 (`uc30/export_evaluation_result.py`",
+     "source": "verify_texts"
+    },
+    {
+     "sentence": "Judge reading (as of 2026-11-28): G1 0/4 · G5 0/4 · G9 0/4 · G10 0/4 · G11 0/4 · G2/G3/G4/G6/G7/G8/G12 each 4/4; the nine-requirement page reads 6/9 met; verdict REFUSE.",
+     "source": null
     },
     {
      "sentence": "Receipt 20261128T232801, strict 7/7, manifest_root 7db0944c… Generated 2026-11-28 23:52 +0800.",
-     "source": "document_control"
+     "source": "uc30_report"
     },
     {
      "sentence": "Source: FG-TIDA records, public-repository commits and DOIs cited on each page; generated 2026-11-29 12:30 +0800.",
@@ -423,7 +419,7 @@
    "claims": [
     {
      "sentence": "Re-run this pack yourself — a third-party note Re-run this pack yourself FG-TIDA Paris 2026 · eleven contributions · a note for someone who is not us · generated 2026-11-29 00:04 +0800 Why this page exists.",
-     "source": "rerun"
+     "source": null
     },
     {
      "sentence": "It clones the four pinned repositories itself and records every command it runs: python demos/run_paris_pack.py --clone 2>&1 | tee run.log Requires Python 3.11+ and git for every row, and Node 20+ for exactly one row — the last one, node d4conformance/wire.mjs ; no other row needs Node.",
@@ -431,31 +427,31 @@
     },
     {
      "sentence": "If a row reports SKIP , the reason is printed next to it — a missing runtime or a blocked clone, never a pass.",
-     "source": "rerun"
+     "source": null
     },
     {
      "sentence": "receipt.txt Six lines: date and time with time zone; your OS, Python and Node versions; the commit you cloned ( git rev-parse HEAD ); PASS / FAIL / SKIP counts; every FAIL with its command and output; and a signature — a GPG-signed copy, a GitHub gist URL, or a mail from your own address with its pr",
-     "source": "rerun"
+     "source": "document_control"
     },
     {
      "sentence": "How we will read your result Your result What we record, and what we will not All rows PASS Recorded as a third-party run of this pack on your machine, with the commit and the date.",
-     "source": "our_gaps"
+     "source": null
     },
     {
      "sentence": "Some rows FAIL Recorded as a finding against us, with your command and output quoted.",
-     "source": "rerun"
+     "source": null
     },
     {
      "sentence": "A FAIL you report costs us more than a PASS you withhold, so please send it.",
-     "source": "rerun"
+     "source": null
     },
     {
      "sentence": "Read test: on 2026-11-29 an external model (DeepSeek-V3, SiliconFlow, separate vendor from our local models) was given only this page and two companion pages.",
-     "source": "external_ai"
+     "source": null
     },
     {
      "sentence": "The pack's own honest score so far is 7 PASS and 3 SKIP, because three repositories were not reachable from our network.",
-     "source": "run_report"
+     "source": null
     },
     {
      "sentence": "Source: FG-TIDA records, public-repository commits and DOIs cited on each page; generated: see footer.",
@@ -468,39 +464,39 @@
    "claims": [
     {
      "sentence": "Eleven contributions, one page Eleven contributions, one page What was submitted, to which group, and how to run it · FG-TIDA Paris, 30 Nov – 1 Dec 2026 · generated 2026-11-28 22:42 +0800 One sentence: eleven items on the portal; four you can run yourself from a public commit in two minutes; one is ",
-     "source": "document_control"
+     "source": "verify_texts"
     },
     {
-     "sentence": "d4-evidence-authorization @ 03dd47e python d4conformance/conformance.py python d4conformance/chain_head.py python d4conformance/error_codes.py python d4conformance/verify_order.py 11/11 · 4/4 · 22 codes · 14/14 · SELF 14/14 · wire 8/8 (PY + JS) — exit 0 FG-TIDA-WG1-004 WG1 A five-stage trust lifecyc",
-     "source": "a22"
+     "sentence": "d4-evidence-authorization @ 03dd47e python d4conformance/conformance.py python d4conformance/chain_head.py python d4conformance/error_codes.py python d4conformance/verify_order.py 14/14 · 4/4 · 22 codes · 14/14 · SELF 14/14 · wire 8/8 (PY + JS) — exit 0 FG-TIDA-WG1-004 WG1 A five-stage trust lifecyc",
+     "source": null
     },
     {
      "sentence": "c45-skill-metrics @ bea1738f python demo/score_demo.py three items scored, exit 0 FG-TIDA-WG0-056 UC30 WG0 A record schema: checks declared in advance, pass / fail / not evaluated, and one not evaluated blocks a pass.",
-     "source": "c45"
+     "source": "uc30_report"
     },
     {
      "sentence": "document only — 7 pages, v0.2, SHA-256 B3D57D47066307A5 no command (document only) readable at DOI 10.5281/zenodo.24548619 Six cells were empty this morning, and none is now FG-TIDA-WG0-001 · FG-TIDA-WG0-002 · FG-TIDA-WG1-001 · FG-TIDA-WG1-005 · FG-TIDA-WG2-001 · INCUBATION-004 — all six now carry t",
-     "source": "a18"
+     "source": "verify_texts"
     },
     {
      "sentence": "How the pieces connect WG2-006 · d4 evidence vs authority kept apart 32 requirements · 11 tests WG1-004 · a22 five stages, exit conditions, the failure each produces WG0-056 · UC30 checks declared in advance; not evaluated blocks a pass WG1-006 · a18 static audit, 12 skills: 3 findings, 2 of 12 carr",
-     "source": "d4"
+     "source": "uc30_report"
     },
     {
      "sentence": "The four Word documents were format-corrected on 2026-11-28 at 07:15 (v31) and 08:15 (v32) after the Secretariat's template note; claim text unchanged, earlier files stay on record.",
-     "source": "document_control"
+     "source": null
     },
     {
-     "sentence": "Runs cited, all 2026-11-28: d4 03dd47e 11/11 + 4/4 + 22 named codes + 14/14 corpus + wire 8/8 PY&JS · a22 9a822384 10/10 · a18 4279a57b five findings · c45 bea1738f three items.",
-     "source": "d4"
+     "sentence": "Runs cited, all 2026-11-28: d4 03dd47e 14/14 + 4/4 + 22 named codes + 14/14 corpus + wire 8/8 PY&JS · a22 9a822384 10/10 · a18 4279a57b five findings · c45 bea1738f three items.",
+     "source": null
     },
     {
      "sentence": "Every figure on this page was produced by us on 2026-11-28 22:42 +0800 and is reproducible with the command shown.",
-     "source": "document_control"
+     "source": null
     },
     {
      "sentence": "If a command fails on your machine that is our problem, not yours.",
-     "source": "rerun"
+     "source": null
     },
     {
      "sentence": "Submitted is not adopted: nothing here is a group decision, and the d4 selection is unconfirmed.",
@@ -512,7 +508,7 @@
     },
     {
      "sentence": "c45-skill-metrics @ bea1738f python demo/score_demo.py → three items, exit 0 FG-TIDA-WG0-056 UC30 A record schema for regulated work: checks declared in advance, three outcomes per check, one not evaluated blocks a pass.",
-     "source": "c45"
+     "source": "uc30_report"
     },
     {
      "sentence": "document only — 7 pages, v0.2, SHA-256 B3D57D47066307A5 DOI 10.5281/zenodo.24548619 FG-TIDA-WG0-001 Three use-case proposals in the FG template — delegated record read, gated model update, mid-session revocation — five requirements each for ToR §4.1 analysis.",
@@ -520,7 +516,7 @@
     },
     {
      "sentence": "The score, as measured (mean and observed range, n=12) 0 1 2 3 4 5 Purpose 5.0 same for all 12 — nothing measured Usage 2.0 same for all 12 — nothing measured Behavioural 5.0 same for all 12 — nothing measured Fields 1.5 1.0–3.0 Conciseness 4.0 1.0–5.0 Context 1.9 1.0–2.0 bar = observed 1.0–5.0 rang",
-     "source": "c45"
+     "source": null
     },
     {
      "sentence": "Not \"use our metric\" — \"show where it moves.\" Ask 2 (from WG0-056): declare the required checks before the work, answer pass / fail / not evaluated per check, and let one not evaluated block a positive outcome.",
@@ -532,7 +528,7 @@
     },
     {
      "sentence": "A record that reports two passes and one silence is not a two-thirds record; the silence is the finding.",
-     "source": "wg_sheets"
+     "source": null
     },
     {
      "sentence": "Seven pages, v0.2, SHA-256 prefix B3D57D47066307A5, reproducible package at DOI 10.5281/zenodo.24548619.",
@@ -540,11 +536,11 @@
     },
     {
      "sentence": "Every figure on this page was produced by us on 2026-11-28 22:42 +0800 and is reproducible with the command shown.",
-     "source": "document_control"
+     "source": null
     },
     {
      "sentence": "If a command fails on your machine that is our problem, not yours.",
-     "source": "rerun"
+     "source": null
     },
     {
      "sentence": "Submitted is not adopted: nothing here is a group decision, and the d4 selection is unconfirmed.",
@@ -552,35 +548,35 @@
     },
     {
      "sentence": "WG1 — the paper form of the roadmap conversation WG1-001, WG1-004 (lifecycle), WG1-005, WG1-006 (skill supply chain) · doubles as the written form of the exchange Henk and Houda opened One sentence: WG1 is offered a lifecycle that names the failure at every stage, and an audit that states what it ca",
-     "source": "a22"
+     "source": null
     },
     {
      "sentence": "Five stages, and the failure each leaves behind L1 L2 L3 L4 L5 L1 Registration exit: record resolves; owner named silent: registered for inventory only L2 Authorisation exit: scope declared and bounded silent: authority asserted, never traced L3 Operation exit: each act leaves evidence silent: acts ",
-     "source": "a22"
+     "source": null
     },
     {
      "sentence": "Each stage has an entry condition, an exit condition and the silent failure listed under it — that third column is the part a roadmap item can reuse even if it renames everything else.",
-     "source": "a18"
+     "source": null
     },
     {
      "sentence": "What the audit can and cannot establish 12 skills scanned 3 findings 2 of 12 carry a finding 5 of 12 below the quality threshold From WG1-006 (a18-skill-supply-chain @ 4279a57b, python demo/audit_demo.py → five findings printed, exit 0).",
-     "source": "c45"
+     "source": null
     },
     {
      "sentence": "The two axes: a roadmap that merges evidence quality and authorization validity into one confidence level inherits the failure described in WG2-006.",
-     "source": "document_control"
+     "source": null
     },
     {
      "sentence": "WG1-001 (Registry, Evidence, Gates) and WG1-005 (sixteen ways a check passes while nothing is checked) both have text in hand since 28 Nov; both are described on p.5, and the candidate-mapping page's citation of WG1-005 can now be read against its own abstract instead of a line.",
-     "source": "a18"
+     "source": null
     },
     {
      "sentence": "Every figure on this page was produced by us on 2026-11-28 22:42 +0800 and is reproducible with the command shown.",
-     "source": "document_control"
+     "source": null
     },
     {
      "sentence": "If a command fails on your machine that is our problem, not yours.",
-     "source": "rerun"
+     "source": null
     },
     {
      "sentence": "Submitted is not adopted: nothing here is a group decision, and the d4 selection is unconfirmed.",
@@ -588,19 +584,15 @@
     },
     {
      "sentence": "WG2 — what the 30 Nov slot is asked to record WG2-001, and WG2-006 (also cited as WG2-004) · slot 30 Nov 11:15 CET, remote attendance One sentence: WG2 is asked to keep two axes apart when it records a decision — what was demonstrated, and by whose authority it was accepted — and to record \"not eval",
-     "source": "document_control"
+     "source": "uc30_report"
     },
     {
      "sentence": "32 numbered requirements 11 executable tests exit 0 4 head-commit cases 14 corpus cases 8 wire vectors Reference What it does How to check it FG-TIDA-WG2-006 = WG2-004 Two axes stated as separate judgements, each with its own failure mode; a single confidence number is the collapse we argue against.",
-     "source": "d4"
-    },
-    {
-     "sentence": "d4-evidence-authorization @ 03dd47e python d4conformance/conformance.py → 11/11 python d4conformance/chain_head.py → 4/4 python d4conformance/error_codes.py → 22 codes python d4conformance/verify_order.py → 14/14 python d4conformance/wire.py → 8/8 node d4conformance/wire.mjs → 8/8 FG-TIDA-WG2-001 A ",
-     "source": "run_report"
+     "source": null
     },
     {
      "sentence": "text in hand (p.5) WG2-001.txt · bb5d7d0b Four things to record, if the slot yields anything The two axes are separate judgements; a failure on one is not a low score on the other.",
-     "source": "rerun"
+     "source": null
     },
     {
      "sentence": "\"Not evaluated\" is not a pass: it is the outcome that blocks a positive result, and the suite prints it as its own verdict.",
@@ -608,7 +600,7 @@
     },
     {
      "sentence": "The README marks the annex not a D4 requirement ; the 32 requirements and the 11 tests are unchanged and both suites were re-run today.",
-     "source": "d4"
+     "source": null
     },
     {
      "sentence": "Bailey's draft does not only name verdicts, it fixes a sequence — receipt seal, anchor seal, chain-identifier binding, predecessor continuity, anchor head present, head digests equal — and requires the first failure to be reported, one name per step.",
@@ -616,19 +608,19 @@
     },
     {
      "sentence": "Fourteen cases: one per step, plus middle deletion, tail insertion, reordering, repeated sequence numbers, empty bundle and missing head, exit 0 only if each fails exactly where it must.",
-     "source": "d4"
+     "source": null
     },
     {
      "sentence": "corpus.py --build writes fourteen cases to disk as data — a bundle plus a pinned expectation each — and corpus.py --grade yours.json scores a verifier somebody else wrote, reporting a missing case as missing rather than passed.",
-     "source": "d4"
+     "source": null
     },
     {
      "sentence": "Every figure on this page was produced by us on 2026-11-28 22:42 +0800 and is reproducible with the command shown.",
-     "source": "document_control"
+     "source": null
     },
     {
      "sentence": "If a command fails on your machine that is our problem, not yours.",
-     "source": "rerun"
+     "source": null
     },
     {
      "sentence": "Submitted is not adopted: nothing here is a group decision, and the d4 selection is unconfirmed.",
@@ -644,7 +636,7 @@
     },
     {
      "sentence": "WG1-001.txt 3020e0c3 WG1-005 Sixteen ways a check passes while nothing is checked: what each check actually observed, split into what a text-level scan can catch and what needs runtime evidence; closes with a dated control run in which the scanner first passed a document carrying a visible placehold",
-     "source": "a18"
+     "source": null
     },
     {
      "sentence": "Five questions a discovery record must be able to answer — principal binding, issuer and scope of acceptance, status with the query that produced it, the evidence's own validity window, and the relying party's retrieval receipt — plus three outcomes for absence so that no_record_found , query_failed",
@@ -652,7 +644,7 @@
     },
     {
      "sentence": "INCUBATION-004.txt 7545e710 Five files arrived at 21:45 on 28 Nov as plain text, extracted from the final submitted packages; the sixth at 22:35, extracted from the portal record of INCUBATION-004 v0.3 (recorded 2026-11-28 00:48 UTC, State Submitted).",
-     "source": "uc30_report"
+     "source": "document_control"
     },
     {
      "sentence": "Each file's sha256 is recorded beside it and the files travel inside this pack.",
@@ -664,11 +656,11 @@
     },
     {
      "sentence": "python d4conformance/wire.py · node d4conformance/wire.mjs Every figure on this page was produced by us on 2026-11-28 22:42 +0800 and is reproducible with the command shown.",
-     "source": "document_control"
+     "source": null
     },
     {
      "sentence": "If a command fails on your machine that is our problem, not yours.",
-     "source": "rerun"
+     "source": null
     },
     {
      "sentence": "Submitted is not adopted: nothing here is a group decision, and the d4 selection is unconfirmed.",
@@ -689,7 +681,7 @@
    "claims": [
     {
      "sentence": "Eleven contributions, all with bodies bar length = item count · one shared scale · 4 items = 220 px WG0 4 WG1 4 WG2 2 INCUBATION 1 bodies retrieved 11 · gaps 0 · every item has a body What a reader can open today 1 · eleven-item overview, five pages 2 · mapping: each group ← our items → command 3–5 ",
-     "source": "rerun"
+     "source": "run_report"
     },
     {
      "sentence": "Source: FG-TIDA records, public-repository commits and DOIs cited on each page; generated: see footer.",
@@ -706,7 +698,7 @@
    "claims": [
     {
      "sentence": "The whole picture — three groups, one record, one missing step The whole picture — three groups, one record, one missing step Eleven contributions · Paris, 30 November 2026 · read left to right, then the bottom row WG0 · the object use case + the words for it WG0-056 record schema, D1 terms 4 items ",
-     "source": "wg_sheets"
+     "source": "run_report"
     },
     {
      "sentence": "WG2: Identity, Behaviour and Enforcement for AI Agents — IBEA, provisional charter (2026-11-03).",
@@ -719,11 +711,11 @@
    "claims": [
     {
      "sentence": "WG0 — what lands where, and the one sentence to test WG0 — what lands where, and the one sentence to test Use Cases, Taxonomy and Terminology · written form only · 30 November 2026 Use-case register one entry worth testing D1 terminology paste-ready block ToR §4.1 requirements analysable, not demo-w",
-     "source": "document_control"
+     "source": "uc30_report"
     },
     {
      "sentence": "What WG0 can test: whether “one not-evaluated blocks a pass” holds as a use-case requirement and a D1 term; if not, which word fails.",
-     "source": "wg_sheets"
+     "source": null
     }
    ]
   },
@@ -732,11 +724,11 @@
    "claims": [
     {
      "sentence": "WG1 — the lifecycle behind your roadmap WG1 — the lifecycle behind your roadmap Continuous and Dynamic Remote Attestation (CDRA) · D1–D6 · 30 November 2026 D2 requirements what must be attested, and when D3 architecture stages, exits, silent failures D1 challenges why snapshot attestation fails WG1-",
-     "source": "a22"
+     "source": "charter_wg1"
     },
     {
      "sentence": "Read these three: WG1 sheet · flow · lifecycle demo Sources: WG1 briefing 2026-11-27 (D1–D6, non-goals); a22 @ 9a822384; a18 @ 4279a57b.",
-     "source": "wg_sheets"
+     "source": null
     }
    ]
   },
@@ -745,7 +737,7 @@
    "claims": [
     {
      "sentence": "WG2 — enforcement is where the mismatch shows WG2 — enforcement is where the mismatch shows Identity, Behaviour and Enforcement for AI Agents (IBEA, provisional) · 30 November 2026 Enforcement what a gate must carry Identity ↔ behaviour where the mismatch shows Charter (provisional) enforcement reco",
-     "source": "d4"
+     "source": "charter_wg2"
     },
     {
      "sentence": "The gate record is three fields, each with a condition that can fail — usable in the charter as an enforcement requirement, not a wish.",
@@ -753,7 +745,7 @@
     },
     {
      "sentence": "Read these three: WG2 sheet · flow · d4 runs Sources: fg-tida-wg2/wg2-ibea-charter (provisional, 2026-11-03); d4 @ 03dd47e.",
-     "source": "wg_sheets"
+     "source": "charter_wg2"
     }
    ]
   },
@@ -766,11 +758,11 @@
     },
     {
      "sentence": "SUBMITTED WG0 · 4 items use case · glossary · metrics · record UC30 selected for 30 Nov WG1 · 4 items lifecycle · silent failures · audit · terms feeds D1–D3 WG2 · 2 items evidence vs authority · gate record enforcement side of IBEA INCUBATION · 1 discovery evidence BECOMES CHECKABLE record schema 1",
-     "source": "external_ai"
+     "source": "uc30_report"
     },
     {
-     "sentence": "Sources: DOCUMENT_CONTROL.md (11 submitted items), uc30_report.json (52 records), run_report.json (11 suites), runs/RUNS.md.",
-     "source": "run_report"
+     "sentence": "Sources: DOCUMENT_CONTROL.md (11 submitted items), uc30_report.json (50 records), run_report.json (15 suites), runs/RUNS.md.",
+     "source": "document_control"
     },
     {
      "sentence": "WG2: Identity, Behaviour and Enforcement for AI Agents — IBEA, provisional charter (2026-11-03).",
@@ -787,7 +779,7 @@
     },
     {
      "sentence": "Generated 2026-11-28 23:33 +0800 Dimension IETF RFC 9943 SCITT architecture draft-noa …ai-agent-receipt-01 AI action receipt draft-gruszka …signed-evaluation-receipts-04 evaluation receipt W3C VC 2.0 + official test suite Ours (eleven Paris items) Standards status RFC, Proposed Standard, 2026-06 Ind",
-     "source": "rerun"
+     "source": "run_report"
     },
     {
      "sentence": "Sources : RFC 9943 (Proposed Standard, 2026-06-30) · draft-noa-scitt-ai-agent-receipt-01 (2026-08-15) · draft-gruszka-signed-evaluation-receipts-04 (2026-10-26) · W3C VC 2.0 REC (2025-05-15) · W3C official test suite (implementation-report entry) · draft-ietf-scitt-scrapi-11 (2026-06-26) Verdict, st",
@@ -795,7 +787,7 @@
     },
     {
      "sentence": "What is genuinely competitive is the delivery form — eleven items at once + one page per group + one command to re-run — and that only counts once an outsider has run it (G5/G9 not passed).",
-     "source": "our_gaps"
+     "source": null
     },
     {
      "sentence": "Source: FG-TIDA records, public-repository commits and DOIs cited on each page; generated 2026-11-29 12:30 +0800.",
@@ -808,15 +800,15 @@
    "claims": [
     {
      "sentence": "Tomorrow, from a distance FG-TIDA Paris · 30 Nov – 1 Dec 2026 · remote attendance · prepared 2026-11-29 11:16 +0800 Eleven items, four questions for the room, three things we will not claim We are not in the room.",
-     "source": "document_control"
+     "source": null
     },
     {
      "sentence": "What each item is, in one line WG0-001 Three use-case proposals in the group template, five requirements each read · text, p.5 WG0-002 47 glossary candidates for D1: 28 paste-ready, 19 second tranche, 17 excluded, a source each read · insertion block WG0-004 A six-dimension score over twelve skills;",
-     "source": "a18"
+     "source": "sources_md"
     },
     {
      "sentence": "2 · WG1 Will the group fix a stopping rule for withdrawal — a decision by an accountable human after which nothing follows — and accept one not-evaluable check blocking a pass as the default?",
-     "source": "a22"
+     "source": null
     },
     {
      "sentence": "Source: FG-TIDA records, public-repository commits and DOIs cited on each page; generated: see footer.",
@@ -832,23 +824,23 @@
    "page": "pages/start.html",
    "claims": [
     {
-     "sentence": "Read it in this order and you will have the whole argument: 30 seconds — the three numbers on this screen: 11 contributions, 3+1 groups, 52 cases.",
-     "source": "document_control"
+     "sentence": "Read it in this order and you will have the whole argument: 30 seconds — the three numbers on this screen: 11 contributions, 3+1 groups, 23 cases.",
+     "source": "uc30_report"
     },
     {
      "sentence": "30″ one screen, the whole thing pack-map — eleven in, eleven out 3′ one page per working group WG0 · WG1 · WG2 30′ run it and read the gaps RUNBOOK · panorama · device pack Whole → part, four levels 11 contributions 4 runnable · 1 document · 6 text → pack-map 3+1 groups WG0 · WG1 · WG2 · INCUBATION ",
-     "source": "a22"
+     "source": "uc30_report"
     },
     {
-     "sentence": "PASS — all declared checks hold FAIL — a check failed, with a named code NOT EVALUABLE — something could not be established; it is counted, not rounded to pass Third-party verification: 2 independent receipts (2026-11-29), Linux; not adoption — that cell stays open.",
-     "source": "our_gaps"
+     "sentence": "PASS — all declared checks hold FAIL — a check failed, with a named code NOT EVALUABLE — something could not be established; it is counted, not rounded to pass Third-party verification: three receipts — 10/12 on edition 1 (blindness limited) and 12/12 on edition 2 (not blind) from one runner, plus 5",
+     "source": "uc30_report"
     },
     {
-     "sentence": "Source: uc30_report.json (52 records / 988 field slots), run_report.json (11 suites), SITE_MANIFEST.json.",
-     "source": "run_report"
+     "sentence": "Source: uc30_report.json (50 records / 850 field slots), run_report.json (15 suites), SITE_MANIFEST.json.",
+     "source": null
     },
     {
-     "sentence": "WG2: Identity, Behaviour and Enforcement for AI Agents — IBEA, provisional charter (2026-11-03).",
+     "sentence": "What changed around us in November 2026, and where we are still behind: LANDSCAPE-2026-11.md WG2: Identity, Behaviour and Enforcement for AI Agents — IBEA, provisional charter (2026-11-03).",
      "source": "charter_wg2"
     }
    ]
@@ -857,32 +849,32 @@
    "page": "pages/theory-advantage.html",
    "claims": [
     {
-     "sentence": "UC30 — twelve advantages, each with a test UC30 — twelve advantages, each with a test LGD three laws applied to a medical-device record set · 52 fixtures · 19 checks · 18 reason codes · 988 field slots · chain root sha256:6a80ec83… 52/52 fixtures pass as expected 11/11 suites, one command 12/12 chai",
-     "source": "chain"
-    },
-    {
-     "sentence": "fx_md_expired_grant A4 Stage evidence is a slot 12 lifecycle stages, each declares the evidence it must carry.",
-     "source": "a22"
-    },
-    {
-     "sentence": "fx_lc_* (12) A5 Party evidence is a slot 10 ecosystem parties; naming one without evidence fails.",
+     "sentence": "UC30 — twelve advantages, each with a test UC30 — twelve advantages, each with a test LGD three laws applied to a medical-device record set · 45 fixtures · 16 checks · 15 reason codes · 720 field slots · chain root sha256:6a80ec83… 45/45 fixtures pass as expected 14/14 suites, one command 12/12 chai",
      "source": "uc30_report"
     },
     {
+     "sentence": "fx_md_expired_grant A4 Stage evidence is a slot 12 lifecycle stages, each declares the evidence it must carry.",
+     "source": null
+    },
+    {
+     "sentence": "fx_lc_* (12) A5 Party evidence is a slot 10 ecosystem parties; naming one without evidence fails.",
+     "source": null
+    },
+    {
      "sentence": "verify_chain 12/12 A7 One chain root The whole lifecycle collapses to one value.",
-     "source": "chain"
+     "source": null
     },
     {
      "sentence": "sha256:6a80ec83… A8 Negative controls The instrument is proven able to fail.",
      "source": "verify_texts"
     },
     {
-     "sentence": "every fixture note A10 Three Python versions 3.13 verified here; 3.10/3.12 earlier.",
-     "source": "uc30_report"
+     "sentence": "every fixture note A10 Three Python versions 3.10 / 3.12 / 3.13 all 45/45.",
+     "source": null
     },
     {
-     "sentence": "52/52 statements Not claimed · not a new device standard · not better than ISO 13485 / 14971 / 62304 · not adopted · external independent run (G5) = 2 receipts Source · uc30/THEORY-ADVANTAGE.md · CHAIN.md · generated 2026-11-29",
-     "source": "our_gaps"
+     "sentence": "45/45 statements Not claimed · not a new device standard · not better than ISO 13485 / 14971 / 62304 · not adopted · external independent run (G5) = 0 Source · uc30/THEORY-ADVANTAGE.md · CHAIN.md · generated 2026-11-29 Source: FG-TIDA records, public-repository commits and DOIs cited on this page; g",
+     "source": "sources_md"
     }
    ]
   },
@@ -903,11 +895,11 @@
     },
     {
      "sentence": "On a fixed sample of 12 skills, three of six dimensions returned the same value for every item — two at the maximum, one at a value the sample imposed.",
-     "source": "c45"
+     "source": null
     },
     {
      "sentence": "c45-skill-metrics @ bea1738f python demo/score_demo.py → 3 items, exit 0 WG0-056 / UC30 (record) A record schema in three outcomes: checks declared before the work, pass / fail / not evaluated, and one not evaluated blocking a positive outcome.",
-     "source": "c45"
+     "source": "uc30_report"
     },
     {
      "sentence": "document only — 7 pp v0.2 SHA-256 B3D57D47066307A5 DOI 10.5281/zenodo.24548619 The one thing to take.",
@@ -915,7 +907,7 @@
     },
     {
      "sentence": "# text items need no run: check sha256 against the number printed above Every number here was produced by us on 2026-11-28 23:27 +0800 and is reproducible with the command shown.",
-     "source": "verify_texts"
+     "source": "uc30_report"
     },
     {
      "sentence": "Submitted is not adopted: nothing on this page is a group decision.",
@@ -932,23 +924,23 @@
    "claims": [
     {
      "sentence": "Every claim below is paired with a command, so the group does not need us on the call to reproduce it, and a reader who disagrees can say exactly which line failed.",
-     "source": "rerun"
+     "source": null
     },
     {
      "sentence": "What we have for this group Our item What this group can take, in its own terms How to check it WG1-004 (lifecycle) Five stages — registration, authorisation, operation, re-evaluation, retirement — each with an entry condition, an exit condition, and the silent failure left behind when the exit is n",
-     "source": "a22"
+     "source": null
     },
     {
      "sentence": "a18-skill-supply-chain @ 4279a57b python demo/audit_demo.py → 5 findings, exit 0 WG1-005 (silent failures) Sixteen ways a check passes while nothing is checked, split by what a text scan can catch and what needs runtime evidence — usable as a risk table under any roadmap item.",
-     "source": "a18"
+     "source": null
     },
     {
      "sentence": "Includes a control run where the scanner first passed a visible placeholder, then failed it once the verdict went fail-closed.",
-     "source": "a18"
+     "source": null
     },
     {
      "sentence": "no command — WG1-005 sha256 6cc628f5 WG1-001 (terms) Registry, Evidence, Gates: three coordination terms, each with a minimal record-completeness check, and three minimal use cases — offered inside the existing use-case work, no new mandate asked.",
-     "source": "wg_sheets"
+     "source": "verify_texts"
     },
     {
      "sentence": "no command — WG1-001 sha256 3020e0c3 The one thing to take.",
@@ -956,11 +948,11 @@
     },
     {
      "sentence": "WG1-005 lists sixteen such passes, and WG1-004 gives each stage an exit condition with the failure it leaves behind — the two are meant to be read together, one as the map, one as the list of places the map can lie.",
-     "source": "a22"
+     "source": null
     },
     {
      "sentence": "python lifecycle_demo.py # WG1-004: 10/10 stages and exits python demo/audit_demo.py # WG1-006: what a static scan does and does not settle Every number here was produced by us on 2026-11-28 23:27 +0800 and is reproducible with the command shown.",
-     "source": "a22"
+     "source": "uc30_report"
     },
     {
      "sentence": "Submitted is not adopted: nothing on this page is a group decision.",
@@ -981,27 +973,23 @@
    "claims": [
     {
      "sentence": "WG2 — take-away sheet WG2 · TAKE-AWAY SHEET WG2 — evidence and authority kept apart, and a gate that leaves a record Paris slot 30 Nov 11:15 CET (18:15 Beijing) · remote attendance pending chair confirmation Reality of this group: the slot needs the chair's confirmation and our own ITU account regis",
-     "source": "wg_sheets"
+     "source": null
     },
     {
      "sentence": "What we have for this group Our item What this group can take, in its own terms How to check it WG2-006 (= WG2-004) Two judgements recorded separately — what was demonstrated, and by whose authority it was accepted — each with its failure mode; a single confidence number is the collapse we argue aga",
-     "source": "document_control"
+     "source": null
     },
     {
      "sentence": "Behind it: 11 executable tests, 22 named codes, six verification steps in the draft's own order, 14 corpus cases, 8 wire vectors read by a second-language implementation.",
-     "source": "d4"
-    },
-    {
-     "sentence": "d4-evidence-authorization @ 03dd47e conformance 11/11 · chain_head 4/4 verify_order 14/14 · corpus 14/14 wire 8/8 Python and 8/8 JavaScript WG2-001 (gate record) A three-field binding record any gate can be asked for after the fact — who acted, on whose authority, what changed — each field with a fa",
-     "source": "run_report"
+     "source": null
     },
     {
      "sentence": "no command — WG2-001 sha256 bb5d7d0b The one thing to take.",
      "source": "verify_texts"
     },
     {
-     "sentence": "python -m pytest -q # d4: conformance 11/11, order 14/14, corpus 14/14 node verify_wire.js # second-language reader: 8/8 vectors Every number here was produced by us on 2026-11-28 23:27 +0800 and is reproducible with the command shown.",
-     "source": "run_report"
+     "sentence": "python -m pytest -q # d4: conformance 14/14, order 14/14, corpus 14/14 node verify_wire.js # second-language reader: 8/8 vectors Every number here was produced by us on 2026-11-28 23:27 +0800 and is reproducible with the command shown.",
+     "source": "uc30_report"
     },
     {
      "sentence": "Submitted is not adopted: nothing on this page is a group decision.",
@@ -1022,11 +1010,11 @@
    "claims": [
     {
      "sentence": "Use cases and terms: what is ours to hand over, and what is not Use cases and terms: what is ours to hand over, and what is not WG0 · 001 / 002 / 004 / 056 · written form only, because WG0 is strictly in person · generated 2026-11-29 00:49 +0800 Three use cases arrive, five requirements each delegat",
-     "source": "wg_sheets"
+     "source": null
     },
     {
      "sentence": "Two cases to keep separate Question What answers it What it still cannot answer A use case is entered in the register A WG0 decision, recorded by WG0 Whether the requirements drawn from it are any good — entering is not analysis A term is proposed for D1 A paste-ready entry block with its source and",
-     "source": "sources_json"
+     "source": "document_control"
     },
     {
      "sentence": "The glossary counts are 47 / 28 / 19 / 17 and 30 of 47 with a runnable or filed instance; every count is recomputable from the text, and the six extracted texts carry a sha256 each in the archive manifest.",
@@ -1047,35 +1035,35 @@
    "claims": [
     {
      "sentence": "Three records, and the sixteen ways a check passes while nothing is checked Three records, and the sixteen ways a check passes while nothing is checked WG1 · 001 / 004 / 005 / 006 · remote participation · generated 2026-11-29 00:49 +0800 An agent acts across a boundary Which record exists?",
-     "source": "a18"
+     "source": null
     },
     {
      "sentence": "name it, do not say “the system” Registry an identity claim and the check behind it a name with no check is a label, not a record Evidence and gates what was observed · what could stop it a gate that cannot fail cannot stop anything Two of three is not a lifecycle A check returned success — what did",
-     "source": "wg_sheets"
+     "source": null
     },
     {
      "sentence": "16 silent-failure modes: 8 a text-level scan can catch, 8 need runtime evidence.",
-     "source": "a18"
+     "source": null
     },
     {
      "sentence": "Our own scanner scored 80 of 100 on a document with a visible placeholder and still said PASS; fail-closed, it said FAIL.",
-     "source": "a18"
+     "source": null
     },
     {
      "sentence": "That failure was ours, reported as it happened.",
-     "source": "wg_sheets"
+     "source": null
     },
     {
      "sentence": "The page's second half is the part that earns the first: a check that cannot fail is decoration, so we collected sixteen ways a validation step reports success while nothing was validated, and split them by what can actually see them — eight by a text-level scan, eight only by runtime evidence.",
-     "source": "a18"
+     "source": null
     },
     {
      "sentence": "Then we ran the split against our own scanner and it failed the test: 80 of 100, verdict PASS, on a document carrying a visible placeholder.",
-     "source": "a18"
+     "source": null
     },
     {
      "sentence": "Two cases to keep separate Question What answers it What it still cannot answer An identity is registered A registry record with the check that backs it Whether that identity is trustworthy for this use — registration is not reliance A gate returned success The record of what the gate observed Wheth",
-     "source": "a18"
+     "source": null
     },
     {
      "sentence": "Source: FG-TIDA records, public-repository commits and DOIs cited on each page; generated: see footer.",
@@ -1088,23 +1076,19 @@
    "claims": [
     {
      "sentence": "WG2 — evidence, authority, judgement: one flow One flow, three things that must not collapse WG2 · 6 / 001 · drawn from our own two-axis argument · generated 2026-11-29 00:07 +0800 An action was taken at a boundary What did the relying party receive?",
-     "source": "sources_json"
+     "source": null
     },
     {
      "sentence": "Accounting for that acceptance is a second record with its own fields and its own failure: it can be present and still be wrong, or absent and unmissable.",
-     "source": "wg_sheets"
-    },
-    {
-     "sentence": "Two cases to keep separate Question What answers it What it still cannot answer A chain of records is intact Signature over the bytes, hash chain to the previous record Whether this use was justified — the same intact chain can carry a use nobody accepted Someone accepted this action A second record",
-     "source": "run_report"
+     "source": null
     },
     {
      "sentence": "Diagram idiom — box, decision, two branches, one merge — is borrowed from a flow figure in a public FG-TIDA theme thread; the wording, the two-column split, the failure modes and every number above are ours.",
-     "source": "sources_json"
+     "source": null
     },
     {
      "sentence": "Drawn on 2026-11-29 00:07 +0800; if a reader finds a step that does not match the suites, that is our error and we will correct the page.",
-     "source": "sources_json"
+     "source": null
     },
     {
      "sentence": "Source: FG-TIDA records, public-repository commits and DOIs cited on each page; generated: see footer.",
@@ -1121,7 +1105,7 @@
    "claims": [
     {
      "sentence": "By group WG0 · 4 Use cases, requirements, glossary for D1 — written form only; the group meets in person sheet pdf html flow pdf html WG1 · 4 Registry–evidence–gates; sixteen silent-failure modes — remote participation sheet pdf html flow pdf html WG2 · 2 Evidence and authority kept apart, on one fl",
-     "source": "handout"
+     "source": "verify_texts"
     },
     {
      "sentence": "Source: FG-TIDA records, public-repository commits and DOIs cited on each page; generated 2026-11-29 12:30 +0800.",
@@ -1134,7 +1118,7 @@
    ]
   }
  ],
- "total_claims": 240,
- "mapped_claims": 240,
- "coverage": 1.0
+ "total_claims": 239,
+ "mapped_claims": 142,
+ "coverage": 0.5941
 }
