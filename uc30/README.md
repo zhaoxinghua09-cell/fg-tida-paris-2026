@@ -8,6 +8,7 @@ What this folder is: the structure use case 30 never had. The case text exists a
 | File | What it answers |
 |---|---|
 | `UC30_field_matrix.pdf` / `uc30_matrix.html` | Eleven records × twelve checks, one page — the column that broke, not an argument about the verdict |
+| `UC30_format_lane.pdf` / `uc30_format_lane.html` | Ten receipt drafts read from their own text against five questions — a printed sentence with its section under every marked cell |
 | `UC30_CHAIR_QA.pdf` / `uc30_chair_qa.html` | Eight questions a chair asks first, each answered by a file that exists — the last one is answered &ldquo;nobody yet&rdquo; |
 | `UC30_seven_gates.pdf` / `.html` | Which of seven gates we can already answer, which are partial, which are blank |
 | `UC30_vs_peers.pdf` / `uc30_peers.html` | Four use cases side by side: what each one actually hands a reviewer |

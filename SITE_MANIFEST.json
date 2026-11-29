@@ -1,5 +1,5 @@
 {
- "created_at": "2026-11-29T11:16:52+0800",
+ "created_at": "2026-11-29T11:26:04+0800",
  "files": [
   {
    "path": "README.md",
@@ -48,8 +48,8 @@
   },
   {
    "path": "index.html",
-   "bytes": 10460,
-   "sha256": "478680896d06c26af839ea7fc68702cd3227a34d23d394119afcab6e9c8a312f"
+   "bytes": 10515,
+   "sha256": "6a1c7918a379bec7555e27fdc6d67816dd42fa98a3bab05f2d6faef369831da5"
   },
   {
    "path": "pages/beyond-two-cases.html",
@@ -268,8 +268,8 @@
   },
   {
    "path": "uc30/README.md",
-   "bytes": 6344,
-   "sha256": "4cc77ee72d885868d27eb170e8c02f3eda31f470cce25ec6b99247552ef39759"
+   "bytes": 6530,
+   "sha256": "4681bce54b6ab33cc2fed3412b7fa76c38d41ef31711ea072447f4bb2e416f72"
   },
   {
    "path": "uc30/REQUIREMENTS_MAP.md",
@@ -305,6 +305,11 @@
    "path": "uc30/UC30_field_matrix.pdf",
    "bytes": 136805,
    "sha256": "6b45f037ddf22b3b8045c94225ce77d42e9993534b8f0f2a4c75f55128e3d185"
+  },
+  {
+   "path": "uc30/UC30_format_lane.pdf",
+   "bytes": 124820,
+   "sha256": "8c525211b6c5f31d9cf76a76b5924abbd3c0d69cd29bdbc5b8595d593d511ad9"
   },
   {
    "path": "uc30/UC30_seven_gates.pdf",
@@ -392,6 +397,11 @@
    "sha256": "810da8ea7ab71a6139ca4bf1df13f8d27fe50129164ffc559bdad489c6878cc0"
   },
   {
+   "path": "uc30/lane/ten_formats_20261129.json",
+   "bytes": 4450,
+   "sha256": "4455f6fba9997e4df703dcae7a8a6100fd5301ff3fcc70d881de5ebca9c2d7e7"
+  },
+  {
    "path": "uc30/neighbours/neighbours_20261129.json",
    "bytes": 2499,
    "sha256": "7c87541b64cfd91ae2d6d53350bb4c22078eee30ba568c6e8f87ca64c97204b6"
@@ -435,6 +445,11 @@
    "path": "uc30/uc30_chair_qa.html",
    "bytes": 4974,
    "sha256": "23936d08d067afa5c77f64d16599115d9f0026511be2322663f89a21c357dd6f"
+  },
+  {
+   "path": "uc30/uc30_format_lane.html",
+   "bytes": 10810,
+   "sha256": "ea5cad3450a418111a06b71b4a974bcd503fed8786bbd9a2728853042e33858a"
   },
   {
    "path": "uc30/uc30_gates.html",
@@ -622,5 +637,5 @@
    "sha256": "40239f702c8f56adce53bb912eb61458acd6331236073e2a64812cea9bae2c7f"
   }
  ],
- "count": 124
+ "count": 127
 }

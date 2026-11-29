@@ -1,0 +1,208 @@
+{
+ "read_at": "2026-11-29 11:25 +0800",
+ "source": "www.ietf.org/archive/id/<doc>-<rev>.txt, latest rev via datatracker API, 2026-11-29",
+ "rows": [
+  {
+   "doc": "draft-noa-scitt-ai-agent-receipt",
+   "rev": "01",
+   "title": "SCITT profile for AI-agent action receipts",
+   "marks": [
+    "●1",
+    "●2",
+    "○",
+    "◐3",
+    "◐"
+   ],
+   "note": "one action, hash-chained"
+  },
+  {
+   "doc": "draft-mih-scitt-agent-action-capsule",
+   "rev": "06",
+   "title": "Agent action capsule profile",
+   "marks": [
+    "●",
+    "●4",
+    "◐",
+    "◐",
+    "◐5"
+   ],
+   "note": "records refusals too"
+  },
+  {
+   "doc": "draft-sahu-agent-action-receipts",
+   "rev": "00",
+   "title": "Signed, hash-chained action receipts",
+   "marks": [
+    "○",
+    "●6",
+    "○",
+    "○",
+    "○"
+   ],
+   "note": "chain integrity only"
+  },
+  {
+   "doc": "draft-schrock-ep-authorization-receipts",
+   "rev": "13",
+   "title": "Authorization receipts for high-risk actions",
+   "marks": [
+    "●",
+    "●7",
+    "○",
+    "◐8",
+    "○"
+   ],
+   "note": "validity window, not live status"
+  },
+  {
+   "doc": "draft-sabey-succession-receipts",
+   "rev": "05",
+   "title": "Succession receipts for authority transfer",
+   "marks": [
+    "◐",
+    "●",
+    "◐",
+    "●9",
+    "◐"
+   ],
+   "note": "authority moves, successor named"
+  },
+  {
+   "doc": "draft-bailey-scitt-agent-session-receipt",
+   "rev": "00",
+   "title": "Causal provenance receipt for agent sessions",
+   "marks": [
+    "●",
+    "●",
+    "○",
+    "○",
+    "◐"
+   ],
+   "note": "truncation and rollback detection"
+  },
+  {
+   "doc": "draft-wilder-scitt-physical-site-engage-receipt",
+   "rev": "06",
+   "title": "Physical-site engagement receipts",
+   "marks": [
+    "●",
+    "●10",
+    "○",
+    "●11",
+    "◐"
+   ],
+   "note": "revocation decision clock"
+  },
+  {
+   "doc": "draft-gruszka-signed-evaluation-receipts",
+   "rev": "05",
+   "title": "Signed evaluation receipts",
+   "marks": [
+    "○12",
+    "○",
+    "○",
+    "○",
+    "○"
+   ],
+   "note": "bounded on purpose"
+  },
+  {
+   "doc": "draft-ietf-scitt-architecture",
+   "rev": "22",
+   "title": "SCITT architecture, the base layer",
+   "marks": [
+    "●13",
+    "◐",
+    "○",
+    "○",
+    "○"
+   ],
+   "note": "ledger linear and irrevocable"
+  },
+  {
+   "doc": "draft-morrison-acts-for",
+   "rev": "04",
+   "title": "Acts-For: signing in for a person",
+   "marks": [
+    "○",
+    "○",
+    "○",
+    "●14",
+    "●"
+   ],
+   "note": "not a receipt format"
+  }
+ ],
+ "quotes": [
+  {
+   "doc": "noa",
+   "section": "2",
+   "text": "three proof kinds — inclusion, consistency, non-inclusion — with no transparency service"
+  },
+  {
+   "doc": "noa",
+   "section": "1",
+   "text": "hash-chained so that each record commits to its predecessor"
+  },
+  {
+   "doc": "noa",
+   "section": "1.5",
+   "text": "the key registry&rsquo;s encoding, distribution, signing, versioning and revocation rules: listed among what the profile does not define"
+  },
+  {
+   "doc": "mih",
+   "section": "5.5.4",
+   "text": "every Capsule that references a prior Capsule carries a reference to it"
+  },
+  {
+   "doc": "mih",
+   "section": "1",
+   "text": "a Capsule is recorded on every verdict, including refusals"
+  },
+  {
+   "doc": "sahu",
+   "section": "1",
+   "text": "append-only hash chain so that deletion, insertion, reordering, or modification of any previously recorded receipt is detectable"
+  },
+  {
+   "doc": "schrock",
+   "section": "4",
+   "text": "prev_receipt_hash in the authorization context"
+  },
+  {
+   "doc": "schrock",
+   "section": "1.1",
+   "text": "authenticity and log inclusion as of commit time, not current revocation status"
+  },
+  {
+   "doc": "sabey",
+   "section": "1",
+   "text": "the authorities revoked from the predecessor and derived for the successor, with their recorded bases"
+  },
+  {
+   "doc": "wilder",
+   "section": "4.1.10",
+   "text": "chain (REQUIRED, object)"
+  },
+  {
+   "doc": "wilder",
+   "section": "8.8",
+   "text": "revocation decision clock"
+  },
+  {
+   "doc": "gruszka",
+   "section": "1",
+   "text": "a receipt carries no inclusion proof and names no log"
+  },
+  {
+   "doc": "scitt",
+   "section": "4",
+   "text": "a Receipt is a signature over one or more Verifiable Data Structure Proofs"
+  },
+  {
+   "doc": "morrison",
+   "section": "4.1",
+   "text": "rev, the base64url SHA-256 of a revocation pre-image"
+  }
+ ]
+}

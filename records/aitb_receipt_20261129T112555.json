@@ -1,0 +1,14 @@
+{
+ "counts": {
+  "BLOCKED": 0,
+  "FAIL": 0,
+  "PASS": 7,
+  "SKIP": 0
+ },
+ "manifest_root": "282085637b5323927dc3c4f7650fb47040139fc1ebd8b8fc1efd896af5777368",
+ "note": "Sealed after a claim of ours was withdrawn and corrected: use case 30 does ask its decision question; a register field audit was built and run over fifty bodies, scoring thirteen fields and naming seven it cannot score. No local paths; a run by the author is not independent verification.",
+ "preset": "fg-tida-paris-20261128",
+ "run_id": "20261129T112555",
+ "sealed_at": "2026-11-29T11:26:00",
+ "strict": true
+}
