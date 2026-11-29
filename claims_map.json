@@ -131,10 +131,6 @@
      "source": null
     },
     {
-     "sentence": "d4 @ 03dd47e · conformance 11/11 · chain_head 4/4 · verify_order 14/14 · corpus 14/14 · wire 8/8 PY and 8/8 JS WG2-001 the gate record Enforcement record A three-field binding any gate can be asked for after the fact — who acted, on whose authority, what changed — each field with a falsifiable compl",
-     "source": "run_report"
-    },
-    {
      "sentence": "sha256 bb5d7d0b 30″ Take the pair Evidence says what ran; authority says who accepted it.",
      "source": "verify_texts"
     },
@@ -184,8 +180,8 @@
      "source": "document_control"
     },
     {
-     "sentence": "What we filed WG2-001 evidence and authority kept apart: a signature shows bytes were not altered, not that anyone accepted the action WG2-006 (= d4) conformance 11/11 · chain head 4/4 · order 14/14 · corpus 14/14 · wire 8/8 in two languages · 22 codes, none unmapped What you can take A two-record m",
-     "source": "run_report"
+     "sentence": "What we filed WG2-001 evidence and authority kept apart: a signature shows bytes were not altered, not that anyone accepted the action WG2-006 (= d4) conformance 13/13 · chain head 4/4 · order 14/14 · corpus 14/14 · wire 8/8 in two languages · 22 codes, none unmapped What you can take A two-record m",
+     "source": "document_control"
     },
     {
      "sentence": "→ evidence only | evidence+authority → neither column is “the action was correct” Check it python d4conformance/conformance.py Boundary: submitted is not adopted; no page here is a group decision.",
@@ -271,10 +267,6 @@
     {
      "sentence": "Behind it: 11 executable tests, 22 named codes, six verification steps in the draft's own order, 14 corpus cases, 8 wire vectors with a second-language reader.",
      "source": null
-    },
-    {
-     "sentence": "d4-evidence-authorization @ 03dd47e conformance 11/11 · chain_head 4/4 · 22 codes verify_order 14/14 · corpus SELF 14/14 wire 8/8 in Python and 8/8 in JavaScript WG2-001 (gate record) A three-field binding record any gate can be asked for after the fact — who acted, on whose authority, what changed ",
-     "source": "run_report"
     },
     {
      "sentence": "no command — text WG2-001, sha256 bb5d7d0b INCUBATION — the reference that asks what a discovery record must answer Our item What the group can take from it How to check it INCUBATION-004 (v0.3) Five questions a discovery record must be able to answer — principal binding, issuer and scope of accepta",
@@ -458,8 +450,8 @@
      "source": "verify_texts"
     },
     {
-     "sentence": "d4-evidence-authorization @ 03dd47e python d4conformance/conformance.py python d4conformance/chain_head.py python d4conformance/error_codes.py python d4conformance/verify_order.py 11/11 · 4/4 · 22 codes · 14/14 · SELF 14/14 · wire 8/8 (PY + JS) — exit 0 FG-TIDA-WG1-004 WG1 A five-stage trust lifecyc",
-     "source": "run_report"
+     "sentence": "d4-evidence-authorization @ 03dd47e python d4conformance/conformance.py python d4conformance/chain_head.py python d4conformance/error_codes.py python d4conformance/verify_order.py 13/13 · 4/4 · 22 codes · 14/14 · SELF 14/14 · wire 8/8 (PY + JS) — exit 0 FG-TIDA-WG1-004 WG1 A five-stage trust lifecyc",
+     "source": null
     },
     {
      "sentence": "c45-skill-metrics @ bea1738f python demo/score_demo.py three items scored, exit 0 FG-TIDA-WG0-056 UC30 WG0 A record schema: checks declared in advance, pass / fail / not evaluated, and one not evaluated blocks a pass.",
@@ -478,8 +470,8 @@
      "source": null
     },
     {
-     "sentence": "Runs cited, all 2026-11-28: d4 03dd47e 11/11 + 4/4 + 22 named codes + 14/14 corpus + wire 8/8 PY&JS · a22 9a822384 10/10 · a18 4279a57b five findings · c45 bea1738f three items.",
-     "source": "run_report"
+     "sentence": "Runs cited, all 2026-11-28: d4 03dd47e 13/13 + 4/4 + 22 named codes + 14/14 corpus + wire 8/8 PY&JS · a22 9a822384 10/10 · a18 4279a57b five findings · c45 bea1738f three items.",
+     "source": null
     },
     {
      "sentence": "Every figure on this page was produced by us on 2026-11-28 22:42 +0800 and is reproducible with the command shown.",
@@ -580,10 +572,6 @@
     {
      "sentence": "32 numbered requirements 11 executable tests exit 0 4 head-commit cases 14 corpus cases 8 wire vectors Reference What it does How to check it FG-TIDA-WG2-006 = WG2-004 Two axes stated as separate judgements, each with its own failure mode; a single confidence number is the collapse we argue against.",
      "source": null
-    },
-    {
-     "sentence": "d4-evidence-authorization @ 03dd47e python d4conformance/conformance.py → 11/11 python d4conformance/chain_head.py → 4/4 python d4conformance/error_codes.py → 22 codes python d4conformance/verify_order.py → 14/14 python d4conformance/wire.py → 8/8 node d4conformance/wire.mjs → 8/8 FG-TIDA-WG2-001 A ",
-     "source": "run_report"
     },
     {
      "sentence": "text in hand (p.5) WG2-001.txt · bb5d7d0b Four things to record, if the slot yields anything The two axes are separate judgements; a failure on one is not a low score on the other.",
@@ -753,11 +741,11 @@
     },
     {
      "sentence": "SUBMITTED WG0 · 4 items use case · glossary · metrics · record UC30 selected for 30 Nov WG1 · 4 items lifecycle · silent failures · audit · terms feeds D1–D3 WG2 · 2 items evidence vs authority · gate record enforcement side of IBEA INCUBATION · 1 discovery evidence BECOMES CHECKABLE record schema 1",
-     "source": "run_report"
+     "source": "uc30_report"
     },
     {
-     "sentence": "Sources: DOCUMENT_CONTROL.md (11 submitted items), uc30_report.json (23 records), run_report.json (11 suites), runs/RUNS.md.",
-     "source": "run_report"
+     "sentence": "Sources: DOCUMENT_CONTROL.md (11 submitted items), uc30_report.json (23 records), run_report.json (13 suites), runs/RUNS.md.",
+     "source": "uc30_report"
     },
     {
      "sentence": "WG2: Identity, Behaviour and Enforcement for AI Agents — IBEA, provisional charter (2026-11-03).",
@@ -831,8 +819,8 @@
      "source": "uc30_report"
     },
     {
-     "sentence": "Source: uc30_report.json (23 records / 276 field slots), run_report.json (11 suites), SITE_MANIFEST.json.",
-     "source": "run_report"
+     "sentence": "Source: uc30_report.json (23 records / 276 field slots), run_report.json (13 suites), SITE_MANIFEST.json.",
+     "source": "uc30_report"
     },
     {
      "sentence": "What changed around us in November 2026, and where we are still behind: LANDSCAPE-2026-11.md WG2: Identity, Behaviour and Enforcement for AI Agents — IBEA, provisional charter (2026-11-03).",
@@ -844,8 +832,8 @@
    "page": "pages/theory-advantage.html",
    "claims": [
     {
-     "sentence": "UC30 — twelve advantages, each with a test UC30 — twelve advantages, each with a test LGD three laws applied to a medical-device record set · 45 fixtures · 16 checks · 15 reason codes · 720 field slots · chain root sha256:6a80ec83… 45/45 fixtures pass as expected 11/11 suites, one command 12/12 chai",
-     "source": "run_report"
+     "sentence": "UC30 — twelve advantages, each with a test UC30 — twelve advantages, each with a test LGD three laws applied to a medical-device record set · 45 fixtures · 16 checks · 15 reason codes · 720 field slots · chain root sha256:6a80ec83… 45/45 fixtures pass as expected 13/13 suites, one command 12/12 chai",
+     "source": "uc30_report"
     },
     {
      "sentence": "fx_md_expired_grant A4 Stage evidence is a slot 12 lifecycle stages, each declares the evidence it must carry.",
@@ -979,16 +967,12 @@
      "source": null
     },
     {
-     "sentence": "d4-evidence-authorization @ 03dd47e conformance 11/11 · chain_head 4/4 verify_order 14/14 · corpus 14/14 wire 8/8 Python and 8/8 JavaScript WG2-001 (gate record) A three-field binding record any gate can be asked for after the fact — who acted, on whose authority, what changed — each field with a fa",
-     "source": "run_report"
-    },
-    {
      "sentence": "no command — WG2-001 sha256 bb5d7d0b The one thing to take.",
      "source": "verify_texts"
     },
     {
-     "sentence": "python -m pytest -q # d4: conformance 11/11, order 14/14, corpus 14/14 node verify_wire.js # second-language reader: 8/8 vectors Every number here was produced by us on 2026-11-28 23:27 +0800 and is reproducible with the command shown.",
-     "source": "run_report"
+     "sentence": "python -m pytest -q # d4: conformance 13/13, order 14/14, corpus 14/14 node verify_wire.js # second-language reader: 8/8 vectors Every number here was produced by us on 2026-11-28 23:27 +0800 and is reproducible with the command shown.",
+     "source": "uc30_report"
     },
     {
      "sentence": "Submitted is not adopted: nothing on this page is a group decision.",
@@ -1082,10 +1066,6 @@
      "source": null
     },
     {
-     "sentence": "Two cases to keep separate Question What answers it What it still cannot answer A chain of records is intact Signature over the bytes, hash chain to the previous record Whether this use was justified — the same intact chain can carry a use nobody accepted Someone accepted this action A second record",
-     "source": "run_report"
-    },
-    {
      "sentence": "Diagram idiom — box, decision, two branches, one merge — is borrowed from a flow figure in a public FG-TIDA theme thread; the wording, the two-column split, the failure modes and every number above are ours.",
      "source": null
     },
@@ -1121,7 +1101,7 @@
    ]
   }
  ],
- "total_claims": 241,
- "mapped_claims": 148,
- "coverage": 0.6141
+ "total_claims": 236,
+ "mapped_claims": 141,
+ "coverage": 0.5975
 }

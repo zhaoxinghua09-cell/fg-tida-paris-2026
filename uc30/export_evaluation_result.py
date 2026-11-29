@@ -75,6 +75,31 @@ def build(record_path, commit):
     return statement
 
 
+
+def _default_commit():
+    f = os.path.join(HERE, 'PACK_COMMIT.txt')
+    if os.path.exists(f):
+        c = open(f, encoding='utf-8').read().strip()
+        if len(c) == 40:
+            return c
+    return ''
+
+
+def emit_all(commit):
+    fx_dir = os.path.join(HERE, 'fixtures')
+    names = [n for n in sorted(os.listdir(fx_dir))
+             if n.startswith('fx_') and n.endswith('.json') and not n.endswith('.eval-result.json')]
+    done = 0
+    for n in names:
+        st = build(os.path.join(fx_dir, n), commit)
+        out = os.path.join(fx_dir, n.replace('.json', '.eval-result.json'))
+        with open(out, 'wb') as fh:
+            fh.write(canonical(st) + b'\n')
+        done += 1
+    print('emitted %d/%d' % (done, len(names)))
+    return 0 if done == len(names) else 1
+
+
 def self_test():
     fixtures = ['fx_authorized.json', 'fx_duplicate_item.json', 'fx_md_sterilization_subcontractor.json']
     ok = True
@@ -106,8 +131,14 @@ def main():
         return self_test()
     if not args:
         print(__doc__); return 2
+    if '--emit-all' in args:
+        commit = args[args.index('--commit') + 1] if '--commit' in args else _default_commit()
+        if len(commit) != 40:
+            print('a full 40-hex pin is required (pass --commit or write uc30/PACK_COMMIT.txt)')
+            return 2
+        return emit_all(commit)
     record = args[0]
-    commit = args[args.index('--commit') + 1] if '--commit' in args else ''
+    commit = args[args.index('--commit') + 1] if '--commit' in args else _default_commit()
     if len(commit) != 40 or any(ch not in '0123456789abcdefABCDEF' for ch in commit):
         print('a 40-hex --commit is required (the specification requires a full pin)'); return 2
     st = build(record, commit)

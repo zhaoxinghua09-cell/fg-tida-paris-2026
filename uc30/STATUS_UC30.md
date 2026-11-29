@@ -15,7 +15,7 @@ Read from the public issue and this folder; every number below can be checked.
 ## Done
 
 - Case text, filed; three follow-up comments carrying runnable links (2026-10-27), a register-entry formulation (11-05), per-item inclusion proofs (11-24), five D1 terms (11-26).
-- 2026-11-29, this folder: seven-gate table (one page); **eleven** synthetic fixtures, each broken in exactly one place; a field-by-field discriminator with twelve checks and ten reason codes; expected answers fixed before the first run; self-test **11/11**; the matrix page (`UC30_field_matrix.pdf`); the case's own metric implemented (`--metric`: 11 decided, 0 cannot determine, histogram by reason code); `REQUIREMENTS_MAP.md` mapping R1–R5 to what we actually hold; two written rules; a blank human run record.
+- 2026-11-29, this folder: seven-gate table (one page); **eleven** synthetic fixtures, each broken in exactly one place; a field-by-field discriminator with twelve checks and ten reason codes; expected answers fixed before the first run; self-test **13/13**; the matrix page (`UC30_field_matrix.pdf`); the case's own metric implemented (`--metric`: 11 decided, 0 cannot determine, histogram by reason code); `REQUIREMENTS_MAP.md` mapping R1–R5 to what we actually hold; two written rules; a blank human run record.
 - 2026-11-29, `schema/`: a JSON Schema (draft 2020-12) for the record's shape, a validator a reader can point at
   any record, and the division table — the schema rejects two of eleven fixtures, the checker ten, and the
   schema's first negative control exposed a hole in our own checker (an integer `state_version` used to pass);

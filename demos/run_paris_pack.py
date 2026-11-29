@@ -38,6 +38,8 @@ SUITES = [
     ('a18', ['python', 'demo/audit_demo.py'], 'findings'),
     ('c45', ['python', 'demo/score_demo.py'], 'six-dimension score'),
     ('local', ['python', 'uc30/check_uc30.py', '--self-test'], 'self-test 23/23'),
+    ('local', ['python', 'uc30/export_evaluation_result.py', '--emit-all'], 'emitted 23/23'),
+    ('local', ['python', 'uc30/verify_eval_result.py', '--self-test'], 'vectors 9/9'),
 ]
 
 

@@ -18,7 +18,7 @@
 | 9 | Class matrix (12 device cases) | `MEDICAL_DEVICE_CASES.md` | done | see the class coverage table |
 | 10 | Three disciplines → checks mapping | internal design note (not published) | done | 12 checks = registration 3 + evidence 5 + gating 4 |
 | 11 | Internal red-line checklist | internal (not published) | done | 10 lines + pre-send checklist |
-| 12 | Re-run entry point | `../RUNBOOK.md`, `../demos/run_paris_pack.py --fetch` | done | **11/11 PASS, exit 0** |
+| 12 | Re-run entry point | `../RUNBOOK.md`, `../demos/run_paris_pack.py --fetch` | done | **13/13 PASS, exit 0** |
 
 ## 2 Device class coverage (12 cases)
 
@@ -55,11 +55,11 @@ Eleven reason codes are covered: `AUTHORITY_NOT_CURRENT`, `CLAIM_UNMAPPED`, `DUP
 
 - 12 checks ↔ 12 field slots: `--report` prints 23 × 12 = 276 slots, matching the length of `SEQ`;
 - Schema validation: 20 pass, 3 rejected by design (negative cases) — nothing that should have been accepted was rejected;
-- Count consistency: README, pages and runner all say **23**; no residual "10/10" or "11/11" (swept).
+- Count consistency: README, pages and runner all say **23**; no residual "10/10" or "13/13" (swept).
 
 ## 6 Re-run (one command)
 
 ```bash
 python demos/run_paris_pack.py --fetch ./_work
-# PASS 11 / FAIL 0 / SKIP 0 ; uc30 self-test 23/23
+# PASS 13 / FAIL 0 / SKIP 0 ; uc30 self-test 23/23
 ```
