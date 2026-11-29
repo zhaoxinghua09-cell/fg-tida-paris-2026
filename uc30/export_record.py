@@ -18,7 +18,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 FX = os.path.join(HERE, 'fixtures')
 sys.path.insert(0, HERE)
 try:
-    from crosswalk_eval_result import statement as _stmt
+    try:
+        from .crosswalk_eval_result import statement as _stmt
+    except ImportError:
+        from crosswalk_eval_result import statement as _stmt
 except Exception:
     _stmt = None
 

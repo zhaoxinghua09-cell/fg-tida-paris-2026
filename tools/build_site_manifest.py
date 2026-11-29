@@ -15,7 +15,7 @@ def main():
         GIT = "git"
     out = subprocess.check_output([GIT, "ls-files", "--cached", "--others", "--exclude-standard"], cwd=ROOT, text=True).splitlines()
     files = []
-    EXCLUDE = ("_work/", "._work/", "runs/", "__pycache__/", ".tmp")
+    EXCLUDE = ("_work/", "._work/", "runs/", "__pycache__/", ".tmp", "dist/", "build/", ".egg-info")
     for rel in sorted(out):
         rel = rel.strip()
         if not rel or rel == "SITE_MANIFEST.json":

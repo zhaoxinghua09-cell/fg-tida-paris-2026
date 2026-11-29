@@ -5,8 +5,9 @@
 ## Run
 
 ```bash
-python uc30/uc30_mcp.py --self-test     # 3 tools; chain 12/12
-python uc30/uc30_mcp.py --stdio         # MCP over stdin/stdout
+pip install uc30==0.1.0                 # PyPI package
+uc30-mcp --self-test                    # 3 tools; chain 12/12
+uc30-mcp --stdio                        # MCP over stdin/stdout
 ```
 
 DSH profile entry (example):
@@ -15,9 +16,9 @@ DSH profile entry (example):
 {
   "mcpServers": {
     "uc30": {
-      "command": "python",
-      "args": ["D:/path/to/repo/uc30/uc30_mcp.py", "--stdio"],
-      "env": { "UC30_ROOT": "D:/path/to/repo" }
+      "command": "D:/Workbuddy/tools/uc30-venv/Scripts/uc30-mcp.exe",
+      "args": [],
+      "cwd": "D:/Workbuddy/tools"
     }
   }
 }

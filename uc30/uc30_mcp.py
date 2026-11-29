@@ -19,10 +19,22 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.environ.get("UC30_ROOT") or (os.path.dirname(HERE) if os.path.basename(HERE) == "uc30" else HERE)
 sys.path.insert(0, HERE)
 
-from check_uc30 import check, fields  # noqa: E402
-from verify_chain import verify  # noqa: E402
-from crosswalk_eval_result import statement  # noqa: E402
-import export_record  # noqa: E402
+try:
+    from .check_uc30 import check, fields  # noqa: E402
+except ImportError:
+    from check_uc30 import check, fields  # noqa: E402
+try:
+    from .verify_chain import verify  # noqa: E402
+except ImportError:
+    from verify_chain import verify  # noqa: E402
+try:
+    from .crosswalk_eval_result import statement  # noqa: E402
+except ImportError:
+    from crosswalk_eval_result import statement  # noqa: E402
+try:
+    from . import export_record  # noqa: E402
+except ImportError:
+    import export_record  # noqa: E402
 
 TOOLS = [
     {"name": "uc30_check", "description": "Validate one UC30 record; returns verdict, reason, detail.",
