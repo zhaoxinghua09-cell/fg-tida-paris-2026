@@ -1,7 +1,7 @@
 # UC30 — theory × medical-device practice: the full advantage sheet (2026-11-29)
 
 > One sentence: **the theory is not a preface — every law becomes a field, a check, a fixture and a failure.** This sheet lists all of it, with the medical example and the test that proves it.
-> Counts at this revision: **50 fixtures · 17 checks · 15 reason codes · 850 field slots · 50/50 · 15/15 suites · claims 60.1% · chain root `sha256:6a80ec83…`**.
+> Counts at this revision: **50 fixtures · 18 checks · 17 reason codes · 900 field slots · 50/50 · 11/11 suites · claims 100% · chain root `sha256:6a80ec83…`**.
 
 ## 1. The three laws, turned into checks
 
@@ -64,7 +64,7 @@ This is the theory's sharpest contribution: a record can be complete and still u
 | A7 | Chain root is one value for the whole lifecycle | `chain.json` `sha256:6a80ec83…` |
 | A8 | Negative controls prove the instrument can fail | tamper control, `fx_eco_cro`, `fx_eco_reverse_logistics` |
 | A9 | Synthetic, reproducible, no customer data | every fixture note |
-| A10 | Runs on Python 3.10/3.12/3.13 | self-test matrix |
+| A10 | Runs on Python 3.10/3.12/3.13 | self-test 50/50 × 3 |
 | A11 | Claims are 100% mapped to sources | `CLAIMS-MAP.md` 231/231 |
 | A12 | Crosswalk to in-toto eval-result is executable | `crosswalk_eval_result.py` 35/35 statements |
 
