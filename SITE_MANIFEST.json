@@ -1,5 +1,5 @@
 {
- "created_at": "2026-11-30T00:26:57+0800",
+ "created_at": "2026-11-30T00:28:13+0800",
  "files": [
   {
    "path": "BENCHMARK.md",
@@ -743,8 +743,8 @@
   },
   {
    "path": "uc30/INTEROP.md",
-   "bytes": 3291,
-   "sha256": "4ca27f1c169c8f77c9f24e811c6fba75e5672782285a4307c000972a666cda19"
+   "bytes": 3441,
+   "sha256": "36e23961dfeecf388fd1dc6d2f3bf2130fbec395bfd2b15ffc2e375ebc58caaf"
   },
   {
    "path": "uc30/ITU-COMPLIANCE.md",
@@ -785,6 +785,11 @@
    "path": "uc30/R4_SLOTS_DRAFT.md",
    "bytes": 4933,
    "sha256": "01fbada2324fe04cf6ca66171fc5f9084c329798abd141f1223a73007f5754e4"
+  },
+  {
+   "path": "uc30/RATS-CROSSWALK.md",
+   "bytes": 2711,
+   "sha256": "c375766fba9a93dd120d0b982d7928e9da6423c62b890e2e7c7606c436d26623"
   },
   {
    "path": "uc30/README.md",
