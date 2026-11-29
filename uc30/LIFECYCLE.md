@@ -61,4 +61,4 @@ Also noted: GB/Z 185-2026 (agent interconnection) as a record-profile reference,
 - All twelve are **synthetic**; no real device, no production data.
 - The stage declaration is **self-declared** by the record; the checker verifies presence and trace, not the truth of the declaration.
 - The six class cases plus these twelve stage cases cover the lifecycle **at one decision point per stage**, not every activity inside a stage.
-- Independent third-party re-run (G5) and named expert review (G1/G11) remain **0**; see `COMPLETION.md` §4.
+- Independent third-party re-run (G5) now has **2 receipts** (2026-11-29); named expert review (G1/G11) remains **0**; see `COMPLETION.md` §4.
