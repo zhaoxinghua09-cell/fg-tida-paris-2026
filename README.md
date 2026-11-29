@@ -12,7 +12,7 @@ Every number here was produced by us on 2026-11-28; nothing here is a group deci
 
 - **[Overview (5 pages)](pages/overview.pdf)** — the eleven items, four runnable, one document, six described from text with a hash per file.
 - **[Mapping page (1 page)](pages/mapping.pdf)** — group by group: the item, the words it can be taken in, and how to check it.
-- **[Nine gates](pages/nine-gates.pdf)** — our own pre-publication check, including what is **not** met (G1, G9, G10, G11 at 0/4; G5 has 2 receipts).
+- **[Nine gates](pages/nine-gates.pdf)** — our own pre-publication check, including what is **not** met (G1, G9, G10, G11 at 0/4; G5 has 3 receipts).
 - **[Competitor matrix, first version](pages/matrix.pdf)** — eight dimensions × seven parties, kept for the record; it has since been narrowed to the four parties we could check line by line in `pages/peers-matrix.pdf`, and the landscape note below explains why the field is larger than either page suggests.
 
 **Per-group take-away sheets** (one page each, the group's own items with the one thing to take and the command that proves it): `pages/wg-sheet-wg0.{html,pdf}`, `pages/wg-sheet-wg1.{html,pdf}`, `pages/wg-sheet-wg2.{html,pdf}`. Each group also has **one flow page** in the same visual language — `pages/wg0-flow.{html,pdf}` (whose act: entering versus analysing), `pages/wg1-flow.{html,pdf}` (three records, and the sixteen silent-failure modes split 8 + 8), `pages/wg2-flow.{html,pdf}` (evidence, authority, judgement).
@@ -53,7 +53,7 @@ Anonymous read of this repository was verified on 2026-11-28 without any credent
 ## What is not in this repository, and why
 
 - **The six extracted texts are not republished here.** Their sha256 prefixes are given above; the texts themselves stay with the group's own submission record. A description is not a republication of someone else's document.
-- **No run here is independent verification by the author.** G9 remains 0/4; **G5 has two independent receipts** (2026-11-29, Linux/Ubuntu; see below) but not 4/4.
+- **No run here is independent verification by the author.** G9 remains 0/4; **G5 has three independent receipts** (2026-11-29, Linux/Ubuntu; see below) but not 4/4.
 - **WG0 is written-only at Paris.** The co-chair has confirmed the presentation is in person only, so no speaking slot is assumed in these pages.
 - **Submitted is not adopted.** Nothing here is a group decision, and the d4 selection is unconfirmed.
 
@@ -153,5 +153,5 @@ Content is **CC BY 4.0** (`LICENSE`); code is **MIT** (`LICENSE-CODE`). Verifica
 ## External review (review-level, not execution)
 
 - **Qwen** (`builtin-llm-qwen35-4b`, via WeKnora), 2026-11-29 — different vendor, retrieval-based, no clone and no run. Verdicts: claims 1/2/3/5 PASS; claim 4 (`claims 240/240`) **UNVERIFIED** because the model did not see the `claims_map.py` output. This is a review, not a conversion of any claim into external evidence; it does not change any evidence level.
-- **G5: two independent receipts (2026-11-29).** (1) A. P. (no connection to our accounts), Linux: minimal `52/52`; full pack `10 PASS / 1 FAIL` because optional `cbor2` was missing, `11/11` with `cbor2`/`cryptography`/`jcs`. That is finding **F-01**: a missing module is now **SKIP**, not FAIL (`requirements-d4.txt`). Receipt: [W3C 0096](https://lists.w3.org/Archives/Public/public-agentprotocol/2026Nov/0096.html). (2) Lars Kersten Kroehl (no connection), Ubuntu 24.04, Python 3.13.18: minimal `52/52`; did not run the networked pack because of an egress allowlist — the right call. Receipt: `runs/self/20261129-lars.md`.
+- **G5: three independent receipts (2026-11-29).** (1) A. P. (no connection to our accounts), Linux: minimal `52/52`; full pack `10 PASS / 1 FAIL` because optional `cbor2` was missing, `11/11` with `cbor2`/`cryptography`/`jcs`. That is finding **F-01**: a missing module is now **SKIP**, not FAIL (`requirements-d4.txt`). Receipt: [W3C 0096](https://lists.w3.org/Archives/Public/public-agentprotocol/2026Nov/0096.html). (2) Lars Kersten Kroehl (no connection), Ubuntu 24.04, Python 3.13.18: minimal `52/52`; did not run the networked pack because of an egress allowlist — the right call. Receipt: `runs/self/20261129-lars.md`. (3) Konrad Gruszka: 12 frozen vectors, all 12 match outcome/policy_action on Py3.10/3.11; no UC30 code run; five documentation/schema differences recorded. Receipt: `runs/self/20261129-konrad.md`.
 
