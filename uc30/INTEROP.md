@@ -25,6 +25,7 @@
 | W3C VC Data Model 2.0 | export | **shape only** | `export_record.py --format vc` | no issuer DID/key is shipped; `proof: null` |
 | SCITT (RFC 9943) | export | **shape only** | statement shape via in-toto export | no public transparency-service account; submission would need one |
 | GUAC (OpenSSF) | export | **runnable (structure)** | `export_record.py --format dsse` | DSSE envelope only; signatures empty; GUAC ingestion not executed |
+| RATS AI model admission | mapping | **crosswalk draft** | `RATS-CROSSWALK.md` | no CBOR/COSE/EAT; no runtime measurement, epoch or status object |
 | ACS verdict-evidence | mapping | **draft** | field names in `CROSSWALK-IN-TOTO.md` | predicate not merged |
 | NTI-1 conformance corpus | mapping | **draft** | `COMPETITORS.md` / matrix pack | their runner format owns the interface |
 | C2PA | — | **not applicable** | — | only relevant if a record carries media |
