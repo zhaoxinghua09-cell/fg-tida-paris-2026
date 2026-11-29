@@ -8,6 +8,7 @@ import hashlib, json, os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, 'chains', 'full')
+PASSPORT = {'subject_id': 'dev-ip400', 'udi': '(01)09501101530003', 'manufacturer': 'synthetic-manufacturer', 'model': 'IP-400'}
 STAGES = ['concept', 'design', 'risk', 'vv', 'clinical', 'supplier', 'production',
           'registration', 'postmarket', 'capa', 'fsca', 'retirement']
 REQS = {
@@ -68,8 +69,10 @@ def build(stage, prev, prev_digest):
     provided = {r: items[n] for n, r in enumerate(reqs)}
     stake = STAKE[stage]
     sev = {s: items[n % len(items)] for n, s in enumerate(stake)}
+    passport_root = 'sha256:' + h(canon(PASSPORT))
     lc = {'stage': stage, 'requirements': reqs, 'provided': provided,
-          'stakeholders': stake, 'stakeholder_evidence': sev}
+          'stakeholders': stake, 'stakeholder_evidence': sev,
+          'subject_id': PASSPORT['subject_id'], 'passport_root': passport_root}
     if prev:
         lc['predecessor'] = 'chains/full/%s.json' % prev
         lc['predecessor_digest'] = prev_digest
@@ -97,8 +100,11 @@ def main():
         prev = stage
         prev_digest = digests[-1]
     chain_root = 'sha256:' + h('|'.join(digests))
-    manifest = {'chain': 'full-lifecycle', 'stages': STAGES, 'records': digests, 'chain_root': chain_root}
+    manifest = {'chain': 'full-lifecycle', 'stages': STAGES, 'records': digests, 'chain_root': chain_root,
+                'subject_id': PASSPORT['subject_id'], 'passport_root': 'sha256:' + h(canon(PASSPORT))}
     json.dump(manifest, open(os.path.join(OUT, 'chain.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    json.dump({'identity': PASSPORT, 'passport_root': 'sha256:' + h(canon(PASSPORT))},
+              open(os.path.join(OUT, 'passport.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print('chain written: %d stages, root %s' % (len(STAGES), chain_root[:20]))
 
 

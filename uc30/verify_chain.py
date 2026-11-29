@@ -35,11 +35,17 @@ def verify(d):
     if err:
         return False, err, []
     rows, prev, prev_digest = [], None, None
+    pp = os.path.join(d, 'passport.json')
+    if not os.path.exists(pp):
+        return False, 'missing passport.json', rows
+    passport = json.load(open(pp, encoding='utf-8'))
     for s in STAGES:
         r = recs[s]
         lc = r.get('lifecycle') or {}
         if lc.get('stage') != s:
             return False, 'record %s declares stage %r' % (s, lc.get('stage')), rows
+        if lc.get('subject_id') != (passport.get('identity') or {}).get('subject_id') or lc.get('passport_root') != passport.get('passport_root'):
+            return False, 'record %s does not cite the chain passport' % s, rows
         if s == 'concept':
             if lc.get('predecessor'):
                 return False, 'concept must not have a predecessor', rows
@@ -68,6 +74,8 @@ def self_test():
     tampered['evidence'][0]['artifact_sha256'] = '0' * 64
     tmp = os.path.join(HERE, '.tmp-chain-tamper')
     os.makedirs(tmp, exist_ok=True)
+    import shutil
+    shutil.copy2(os.path.join(d, 'passport.json'), os.path.join(tmp, 'passport.json'))
     for s in STAGES:
         doc = tampered if s == 'vv' else recs[s]
         json.dump(doc, open(os.path.join(tmp, s + '.json'), 'w', encoding='utf-8'), ensure_ascii=False)

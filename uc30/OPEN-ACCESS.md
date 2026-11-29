@@ -16,10 +16,10 @@ Both are OSI/CC-approved permissive licenses. Re-use, forking, commercial use an
 Every core check runs **offline, with the Python standard library only**:
 
 ```bash
-python uc30/check_uc30.py --self-test     # 48/48
-python uc30/check_uc30.py --report        # 816 field slots
+python uc30/check_uc30.py --self-test     # 50/50
+python uc30/check_uc30.py --report        # 900 field slots
 python uc30/verify_chain.py --self-test   # 12/12 + tamper control
-python uc30/crosswalk_eval_result.py --self-test  # 48/48 statements
+python uc30/crosswalk_eval_result.py --self-test  # 50/50 statements
 ```
 
 No token, no login, no `pip install`, no network. A reader can copy the folder to an air-gapped machine and get the same verdicts.
@@ -30,7 +30,7 @@ No token, no login, no `pip install`, no network. A reader can copy the folder t
 |---|---|---|
 | JSON Schema (draft 2020-12) | produce or validate any record | `uc30/schema/evidence_record.schema.json` |
 | Record fixtures | copy the shape | `uc30/fixtures/*.json` |
-| Checker | run the 17 checks on their own record | `uc30/check_uc30.py <record>` |
+| Checker | run the 18 checks on their own record | `uc30/check_uc30.py <record>` |
 | Chain manifest | link a full lifecycle by digest | `uc30/chains/full/chain.json` |
 | Crosswalk emitter | carry the record as in-toto eval-result | `uc30/crosswalk_eval_result.py` |
 | Python import | `from uc30.check_uc30 import fields` | stdlib only |
