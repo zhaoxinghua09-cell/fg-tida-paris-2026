@@ -1,0 +1,135 @@
+[
+ {
+  "case": "fx_authorized",
+  "valid": true,
+  "errors": []
+ },
+ {
+  "case": "fx_duplicate_item",
+  "valid": true,
+  "errors": []
+ },
+ {
+  "case": "fx_md_audit_trail_order",
+  "valid": true,
+  "errors": []
+ },
+ {
+  "case": "fx_md_batch_release",
+  "valid": true,
+  "errors": []
+ },
+ {
+  "case": "fx_md_change_impact",
+  "valid": true,
+  "errors": []
+ },
+ {
+  "case": "fx_md_class1_dressing",
+  "valid": true,
+  "errors": []
+ },
+ {
+  "case": "fx_md_class3_pacemaker_vigilance",
+  "valid": false,
+  "errors": [
+   {
+    "path": "evidence/1/state_version",
+    "keyword": "type",
+    "message": "None is not of type 'string'"
+   }
+  ]
+ },
+ {
+  "case": "fx_md_expired_grant",
+  "valid": true,
+  "errors": []
+ },
+ {
+  "case": "fx_md_ifu_revision_scope",
+  "valid": true,
+  "errors": []
+ },
+ {
+  "case": "fx_md_ivd_glucose_supplier",
+  "valid": true,
+  "errors": []
+ },
+ {
+  "case": "fx_md_pms_report",
+  "valid": true,
+  "errors": []
+ },
+ {
+  "case": "fx_md_samd_dcr_duplicate",
+  "valid": true,
+  "errors": []
+ },
+ {
+  "case": "fx_md_sterilization_subcontractor",
+  "valid": true,
+  "errors": []
+ },
+ {
+  "case": "fx_md_udi_without_claim",
+  "valid": true,
+  "errors": []
+ },
+ {
+  "case": "fx_order_violation",
+  "valid": true,
+  "errors": []
+ },
+ {
+  "case": "fx_registry_drift",
+  "valid": true,
+  "errors": []
+ },
+ {
+  "case": "fx_scope_not_covering",
+  "valid": true,
+  "errors": []
+ },
+ {
+  "case": "fx_tampered_evidence",
+  "valid": true,
+  "errors": []
+ },
+ {
+  "case": "fx_unauthorized_same_shape",
+  "valid": true,
+  "errors": []
+ },
+ {
+  "case": "fx_unclaimed_item",
+  "valid": true,
+  "errors": []
+ },
+ {
+  "case": "fx_unenrolled_producer",
+  "valid": true,
+  "errors": []
+ },
+ {
+  "case": "fx_unversioned_item",
+  "valid": false,
+  "errors": [
+   {
+    "path": "evidence/1",
+    "keyword": "required",
+    "message": "'state_version' is a required property"
+   }
+  ]
+ },
+ {
+  "case": "fx_version_wrong_type",
+  "valid": false,
+  "errors": [
+   {
+    "path": "evidence/0/state_version",
+    "keyword": "type",
+    "message": "7 is not of type 'string'"
+   }
+  ]
+ }
+]

@@ -86,13 +86,14 @@ def _default_commit():
 
 
 def emit_all(commit):
+    os.makedirs(os.path.join(HERE, 'eval-results'), exist_ok=True)
     fx_dir = os.path.join(HERE, 'fixtures')
     names = [n for n in sorted(os.listdir(fx_dir))
              if n.startswith('fx_') and n.endswith('.json') and not n.endswith('.eval-result.json')]
     done = 0
     for n in names:
         st = build(os.path.join(fx_dir, n), commit)
-        out = os.path.join(fx_dir, n.replace('.json', '.eval-result.json'))
+        out = os.path.join(HERE, 'eval-results', n.replace('.json', '.eval-result.json'))
         with open(out, 'wb') as fh:
             fh.write(canonical(st) + b'\n')
         done += 1
@@ -142,7 +143,7 @@ def main():
     if len(commit) != 40 or any(ch not in '0123456789abcdefABCDEF' for ch in commit):
         print('a 40-hex --commit is required (the specification requires a full pin)'); return 2
     st = build(record, commit)
-    out = args[args.index('--out') + 1] if '--out' in args else record.replace('.json', '.eval-result.json')
+    out = args[args.index('--out') + 1] if '--out' in args else os.path.join(HERE, 'eval-results', os.path.basename(record).replace('.json', '.eval-result.json'))
     with open(out, 'wb') as fh:
         fh.write(canonical(st) + b'\n')
     print('wrote', out)
