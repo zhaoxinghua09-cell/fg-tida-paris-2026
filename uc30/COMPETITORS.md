@@ -6,7 +6,7 @@
 ## 1. Method
 
 - **FG-TIDA neighbours**: issue bodies read through the GitHub API on 2026-11-29; metrics from `uc30/neighbours/neighbours_20261129.json` (length, requirement rows, code mentions, decision question, placeholders).
-- **External objects**: in-toto attestation `#565` (37 comments, updated 2026-11-29), ACS `#297` (9 comments, updated 2026-11-29), NTI-1, AAF.
+- **External objects**: in-toto attestation `#575` (open, updated 2026-10-17) and `#618` (open, updated 2026-11-28); the old `#565` link no longer resolves, ACS `#297` (9 comments, updated 2026-11-29), NTI-1, AAF.
 - **Latest regulatory/technical**: EU AI Act + MDR single-evidence discussion, FDA 2026 docket FDA-2026-N-7874, ISO/IEC 42001 + EN 18286, GB/Z 185-2026.
 
 ## 2. FG-TIDA neighbours (the same register)
@@ -25,7 +25,7 @@
 
 | Object | What it standardises | Lifecycle coverage | Runnable evidence | Relation to UC30 |
 |---|---|---|---|---|
-| **in-toto attestation `#565`** (eval-result predicate) | a predicate for AI/ML evaluation results | none; single predicate | validator + vectors in the PR branch | UC30 can carry it as one record type, not replace it |
+| **in-toto attestation `#575`** (eval-result predicate) | a predicate for AI/ML evaluation results | none; single predicate | validator + vectors in the PR branch | UC30 can carry it as one record type, not replace it |
 | **ACS `#297`** (verdict-evidence-v1) | a verdict-evidence predicate in the agent-control standard | adjudication point only | schema + draft | complementary; UC30 adds stage + trace |
 | **NTI-1** | runtime enforcement sidecar; witness/receipt | runtime, not lifecycle | `validate.py` + conformance corpus | external reference we test against, not a lifecycle model |
 | **AAF** | accountable-agent framework | policy-level | not a record format | framing, not a competitor |
@@ -94,7 +94,7 @@ None of the 12 carries a runnable, negative-controlled, stage-complete record se
 | **C2PA** | [spec 2.5](https://spec.c2pa.org/specifications/specifications/2.5/specs/C2PA_Specification.html), October 2026 (2.4 superseded) | content provenance manifests | content, not regulated device records |
 | **W3C VC Data Model 2.0** | W3C Recommendation (May 2025) | credential layer | UC30 record can be wrapped; VC does not check evidence |
 | **W3C VC 2.1** | [WD 2026-10-22](https://www.w3.org/TR/2026/WD-vc-data-model-2.1-20261022/) (not final) | next VC revision | future alignment |
-| **in-toto eval-result** | [#565](https://github.com/in-toto/attestation/pull/565), #575 PR, #618 profile; third-party summary [EvaluationResult v1](https://councilof.ai/attestations/evaluation-result/v1/) | evaluation result predicate + counts | crosswalk drafted; not adopted |
+| **in-toto eval-result** | [#575](https://github.com/in-toto/attestation/pull/575) (open), [#618](https://github.com/in-toto/attestation/pull/618) (profile, open); third-party summary [EvaluationResult v1](https://councilof.ai/attestations/evaluation-result/v1/) | evaluation result predicate + counts | crosswalk drafted; not adopted |
 | **ACS verdict-evidence** | #297 (9 comments), active | verdict predicate | complementary adjudication layer |
 | **NTI-1** | pinned `0b5e126`; conformance corpus | runtime enforcement sidecar | external reference; not lifecycle |
 | **AAF** | framework | accountability framing | not a record format |
