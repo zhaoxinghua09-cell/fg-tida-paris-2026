@@ -1,0 +1,40 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>UC53 neighbours</title>
+<style>
+@page{size:A4 landscape;margin:9mm}
+body{font-family:'Segoe UI','Microsoft YaHei',Arial;color:#16181c;font-size:8.1pt;margin:0}
+.hd{font-size:7.4pt;letter-spacing:.7pt;color:#5a6068;text-transform:uppercase}
+h1{font-size:14pt;margin:1.3mm 0 1mm}
+.claim{font-size:9.6pt;font-weight:700;border-left:4pt solid #16181c;padding-left:3mm;margin:0 0 2.6mm}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+th{font-size:6.4pt;letter-spacing:.3pt;text-transform:uppercase;color:#5a6068;text-align:left;
+   border-bottom:1.1pt solid #16181c;padding:1mm 1.4mm}
+td{border-bottom:.4pt solid #e2e5ea;padding:1.7mm 1.4mm;vertical-align:top;line-height:1.34}
+td.who{width:20%}
+td.who b{display:inline-block;font-family:Consolas,monospace;font-size:8.4pt;margin-right:1.2mm}
+td.who span{display:block;font-size:7.2pt;color:#5a6068}
+td.who .sec{color:#16181c;margin-top:.5mm}
+td.who .st{margin-top:.8mm;font-family:Consolas,monospace;font-size:6.7pt}
+td.ah{width:24%;background:#fbf7ee}
+td.ln{width:7%;font-size:7pt;text-align:right}
+a{color:#16181c}
+.strip{display:flex;gap:3mm;margin-top:2.4mm}
+.strip>div{flex:1;border:.5pt solid #d6dae0;background:#f7f8fa;padding:1.8mm 2.4mm;font-size:7.4pt;line-height:1.36}
+.strip b{display:block;font-size:6.5pt;letter-spacing:.6pt;text-transform:uppercase;color:#5a6068;margin-bottom:.8mm}
+.mono{font-family:Consolas,monospace;font-size:7.4pt}
+.foot{color:#5a6068;font-size:6.6pt;border-top:.4pt solid #d6dae0;margin-top:2mm;padding-top:1mm}
+</style></head><body>
+<div class="hd">FG-TIDA register &middot; use case 53 against its three nearest neighbours &middot; read 2026-11-29 09:21 +0800</div>
+<h1>Three cases that each hold something ours does not, and what we did about it</h1>
+<div class="claim">Saying a neighbour is ahead is cheaper than copying it. Two of these four were copied into the instrument the same day; two are named as gaps that stay open.</div>
+<table>
+<tr><th>neighbour</th><th style="width:24%">what it puts on the table</th><th style="width:25%">what our kit already does with it</th><th>where it is ahead of us</th><th></th></tr>
+<tr><td class="who"><b>#71</b><span>Miroslav Milenkovic · independent</span><span class="sec">financial services</span><span class="st">open &middot; 16 comments</span></td><td>How old may the authority check be when an agent pays? One revocation under two payment timings.</td><td>`check_age`: every stage records when authority was checked; the grant carries a window; our fixture is 120 h against 24 h.</td><td class="ah">Sixteen comments, one of them from an implementer (AER-1) whose record has five named outcomes and holds the check inside the receipt. Our window is a flat 24 h, not bound to what is being paid for.</td><td class="ln"><a href="https://github.com/fg-tida-wg0/use-cases/issues/71">issue 71</a></td></tr><tr><td class="who"><b>#62</b><span>SPAR · Dr Arjhun Swaminathan</span><span class="sec">cross-sector, financial first</span><span class="st">open &middot; 7 comments</span></td><td>A principal who can no longer withdraw their agent — incapacity, death, a court acting for the person.</td><td>`withdrawn` is terminal and must be entered by the accountable human, with a release-grade record.</td><td class="ah">Seven comments; a pass that expires in 300 seconds is already in a live draft, and withdrawal by a court or an estate has been taken up as an open issue in that draft’s next version. Our stop assumes a living principal able to act.</td><td class="ln"><a href="https://github.com/fg-tida-wg0/use-cases/issues/62">issue 62</a></td></tr><tr><td class="who"><b>#46</b><span>World Privacy Forum · Pam Dixon</span><span class="sec">financial services, two governing regimes</span><span class="st">open &middot; 2 comments</span></td><td>Standing delegation to an agent operator, re-conferred to every agent act, paid across two regimes.</td><td>One grant, one scope list, one expiry — enough for a single organisation, not for two regulators at once.</td><td class="ah">A 22,500-character filing that reads Visa rule 4.1.23.4 in full and puts Mastercard’s Verifiable Intent next to it, clause by clause. Our R4 slot draft stops before the regulator’s answer and has none.</td><td class="ln"><a href="https://github.com/fg-tida-wg0/use-cases/issues/46">issue 46</a></td></tr><tr><td class="who"><b>#77</b><span>Wei Wu · individual expert</span><span class="sec">cross-sector supply chain</span><span class="st">open &middot; 3 comments</span></td><td>Cross-organisational reuse of scoped assurance findings for agentic AI components.</td><td>Evidence digests are leaves of one committed batch; scope is checked only inside a single estate.</td><td class="ah">Three comments that land the distinction we do not have: a finding crossing an organisation boundary must travel as a record with its scope, or the receiver is inheriting a label. Two catalogs, not one.</td><td class="ln"><a href="https://github.com/fg-tida-wg0/use-cases/issues/77">issue 77</a></td></tr>
+</table>
+<div class="strip">
+<div><b>Copied, not admired</b>#71’s freshness bound became <span class="mono">check_age</span> plus a 24-hour window and a failing fixture. #77’s "scope must travel in the record" was already ours through <span class="mono">scope_covers</span>, and is now said in the page rather than left implicit.</div>
+<div><b>Named and left open</b>The principal who cannot act (#62) and two regimes at once (#46) are not fixed here. Adding a court-entered withdrawal would need a representation we have no evidence for; adding a second regulator would need a real second rule text. Neither is faked.</div>
+<div><b>What the counts mean</b>Comments are attention, not quality, and are quoted as read on 2026-11-29. #71’s sixteen include the only implementer in this set; #46’s two include the author’s own line-by-line reading of a 900-page rule book.</div>
+<div><b>What this page cannot support</b>No claim that our checks are better than these cases. It supports one claim only: where a neighbour names a sharper requirement, we either implemented it or listed it as a gap.</div>
+</div>
+<div class="foot">Issues read through the public API on 2026-11-29; each link is the case itself. Our instrument and its eleven fixtures: <span class="mono">uc53/UC53_lifecycle.pdf</span>. Nothing here is a group decision, and no text of another author’s case is reproduced beyond a one-line summary.</div>
+</body></html>

@@ -102,18 +102,22 @@ The subject is different from #30 — not one batch of three acts, but a sequenc
 stop: `candidate → verified → released → monitored`, plus `withdrawn` as a terminal stop that
 nothing may follow. Every stage must carry its own gate record, a version that advances, evidence
 whose digest is in the committed batch, an enrolled actor, and a grant that is live at the moment
-of entry. Ten checks; eight reason codes; eight synthetic records, one defect each, expected
-verdicts fixed before the first run.
+of entry. Eleven checks; ten reason codes; eleven synthetic records, one defect each, expected verdicts
+fixed before the first run — two of those records were built by a red team against our own checker,
+which is how two holes were found.
 
 ```bash
 cd uc53
 python build_fixtures_uc53.py
-python check_uc53.py --self-test    # 8/8 as expected
-python check_uc53.py --metric       # artefacts 8 | decided 7 | cannot determine 1
+python redteam_uc53.py              # two probes aimed at our own checker
+python check_uc53.py --self-test    # 11/11 as expected
+python check_uc53.py --metric       # artefacts 11 | decided 9 | cannot determine 2
 ```
 
 `uc53/UC53_lifecycle.pdf` is the one page: the five stages across the top with the gate each must
-carry, the eight records below with the column that broke. `uc53/RUN_RECORD.md` records the run —
+carry, the eleven records below with the column that broke, and a box naming the two defects the red
+team found. `uc53/UC53_vs_neighbours.pdf` compares the case with #71, #62, #46 and #77 and says where
+each of them is ahead; one requirement from #71 became a check here, two are left as named gaps. `uc53/RUN_RECORD.md` records the run —
 including the first build's crash, which is kept rather than tidied away.
 
 ## The register, read whole

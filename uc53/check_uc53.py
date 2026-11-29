@@ -5,7 +5,7 @@
     python check_uc53.py --metric
     python check_uc53.py --fields
 """
-import hashlib, json, os, sys
+import hashlib, datetime, json, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FX = os.path.join(HERE, 'fixtures')
@@ -17,7 +17,7 @@ SCOPE = {'candidate': 'verify', 'verified': 'verify', 'released': 'release', 'mo
          'withdrawn': 'release'}
 
 SEQ = ['registry_root', 'stage_order', 'withdrawal_terminal', 'gate_evidence', 'inclusion',
-       'state_version', 'grantee_enrolled', 'producer_enrolled', 'scope_covers', 'grant_current']
+       'state_version', 'producer_enrolled', 'grantee_enrolled', 'scope_covers', 'check_age', 'grant_current']
 
 
 def canon(o):
@@ -63,21 +63,46 @@ def fields(doc):
         if bad else ('ok', None, '')
 
     vers = [s.get('state_version') for s in st]
-    adv = all(isinstance(vers[i], int) and isinstance(vers[i + 1], int) and vers[i + 1] > vers[i]
-              for i in range(len(vers) - 1)) and all(isinstance(v, int) for v in vers)
-    out['state_version'] = ('fail', 'STATE_VERSION_NOT_ADVANCED', 'versions do not strictly advance: %s' % vers) \
+    typed = all(type(v) is int for v in vers)
+    adv = typed and all(vers[i + 1] > vers[i] for i in range(len(vers) - 1))
+    out['state_version'] = ('fail', 'STATE_VERSION_NOT_ADVANCED',
+                            'versions are %s; integers that strictly advance are required' % vers) \
         if not adv else ('ok', None, '')
 
     out['grantee_enrolled'] = ('ok', None, '') if g.get('grantee') in ids \
         else ('ne', 'AUTHORITY_NOT_CURRENT', 'grantee is not an enrolled member')
     bad = [s['stage'] for s in st if s['entered_by'] not in ids]
-    out['producer_enrolled'] = ('ne', 'PRODUCER_NOT_ENROLLED', 'stage %s was entered by an unenrolled actor' % bad[0]) \
-        if bad else ('ok', None, '')
+    bad_prod = sorted({i for s in st for i in s.get('evidence') or []
+                       if i not in ev or ev[i].get('produced_by') not in ids})
+    if bad or bad_prod:
+        out['producer_enrolled'] = ('ne', 'PRODUCER_NOT_ENROLLED',
+                                    'unenrolled actor entered %s; unenrolled or missing producer for %s'
+                                    % (bad[0] if bad else '-', bad_prod[0] if bad_prod else '-'))
+    else:
+        out['producer_enrolled'] = ('ok', None, '')
 
     scope = g.get('scope') or []
     bad = [s['stage'] for s in st if SCOPE.get(s['stage']) not in scope]
     out['scope_covers'] = ('fail', 'SCOPE_NOT_COVERING', '%s needs %s, scope is %s' % (bad[0], SCOPE[bad[0]], scope)) \
         if bad else ('ok', None, '')
+
+    win = g.get('max_check_age_hours')
+    stale = []
+    for s in st:
+        c = s.get('authority_checked_at')
+        if not c:
+            stale.append((s['stage'], 'no check time'))
+            continue
+        try:
+            age = (datetime.datetime.fromisoformat(s['entered_at'].replace('Z', '+00:00'))
+                   - datetime.datetime.fromisoformat(c.replace('Z', '+00:00'))).total_seconds() / 3600.0
+        except ValueError:
+            stale.append((s['stage'], 'unreadable timestamps'))
+            continue
+        if not isinstance(win, (int, float)) or age > win or age < 0:
+            stale.append((s['stage'], '%.1f h old, policy %s h' % (age, win)))
+    out['check_age'] = ('fail', 'STALE_AUTHORITY_CHECK', '%s relied on a check %s' % (stale[0][0], stale[0][1])) \
+        if stale else ('ok', None, '')
 
     bad = [s['stage'] for s in st if not (g.get('expires_at') and s['entered_at'] < g['expires_at'])]
     out['grant_current'] = ('ne', 'AUTHORITY_NOT_CURRENT',

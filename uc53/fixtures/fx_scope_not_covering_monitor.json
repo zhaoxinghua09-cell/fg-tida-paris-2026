@@ -58,6 +58,7 @@
   "granted_by": "h1",
   "grantee": "a1",
   "issued_at": "2026-11-10T08:00:00Z",
+  "max_check_age_hours": 24,
   "scope": [
    "verify",
    "release"
@@ -90,6 +91,7 @@
  },
  "stages": [
   {
+   "authority_checked_at": "2026-11-12T07:00:00Z",
    "authority_ref": "g-3",
    "entered_at": "2026-11-12T09:00:00Z",
    "entered_by": "a1",
@@ -100,6 +102,7 @@
    "state_version": 1
   },
   {
+   "authority_checked_at": "2026-11-18T12:00:00Z",
    "authority_ref": "g-3",
    "entered_at": "2026-11-18T14:00:00Z",
    "entered_by": "a1",
@@ -110,6 +113,7 @@
    "state_version": 2
   },
   {
+   "authority_checked_at": "2026-11-20T08:30:00Z",
    "authority_ref": "g-3",
    "entered_at": "2026-11-20T10:30:00Z",
    "entered_by": "h1",
@@ -120,6 +124,7 @@
    "state_version": 3
   },
   {
+   "authority_checked_at": "2026-11-27T05:00:00Z",
    "authority_ref": "g-3",
    "entered_at": "2026-11-27T07:00:00Z",
    "entered_by": "a3",

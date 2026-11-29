@@ -40,7 +40,30 @@
    "case": "fx_withdrawn_then_monitored",
    "verdict": "FAIL",
    "reason": "WITHDRAWAL_NOT_TERMINAL"
+  },
+  {
+   "case": "fx_stale_authority_check",
+   "verdict": "FAIL",
+   "reason": "STALE_AUTHORITY_CHECK"
+  },
+  {
+   "case": "rt_evidence_from_unenrolled",
+   "verdict": "NOT EVALUABLE",
+   "reason": "PRODUCER_NOT_ENROLLED"
+  },
+  {
+   "case": "rt_version_as_boolean",
+   "verdict": "FAIL",
+   "reason": "STATE_VERSION_NOT_ADVANCED"
   }
  ],
- "note": "Fixed before the first run."
+ "note": "Fixed before the first run.",
+ "redteam": {
+  "built_by": "redteam_uc53.py",
+  "what_was_probed": [
+   "evidence producer not in the roster, while every stage entrant is",
+   "a JSON boolean standing in for state_version 1"
+  ],
+  "order": "Probes were built and run against the instrument before any expectation was written; both returned PASS, which is how the two holes were found. Expectations were written after that read and before the fix run. The fix run returns the verdicts recorded here."
+ }
 }

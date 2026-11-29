@@ -37,15 +37,20 @@ stages and a stop. Reusing case 30's twelve fields here would have been copying,
 ## Run it
 
 ```
-python build_fixtures_uc53.py          # writes eight records + EXPECTED.json
-python check_uc53.py --self-test       # 8/8 as expected
-python check_uc53.py --metric          # artefacts 8 | decided 7 | cannot determine 1
-python check_uc53.py --fields          # ten-field matrix, TSV
+python build_fixtures_uc53.py          # nine records designed from the case + EXPECTED.json
+python redteam_uc53.py                 # two probes aimed at our own checker
+python check_uc53.py --self-test       # 11/11 as expected
+python check_uc53.py --metric          # artefacts 11 | decided 9 | cannot determine 2
+python check_uc53.py --fields          # eleven-field matrix, TSV
 ```
 
-One page for reading: `UC53_lifecycle.pdf` (stages on top, eight records below).
-Photos and diagrams: none. Every fixture is synthetic; organisation, people and device names are
-placeholders; there is no patient data.
+One page for reading: `UC53_lifecycle.pdf` (stages on top, eleven records below, and what the red
+team broke). A second page, `UC53_vs_neighbours.pdf`, puts the case against three neighbours from
+the same register and says, row by row, where each of them is ahead — one requirement from #71 was
+copied into the checker the same day, two are named as gaps that stay open.
+
+Every fixture is synthetic; organisation, people and device names are placeholders; there is no
+patient data.
 
 ## Who drives this
 

@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """造 UC53 生命周期夹具：一件正常 + 七件各坏一处。全部虚构。"""
-import copy, hashlib, json, os
+import copy, datetime, hashlib, json, os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FX = os.path.join(HERE, 'fixtures')
@@ -16,7 +16,8 @@ MEMBERS = [
 ]
 GRANT = {'grant_id': 'g-3', 'granted_by': 'h1', 'grantee': 'a1',
          'scope': ['verify', 'release', 'monitor'],
-         'issued_at': '2026-11-10T08:00:00Z', 'expires_at': '2026-12-20T00:00:00Z', 'gate_version': 'gate-0.4'}
+         'issued_at': '2026-11-10T08:00:00Z', 'expires_at': '2026-12-20T00:00:00Z',
+         'max_check_age_hours': 24, 'gate_version': 'gate-0.4'}
 
 STAGES = [
     ('candidate', 'intake-record', 'a1', '2026-11-12T09:00:00Z', 1, 'placeholder intake'),
@@ -43,7 +44,10 @@ def fresh():
     for i, (name, kind, by, at, ver, txt) in enumerate(STAGES, 1):
         item = 'e%d' % i
         ev.append({'item_id': item, 'kind': kind, 'artifact_sha256': h(txt), 'produced_at': at, 'produced_by': by})
+        chk = (datetime.datetime.fromisoformat(at.replace('Z', '+00:00'))
+               - datetime.timedelta(hours=2)).strftime('%Y-%m-%dT%H:%M:%SZ')
         stages.append({'stage': name, 'entered_at': at, 'entered_by': by, 'authority_ref': 'g-3',
+                       'authority_checked_at': chk,
                        'state_version': ver, 'evidence': [item]})
     return {'case': 'base', 'note': NOTE,
             'registry': {'team': 'team-placeholder', 'members': copy.deepcopy(MEMBERS), 'registry_root': root_of(MEMBERS)},
@@ -80,9 +84,12 @@ variant('fx_state_version_reused', 'The release stage reuses version 2 instead o
         lambda d: d['stages'][2].__setitem__('state_version', 2))
 variant('fx_withdrawn_then_monitored', 'A withdrawal is entered, then a monitoring stage follows it.',
         lambda d: (d['stages'].insert(3, {'stage': 'withdrawn', 'entered_at': '2026-11-22T11:00:00Z',
-                                          'entered_by': 'h1', 'authority_ref': 'g-3', 'state_version': 4,
+                                          'entered_by': 'h1', 'authority_ref': 'g-3',
+                                          'authority_checked_at': '2026-11-22T09:00:00Z', 'state_version': 4,
                                           'evidence': ['e3']}),
                    d['stages'][4].__setitem__('state_version', 5)))
+variant('fx_stale_authority_check', 'The release relies on an authority check five days old; the policy allows 24 hours.',
+        lambda d: d['stages'][2].__setitem__('authority_checked_at', '2026-11-15T10:30:00Z'))
 
 for d in VAR:
     p = os.path.join(FX, d['case'] + '.json')
@@ -98,6 +105,7 @@ EXPECTED = [
     ('fx_scope_not_covering_monitor', 'FAIL', 'SCOPE_NOT_COVERING'),
     ('fx_state_version_reused', 'FAIL', 'STATE_VERSION_NOT_ADVANCED'),
     ('fx_withdrawn_then_monitored', 'FAIL', 'WITHDRAWAL_NOT_TERMINAL'),
+    ('fx_stale_authority_check', 'FAIL', 'STALE_AUTHORITY_CHECK'),
 ]
 json.dump({'self_test': 'python check_uc53.py --self-test',
            'expected': [{'case': c, 'verdict': v, 'reason': r} for c, v, r in EXPECTED],
