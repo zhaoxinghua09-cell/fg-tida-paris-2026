@@ -77,3 +77,4 @@ Full narrative and what changed: `LANDSCAPE-2026-11.md`.
 
 | Council of AI HOW-TO-VERIFY | https://councilof.ai/signed/HOW-TO-VERIFY.md | 200 | yes — three states, revocation limit, two canonicalisation rules, UA-403 rule |
 | CSOAI measurement-capsule test vectors | https://github.com/CSOAI-ORG/councilof-ai/tree/master/docs/ietf/measurement-capsule-01/test-vectors | repo tree read via API (branch master) | yes — vectors.json + check_vectors.py present |
+| ALAYA-999 rollback fix | https://github.com/cesaragliardi-creator/alaya-999-public/pull/21 | PR page (read via mail; not fetched) | partial — quoted from the list mail, not from the PR |

@@ -81,3 +81,16 @@ The Council of AI publishes a full how-to-verify ([HOW-TO-VERIFY.md](https://cou
 - The EvaluationResult conformance corpus (`047d2693…`, 33 vectors) and its schema package are **not in the public tree**: the Council of AI repository (`CSOAI-ORG/councilof-ai`, branch `master`, 56,597 files) contains no `gspc-card-verifier` path, and the specification page itself says the package is not publicly hosted. **O17 therefore stays partial**; we will not call the emitter conformant.
 - One runnable set does exist in that tree and is worth reading: `docs/ietf/measurement-capsule-01/test-vectors/` — `vectors.json` plus `check_vectors.py` (a generator and a checker). It is a different object (measurement capsules, not evaluation results), so it does not close O17, but it is the shape of a conformance kit we could mirror for our own statements.
 - Their estate also publishes a full verification recipe with the failure modes we adopted in section 7 (three states, revocation-as-present-tense, two canonicalisation rules, 403-is-not-invalid).
+
+## 9 Peer evidence that the rollback boundary is real (2026-11-29)
+
+In the W3C AI Agent Memory list, the ALAYA-999 project (use case 2026Nov/0021) reports that the R5/R7 exchange about
+the rollback boundary prompted them to test the same question, that they reproduced the failure — a restored older
+memory state passed to a simulated model while its Ed25519 test signature still verified — and that they fixed it so
+the current state reaches the model and the older restored state is blocked before delivery, with a missing or
+mismatched reference also blocking delivery. Their published memory and trusted reference agree on sequence 110 and the
+same SHA-256 digest. They state the deployment assumption we raised: the trusted reference must remain protected and
+outside the memory backup being restored.
+
+Their words: the exchange *prompted* them to test it. That is a peer confirming the boundary is worth testing, not a
+peer adopting our schema, and we record it that way. [PR #21](https://github.com/cesaragliardi-creator/alaya-999-public/pull/21)
