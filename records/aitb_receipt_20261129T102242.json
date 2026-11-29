@@ -1,0 +1,14 @@
+{
+ "counts": {
+  "BLOCKED": 0,
+  "FAIL": 0,
+  "PASS": 7,
+  "SKIP": 0
+ },
+ "manifest_root": "6660a35fdbae0fb9b8d4329f519eb7d33643c130a1e35f1688d1da9bcfc693d3",
+ "note": "Sealed after use case 30 was put next to six neighbours, use case 53 reached twelve records with three probes, and a one-page list of twelve assets was sorted by group. The gap that the comparison exposed in our own case body is written up and unsent. No local paths; a run by the author is not independent verification.",
+ "preset": "fg-tida-paris-20261128",
+ "run_id": "20261129T102242",
+ "sealed_at": "2026-11-29T10:22:47",
+ "strict": true
+}

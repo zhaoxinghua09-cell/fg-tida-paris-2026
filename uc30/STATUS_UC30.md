@@ -45,3 +45,14 @@ is in-person only.
 "Driving the case" here means: gates answerable, fixtures runnable, one outsider's answer recorded. It does
 not mean the case is met, endorsed or adopted. Nothing in this folder is agreed text. Passing a frozen set
 would be evidence of case consistency only — that caveat is use case 12's, and it applies here.
+
+## Added 2026-11-29 09:5x, after reading six neighbours
+
+- **`UC30_vs_neighbours.pdf`** — seven cases on one page (#30, #14, #25 ours; #42, #44, #49, #77 others), with
+  requirement rows and character counts read off the bodies. Three of them are ahead on one count each: #42 ships
+  anchor code in four repositories, #44 tables thirteen requirements, #77 links the in-toto predicate a receiver
+  would already hold.
+- **The gap this comparison exposed in us** — #42, #44 and #77 open with the decision as a single question; our posted
+  body does not. The sentence is written in `BODY_PATCH_decision.md` and **unsent**: editing a posted issue is an
+  external write and waits for Steven.
+- No requirement row was added or reworded, no fixture touched, no claim of superiority on the page.
