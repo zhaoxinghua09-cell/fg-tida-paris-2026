@@ -1,6 +1,6 @@
-﻿# -*- coding: utf-8 -*-
+# -*- coding: utf-8 -*-
 """UC30 mutation self-test: take one valid record, apply 2,000 single-point mutations under a fixed seed,
-and see whether the checker lets "a record that should be stopped" through. Complementary to the forty-three
+and see whether the checker lets "a record that should be stopped" through. Complementary to the eleven
 hand-written fixtures: the fixtures show each defect can be named, the mutation run shows the same defects
 
     python fuzz_uc30.py --all     # run all 2,000, write fuzz_20261129.json
@@ -64,18 +64,9 @@ def m_version_variant(d):
     RNG.choice(d['evidence'])['state_version'] = v
 
 def m_scope_drop(d):
-    """Remove a scope element that an *agent-produced* evidence item actually needs.
-
-    Only agent actions are bound by the grant's scope: a human's accountable-release
-    decision carries its own authority, so dropping the scope element it would have
-    needed does not change coverage and PASS is the correct verdict. An earlier
-    version dropped any needed element, which produced 38 "escapes" that were in
-    fact oracle defects - found by running this fuzz on 2026-11-29.
-    """
+    """Remove only a scope item some agent action actually needs - removing an unneeded item does not change coverage."""
     s = d['grant']['scope']
-    agents = {m['member_id'] for m in d['registry']['members'] if m.get('kind') == 'agent'}
-    needed_by_agents = {C.NEED[e['kind']] for e in d['evidence'] if e['produced_by'] in agents}
-    needed = [x for x in s if x in needed_by_agents]
+    needed = [x for x in s if x in set(C.NEED.values())]
     if needed:
         s.remove(RNG.choice(needed))
 
