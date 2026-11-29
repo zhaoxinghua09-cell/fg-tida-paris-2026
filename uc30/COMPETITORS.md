@@ -91,6 +91,7 @@ None of the 12 carries a runnable, negative-controlled, stage-complete record se
 |---|---|---|---|
 | **SCITT architecture** | **[RFC 9943](https://www.rfc-editor.org/info/rfc9943/)**, published 2026-06-30 | signed statements, transparency service, receipts | UC30 can carry a SCITT receipt; SCITT does not model device lifecycle |
 | **SCITT SCRAPI** | draft-ietf-scitt-scrapi (active, #215) | API for transparency service | transport, not record profile |
+| **SCITT receipts** | [draft-ietf-scitt-receipts-mmr-profile-01](https://datatracker.ietf.org/doc/draft-ietf-scitt-receipts-mmr-profile/) (published 2026-11-29) | receipt profile for MMR logs | anchor a chain root; not a lifecycle record |
 | **C2PA** | [spec 2.5](https://spec.c2pa.org/specifications/specifications/2.5/specs/C2PA_Specification.html), October 2026 (2.4 superseded) | content provenance manifests | content, not regulated device records |
 | **W3C VC Data Model 2.0** | W3C Recommendation (May 2025) | credential layer | UC30 record can be wrapped; VC does not check evidence |
 | **W3C VC 2.1** | [WD 2026-10-22](https://www.w3.org/TR/2026/WD-vc-data-model-2.1-20261022/) (not final) | next VC revision | future alignment |
