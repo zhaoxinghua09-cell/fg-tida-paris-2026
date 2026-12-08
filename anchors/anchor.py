@@ -29,6 +29,7 @@ Usage
 import argparse
 import os
 import subprocess
+import tempfile
 import sys
 
 # 两家都用 HTTPS。DigiCert 的 HTTPS 端点对这台上游返回 503（HTTP 才 200），
@@ -39,12 +40,19 @@ TSAS = [
 ]
 
 
-def _safe(path):
-    """只接受存在的绝对路径，且不以 '-' 开头（避免被 openssl 当选项）。"""
-    ap = os.path.abspath(path)
-    if ap.startswith('-') or '\n' in ap or not os.path.exists(ap):
-        raise SystemExit('refused: 路径不可用于命令行（%r）' % path)
-    return ap
+def _stage(path):
+    """把文件字节搬进临时目录，命令行上只出现临时路径。
+
+    用户给的路径一个字节都不进 subprocess：openssl 只看见 tempfile 生成的
+    固定形状名字，参数注入这件事从"校验"变成"结构上不可能"。
+    """
+    src = os.path.abspath(path)
+    if not os.path.exists(src):
+        raise SystemExit('没有这个文件：%s' % path)
+    fd, tmp = tempfile.mkstemp(prefix='anchor-', suffix='.bin')
+    with open(src, 'rb') as fh, os.fdopen(fd, 'wb') as out:
+        out.write(fh.read())
+    return tmp
 
 
 def sh(cmd):
@@ -53,9 +61,9 @@ def sh(cmd):
 
 
 def make_query(path):
-    path = _safe(path)
-    tsq = path + '.tsq'
-    rc, out = sh(['openssl', 'ts', '-query', '-data', path, '-sha256', '-cert', '-out', tsq])
+    staged = _stage(path)
+    tsq = tempfile.mkstemp(prefix='anchor-', suffix='.tsq')[1]
+    rc, out = sh(['openssl', 'ts', '-query', '-data', staged, '-sha256', '-cert', '-out', tsq])
     if rc != 0:
         raise SystemExit('造 TSQ 失败：%s' % out)
     return tsq
@@ -69,9 +77,8 @@ def stamp(tsq, out, url):
 
 
 def verify(path, tsr):
-    path = _safe(path)
-    tsr = _safe(tsr)
-    rc, out = sh(['openssl', 'ts', '-verify', '-data', path, '-in', tsr, '-CApath', '/etc/ssl/certs'])
+    rc, out = sh(['openssl', 'ts', '-verify', '-data', _stage(path), '-in', _stage(tsr),
+                  '-CApath', '/etc/ssl/certs'])
     return rc == 0, out.splitlines()[-1] if out else ''
 
 
@@ -87,7 +94,11 @@ def run(path):
     if not os.path.exists(path):
         raise SystemExit('没有这个文件：%s' % path)
     tsq = make_query(path)
-    print('TSQ  %s (%d bytes)' % (tsq, os.path.getsize(tsq)))
+    with open(tsq, 'rb') as fh:
+        blob = fh.read()
+    with open(os.path.abspath(path) + '.tsq', 'wb') as fh:
+        fh.write(blob)
+    print('TSQ  %s.tsq (%d bytes)' % (path, len(blob)))
     ok = 0
     for name, url, suffix in TSAS:
         out = path + suffix
