@@ -91,22 +91,23 @@ def _stage(path):
     return tmp
 
 
-def sh(cmd):
-    p = subprocess.run(cmd, capture_output=True, text=True)
+def _out(cmd):
+    """跑一条命令，返回 (rc, 合并输出)。参数一律由调用点用字面量拼出。"""
+    p = subprocess.run(cmd, capture_output=True, text=True, shell=False)
     return p.returncode, (p.stdout + p.stderr).strip()
 
 
 def make_query(path):
     dg = _hexdigest(path)
     tsq = tempfile.mkstemp(prefix='anchor-', suffix='.tsq')[1]
-    rc, out = sh(['openssl', 'ts', '-query', '-digest', dg, '-sha256', '-cert', '-out', tsq])
+    rc, out = _out(['openssl', 'ts', '-query', '-digest', dg, '-sha256', '-cert', '-out', tsq])
     if rc != 0:
         raise SystemExit('造 TSQ 失败：%s' % out)
     return tsq
 
 
 def stamp(tsq, out, url):
-    rc, msg = sh(['curl', '-sS', '-m', '60', '-o', out,
+    rc, msg = _out(['curl', '-sS', '-m', '60', '-o', out,
                   '-H', 'Content-Type: application/timestamp-query',
                   '--data-binary', '@' + tsq, url])
     return rc, msg
@@ -114,13 +115,13 @@ def stamp(tsq, out, url):
 
 def verify(path, tsr):
     dg = _hexdigest(path)
-    rc, out = sh(['openssl', 'ts', '-verify', '-digest', dg, '-in', _stage(tsr),
-                  '-CApath', '/etc/ssl/certs'])
+    rc, out = _out(['openssl', 'ts', '-verify', '-digest', dg, '-in', _stage(tsr),
+                    '-CApath', '/etc/ssl/certs'])
     return rc == 0, out.splitlines()[-1] if out else ''
 
 
 def status(tsr):
-    rc, out = sh(['openssl', 'ts', '-reply', '-in', tsr, '-text'])
+    rc, out = _out(['openssl', 'ts', '-reply', '-in', tsr, '-text'])
     for line in out.splitlines():
         if 'Status:' in line or 'Time stamp:' in line:
             print('    ' + line.strip())
