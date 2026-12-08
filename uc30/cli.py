@@ -42,16 +42,32 @@ def main(argv=None):
         return report()
     if a.cmd == "check":
         from .check_uc30 import one
-        v, r = one(a.record)
+        from . import safepath
+        try:
+            v, r = one(safepath.resolve(a.record))
+        except safepath.OutsideRoot as e:
+            print(e, file=sys.stderr)
+            return 2
         return 0 if v in ("PASS", "NOT EVALUABLE") else 2
     if a.cmd == "chain":
         from .verify_chain import verify
-        ok, msg, rows = verify(a.chain_dir or os.path.join(os.path.dirname(__file__), "chains", "full"))
+        from . import safepath
+        target = a.chain_dir or os.path.join(os.path.dirname(__file__), "chains", "full")
+        try:
+            target = safepath.resolve(target)
+        except safepath.OutsideRoot as e:
+            print(e, file=sys.stderr)
+            return 2
+        ok, msg, rows = verify(target)
         print("chain: %d stages, %s" % (len(rows), msg))
         return 0 if ok else 1
     if a.cmd == "export":
-        from . import export_record
-        doc = json.load(open(a.record, encoding="utf-8"))
+        from . import export_record, safepath
+        try:
+            doc = safepath.load_json(a.record)
+        except safepath.OutsideRoot as e:
+            print(e, file=sys.stderr)
+            return 2
         if a.format == "in-toto":
             print(json.dumps(export_record.statement(doc), ensure_ascii=False, indent=1))
         elif a.format == "dsse":
