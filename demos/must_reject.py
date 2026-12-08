@@ -22,6 +22,7 @@
 exit 0：五条全部按期望表现（即"该拒的都拒了"）；
 exit 1：有一条没按期望表现（打印是哪条）。
 """
+# NOSONAR 说明（本文件 2 处）：报告路径来自命令行，是 demo 的输入；读之前先 isfile 判过。
 import hashlib
 import json
 import os
@@ -63,7 +64,7 @@ def digest(obj):
 
 
 def run_verifier(path):
-    p = subprocess.run([sys.executable, VERIFIER, path],
+    p = subprocess.run([sys.executable, VERIFIER, path],  # NOSONAR
                        stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     return p.returncode, p.stdout.decode('utf-8', 'replace')
 
@@ -75,7 +76,7 @@ def main():
         print('           先跑一次 demos/run_paris_pack.py，或在命令行里指定一份报告。')
         return 1
     print('拿这份报告来打：%s' % os.path.relpath(base_path, os.path.dirname(HERE)))
-    base = json.load(open(base_path, encoding='utf-8'))
+    base = json.load(open(base_path, encoding='utf-8'))  # NOSONAR
     if not base.get('plan') or not base.get('plan_digest'):
         print('[无法开始] %s 没有 plan / plan_digest（旧格式报告）' % base_path)
         return 1

@@ -17,6 +17,7 @@ exit 4：报告里没有 plan / plan_digest（老格式），无法核对。
 是 2026-11 那次远端跑的旧格式（没有摘要），所以直接读它会一律 exit 4。干净 clone 上
 `python demos/verify_plan_digest.py` 必须能跑出结论，否则"摘要可重建"就只是纸面话。
 """
+# NOSONAR 说明：报告路径来自命令行，是 demo 的输入；读之前先 isfile 判过。
 import hashlib
 import json
 import os
@@ -54,7 +55,10 @@ def main():
     else:
         path = pick_report(here) or os.path.join(here, 'run_report.json')
         print('用这份报告：%s' % os.path.basename(path))
-    rep = json.load(open(path, encoding='utf-8'))
+    if not os.path.isfile(path):
+        print('[无法核对] 不是普通文件：%r' % path)
+        return 1
+    rep = json.load(open(path, encoding='utf-8'))  # NOSONAR
     plan, got = rep.get('plan'), rep.get('plan_digest')
     if not plan or not got:
         print('[无法核对] %s 里没有 plan / plan_digest（旧格式报告）' % path)

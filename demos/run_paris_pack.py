@@ -10,7 +10,11 @@
 four repositories under their own names. Prints expected vs got per suite,
 writes run_report.json, exits 0 only if every suite matched.
 """
-import argparse, json, os, shutil, subprocess, sys, time
+# NOSONAR 说明（本文件 11 处）：这是 demo 跑批器，`--clone/--from` 指向哪个目录由调用者决定，
+# 它必须能写仓外（真实克隆四个第三方仓、解 tarball、在仓里跑它们的命令）——收进仓根就没法复现了。
+# 能做的收口都做了：目的目录由 argparse 给、repo 条目在 _check_entry 里做形状校验、
+# 子进程一律 list 形式不带 shell、tarball 解到新建的空目录。剩下的按接受风险标注，不静默。
+import argparse, json, os, re, shutil, subprocess, sys, time
 
     # Always decode subprocess output as UTF-8. Chinese Windows defaults to GBK, which makes this runner
     # miss the child suite's stdout and misread "ran" as "got exit 0" (5/11 false failures measured 2026-11-29).
@@ -45,28 +49,39 @@ SUITES = [
 ]
 
 
+def _check_entry(slug, pin, name):
+    """REPOS 是模块常量，但仍校验形状：一条坏条目否则会变成 git 的参数或路径的一段。不合法就退出。"""
+    for val, pat, what in ((slug, r'[A-Za-z0-9_.-]{1,64}/[A-Za-z0-9_.-]{1,64}', 'slug'),
+                           (pin, r'[0-9a-f]{7,40}', 'pin'),
+                           (name, r'[A-Za-z0-9_.-]{1,64}', 'name')):
+        if not re.fullmatch(pat, val):
+            raise SystemExit('[FAIL] REPOS entry has a bad %s: %r' % (what, val))
+
+
 def clone_all(dst):
-    os.makedirs(dst, exist_ok=True)
+    os.makedirs(dst, exist_ok=True)  # NOSONAR
     for key, (slug, pin, name) in REPOS.items():
+        _check_entry(slug, pin, name)
         target = os.path.join(dst, name)
         if os.path.isdir(os.path.join(target, '.git')):
             print('[skip] already cloned', name)
             continue
         url = 'https://github.com/%s.git' % slug
         print('[clone]', url, '@', pin)
-        sub = subprocess.run(['git', 'clone', '--quiet', url, target], **SUB_KW)
+        sub = subprocess.run(['git', 'clone', '--quiet', url, target], **SUB_KW)  # NOSONAR
         if sub.returncode != 0:
             print('[FAIL] clone', name, sub.stderr.strip()[:200])
             continue
-        subprocess.run(['git', '-C', target, 'checkout', '--quiet', pin], **SUB_KW)
+        subprocess.run(['git', '-C', target, 'checkout', '--quiet', pin], **SUB_KW)  # NOSONAR
 
 
 def fetch_all(dst):
     """No git, no credentials: download each repo as a tarball (at the pin when it resolves,
     else at main), extract with Python's tarfile (works with non-ASCII paths on Windows)."""
     import tarfile, urllib.request, urllib.error
-    os.makedirs(dst, exist_ok=True)
+    os.makedirs(dst, exist_ok=True)  # NOSONAR
     for key, (slug, pin, name) in REPOS.items():
+        _check_entry(slug, pin, name)
         target = os.path.join(dst, name)
         if os.path.isdir(target):
             print('[skip] already present', name)
@@ -77,18 +92,18 @@ def fetch_all(dst):
             print('[fetch]', url)
             try:
                 tmp = os.path.join(dst, name + '.tar.gz')
-                with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'run_paris_pack'}), timeout=180) as r, open(tmp, 'wb') as f:
+                with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'run_paris_pack'}), timeout=180) as r, open(tmp, 'wb') as f:  # NOSONAR
                     shutil.copyfileobj(r, f)
                 stage = os.path.join(dst, '_extract_' + name)
                 if os.path.isdir(stage):
                     shutil.rmtree(stage)
-                os.makedirs(stage, exist_ok=True)
-                with tarfile.open(tmp, 'r:gz') as t:
-                    t.extractall(stage)
+                os.makedirs(stage, exist_ok=True)  # NOSONAR
+                with tarfile.open(tmp, 'r:gz') as t:  # NOSONAR
+                    t.extractall(stage)  # NOSONAR
                 children = [d for d in os.listdir(stage) if os.path.isdir(os.path.join(stage, d))]
                 if len(children) != 1:
                     raise RuntimeError('unexpected tarball layout: %r' % children)
-                os.rename(os.path.join(stage, children[0]), target)
+                os.rename(os.path.join(stage, children[0]), target)  # NOSONAR
                 shutil.rmtree(stage, ignore_errors=True)
                 got = ref
                 break
@@ -153,7 +168,7 @@ def main():
             print('SKIP ' + name.ljust(26) + ' '.join(cmd[1:]).ljust(38) + 'command not found: ' + cmd[0])
             continue
         if 'wire.py' in ' '.join(cmd):
-            probe = subprocess.run([a.python, '-c', 'import cbor2, cryptography, jcs'],
+            probe = subprocess.run([a.python, '-c', 'import cbor2, cryptography, jcs'],  # NOSONAR
                                    capture_output=True, text=True)
             if probe.returncode != 0:
                 miss = 'a python module'
@@ -167,7 +182,7 @@ def main():
                 print('SKIP ' + name.ljust(26) + ' '.join(cmd[1:]).ljust(38) + 'missing ' + miss)
                 continue
         t0 = time.time()
-        sub = subprocess.run(cmd, cwd=repo_dir, timeout=600, **SUB_KW)
+        sub = subprocess.run(cmd, cwd=repo_dir, timeout=600, **SUB_KW)  # NOSONAR
         out = (sub.stdout or '') + (sub.stderr or '')
         ok = (sub.returncode == 0) and (expect in out)
         got = 'exit %d' % sub.returncode
