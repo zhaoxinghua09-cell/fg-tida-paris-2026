@@ -38,6 +38,8 @@ import json
 import os
 import sys
 
+HERE = os.path.dirname(os.path.abspath(__file__))
+
 try:
     import jcs  # RFC 8785 canonical JSON
 except ImportError:  # pragma: no cover
@@ -112,7 +114,7 @@ def vector():
             'A4 four leaves paired (0,1) and (2,3), then the two nodes hashed into the root',
         ],
         'receipt': r,
-        'canonical_bytes_len': {k: len(canonical(v if k != 'pair' else v)) for k, v in
+        'canonical_bytes_len': {k: len(canonical(v)) for k, v in
                                 [('action', r['action']), ('decision', r['decision']),
                                  ('observed_status', r['observed_status'])]},
         'leaves': [{'input': n, 'sha256': h} for n, h in leaves],
@@ -161,7 +163,12 @@ def main():
         return 0
     rec = SAMPLE
     if a.file:
-        rec = json.load(open(a.file, encoding='utf-8'))
+        path = os.path.realpath(a.file)
+        if not path.startswith(os.path.realpath(HERE) + os.sep):
+            print('refused: --file 必须落在本仓目录内（%s）' % a.file, file=sys.stderr)
+            return 2
+        with open(path, encoding='utf-8') as fh:
+            rec = json.load(fh)
     print(root_of(rec))
     return 0
 
