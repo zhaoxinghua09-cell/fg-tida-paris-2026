@@ -6,12 +6,16 @@
 计划一改（加一条 case、换一个 pin、把期望从 50/50 改成 52/52），过去那份报告仍然"看起来对"。
 所以计划本身要能摘要，而且摘要要能从报告里重建——不是从仓里重建，是从**这一份报告**重建。
 
-    python demos/verify_plan_digest.py                       # 默认读 demos/run_report.json
+    python demos/verify_plan_digest.py                       # 自己挑一份带摘要的报告
     python demos/verify_plan_digest.py path/to/report.json
 
 exit 0：摘要对得上，且报告里的行与计划一一对应；
 exit 3：摘要对不上（计划被改过）或行与计划不一一对应；
 exit 4：报告里没有 plan / plan_digest（老格式），无法核对。
+
+不带参数时按 REPORT_PREFERENCE 的顺序挑第一份带 plan 的报告：仓里 demos/run_report.json
+是 2026-11 那次远端跑的旧格式（没有摘要），所以直接读它会一律 exit 4。干净 clone 上
+`python demos/verify_plan_digest.py` 必须能跑出结论，否则"摘要可重建"就只是纸面话。
 """
 import hashlib
 import json
@@ -23,9 +27,33 @@ def canonical(obj):
     return json.dumps(obj, sort_keys=True, separators=(',', ':'), ensure_ascii=False)
 
 
+REPORT_PREFERENCE = ('run_report.linux-20261208.json',
+                     'run_report.local-20261208.json',
+                     'run_report.json')
+
+
+def pick_report(here):
+    """挑第一份带 plan + plan_digest 的报告；都没有就返回 None。"""
+    for name in REPORT_PREFERENCE:
+        p = os.path.join(here, name)
+        if not os.path.exists(p):
+            continue
+        try:
+            d = json.load(open(p, encoding='utf-8'))
+        except Exception:
+            continue
+        if d.get('plan') and d.get('plan_digest'):
+            return p
+    return None
+
+
 def main():
     here = os.path.dirname(os.path.abspath(__file__))
-    path = sys.argv[1] if len(sys.argv) > 1 else os.path.join(here, 'run_report.json')
+    if len(sys.argv) > 1:
+        path = sys.argv[1]
+    else:
+        path = pick_report(here) or os.path.join(here, 'run_report.json')
+        print('用这份报告：%s' % os.path.basename(path))
     rep = json.load(open(path, encoding='utf-8'))
     plan, got = rep.get('plan'), rep.get('plan_digest')
     if not plan or not got:
