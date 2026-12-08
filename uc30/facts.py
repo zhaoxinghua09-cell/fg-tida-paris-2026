@@ -69,6 +69,25 @@ def derived():
 
 
 
+def _mapped_check(problems):
+    """METHODOLOGY 里的 "X/Y mapped" 必须等于 claims_map.json 的台账。
+
+    2026-12-09：M7 那句 240/240 至少两周没对过（真值 215/240），而 CLAIMS 的正则
+    认不出 "X/Y mapped" 这种形状，所以补一条专用判据。
+    """
+    cm = json.load(open(os.path.join(HERE, '..', 'claims_map.json'), encoding='utf-8'))
+    want = (int(cm.get('mapped_claims') or 0), int(cm.get('total_claims') or 0))
+    meth = os.path.normpath(os.path.join(HERE, 'METHODOLOGY.md'))
+    if not os.path.exists(meth):
+        return
+    for lineno, line in enumerate(open(meth, encoding='utf-8', errors='replace'), 1):
+        for mm in re.finditer(r'(\d+)/(\d+) mapped', line):
+            got = (int(mm.group(1)), int(mm.group(2)))
+            if got != want:
+                problems.append((os.path.relpath(meth, ROOT), lineno, 'mapped',
+                                 '%d/%d' % got, '%d/%d' % want))
+
+
 def main():
     quiet = '--quiet' in sys.argv
     truth = derived()
@@ -87,19 +106,7 @@ def main():
                         continue
                     if got != want:
                         problems.append((os.path.relpath(path, ROOT), lineno, name, got, want))
-    # 2026-12-09：M7 那句 "240/240 mapped" 至少两周没对过（真值 215/240），而上面的 CLAIMS
-    # 正则认不出 "X/Y mapped" 这种形状。补一条专用判据：写在文档里的映射分数必须等于台账。
-    cm = json.load(open(os.path.join(HERE, '..', 'claims_map.json'), encoding='utf-8'))
-    _t, _m = int(cm.get('total_claims') or 0), int(cm.get('mapped_claims') or 0)
-    _meth = os.path.normpath(os.path.join(HERE, 'METHODOLOGY.md'))
-    if os.path.exists(_meth):
-        for lineno, line in enumerate(open(_meth, encoding='utf-8', errors='replace'), 1):
-            for mm in re.finditer(r'(\d+)/(\d+) mapped', line):
-                got_m, got_t = int(mm.group(1)), int(mm.group(2))
-                if (got_m, got_t) != (_m, _t):
-                    problems.append((os.path.relpath(_meth, ROOT), lineno, 'mapped', '%d/%d' % (got_m, got_t),
-                                     '%d/%d' % (_m, _t)))
-
+    _mapped_check(problems)
     if '--quiet' not in sys.argv:
         for rel, lineno, name, got, want in problems:
             if isinstance(got, float) or isinstance(want, float):
