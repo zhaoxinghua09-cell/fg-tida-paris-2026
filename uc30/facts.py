@@ -112,10 +112,7 @@ def main():
     _mapped_check(problems)
     if '--quiet' not in sys.argv:
         for rel, lineno, name, got, want in problems:
-            if isinstance(got, float) or isinstance(want, float):
-                print('%-28s:%d  %s says %s, artefact says %s' % (rel, lineno, name, got, want))
-            else:
-                print('%-28s:%d  %s says %s, artefact says %s' % (rel, lineno, name, got, want))
+            print('%-28s:%d  %s says %s, artefact says %s' % (rel, lineno, name, got, want))
     print('facts consistent: %d checks, %d reason codes, %d slots, %d records, %d suites, claims %.1f%%'
           % (truth['checks'], truth['reason codes'], truth['field slots'], truth['fixtures'],
              truth['suites'], truth['coverage'])
