@@ -23,6 +23,12 @@ jobs:
           out=$(python -m uc30.cli self-test)
           echo "$out"
           echo "$out" | grep -q "self-test 52/52 as expected"
+      - name: public ask text must match live readings
+        # ASK_RUN.txt 是对外帖出去的那份请求；里面四条数字必须等于本机实测。
+        # 这一条不查仓里"我们以为"的数，只查"别人照着我们的话跑会看到"的数。
+        run: |
+          set -euo pipefail
+          python uc30/check_ask_text.py
       - name: counts must agree
         run: |
           set -euo pipefail
