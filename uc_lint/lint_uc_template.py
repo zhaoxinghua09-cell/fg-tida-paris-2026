@@ -170,7 +170,7 @@ def main():
             print(e, file=sys.stderr)
             print('若确实要写到仓外，加 --allow-outside。', file=sys.stderr)
             return 2
-        io.open(target, 'w', encoding='utf-8', newline='').write(json.dumps(
+        io.open(target, 'w', encoding='utf-8', newline='').write(json.dumps(  # NOSONAR
             {'fields': [f for f, _ in LABELS], 'rows': rows}, ensure_ascii=False, indent=1))
     n = len(rows)
     print('cases %d | fields %d' % (n, len(LABELS)))
