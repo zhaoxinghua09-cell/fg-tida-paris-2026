@@ -30,8 +30,8 @@ CASES = [
     (
         '记录判定：把一条夹具的期望结论改掉',
         'uc30/fixtures/EXPECTED.json',
-        '"case": "fx_authorized",\n      "verdict": "PASS"',
-        '"case": "fx_authorized",\n      "verdict": "FAIL"',
+        '"verdict": "PASS",',
+        '"verdict": "FAIL",',
         [sys.executable, '-m', 'uc30.cli', 'self-test'],
     ),
     (
