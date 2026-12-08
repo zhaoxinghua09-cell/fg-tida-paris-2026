@@ -1,4 +1,4 @@
 # optional: only for d4conformance/wire.py (wire-format vectors)
 cbor2
 cryptography
-jcs
+jcs==0.3.0

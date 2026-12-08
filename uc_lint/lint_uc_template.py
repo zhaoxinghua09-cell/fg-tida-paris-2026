@@ -114,20 +114,35 @@ def main():
     here = os.path.dirname(os.path.abspath(__file__))
 
     if a.self_test:
-        got = {}
-        for n in (30, 14, 49):
-            j = json.load(io.open(os.path.join(here, 'bodies', '%d.json' % n), encoding='utf-8'))
-            got[n] = lint(j['body'], j['title'])
-        assert got[30]['has_decision_question'] and got[14]['has_decision_question'], 'decision sentence'
-        assert got[49]['has_decision_question'], '49 asks it too'
-        assert got[30]['fields']['requirements'] == 'filled', '30 requirements filled'
-        assert got[49]['fields']['requirements'] != 'filled', '49 has no requirement section'
-        print('self-test 5/5 as expected; filled #30 %d #14 %d #49 %d'
-              % (got[30]['n_filled'], got[14]['n_filled'], got[49]['n_filled']))
-        return 0
+        # 2026-12-09：原来的自测读 uc_lint/bodies/*.json，而那个目录不在仓里——
+        # 从公开仓克隆后跑 --self-test 直接 FileNotFoundError。一个跑不起来的自测等于没有。
+        # 改成内联夹具：不依赖任何外部文件，断言的是判定逻辑本身。
+        filled = ('Title: A case with a real title\n'
+                  'Sector: medical devices\n'
+                  'Decision required: whether to accept the record shape below?\n'
+                  '## 1. Requirements\n' + ('Requirement one is written out at length. ' * 4) + '\n')
+        bare = 'Title: A case\nSector: x\n'
+        a1 = lint(filled, 'A case with a real title')
+        a2 = lint(bare, 'A case')
+        checks = [
+            ('字段总数固定', a1['n_fields'] == len(LABELS)),
+            ('有 Requirements 段判 filled', a1['fields']['requirements'] == 'filled'),
+            ('无 Requirements 段判 absent', a2['fields']['requirements'] == 'absent'),
+            ('决策句能识别', a1['has_decision_question']),
+            ('短正文不算填满', a2['n_filled'] < a1['n_filled']),
+        ]
+        for name, ok in checks:
+            print('  %s  %s' % ('PASS' if ok else 'FAIL', name))
+        bad = sum(1 for _, ok in checks if not ok)
+        print('self-test %d/%d' % (len(checks) - bad, len(checks)))
+        return 0 if bad == 0 else 1
 
     files = ([a.file] if a.file else
              sorted(glob.glob(os.path.join(a.dir, '*.json')), key=lambda f: int(os.path.basename(f)[:-5])))
+    if not files:
+        # 2026-12-09：以前 --dir 打错也照样打印 "cases 0" 并 exit 0——一个在输入不存在时通过检查的检查。
+        print('没有输入文件：%s' % (a.file or a.dir), file=sys.stderr)
+        return 2
     rows = []
     for f in files:
         j = json.load(io.open(f, encoding='utf-8'))
