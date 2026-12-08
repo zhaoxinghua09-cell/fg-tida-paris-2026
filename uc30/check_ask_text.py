@@ -14,6 +14,7 @@ import json
 import os
 import re
 import subprocess
+import tempfile
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -43,7 +44,9 @@ def live_reading():
         return m
 
     st = run(["--self-test"], r"self-test (\d+)/(\d+)")
-    rp = run(["--report"], r"report (\d+) records, (\d+) field slots")
+    # 落到临时文件：读一次读数不该改写 2026-11-29 那份日期记录。
+    tmp = os.path.join(tempfile.mkdtemp(prefix="uc30_reading_"), "uc30_report.json")
+    rp = run(["--report-to", tmp], r"report (\d+) records, (\d+) field slots")
     records, slots = int(rp.group(1)), int(rp.group(2))
     if records == 0 or slots % records:
         raise SystemExit("读数不自洽：%d 条记录 / %d 个字段位" % (records, slots))
