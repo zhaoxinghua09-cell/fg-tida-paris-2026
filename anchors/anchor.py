@@ -31,10 +31,20 @@ import os
 import subprocess
 import sys
 
+# 两家都用 HTTPS。DigiCert 的 HTTPS 端点对这台上游返回 503（HTTP 才 200），
+# 不为了凑一家机构去走明文，故不再配置它；首条锚里那份 DigiCert 回执保留为 .tsr-digicert，并注明是 HTTP 取得。
 TSAS = [
-    ('sectigo', 'http://timestamp.sectigo.com', '.tsr'),
-    ('digicert', 'http://timestamp.digicert.com', '.tsr2'),
+    ('sectigo', 'https://timestamp.sectigo.com', '.tsr'),
+    ('rfc3161.ai.moda', 'https://rfc3161.ai.moda', '.tsr2'),
 ]
+
+
+def _safe(path):
+    """只接受存在的绝对路径，且不以 '-' 开头（避免被 openssl 当选项）。"""
+    ap = os.path.abspath(path)
+    if ap.startswith('-') or '\n' in ap or not os.path.exists(ap):
+        raise SystemExit('refused: 路径不可用于命令行（%r）' % path)
+    return ap
 
 
 def sh(cmd):
@@ -43,6 +53,7 @@ def sh(cmd):
 
 
 def make_query(path):
+    path = _safe(path)
     tsq = path + '.tsq'
     rc, out = sh(['openssl', 'ts', '-query', '-data', path, '-sha256', '-cert', '-out', tsq])
     if rc != 0:
@@ -58,6 +69,8 @@ def stamp(tsq, out, url):
 
 
 def verify(path, tsr):
+    path = _safe(path)
+    tsr = _safe(tsr)
     rc, out = sh(['openssl', 'ts', '-verify', '-data', path, '-in', tsr, '-CApath', '/etc/ssl/certs'])
     return rc == 0, out.splitlines()[-1] if out else ''
 

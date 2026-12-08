@@ -14,17 +14,25 @@
 |---|---|
 | `ANCHOR-20261209.txt` | 被锚定的字节：main 的 commit、四个数据文件的 sha256、当期 claims 读数 |
 | `ANCHOR-20261209.txt.tsq` | 时间戳请求（sha256 + 随机 nonce） |
-| `ANCHOR-20261209.txt.tsr` | Sectigo 的回执，**Granted**，genTime 2026-12-08 17:18:51 UTC |
-| `ANCHOR-20261209.txt.tsr2` | DigiCert 的回执，**Granted**，同一时刻 |
+| `ANCHOR-20261209.txt.tsr` | Sectigo 的回执，**Granted**，genTime 2026-12-08 17:23:35 UTC |
+| `ANCHOR-20261209.txt.tsr2` | rfc3161.ai.moda 的回执，**Granted**，genTime 2026-12-08 17:23:36 UTC |
+| `ANCHOR-20261209.txt.tsr-digicert` | 同一次提交里 DigiCert 的回执（Granted，17:18:51 UTC），**经 HTTP 取得**，见下 |
 
 两家同时锚，是为了不把这条链吊在一家机构上。
+
+**为什么第二家从 DigiCert 换成 rfc3161.ai.moda**：DigiCert 的 HTTPS 端点对这台上游一律 503，只有明文 HTTP 给 200。
+为了凑一家机构去走明文不划算——锚的是哈希和随机数，泄露不了什么，但"为了一条指令把校验路径改弱"这个习惯本身有毒。
+所以脚本只配 HTTPS；那份 HTTP 取得的 DigiCert 回执保留在仓里、仍可用 `openssl ts -verify` 验过，只是不再由脚本复取。
+
+**rfc3161.ai.moda 的弱点照实写**：回执里 `TSA: unspecified`，机构名不出现在令牌中，只靠 CA 链认身份。
+所以主锚是 Sectigo，第二家是冗余，不是背书。
 
 ## 怎么验（两个都不用信我们）
 
 ```
 openssl ts -verify -data anchors/ANCHOR-20261209.txt \
     -in anchors/ANCHOR-20261209.txt.tsr -CApath /etc/ssl/certs
-# → Verification: OK
+# → Verification: OK     （另一份把 .tsr 换成 .tsr2 / .tsr-digicert 同样 OK）
 ```
 
 我们的包装（会连验两份）：
