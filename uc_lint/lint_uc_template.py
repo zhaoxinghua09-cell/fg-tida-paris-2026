@@ -127,7 +127,12 @@ def main():
         a1 = lint(filled, 'A case with a real title')
         a2 = lint(bare, 'A case')
         checks = [
-            ('字段总数固定', a1['n_fields'] == len(LABELS)),
+            # 2026-12-09：原来这里写的是 `a1['n_fields'] == len(LABELS)`，两边都由 BASE 算出来，
+            # 于是把某个必填字段从 BASE 里删掉，这个自测照样绿（变异实测抓到的）。
+            # 改成钉"某一行的有无"，这样删字段/改标签会被抓。
+            ('有 Title 行判 filled', a1['fields']['title'] == 'filled'),
+            ('没有 Title 行判 absent', lint('Sector: medical devices\n', 'x')['fields']['title'] == 'absent'),
+            ('有 Sector 行判 filled', lint('Sector: medical devices\n', 'x')['fields']['sector'] == 'filled'),
             ('有 Requirements 段判 filled', a1['fields']['requirements'] == 'filled'),
             ('无 Requirements 段判 absent', a2['fields']['requirements'] == 'absent'),
             ('决策句能识别', a1['has_decision_question']),
