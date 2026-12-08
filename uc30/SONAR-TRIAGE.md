@@ -8,13 +8,13 @@
 | 38 | `css:S4649` | pages/ 与 index.html | CSS 里重复/无用的属性。机械可改，但要逐页看上下文，未动 |
 | 21 | `pythonsecurity:S8707` | uc30/ demos/ uc_lint/ | CLI 参数直接进 open()。**多数不能一律收进仓内**：demos 的 --out 是给人写到桌面的，收窄就削掉真实用途 |
 | 6 | `pythonsecurity:S2083` | uc30/ uc53/ | 路径来自文件内容。要按"这份文件从哪来"逐条判断 |
-| 5 | `Web:LinksIdenticalTextsDifferentTargetsCheck` | pages/ | 同文本不同目标的无障碍告警。应改文案，不是关规则 |
+| 0 | `Web:LinksIdenticalTextsDifferentTargetsCheck` | index.html | 已修：32 个链接补 `aria-label`（可见文字不动）。原来一屏里 13 个链接都叫 "html"，读屏用户听到的是十三个一样的词 |
 | 3 | `pythonsecurity:S8705` | demos/ | 命令参数注入。同上，demos 是本地工具 |
 | 2 | `pythonsecurity:S8701` | demos/ | 命令注入（run_paris_pack）。 |
 | 0 | `githubactions:S8541` | .github/workflows | 已修：`pip install --only-binary=:all: jcs==0.3.0` |
 | 0 | `githubactions:S8544` | .github/workflows | 已修：同上，版本已锁；`requirements-d4.txt` 同步 |
 | 0 | `python:S3516` | uc_lint/ | 已修：`main()` 恒返 0 的背后是真问题——`--dir` 打错也 exit 0，现改 exit 2 |
-| 1 | `Web:S5256` | pages/remote-brief.html | 表格缺 `<th>`。小改，未动 |
+| 0 | `Web:S5256` | pages/remote-brief.html | 已修：加 `thead`/`th scope=col`，样式 `th.sr` 挪出可视区，**版式与打印不变** |
 
 ## 已经处理掉的
 
@@ -28,8 +28,8 @@
 
 ## 下一轮的顺序（已定，不重排）
 
-1. `python:S3516` 与 `Web:S5256`：各 1 条，都是"看一眼就知道"的。
-2. `Web:LinksIdenticalTextsDifferentTargetsCheck` 5 条：改文案。
+1. ~~`python:S3516` 与 `Web:S5256`~~：已做（#105、#107）。
+2. ~~`Web:LinksIdenticalTextsDifferentTargetsCheck`~~：已做（#107）。
 3. `pythonsecurity:S8707` 里 `uc30/` 的 13 条：这些是核验器，输入本来就该来自仓内。
 4. `demos/` 的 14 条：逐条写明"这个参数为什么必须能指向仓外"，然后决定是留注释还是加 `--allow-outside` 显式开关。
 5. 38 条 CSS：最后做，因为它不影响任何判定，只影响观感。

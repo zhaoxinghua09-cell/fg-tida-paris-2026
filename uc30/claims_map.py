@@ -88,6 +88,12 @@ CLAIM_HINT = re.compile(r'PASS|FAIL|NOT EVALUABLE|sha256|SHA-256|DOI|\b(11|23|27
 
 
 def sentences(text):
+    # 2026-12-09：只摘 class="sr" 的 th（1px + clip，挪出可视区的列名），它们不是页面对读者说的话，
+    # 留着会被拼进下一句正文，把 "... WG0-001 ..." 变成 "... Item id What it is How to check it WG0-001 ..."。
+    # 注意不能整段摘 <thead>：其他页的 thead 是真表头（"Our item / What this group can take"），摘了会动 240 这个总数。
+    # 写法取窄：只认本仓自己写出的那一种 th（class="sr" scope="col"），不做模糊匹配。
+    # 第一版写成 `<th[^>]*class="sr"[^>]*>.*?</th>`，Sonar 判 S8786（回溯超线性）——正则能吃任意长度就别怪它慢。
+    text = re.sub(r'<th class="sr" scope="col">[^<]{1,80}</th>', ' ', text)
     text = re.sub(r'<(script|style)[^>]*>.*?</\1>', ' ', text, flags=re.S | re.I)
     text = re.sub(r'<[^>]+>', ' ', text)
     text = html.unescape(text)
