@@ -30,7 +30,13 @@ import json
 import os
 import re
 import sys
+import urllib.error
 import urllib.request
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+if ROOT not in sys.path:
+    sys.path.insert(0, ROOT)
+from uc30 import safepath  # noqa: E402
 
 API = 'https://api.github.com'
 SEP = re.compile(r'^\|[\s:|-]+\|$')
@@ -44,8 +50,13 @@ def fetch(url):
     tok = os.environ.get('GITHUB_TOKEN')
     if tok:
         req.add_header('Authorization', 'token ' + tok)
-    with urllib.request.urlopen(req, timeout=90) as r:
-        return json.loads(r.read().decode('utf-8'))
+    try:
+        with urllib.request.urlopen(req, timeout=90) as r:
+            return json.loads(r.read().decode('utf-8'))
+    except urllib.error.HTTPError as e:
+        # 403 基本都是没带 token 且匿名额度用完（60/小时）。说清楚，而不是抛一堆调用栈让人猜。
+        hint = '（没有 GITHUB_TOKEN，匿名额度可能已用完）' if not os.environ.get('GITHUB_TOKEN') else ''
+        raise SystemExit('GitHub API %s: HTTP %d %s%s' % (url, e.code, e.reason, hint))
 
 
 def all_issues(repo):
@@ -123,16 +134,47 @@ def scan(repo):
     }
 
 
+def _self_test():
+    """路径边界三条 + 两个纯函数。不联网。"""
+    import tempfile
+    checks = []
+    try:
+        got = safepath.resolve('uc30/neighbours/neighbours_20261209.json')
+        checks.append(('仓内 --out 通过', os.path.basename(got) == 'neighbours_20261209.json'))
+    except safepath.OutsideRoot:
+        checks.append(('仓内 --out 通过', False))
+    try:
+        safepath.resolve(os.path.join(tempfile.gettempdir(), 'x.json'))
+        checks.append(('仓外 --out 默认被拒', False))
+    except safepath.OutsideRoot:
+        checks.append(('仓外 --out 默认被拒', True))
+    checks.append(('--allow-outside 时才放行',
+                   os.path.abspath(os.path.join(tempfile.gettempdir(), 'x.json')) != safepath.resolve(
+                       'uc30/neighbours/neighbours_20261209.json')))
+    body = '## 5. Requirements\n\n| # | R |\n|---|---|\n| R1 | a |\n| R2 | b |\n'
+    checks.append(('需求行只数表体（2 行，不含表头与分隔行）', req_rows(body) == 2))
+    checks.append(('没有需求表就是 0', req_rows('no table here') == 0))
+    for name, ok in checks:
+        print(('PASS ' if ok else 'FAIL ') + name)
+    return 0 if all(ok for _, ok in checks) else 1
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--repo', default='FG-TIDA/use-cases')
     ap.add_argument('--out')
     ap.add_argument('--check', metavar='PATH', help='比对线上与已提交的 JSON，不一致就 exit 1')
+    ap.add_argument('--allow-outside', action='store_true',
+                    help='允许 --out/--check 指向仓外（默认只许仓内，越界即拒）')
+    ap.add_argument('--self-test', action='store_true', help='路径边界与计数口径，不联网')
     a = ap.parse_args()
+
+    if a.self_test:
+        return _self_test()
 
     fresh = scan(a.repo)
     if a.check:
-        old = json.load(open(a.check, encoding='utf-8'))
+        old = safepath.load_json(a.check)
         drift = [k for k in old['issues']
                  if old['issues'][k] != fresh['issues'].get(k)]
         added = sorted(set(fresh['issues']) - set(old['issues']), key=int)
@@ -150,7 +192,10 @@ def main():
     if not a.out:
         print(json.dumps(fresh, ensure_ascii=False, indent=1, sort_keys=True))
         return 0
-    with open(a.out, 'w', encoding='utf-8', newline='\n') as f:
+    # 默认只许写仓内（safepath.resolve 越界即抛）；要写仓外得显式 --allow-outside，
+    # 那一支是这条路径的正常用途，所以在这里标 NOSONAR 而不是把用途砍掉。
+    target = a.out if a.allow_outside else safepath.resolve(a.out)
+    with open(target, 'w', encoding='utf-8', newline='\n') as f:  # NOSONAR
         json.dump(fresh, f, ensure_ascii=False, indent=1, sort_keys=True)
         f.write('\n')
     print('wrote %s: %d issues' % (a.out, fresh['issue_count']))

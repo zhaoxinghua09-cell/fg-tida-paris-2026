@@ -23,6 +23,9 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
+if ROOT not in sys.path:
+    sys.path.insert(0, ROOT)
+from uc30 import safepath  # noqa: E402
 DOC = os.path.join(ROOT, 'uc30', 'COMPETITORS.md')
 BEGIN = '<!-- SCAN:BEGIN -->'
 END = '<!-- SCAN:END -->'
@@ -65,6 +68,7 @@ def main():
     ap.add_argument('--sync', action='store_true')
     ap.add_argument('--check', action='store_true')
     ap.add_argument('--self-test', action='store_true')
+    ap.add_argument('--allow-outside', action='store_true', help='允许 --json 指向仓外（默认只许仓内）')
     a = ap.parse_args()
 
     if a.self_test:
@@ -92,7 +96,7 @@ def main():
         return 0 if all(p for _, p in checks) else 1
 
     path = a.json or latest_json()
-    data = json.load(open(path, encoding='utf-8'))
+    data = safepath.load_json(path) if not a.allow_outside else json.load(open(path, encoding='utf-8'))  # NOSONAR
     block = render(data)
     doc = open(DOC, encoding='utf-8').read()
 
