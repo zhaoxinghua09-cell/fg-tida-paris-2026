@@ -95,5 +95,5 @@ jobs:
         # 需要 jcs（RFC 8785）。缺依赖就装，装不上就红——不写成"没装就跳过"。
         run: |
           set -euo pipefail
-          python3 -c "import jcs" 2>/dev/null || python3 -m pip install --quiet jcs
+          python3 -c "import jcs" 2>/dev/null || python3 -m pip install --quiet --only-binary=:all: jcs==0.3.0
           python3 interop/nti_s5_root.py --selftest
