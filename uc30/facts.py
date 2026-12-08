@@ -25,6 +25,8 @@ DOCS = [
     # 2026-12-08：这几份一直在讲现值，但没进审计名单，于是 52/52 上线后它们还写着 50/50、
     # 17 checks、15 reason codes、850 slots。审计半径不覆盖 = 数字可以随便漂。
     'THEORY-ADVANTAGE.md', 'PASSPORT.md', 'RUN_RECORD.md',
+    # 2026-12-09：M7 写着 240/240、M12 写着 40 URLs 0 dead，两条都早就不是真的。
+    'METHODOLOGY.md',
 ]
 
 CLAIMS = [
@@ -85,12 +87,25 @@ def main():
                         continue
                     if got != want:
                         problems.append((os.path.relpath(path, ROOT), lineno, name, got, want))
+    # 2026-12-09：M7 那句 "240/240 mapped" 至少两周没对过（真值 215/240），而上面的 CLAIMS
+    # 正则认不出 "X/Y mapped" 这种形状。补一条专用判据：写在文档里的映射分数必须等于台账。
+    cm = json.load(open(os.path.join(HERE, '..', 'claims_map.json'), encoding='utf-8'))
+    _t, _m = int(cm.get('total_claims') or 0), int(cm.get('mapped_claims') or 0)
+    _meth = os.path.normpath(os.path.join(HERE, 'METHODOLOGY.md'))
+    if os.path.exists(_meth):
+        for lineno, line in enumerate(open(_meth, encoding='utf-8', errors='replace'), 1):
+            for mm in re.finditer(r'(\d+)/(\d+) mapped', line):
+                got_m, got_t = int(mm.group(1)), int(mm.group(2))
+                if (got_m, got_t) != (_m, _t):
+                    problems.append((os.path.relpath(_meth, ROOT), lineno, 'mapped', '%d/%d' % (got_m, got_t),
+                                     '%d/%d' % (_m, _t)))
+
     if '--quiet' not in sys.argv:
         for rel, lineno, name, got, want in problems:
             if isinstance(got, float) or isinstance(want, float):
                 print('%-28s:%d  %s says %s, artefact says %s' % (rel, lineno, name, got, want))
             else:
-                print('%-28s:%d  %s says %d, artefact says %d' % (rel, lineno, name, got, want))
+                print('%-28s:%d  %s says %s, artefact says %s' % (rel, lineno, name, got, want))
     print('facts consistent: %d checks, %d reason codes, %d slots, %d records, %d suites, claims %.1f%%'
           % (truth['checks'], truth['reason codes'], truth['field slots'], truth['fixtures'],
              truth['suites'], truth['coverage'])

@@ -12,7 +12,7 @@ import argparse, glob, json, os, re, sys, time, urllib.error, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-URL_RE = re.compile(r'https?://[^\s\)\]\'"<>]+')
+URL_RE = re.compile(r'https?://[^\s\)\]\'"<>`]+')
 SKIP = ('localhost', '127.0.0.1', 'host.docker.internal')
 
 
@@ -31,7 +31,7 @@ def collect():
         except Exception:
             continue
         for u in URL_RE.findall(s):
-            u = u.rstrip('.,;:')
+            u = u.rstrip('.,;:`')
             if any(x in u for x in SKIP):
                 continue
             rel = os.path.relpath(p, ROOT).replace('\\', '/')
