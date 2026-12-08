@@ -1,6 +1,6 @@
 # FG-TIDA Paris 2026 — eleven contributions, mapped to each group's work
 
-One page: what we submitted, which group it belongs to, what that group can take from it, and the command that proves it.
+One page: what we submitted, which group it belongs to, what that group can take from it, and the command that reproduces it.
 Every number here was produced by us on 2026-11-28; nothing here is a group decision.
 
 - **[Overview (5 pages)](pages/overview.pdf)** — the eleven items, four runnable, one document, six described from text with a hash per file.
@@ -8,7 +8,7 @@ Every number here was produced by us on 2026-11-28; nothing here is a group deci
 - **[Nine gates](pages/nine-gates.pdf)** — our own pre-publication check, including what is **not** met (G1, G5, G9, G10, G11 at 0/4).
 - **[Competitor matrix, first version](pages/matrix.pdf)** — eight dimensions × seven parties, kept for the record; it has since been narrowed to the four parties we could check line by line in `pages/peers-matrix.pdf`, and the landscape note below explains why the field is larger than either page suggests.
 
-**Per-group take-away sheets** (one page each, the group's own items with the one thing to take and the command that proves it): `pages/wg-sheet-wg0.{html,pdf}`, `pages/wg-sheet-wg1.{html,pdf}`, `pages/wg-sheet-wg2.{html,pdf}`. Each group also has **one flow page** in the same visual language — `pages/wg0-flow.{html,pdf}` (whose act: entering versus analysing), `pages/wg1-flow.{html,pdf}` (three records, and the sixteen silent-failure modes split 8 + 8), `pages/wg2-flow.{html,pdf}` (evidence, authority, judgement).
+**Per-group take-away sheets** (one page each, the group's own items with the one thing to take and the command that reproduces it): `pages/wg-sheet-wg0.{html,pdf}`, `pages/wg-sheet-wg1.{html,pdf}`, `pages/wg-sheet-wg2.{html,pdf}`. Each group also has **one flow page** in the same visual language — `pages/wg0-flow.{html,pdf}` (whose act: entering versus analysing), `pages/wg1-flow.{html,pdf}` (three records, and the sixteen silent-failure modes split 8 + 8), `pages/wg2-flow.{html,pdf}` (evidence, authority, judgement).
 
 **Two pages to look at first, if you only look at two:** `pages/pack-map.{html,pdf}` — eleven items in, eleven reader pages out, one command, on one screen; and `pages/evidence-ladder.{html,pdf}` — four kinds of evidence on one shared 0–4 scale, with the two empty rungs named as things no command of ours can fill. Both use position and length for numbers, label each mark directly instead of a legend, and carry a three-box note saying what the page is not. The site root `index.html` puts those two first and then orders everything else by group.
 

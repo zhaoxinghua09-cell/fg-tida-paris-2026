@@ -31,6 +31,8 @@
 
 ## 3. Offline re-verifiability (离线可复核)
 
+**它不证明什么**：不证明记录内容为真（夹具是合成的）、不证明另一位评审者会得出同一结论、也不证明签发时刻。它只证明一件事——同一份字节，换一台机器、断网，能算出同一个值；改一个字节，检查器当场红。
+
 | # | Advantage | Evidence |
 |---|---|---|
 | A17 | Standard library only; no `pip install` | `check_uc30.py` imports |

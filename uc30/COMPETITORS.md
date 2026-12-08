@@ -5,6 +5,8 @@
 
 ## 1. Method
 
+> **关于本页里的 "verifiable"**：本页多处 "verifiable" 出现在对手与标准的原文术语里（例如 ISO/IEC 42001 的 "verifiable requirements"、W3C 的 "Verifiable Credentials"），是引用，不是我们的主张。我们的主张边界：不证明记录为真、不证明有人真的按它做过事、不证明第三方认同我们的判定；只证明同一份输入在我们这套检查器下给出同一个结论。
+
 - **FG-TIDA neighbours**: issue bodies read through the GitHub API on 2026-11-29; metrics from `uc30/neighbours/neighbours_20261129.json` (length, requirement rows, code mentions, decision question, placeholders).
 - **External objects**: in-toto attestation `#565` (37 comments, updated 2026-11-29), ACS `#297` (9 comments, updated 2026-11-29), NTI-1, AAF.
 - **Latest regulatory/technical**: EU AI Act + MDR single-evidence discussion, FDA 2026 docket FDA-2026-N-7874, ISO/IEC 42001 + EN 18286, GB/Z 185-2026.
@@ -112,3 +114,25 @@ None of the 12 carries a runnable, negative-controlled, stage-complete record se
 - **Lead**: only object in this register with 12/12 lifecycle stages, 50 runnable fixtures, 19 checks, a negative control that fails, and three Python versions green.
 - **Lag**: #44/#77 have more requirement rows (13/14 vs 6); #77 has a direct in-toto link; nobody (including UC30) has an unrelated external run or adoption.
 - **Do not write**: "state of the art", "adopted", "independently verified". Write: "stage-complete record profile, clean-room reproducible, external run still 0".
+
+## 11. 独立复算：三家竞品的包指纹（2026-12-09）
+
+不引二手转述，直接问 registry。三条命令的形状一样，任何人可以重跑：
+
+```
+curl -sS https://registry.npmjs.org/<package> | python3 -c "import json,sys;d=json.load(sys.stdin);v=d['dist-tags']['latest'];print(v,d['versions'][v]['dist']['integrity'],d['time'][v])"
+```
+
+| 包 | latest | integrity（前 40 位） | 发布 |
+|---|---|---|---|
+| `@allowly/verifier` | 5.1.0 | `sha512-g1ySvrq/tsCLxnLgLEtIgntzSvqr044uem22…` | 2026-11-03 |
+| `concord-verify` | 0.1.0 | `sha512-eukttMDG0Kj5AGB2GfMJob96VcI79hca/TDK1Wk+…` | 2026-09-01 |
+| `@ninelives/agent-governance-sdk` | 5.0.1 | `sha512-unUUw1mP0NFXm9cBp9iVQ5ECQdouZrqwsLVeFUSfJY5…` | 2026-08-19 |
+
+三点结论，都是"能复算"的那一类：
+
+1. **三家都真有一个能装的包**，不是 PPT。这一条把"开放层没有竞品"的说法彻底否掉——那是我们自己 11 月底写错过的一句，已在本页改掉。
+2. 别人转述的 `concord-verify` shasum `5ce4a1d2…330ec` 与我这次拿到的一致，**转述可核**；但 `@allowly/verifier` 的转述只给了 integrity 前后缀，中间省略，无法逐字比对，只能确认首尾——**部分可核也算不能全信**。
+3. `@ninelives/agent-governance-sdk` 的 latest 是 **5.0.1（2026-08-19）**，不是"预览版"；说人"公开预览"会让读者低估其成熟度，同样是一种失真。
+
+**我们不因此改变任何判定**：拿到包 ≠ 读过实现，这只是一条"东西存在"的读数。谁跑过他们的验证器、得出什么结论，我们手上是 0 条。

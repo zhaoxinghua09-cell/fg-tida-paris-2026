@@ -1,0 +1,15 @@
+{
+ "why": "这些文件今天都出现了 verifiable/proves 类词，但没有一句否定。登记不等于放行：新增文件不进这张表就会红，名单只会变短。",
+ "checked_on": "2026-12-09",
+ "files": {
+  "uc30/ECOSYSTEM.md": "生态清单页：verifiable 出现在条目名里（如 VC、SCITT），条目本身另有编号页承载边界",
+  "uc30/LIFECYCLE.md": "阶段表：说的是流程分几个阶段，不是主张某个阶段可验证到何种程度",
+  "uc30/PASSPORT.md": "护照字段说明：字段定义，主张的边界写在 RUN_RECORD 与 METHODOLOGY",
+  "uc30/THEORY-ADVANTAGE.md": "理论对照：A6 说的是前序摘要机制，硬失败已在 check_uc30 里可跑",
+  "uc30/annex_registration_evidence_gating.md": "注册附件闸门：原文在讨论监管方需要什么，不是我方可验证到什么",
+  "pages/evidence-ladder.html": "证据阶梯页：讲层级本身，PASS/NOT PASS 状态由页面顶部横幅给出",
+  "pages/matrix.html": "八维对照页：页脚已写 'Comprehensively ahead would be false' 与 G5 未过",
+  "pages/outsider-kit.html": "外人工具包：命令与产物说明，不含结论性主张",
+  "LANDSCAPE-2026-11.md": "竞品清单：引号内是对方原文用词，我方立场列每行 '我们缺什么'"
+ }
+}

@@ -69,6 +69,14 @@ jobs:
         run: |
           set -euo pipefail
           python uc30/check_page_commands.py
+      - name: every "verifiable" has its "does not prove"
+        # 2026-12-09：Allowly 自己 spec §7.1 写着回执不证明签署时间/动作发生/用户知情。
+        # 对手把边界写进规范；我们散着写过几次，但没有一处机制强迫它出现。
+        # baseline 不是放行，是记账：名单只许变短，新增文件不进名单就红。
+        run: |
+          set -euo pipefail
+          python uc30/check_scope.py --selftest
+          python uc30/check_scope.py
       - name: CLAIMS-MAP.md must match a fresh run
         # 口径表是脚本算出来的，不是手写的；页面改了而表没重算，这一步就红。
         run: |
