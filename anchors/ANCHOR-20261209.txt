@@ -1,0 +1,30 @@
+# ANCHOR-20261209
+
+本文件被提交给两家 RFC3161 时间戳机构（Sectigo、DigiCert），回执留在同目录。
+目的是给下面这些字节一个**不是我们自己说的**时间。
+
+anchor-of commit: 4fed70957ea212502fc78294594e6a75e6f5762c
+anchored-at: 2026-12-09（+0800）
+claims: 215/240 mapped (89.6%)
+
+## 被锚定的字节（sha256）
+
+- claims_map.json  `2d5d628248e33319478f8a710994a73a423f1cf3291b922cc6e88c70e99267d5`
+- uc30/uc30_report.json  `c8993ae0f69a2d9e6e9c16cbbcb36fcbbb5377eb80feef0052b73afb77c664c0`
+- uc30/links.json  `2e3e061b0e8f6bebd492ac5c51e114e2142d4273fdb26ac4bea511a4c437f81a`
+- uc30/SCOPE-BASELINE.json  `80294c00471979d2448d9638cd7677acf21fa5b7365154e5c87063bcf19542b7`
+
+## 怎么验（不需要我们的脚本）
+
+    openssl ts -verify -data anchors/ANCHOR-20261209.txt \
+        -in anchors/ANCHOR-20261209.txt.tsr -CApath /etc/ssl/certs
+
+或者 `python anchors/anchor.py --verify anchors/ANCHOR-20261209.txt`
+
+## 它值多少
+
+证明：这些字节在 TSR 的 genTime 之前就存在，此后改一个字节就对不上。
+不证明：内容为真、作者是谁、TSA 时钟一定准、CA 不会被误发证书。
+
+这条判据来自竞品：Asqav 写着 "A receipt that claims an anchor it cannot prove is refused"。
+在那之前我们这边是 0 条锚，issued_at 是自写字段。
