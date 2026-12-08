@@ -110,5 +110,6 @@ jobs:
         # 离线跑：JSON 已提交，不需要 token，也不会因为别人改了 issue 就红（那是 scan --check 的事，人要跑）。
         run: |
           set -euo pipefail
+          python uc30/neighbours/scan.py --self-test
           python uc30/neighbours/check_competitors.py --self-test
           python uc30/neighbours/check_competitors.py --check
