@@ -21,7 +21,8 @@
   "commit_pins": "pinned commits in d4-evidence-authorization, a18/c45/a22 repos (resolvable via GitHub API)",
   "uc53_record": "uc53/RUN_RECORD.md (lifecycle record, 120-hour vs 24-hour retention case)",
   "nine_gates": "runs/RUNS.md (nine requirements x twelve gates mapping)",
-  "page_commands": "README.md § Run it yourself (a runnable python command), asserted by uc30/check_page_commands.py"
+  "page_commands": "README.md § Run it yourself (a runnable python command), asserted by uc30/check_page_commands.py",
+  "register_scan": "register/scan_register.py output register/SCAN-20261209.json (public API recount)"
  },
  "pages": [
   {
@@ -46,6 +47,11 @@
      "sentence": "WG0 use cases · requirements · glossary 1 Register triage table All fifty cases read on 2026-11-29: sixteen with no comment, three whose title is still template text, two carrying a group label.",
      "source": null,
      "kind": "provenance"
+    },
+    {
+     "sentence": "Recounted 2026-12-09 with register/scan_register.py: fifty-nine issues, eleven with no comment, four template titles, two group labels — the drift is shown, not smoothed.",
+     "source": "register_scan",
+     "kind": "checkable"
     },
     {
      "sentence": "ready now · overview.pdf §glossary WG1 registry · evidence · gates 1 Twenty-two failing records as test vectors Ten failing records from use case 30 (eleven fixtures, one valid control) and twelve from use case 53, each with one deliberate defect and one reason code.",
@@ -1370,14 +1376,14 @@
    ]
   }
  ],
- "total_claims": 239,
- "mapped_claims": 214,
- "coverage": 0.8954,
+ "total_claims": 240,
+ "mapped_claims": 215,
+ "coverage": 0.8958,
  "narrative_claims": 0,
  "promise_claims": 11,
  "provenance_claims": 13,
  "provenance_mapped": 10,
- "checkable_claims": 215,
- "checkable_mapped": 204,
- "checkable_coverage": 0.9488
+ "checkable_claims": 216,
+ "checkable_mapped": 205,
+ "checkable_coverage": 0.9491
 }

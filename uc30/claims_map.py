@@ -47,6 +47,8 @@ SOURCES = {
     # 2026-12-08：页面自己说"这一页给了命令、日期是那天"，出处就是这一页本身 + 一条检查
     # （uc30/check_page_commands.py 断言每个这么写的页面里真有命令块）。
     'page_commands': 'README.md § Run it yourself (a runnable python command), asserted by uc30/check_page_commands.py',
+    # 2026-12-09：register 的四个数不是一个说法，是一条命令的输出。源就是这个脚本和它落下的 json。
+    'register_scan': 'register/scan_register.py output register/SCAN-20261209.json (public API recount)',
 }
 
 RULES = [
@@ -79,6 +81,7 @@ RULES = [
     ('document_control', r'format-corrected|\bv31\b|\bv32\b'),
     ('page_commands', r'Every claim below is paired with a command'),
     ('page_commands', r"reproducible with the command"),
+    ('register_scan', r'Recounted 2026-12-09|scan_register'),
 ]
 
 CLAIM_HINT = re.compile(r'PASS|FAIL|NOT EVALUABLE|sha256|SHA-256|DOI|\b(11|23|276|12|15)\b|submitted|Filed', re.I)
