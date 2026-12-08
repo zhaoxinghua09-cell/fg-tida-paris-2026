@@ -1,0 +1,40 @@
+{
+ "repo": "FG-TIDA/use-cases",
+ "issues": 59,
+ "closed": 6,
+ "no_comment": 11,
+ "no_comment_ids": [
+  13,
+  24,
+  28,
+  39,
+  40,
+  50,
+  51,
+  53,
+  54,
+  56,
+  72
+ ],
+ "template_title": 4,
+ "template_title_ids": [
+  51,
+  60,
+  72,
+  86
+ ],
+ "wg_label": 2,
+ "wg_label_ids": [
+  21,
+  35
+ ],
+ "filed_by_us": 6,
+ "filed_by_us_ids": [
+  14,
+  25,
+  30,
+  31,
+  32,
+  53
+ ]
+}

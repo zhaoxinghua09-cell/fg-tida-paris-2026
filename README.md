@@ -132,6 +132,13 @@ template text** (#51, #60, #72), and 6 filed by us (#14 #25 #31 closed; #30 #32 
 names five places where our existing material would attach to somebody else's open question — #71,
 #42, #56, #77, #53 — and stops there: attaching is a comment someone has to post, not a claim we
 can make for them.
+**The snapshot ages, and it says so.** `register/scan_register.py` recounts the same four fields
+from the public API on demand. Re-run on 2026-12-09: **59 issues (6 closed), 11 with no comments,
+4 titles still template-shaped (#51, #60, #72, #86), 2 placed with a working group (#21, #35), 6
+filed by us** — output in `register/SCAN-20261209.json`. The 2026-11-29 reading above is kept
+unedited: it is what the PDF says, and a page that quietly rewrites yesterday's numbers cannot be
+checked against yesterday's file.
+
 `uc53/UC53_format_lane.pdf` reads the ten neighbouring IETF formats on 2026-11-29 — nine
 drafts and RFC 9943 — and records, per row, what each commits that we do not and what each
 leaves to a case like ours.
