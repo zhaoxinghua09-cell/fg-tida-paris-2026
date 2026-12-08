@@ -33,6 +33,9 @@ CLAIMS = [
     ('field slots', r'(\d+)\s+field slots'),
     ('fixtures', r'(\d+)\s+fixtures'),
     ('suites', r'(\d+)\s+suites'),
+    # 只认"记录集本身"的说法（后面紧跟 × / : ），不认"12 records linked by digest"
+    # 这类讲链长的句子，也不认 45/45 这种分数。
+    ('records', r'(?<![\d/])(\d+)\s+records(?=\s*[×/:])'),
     ('coverage', r'claims (\d+\.\d)%'),
 ]
 
@@ -56,6 +59,7 @@ def derived():
         'reason codes': len(codes),
         'field slots': len(exp) * n_checks,
         'fixtures': len(exp),
+        'records': len(exp),
         'files': len(fixtures),
         'suites': suites,
         'coverage': coverage,
