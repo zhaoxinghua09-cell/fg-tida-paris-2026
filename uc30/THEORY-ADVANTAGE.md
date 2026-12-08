@@ -1,7 +1,7 @@
 # UC30 — theory × medical-device practice: the full advantage sheet (2026-11-29)
 
 > One sentence: **the theory is not a preface — every law becomes a field, a check, a fixture and a failure.** This sheet lists all of it, with the medical example and the test that proves it.
-> Counts at this revision: **50 fixtures · 17 checks · 15 reason codes · 850 field slots · 50/50 · 15/15 suites · claims 83.3% · chain root `sha256:6a80ec83…`**.
+> Counts at this revision: **52 fixtures · 19 checks · 18 reason codes · 988 field slots · 52/52 · 15/15 suites · claims 83.3% · chain root `sha256:6a80ec83…`**.
 
 ## 1. The three laws, turned into checks
 
@@ -55,7 +55,7 @@ This is the theory's sharpest contribution: a record can be complete and still u
 
 | # | Advantage | Evidence |
 |---|---|---|
-| A1 | Every record is machine-checkable, field by field | 50/50 self-test |
+| A1 | Every record is machine-checkable, field by field | 52/52 self-test |
 | A2 | One not-evaluated blocks a pass (fail-closed) | `fx_md_class3_pacemaker_vigilance` |
 | A3 | Capability and authority are separate checks | `fx_md_expired_grant`, `fx_md_ifu_revision_scope` |
 | A4 | Stage evidence is a slot, not a paragraph | `fx_lc_*` (12) |
@@ -82,4 +82,4 @@ This is the theory's sharpest contribution: a record can be complete and still u
 
 ## 9. The one-line version
 
-**The theory gives three questions (registered? evidenced? gated?); the medical chain gives 50 fixtures to answer them; the checker, the chain and the crosswalk make the answers reproducible.**
+**The theory gives three questions (registered? evidenced? gated?); the medical chain gives 52 fixtures to answer them; the checker, the chain and the crosswalk make the answers reproducible.**
