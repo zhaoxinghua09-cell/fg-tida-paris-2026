@@ -75,12 +75,15 @@ def _mapped_check(problems):
     2026-12-09：M7 那句 240/240 至少两周没对过（真值 215/240），而 CLAIMS 的正则
     认不出 "X/Y mapped" 这种形状，所以补一条专用判据。
     """
-    cm = json.load(open(os.path.join(HERE, '..', 'claims_map.json'), encoding='utf-8'))
+    with open(os.path.join(HERE, '..', 'claims_map.json'), encoding='utf-8') as fh:
+        cm = json.load(fh)
     want = (int(cm.get('mapped_claims') or 0), int(cm.get('total_claims') or 0))
     meth = os.path.normpath(os.path.join(HERE, 'METHODOLOGY.md'))
     if not os.path.exists(meth):
         return
-    for lineno, line in enumerate(open(meth, encoding='utf-8', errors='replace'), 1):
+    with open(meth, encoding='utf-8', errors='replace') as fh:
+        lines = list(fh)
+    for lineno, line in enumerate(lines, 1):
         for mm in re.finditer(r'(\d+)/(\d+) mapped', line):
             got = (int(mm.group(1)), int(mm.group(2)))
             if got != want:
