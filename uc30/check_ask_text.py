@@ -49,13 +49,13 @@ def live_reading():
         raise SystemExit("读数不自洽：%d 条记录 / %d 个字段位" % (records, slots))
 
     codes = set()
-    if os.path.exists(COMPLETION):
-        txt = open(COMPLETION, encoding="utf-8").read()
-        m = re.search(r"reason codes are covered:(.*?)\n\n", txt, re.S)
-        if m:
-            codes = set(re.findall(r"`([A-Z][A-Z_]{2,})`", m.group(1)))
+    # 从检查器读，不从 COMPLETION.md 的散文读。
+    # 第一版就是去读散文的 "reason codes are covered:" 那句，结果散文一改写守卫当场红——
+    # 守卫不能依赖它要守卫的东西的措辞。
+    src = open(os.path.join(HERE, "check_uc30.py"), encoding="utf-8").read()
+    codes = {c for c in re.findall(r"'([A-Z][A-Z_]{4,})'", src) if c != "PASS"}
     if not codes:
-        raise SystemExit("读数失败：COMPLETION.md 里没有可解析的 reason code 清单")
+        raise SystemExit("读数失败：check_uc30.py 里没有可解析的 reason code")
 
     return {"self_test": "%d/%d" % (int(st.group(1)), int(st.group(2))),
             "records": records,
