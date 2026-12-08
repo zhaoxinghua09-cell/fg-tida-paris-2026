@@ -137,7 +137,10 @@ def check(doc):
 
 
 def one(p, quiet=False):
-    doc = json.load(open(p, encoding='utf-8'))
+    # 2026-12-09：case 名来自 EXPECTED.json 内容（S2083）。夹具在仓内，越界即 exit 2。
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'uc30'))
+    import safepath
+    doc = safepath.load_json(p)
     v, r, d = check(doc)
     if not quiet:
         print('%-14s %-34s %-26s %s' % (v, os.path.basename(p), r or '-', d))

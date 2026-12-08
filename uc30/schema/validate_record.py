@@ -55,7 +55,9 @@ def main():
         print('%d of %d valid' % (sum(1 for c in cases if c['valid']), len(cases)))
         return 0
 
-    doc = json.load(io.open(args[0], encoding='utf-8'))
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    import safepath
+    doc = safepath.load_json(args[0])
     errs = sorted(v.iter_errors(doc), key=lambda e: list(e.absolute_path))
     if not errs:
         print('VALID (shape only)')

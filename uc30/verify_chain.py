@@ -21,6 +21,9 @@ def h(o):
 
 
 def load_chain(d):
+    # 2026-12-09：d 由调用方给；命令行入口已在 uc30/cli.py 用 safepath.resolve() 收过边界。
+    # 这里再解析一次真实路径，避免符号链接把"仓内夹具"变成别处的同名文件。
+    d = os.path.realpath(d)
     recs = {}
     for s in STAGES:
         p = os.path.join(d, s + '.json')

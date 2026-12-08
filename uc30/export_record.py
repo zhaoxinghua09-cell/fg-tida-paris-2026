@@ -88,6 +88,8 @@ def main():
     ap.add_argument('--case', default='')
     ap.add_argument('--format', default='in-toto', choices=['in-toto', 'csv', 'vc'])
     ap.add_argument('--out', default='')
+    ap.add_argument('--allow-outside', action='store_true',
+                    help='允许 --out 写到仓外（默认拒绝：导出件应当落在仓内，回执才指得清）')
     ap.add_argument('--self-test', action='store_true')
     a = ap.parse_args()
     if a.self_test:
@@ -95,7 +97,9 @@ def main():
     if not a.case:
         print(__doc__)
         return 2
-    doc = json.load(open(a.case, encoding='utf-8'))
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import safepath
+    doc = safepath.load_json(a.case)
     if a.format == 'in-toto':
         out = json.dumps(in_toto(doc), ensure_ascii=False, indent=1)
     elif a.format == 'vc':
@@ -107,7 +111,13 @@ def main():
         w.writeheader(); w.writerows(rows)
         out = buf.getvalue()
     if a.out:
-        open(a.out, 'w', encoding='utf-8', newline='' if a.format == 'csv' else '\n').write(out)
+        try:
+            target = a.out if a.allow_outside else safepath.resolve(a.out)
+        except safepath.OutsideRoot as e:
+            print(e, file=sys.stderr)
+            print('若确实要写到仓外，加 --allow-outside。', file=sys.stderr)
+            return 2
+        open(target, 'w', encoding='utf-8', newline='' if a.format == 'csv' else '\n').write(out)
         print('wrote', a.out)
     else:
         print(out)

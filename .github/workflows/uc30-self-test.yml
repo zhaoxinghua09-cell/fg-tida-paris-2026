@@ -23,6 +23,13 @@ jobs:
           out=$(python -m uc30.cli self-test)
           echo "$out"
           echo "$out" | grep -q "self-test 52/52 as expected"
+      - name: input paths stay inside the repository
+        # 2026-12-09：pythonsecurity:S8707/S2083 指的是"命令行/文件内容里的字符串直接进 open()"。
+        # uc30 / uc53 / uc_lint 是核验器，输入本该只有仓内夹具，所以把边界写死并自测五条：
+        # 仓内相对、仓内绝对、`../` 越界、仓外绝对、符号链接指向仓外。
+        run: |
+          set -euo pipefail
+          python uc30/safepath.py --self-test
       - name: public ask text must match live readings
         # ASK_RUN.txt 是对外帖出去的那份请求；里面四条数字必须等于本机实测。
         # 这一条不查仓里"我们以为"的数，只查"别人照着我们的话跑会看到"的数。

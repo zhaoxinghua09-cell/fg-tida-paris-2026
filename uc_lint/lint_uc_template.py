@@ -137,15 +137,26 @@ def main():
         print('self-test %d/%d' % (len(checks) - bad, len(checks)))
         return 0 if bad == 0 else 1
 
-    files = ([a.file] if a.file else
-             sorted(glob.glob(os.path.join(a.dir, '*.json')), key=lambda f: int(os.path.basename(f)[:-5])))
+    # 2026-12-09：--file / --dir 是命令行输入（S8707）。草稿本来就在仓里，越界就 exit 2。
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'uc30'))
+    import safepath
+    try:
+        if a.file:
+            files = [safepath.resolve(a.file)]
+        else:
+            base = safepath.resolve(a.dir)
+            files = sorted(glob.glob(os.path.join(base, '*.json')),
+                           key=lambda f: int(os.path.basename(f)[:-5]))
+    except safepath.OutsideRoot as e:
+        print(e, file=sys.stderr)
+        return 2
     if not files:
         # 2026-12-09：以前 --dir 打错也照样打印 "cases 0" 并 exit 0——一个在输入不存在时通过检查的检查。
         print('没有输入文件：%s' % (a.file or a.dir), file=sys.stderr)
         return 2
     rows = []
     for f in files:
-        j = json.load(io.open(f, encoding='utf-8'))
+        j = safepath.load_json(f)
         r = lint(j['body'], j['title'])
         r.update({'n': j['n'], 'title': j['title'], 'state': j['state'], 'comments': j['comments'],
                   'author': j['author'], 'len': len(j['body'])})

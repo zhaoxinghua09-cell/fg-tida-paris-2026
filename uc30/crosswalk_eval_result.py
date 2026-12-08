@@ -66,12 +66,15 @@ def statement(doc):
 
 
 def self_test():
+    # 2026-12-09：case 名来自 EXPECTED.json 的内容（S2083），拼进路径后直接 open。
+    # 夹具就该在仓里，越界就抛 OutsideRoot，由 main() 转 exit 2。
+    import safepath
     exp = os.path.join(FX, 'EXPECTED.json')
     rows = json.load(open(exp, encoding='utf-8'))['expected']
     ok = 0
     for row in rows:
         p = os.path.join(FX, row['case'] + '.json')
-        st = statement(json.load(open(p, encoding='utf-8')))
+        st = statement(safepath.load_json(p))
         assert st['_type'].endswith('/Statement/v1')
         assert st['subject'] and all(len(s['digest']['sha256']) == 64 for s in st['subject'])
         assert st['predicateType'] == PREDICATE
@@ -87,16 +90,26 @@ def main():
     ap.add_argument('--case', default='')
     ap.add_argument('--out', default='')
     ap.add_argument('--self-test', action='store_true')
+    ap.add_argument('--allow-outside', action='store_true',
+                    help='允许 --out 写到仓外（默认拒绝）')
     a = ap.parse_args()
     if a.self_test:
         return self_test()
     if not a.case:
         print(__doc__)
         return 2
-    st = statement(json.load(open(a.case, encoding='utf-8')))
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import safepath
+    st = statement(safepath.load_json(a.case))
     s = json.dumps(st, ensure_ascii=False, indent=1)
     if a.out:
-        open(a.out, 'w', encoding='utf-8').write(s)
+        try:
+            target = a.out if a.allow_outside else safepath.resolve(a.out)
+        except safepath.OutsideRoot as e:
+            print(e, file=sys.stderr)
+            print('若确实要写到仓外，加 --allow-outside。', file=sys.stderr)
+            return 2
+        open(target, 'w', encoding='utf-8').write(s)
         print('wrote', a.out)
     else:
         print(s)

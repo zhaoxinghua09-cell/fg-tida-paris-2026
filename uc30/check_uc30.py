@@ -11,6 +11,9 @@ No signature verification, no network, no production data.
 """
 import hashlib, json, os, re, sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import safepath  # noqa: E402
+
 STATE_RE = re.compile(r'psv-[0-9]{1,4}')
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -211,7 +214,10 @@ def check(doc):
 
 
 def one(p, quiet=False):
-    doc = json.load(open(p, encoding='utf-8'))
+    # 2026-12-09：p 可能来自命令行，也可能来自 EXPECTED.json 里的 case 名（S2083）。
+    # 这些路径本来就该落在仓内夹具上，越界就抛 OutsideRoot 让调用方 exit 2。
+    from safepath import load_json
+    doc = load_json(p)
     v, r, d = check(doc)
     if not quiet:
         print('%-14s %-32s %-24s %s' % (v, os.path.basename(p), r or '-', d))
@@ -249,7 +255,7 @@ def report(path=None):
     exp = json.load(open(os.path.join(FX, 'EXPECTED.json'), encoding='utf-8'))['expected']
     rows = []
     for row in exp:
-        doc = json.load(open(os.path.join(FX, row['case'] + '.json'), encoding='utf-8'))
+        doc = safepath.load_json(os.path.join(FX, row['case'] + '.json'))
         f = fields(doc)
         v, r, d = check(doc)
         rows.append({'case': row['case'], 'verdict': v, 'reason': r,
@@ -273,7 +279,7 @@ def matrix():
     exp = [r['case'] for r in json.load(open(os.path.join(FX, 'EXPECTED.json'), encoding='utf-8'))['expected']]
     print('case\t' + '\t'.join(SEQ) + '\tverdict\treason')
     for c in exp:
-        doc = json.load(open(os.path.join(FX, c + '.json'), encoding='utf-8'))
+        doc = safepath.load_json(os.path.join(FX, c + '.json'))
         f = fields(doc)
         v, r, _ = check(doc)
         print(c + '\t' + '\t'.join({'ok': 'ok', 'fail': 'FAIL', 'ne': 'NE'}[f[k][0]] for k in SEQ)
