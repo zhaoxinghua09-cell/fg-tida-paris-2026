@@ -56,6 +56,7 @@ Eleven reason codes are covered: `AUTHORITY_NOT_CURRENT`, `CLAIM_UNMAPPED`, `DUP
 - 17 checks ↔ 17 fields per record: `--report` prints 50 × 17 = 850 field slots, matching the length of `SEQ`;
 - Schema validation: 20 pass, 3 rejected by design (negative cases) — nothing that should have been accepted was rejected;
 - Count consistency: fixtures and records all say **23**; the runner has **15 suites**. (An earlier sweep note claimed "no residual 14/14", which contradicted this page's own 14/14 lines and has been removed.)
+- Outbound ask text: `ASK_RUN.txt` carries four numbers (self-test, records, field checks, reason codes). Those are checked against live readings by `uc30/check_ask_text.py`, and CI fails on any drift. The reason is a real one: on 2026-11-29 a third party ran the text as published and got `50/50` when the repo already said `52/52` — the text had drifted upward, which was harmless only by luck.
 
 ## 6 Re-run (one command)
 
