@@ -163,4 +163,12 @@ curl -sS https://registry.npmjs.org/<package> | python3 -c "import json,sys;d=js
 
 我们这边：回执有哈希、有判定、有前序摘要，**但没有一个外部时间锚**。`issued_at` 是我们自己写的字段，读的人只能选择信或不信。这不是实现细节，是"回执能证明什么"的边界上少了一大块。
 
-记下，不假装能补：**外部时间锚 0 条。** 能补的最小形态是把 merkle_root 提交到任意不可回改的公共日志、把凭据存进仓，但那要一个我们控制不了的第三方接收方——和 G5 是同一堵墙。
+当晚记为 **外部时间锚 0 条**，并写下"不假装能补：最小形态要一个我们控制不了的第三方接收方——和 G5 是同一堵墙"。
+
+**第二天发现这句里有一半是错的**：第三方接收方不一定非要是"人"。RFC3161 时间戳机构是公开服务，任何人可提交、任何人可离线验。已在 `anchors/` 落下第一条：
+
+- `anchors/ANCHOR-20261209.txt`（payload，含 main 的 commit 与四个数据文件 sha256）
+- `.tsr`（Sectigo，Granted）、`.tsr2`（DigiCert，Granted），genTime 均为 2026-12-08 17:18:51 UTC
+- 验证：`openssl ts -verify -data … -in … -CApath /etc/ssl/certs` → **Verification: OK**
+
+于是读数改为 **外部时间锚 1 条（两家 TSA 同时锚）**。**这不改善 G5/G11**：盖章的机构并不跑我们的东西，"有人验过时间"和"有人跑过"是两件事，这里分开数。

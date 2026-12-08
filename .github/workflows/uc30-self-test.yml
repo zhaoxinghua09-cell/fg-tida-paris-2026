@@ -69,6 +69,13 @@ jobs:
         run: |
           set -euo pipefail
           python uc30/check_page_commands.py
+      - name: external timestamp anchor is present and verifiable
+        # 2026-12-09：我们第一条外部时间锚。这里只验签名与绑定（不发新请求），
+        # 因为 CI 不该消耗 TSA 配额；能否解析由 openssl + 系统 CA 决定。
+        run: |
+          set -euo pipefail
+          python anchors/anchor.py --selftest
+          python anchors/anchor.py --verify anchors/ANCHOR-20261209.txt
       - name: every "verifiable" has its "does not prove"
         # 2026-12-09：Allowly 自己 spec §7.1 写着回执不证明签署时间/动作发生/用户知情。
         # 对手把边界写进规范；我们散着写过几次，但没有一处机制强迫它出现。
