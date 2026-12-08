@@ -11,14 +11,15 @@
 | 5 | `Web:LinksIdenticalTextsDifferentTargetsCheck` | pages/ | 同文本不同目标的无障碍告警。应改文案，不是关规则 |
 | 3 | `pythonsecurity:S8705` | demos/ | 命令参数注入。同上，demos 是本地工具 |
 | 2 | `pythonsecurity:S8701` | demos/ | 命令注入（run_paris_pack）。 |
-| 1 | `githubactions:S8541` | .github/workflows | pip 未加 --only-binary。**本轮已修** |
-| 1 | `githubactions:S8544` | .github/workflows | pip 未锁版本。**本轮已修** |
-| 1 | `Web:S5256` | index.html | 表头缺失。小改 |
-| 1 | `python:S3516` | uc30/ | 函数恒返回同一值。要看是不是死代码 |
+| 0 | `githubactions:S8541` | .github/workflows | 已修：`pip install --only-binary=:all: jcs==0.3.0` |
+| 0 | `githubactions:S8544` | .github/workflows | 已修：同上，版本已锁；`requirements-d4.txt` 同步 |
+| 0 | `python:S3516` | uc_lint/ | 已修：`main()` 恒返 0 的背后是真问题——`--dir` 打错也 exit 0，现改 exit 2 |
+| 1 | `Web:S5256` | pages/remote-brief.html | 表格缺 `<th>`。小改，未动 |
 
 ## 已经处理掉的
 
 - `githubactions:S8541` / `S8544`：`.github/workflows/uc30-self-test.yml` 的 `pip install jcs` 改成 `--only-binary=:all: jcs==0.3.0`，`requirements-d4.txt` 同步锁 `jcs==0.3.0`（PyPI 有 `jcs-0.3.0-py3-none-any.whl`，纯 wheel，不需要编译）。
+- `python:S3516`：`uc_lint/lint_uc_template.py` 的 `main()` 两个分支都 `return 0`。查下去不是风格问题——`--dir` 打错时它照样打印 `cases 0` 并 exit 0，是一个**在输入不存在时通过的检查**。现在 exit 2。顺带发现 `--self-test` 读 `uc_lint/bodies/*.json`，那个目录不在仓里，从公开仓克隆跑必然 FileNotFoundError；改成内联夹具，5 条断言，不依赖外部文件。
 
 ## 为什么不一把扫掉
 
@@ -35,5 +36,6 @@
 
 ## 口径
 
-这份表的条数取自 2026-12-09 的 `GET /api/issues/search?...&branch=main&resolved=false`，合计 **79**；
-本轮修掉 2 条后应剩 **77**，以 SonarCloud 重扫为准，不以本文件为准。
+条数取自 2026-12-09 的 `GET /api/issues/search?...&branch=main&resolved=false`：修前 **79**，合并 #105 后重扫 **76**
+（S8541、S8544、S3516 三条消失；此前预估 77，多掉一条是 `S3516`）。剩下的 76 条分布见上表，
+**main 仍然是红的**，这份表只是把红拆开，没有把红说成绿。
