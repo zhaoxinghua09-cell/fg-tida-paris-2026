@@ -29,6 +29,13 @@ We do not claim to be ahead of any of the works above. On the axes that matter �
 
 Five links returned 200 on 2026-11-29 from the home machine. Two Zenodo records (`23716937`, `19602435`) did not resolve here (DNS); they are recorded in `SOURCES.md` as **unverified landing pages**, with the caveat that a DOI or a citation is not the same as a page we read.
 
+**Re-fetched 2026-12-09 from a different machine and a different network** (a cloud host, no proxy, no cache). All **27** links cited in §1, §5 and §6, plus the six on `pages/peers-matrix.html`, returned **200** — the landscape is still pointing at pages that a reader can open. The Zenodo block persists, but the reason code changes and that matters:
+
+- `doi.org/api/handles/…` returns **200 / responseCode=1** for both DOIs — the identifiers resolve.
+- `zenodo.org` itself returns **403 with a challenge page (763 bytes)** — for both DOI redirects, for the six record landing pages, and for `zenodo.org/api/records/…`.
+
+So: the records are **not missing**, they are **blocked to this class of client**. On 2026-11-29 we wrote DNS because DNS was the failure here; the honest generalisation is "the landing page has never been read by us from any machine", and a 403 is not a resolution of that. Recorded as unverified in `SOURCES.md`, unchanged, with the reason corrected.
+
 ## 5 Second pass, same day: six more that arrived in November 2026
 
 | Work | What it says | Where we stand | What we lack |

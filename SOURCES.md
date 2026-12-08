@@ -21,7 +21,7 @@
 
 ## Two weaknesses that must be stated
 
-1. **The Zenodo landing page has not been verified on this machine.** The DOI's existence is shown by the doi.org handle API (200 / responseCode=1), but `zenodo.org` does not resolve here. Under §IA.7 this table records "content not matched" and must not be written as "reachable"; the landing page needs re-checking on a machine that can resolve zenodo.
+1. **The Zenodo landing page has not been verified from any machine we control.** The DOI's existence is shown by the doi.org handle API (200 / responseCode=1). On the home machine `zenodo.org` does not resolve at all; re-checked on 2026-12-09 from a cloud host on a different network, all six record pages, both DOI redirects and `zenodo.org/api/records/…` answer **403 with a 763-byte challenge page**. The failure changed from DNS to a block, and the conclusion does not: no landing page has been read by us. Under §IA.7 this table records "content not matched" and must not be written as "reachable".
 2. **This table covers file-level citations only.** The page bodies also carry many commit/hash citations (e.g. `d4 @ 03dd47e`), each listed as a URL; but a **sentence-level claim → specific link** map has not yet been built, and that is the step between G7 PARTIAL and PASS.
 
 ## Sources for the group duties (cited on the per-group pages)
