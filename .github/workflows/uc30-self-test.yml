@@ -44,6 +44,12 @@ jobs:
           set -euo pipefail
           python demos/run_paris_pack.py --from . || echo "pack exit $? — SKIP 不算通过，这一步只断言摘要"
           python demos/verify_plan_digest.py
+      - name: must-reject — 该拒的必须拒
+        # 一条命令：原样必过；改计划并把摘要一起重算（自洽）必被拒；删一行必被拒；
+        # 摘掉 plan_digest 必被拒；报告不存在必被拒。全在本机、不联网、不动仓里文件。
+        run: |
+          set -euo pipefail
+          python demos/must_reject.py
       - name: counts must agree
         run: |
           set -euo pipefail
