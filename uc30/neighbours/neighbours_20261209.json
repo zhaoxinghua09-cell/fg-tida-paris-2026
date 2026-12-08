@@ -1,0 +1,934 @@
+{
+ "issue_count": 59,
+ "issues": {
+  "10": {
+   "author": "pdixon-wpf",
+   "body_len": 23999,
+   "code_links": [
+    "github.com/FG-TIDA/themes"
+   ],
+   "comments": 3,
+   "labels": [
+    "use-case"
+   ],
+   "req_rows": 0,
+   "state": "open",
+   "tables": 0,
+   "title": "[Use Case] Automated molecular design on a self-expanding multi-agentic coordination layer",
+   "updated_at": "2026-11-09T15:54:22Z"
+  },
+  "12": {
+   "author": "danyka-icam",
+   "body_len": 23521,
+   "code_links": [
+    "github.com/FG-TIDA/themes",
+    "github.com/FG-TIDA/use-cases"
+   ],
+   "comments": 14,
+   "labels": [
+    "use-case"
+   ],
+   "req_rows": 10,
+   "state": "open",
+   "tables": 3,
+   "title": "[Use Case] Same action, different lineage: distinguishing representation-to-action descent from independent reconstruction",
+   "updated_at": "2026-11-09T15:54:22Z"
+  },
+  "13": {
+   "author": "matiascloudarch",
+   "body_len": 6706,
+   "code_links": [
+    "github.com/FG-TIDA/themes",
+    "github.com/matiascloudarch/cognitive-decision-architecture"
+   ],
+   "comments": 0,
+   "labels": [
+    "use-case"
+   ],
+   "req_rows": 5,
+   "state": "open",
+   "tables": 3,
+   "title": "[Use Case] Mitigating Stochastic Semantic Risk via Deterministic Runtime Enforcement",
+   "updated_at": "2026-11-09T15:54:22Z"
+  },
+  "14": {
+   "author": "zhaoxinghua09-cell",
+   "body_len": 9049,
+   "code_links": [
+    "github.com/FG-TIDA/themes",
+    "github.com/zhaoxinghua09-cell/uibc-core"
+   ],
+   "comments": 5,
+   "labels": [
+    "use-case"
+   ],
+   "req_rows": 8,
+   "state": "closed",
+   "tables": 3,
+   "title": "[Use Case] Agent-team delivery of regulated medical-device compliance work — authority, verification and evidence semantics in production",
+   "updated_at": "2026-11-17T10:29:02Z"
+  },
+  "17": {
+   "author": "cgorlla",
+   "body_len": 15339,
+   "code_links": [
+    "github.com/FG-TIDA/themes"
+   ],
+   "comments": 6,
+   "labels": [
+    "use-case"
+   ],
+   "req_rows": 7,
+   "state": "open",
+   "tables": 3,
+   "title": "[Use Case] Verification under collision: AI-drafted client communications in regulated financial services",
+   "updated_at": "2026-11-09T15:54:22Z"
+  },
+  "20": {
+   "author": "dakleyer",
+   "body_len": 25268,
+   "code_links": [
+    "github.com/FG-TIDA/use-cases",
+    "github.com/dakleyer/use-cases"
+   ],
+   "comments": 26,
+   "labels": [
+    "use-case"
+   ],
+   "req_rows": 26,
+   "state": "open",
+   "tables": 6,
+   "title": "[Use Case] Robots writing specifications for Trust in Robots",
+   "updated_at": "2026-11-27T13:16:00Z"
+  },
+  "21": {
+   "author": "dakleyer",
+   "body_len": 65533,
+   "code_links": [
+    "github.com/FG-TIDA/themes",
+    "github.com/FG-TIDA/use-cases",
+    "github.com/dakleyer/structural-awareness-contributions",
+    "github.com/dakleyer/use-cases",
+    "github.com/fg-tida-wg0/use-cases",
+    "github.com/user-attachments/assets"
+   ],
+   "comments": 73,
+   "labels": [
+    "use-case",
+    "wg1-cdra:secondary",
+    "wg2-ibea:primary"
+   ],
+   "req_rows": 37,
+   "state": "open",
+   "tables": 11,
+   "title": "[Use Case] When the controls work but the system fails — six failure scenarios and three implementation walkthroughs",
+   "updated_at": "2026-12-07T18:15:06Z"
+  },
+  "24": {
+   "author": "flyingeng",
+   "body_len": 13030,
+   "code_links": [],
+   "comments": 0,
+   "labels": [
+    "use-case"
+   ],
+   "req_rows": 12,
+   "state": "open",
+   "tables": 3,
+   "title": "[Use Case] Child-Aware AI Agent Acting Across Services",
+   "updated_at": "2026-11-09T15:54:22Z"
+  },
+  "25": {
+   "author": "zhaoxinghua09-cell",
+   "body_len": 8463,
+   "code_links": [
+    "github.com/zhaoxinghua09-cell/lgd-theory"
+   ],
+   "comments": 2,
+   "labels": [
+    "use-case"
+   ],
+   "req_rows": 0,
+   "state": "closed",
+   "tables": 2,
+   "title": "[Use Case] Cross-jurisdiction trust interoperability for AI-produced health compliance evidence — a machine-readable evidence-signal approach",
+   "updated_at": "2026-11-17T10:28:59Z"
+  },
+  "26": {
+   "author": "wolfbrother",
+   "body_len": 26520,
+   "code_links": [
+    "github.com/FG-TIDA/themes",
+    "github.com/OpenAgenet/oan-discovery-nodes",
+    "github.com/OpenAgenet/oan-registrar-nodes",
+    "github.com/agentnameservice/agent-trust-discovery"
+   ],
+   "comments": 2,
+   "labels": [
+    "use-case"
+   ],
+   "req_rows": 16,
+   "state": "open",
+   "tables": 4,
+   "title": "[Use Case] Digital identity requirements for semantic discovery and interoperable registration in agent internet infrastructure",
+   "updated_at": "2026-11-16T09:48:42Z"
+  },
+  "27": {
+   "author": "wolfbrother",
+   "body_len": 22183,
+   "code_links": [],
+   "comments": 15,
+   "labels": [
+    "use-case"
+   ],
+   "req_rows": 18,
+   "state": "open",
+   "tables": 3,
+   "title": "[Use Case] Layered governance architecture for digital identifiers, registration, discovery and digital credentials in agent internet infrastructure",
+   "updated_at": "2026-11-19T04:37:24Z"
+  },
+  "28": {
+   "author": "nembal",
+   "body_len": 14568,
+   "code_links": [
+    "github.com/FG-TIDA/themes",
+    "github.com/agentcommunity/goal-cup-tracer"
+   ],
+   "comments": 0,
+   "labels": [
+    "use-case"
+   ],
+   "req_rows": 7,
+   "state": "open",
+   "tables": 3,
+   "title": "[Use Case] One prompt, 168 hours: reconstructing what an unattended agent did under a single delegation",
+   "updated_at": "2026-11-17T10:28:57Z"
+  },
+  "30": {
+   "author": "zhaoxinghua09-cell",
+   "body_len": 11174,
+   "code_links": [
+    "github.com/LGD-Eval/evaluation-protocol"
+   ],
+   "comments": 6,
+   "labels": [
+    "use-case"
+   ],
+   "req_rows": 5,
+   "state": "open",
+   "tables": 3,
+   "title": "[Use Case] Agent-team delivery of regulated medical-device compliance work — verifiable authority and evidence semantics for regulated deliverables",
+   "updated_at": "2026-11-29T05:53:13Z"
+  },
+  "31": {
+   "author": "zhaoxinghua09-cell",
+   "body_len": 7278,
+   "code_links": [],
+   "comments": 1,
+   "labels": [
+    "use-case"
+   ],
+   "req_rows": 0,
+   "state": "closed",
+   "tables": 1,
+   "title": "Contribution: Decentralized Agent Identity Infrastructure based on ERC-8004, iden3/Privado ID and Attestation Registries (input document)",
+   "updated_at": "2026-11-17T10:28:50Z"
+  },
+  "32": {
+   "author": "zhaoxinghua09-cell",
+   "body_len": 7815,
+   "code_links": [
+    "github.com/BillionsNetwork/verified-agent-identity"
+   ],
+   "comments": 4,
+   "labels": [
+    "use-case"
+   ],
+   "req_rows": 0,
+   "state": "open",
+   "tables": 1,
+   "title": "Contribution: Decentralized Agent Identity Infrastructure based on ERC-8004, iden3/Privado ID and Attestation Registries (input document)",
+   "updated_at": "2026-11-17T10:28:47Z"
+  },
+  "33": {
+   "author": "solutionsbyjewel",
+   "body_len": 10829,
+   "code_links": [
+    "github.com/solutionsbyjewel/sbj-ai-governance-decision-record"
+   ],
+   "comments": 2,
+   "labels": [
+    "use-case"
+   ],
+   "req_rows": 8,
+   "state": "open",
+   "tables": 3,
+   "title": "[Use Case] Upstream model update invalidates derived payment authority mid-chain",
+   "updated_at": "2026-11-09T15:54:22Z"
+  },
+  "35": {
+   "author": "kingyewchoo",
+   "body_len": 12306,
+   "code_links": [
+    "github.com/FG-TIDA/themes",
+    "github.com/fg-tida-wg0/use-cases",
+    "github.com/fg-tida-wg2/wg2-ibea-charter",
+    "github.com/kingyewchoo/411e6eeafd882bbe217464c80e691ea1"
+   ],
+   "comments": 8,
+   "labels": [
+    "use-case",
+    "wg1-cdra:primary",
+    "wg2-ibea:secondary"
+   ],
+   "req_rows": 3,
+   "state": "open",
+   "tables": 3,
+   "title": "[Use Case] A seller checks the paying agent's attested software and its user's spending authority before starting paid work",
+   "updated_at": "2026-12-01T11:54:42Z"
+  },
+  "37": {
+   "author": "jdookim0307-prog",
+   "body_len": 10369,
+   "code_links": [],
+   "comments": 2,
+   "labels": [
+    "use-case"
+   ],
+   "req_rows": 8,
+   "state": "open",
+   "tables": 3,
+   "title": "[Use Case] Cross-border trade between small businesses whose agents come from different AI providers",
+   "updated_at": "2026-11-09T15:54:22Z"
+  },
+  "38": {
+   "author": "jdookim0307-prog",
+   "body_len": 10442,
+   "code_links": [
+    "github.com/FG-TIDA/meetings"
+   ],
+   "comments": 2,
+   "labels": [
+    "use-case"
+   ],
+   "req_rows": 7,
+   "state": "closed",
+   "tables": 3,
+   "title": "[Use Case] Enterprise procurement with multi-level delegation, cumulative limits and revocation on role change",
+   "updated_at": "2026-11-09T15:54:22Z"
+  },
+  "39": {
+   "author": "jdookim0307-prog",
+   "body_len": 9175,
+   "code_links": [],
+   "comments": 0,
+   "labels": [
+    "use-case"
+   ],
+   "req_rows": 6,
+   "state": "open",
+   "tables": 3,
+   "title": "[Use Case] Citizen's AI assistant applies for a public service, with an operator-attested number and later change of AI provider",
+   "updated_at": "2026-11-09T15:54:22Z"
+  },
+  "4": {
+   "author": "T-n-Nelson",
+   "body_len": 16144,
+   "code_links": [
+    "github.com/FG-TIDA/use-cases"
+   ],
+   "comments": 21,
+   "labels": [
+    "use-case"
+   ],
+   "req_rows": 24,
+   "state": "open",
+   "tables": 2,
+   "title": "[Use Case] Federated ecosystem defense across independently governed organizations",
+   "updated_at": "2026-12-07T18:17:57Z"
+  },
+  "40": {
+   "author": "AlbanFeraud",
+   "body_len": 4900,
+   "code_links": [],
+   "comments": 0,
+   "labels": [
+    "use-case"
+   ],
+   "req_rows": 5,
+   "state": "closed",
+   "tables": 3,
+   "title": "[Use Case] “delegation” of operation by an AI Agent owner (person natural or legal person) to an AI Agent to act on his behalf",
+   "updated_at": "2026-11-09T15:54:22Z"
+  },
+  "42": {
+   "author": "giskard09",
+   "body_len": 8467,
+   "code_links": [
+    "github.com/giskard09/argentum-core",
+    "github.com/giskard09/dapr-history-anchor",
+    "github.com/giskard09/r0x-action-ref-anchor",
+    "github.com/giskard09/scitt-capsule-anchor"
+   ],
+   "comments": 1,
+   "labels": [
+    "use-case"
+   ],
+   "req_rows": 5,
+   "state": "open",
+   "tables": 3,
+   "title": "[Use Case] Post-execution evidence gap in metered agent-to-agent settlement: no externally verifiable record of what was committed",
+   "updated_at": "2026-11-19T08:33:02Z"
+  },
+  "44": {
+   "author": "paolocampegiani-eu",
+   "body_len": 58891,
+   "code_links": [],
+   "comments": 2,
+   "labels": [
+    "use-case"
+   ],
+   "req_rows": 12,
+   "state": "closed",
+   "tables": 4,
+   "title": "[Use Case] Trusting AI-agent commands in IEC 61499 operational technology control of geographically dispersed critical infrastructures",
+   "updated_at": "2026-11-10T10:42:42Z"
+  },
+  "46": {
+   "author": "pdixon-wpf",
+   "body_len": 22504,
+   "code_links": [
+    "github.com/FG-TIDA/themes"
+   ],
+   "comments": 2,
+   "labels": [
+    "use-case"
+   ],
+   "req_rows": 0,
+   "state": "open",
+   "tables": 0,
+   "title": "[Use Case] A standing delegation to an agent operator, re-conferred to every agent act, paid across two governing regimes",
+   "updated_at": "2026-11-09T15:54:22Z"
+  },
+  "49": {
+   "author": "abarbir",
+   "body_len": 5419,
+   "code_links": [],
+   "comments": 1,
+   "labels": [
+    "use-case"
+   ],
+   "req_rows": 0,
+   "state": "open",
+   "tables": 0,
+   "title": "“Patient-delegated caregiver AI agent for regulated healthcare transactions across organizational boundaries.”",
+   "updated_at": "2026-11-17T10:28:41Z"
+  },
+  "5": {
+   "author": "GospelNerd",
+   "body_len": 20693,
+   "code_links": [
+    "github.com/AIRP-spec/inference-advocate"
+   ],
+   "comments": 7,
+   "labels": [
+    "use-case"
+   ],
+   "req_rows": 8,
+   "state": "open",
+   "tables": 3,
+   "title": "[Use Case] Silent model substitution by an intermediary",
+   "updated_at": "2026-11-09T15:54:22Z"
+  },
+  "50": {
+   "author": "paultempleman",
+   "body_len": 9589,
+   "code_links": [
+    "github.com/paultempleman/FG-TIDA"
+   ],
+   "comments": 0,
+   "labels": [
+    "use-case"
+   ],
+   "req_rows": 10,
+   "state": "open",
+   "tables": 3,
+   "title": "[Use Case] Trusted Agent Ecosystem for International Major Events",
+   "updated_at": "2026-11-09T15:54:22Z"
+  },
+  "51": {
+   "author": "abarbir",
+   "body_len": 18883,
+   "code_links": [],
+   "comments": 0,
+   "labels": [
+    "use-case"
+   ],
+   "req_rows": 0,
+   "state": "open",
+   "tables": 2,
+   "title": "[Use Case] <short title>",
+   "updated_at": "2026-11-09T15:54:22Z"
+  },
+  "52": {
+   "author": "wolfbrother",
+   "body_len": 21618,
+   "code_links": [
+    "github.com/FG-TIDA/themes",
+    "github.com/FG-TIDA/use-cases"
+   ],
+   "comments": 1,
+   "labels": [
+    "use-case"
+   ],
+   "req_rows": 11,
+   "state": "open",
+   "tables": 4,
+   "title": "[Use Case] Cross-Border AI Agent Identity Verification and Binding to Legal Entities",
+   "updated_at": "2026-11-28T00:31:00Z"
+  },
+  "53": {
+   "author": "zhaoxinghua09-cell",
+   "body_len": 11098,
+   "code_links": [
+    "github.com/FG-TIDA/themes",
+    "github.com/LGD-Eval/evaluation-protocol",
+    "github.com/LGD-Eval/uibc-core",
+    "github.com/zhaoxinghua09-cell/evidence-gated-medical-agent-demo"
+   ],
+   "comments": 0,
+   "labels": [
+    "use-case"
+   ],
+   "req_rows": 6,
+   "state": "open",
+   "tables": 3,
+   "title": "[Use Case] Evidence-gated release and lifecycle control for a hospital-deployed medical AI agent",
+   "updated_at": "2026-11-17T10:28:39Z"
+  },
+  "54": {
+   "author": "Apriloracle",
+   "body_len": 10688,
+   "code_links": [
+    "github.com/apriloracle/unified-gs1-resolver-mesh"
+   ],
+   "comments": 0,
+   "labels": [
+    "use-case"
+   ],
+   "req_rows": 6,
+   "state": "open",
+   "tables": 3,
+   "title": "[Use Case] Delegated physical action on an identified object across a cryptographic migration",
+   "updated_at": "2026-11-09T15:54:22Z"
+  },
+  "56": {
+   "author": "hernancapucci",
+   "body_len": 28851,
+   "code_links": [],
+   "comments": 0,
+   "labels": [
+    "use-case"
+   ],
+   "req_rows": 9,
+   "state": "open",
+   "tables": 7,
+   "title": "[Use Case] Relying on another organization's declaration about its agent before admitting it, and showing later which version each action decision relied on",
+   "updated_at": "2026-11-17T10:28:36Z"
+  },
+  "58": {
+   "author": "wwumit",
+   "body_len": 26108,
+   "code_links": [
+    "github.com/fg-tida-wg0/use-cases"
+   ],
+   "comments": 17,
+   "labels": [
+    "use-case"
+   ],
+   "req_rows": 10,
+   "state": "open",
+   "tables": 7,
+   "title": "[Use Case] Verification of Agent Identity, Authority, and Status Across Organizational Trust Domains",
+   "updated_at": "2026-12-08T02:10:16Z"
+  },
+  "6": {
+   "author": "arpitasarker01",
+   "body_len": 15370,
+   "code_links": [
+    "github.com/FG-TIDA/themes",
+    "github.com/FG-TIDA/use-cases"
+   ],
+   "comments": 1,
+   "labels": [
+    "use-case"
+   ],
+   "req_rows": 6,
+   "state": "open",
+   "tables": 4,
+   "title": "Same agent, changed context: authority applicability before continuation or return to operation",
+   "updated_at": "2026-12-03T21:58:34Z"
+  },
+  "60": {
+   "author": "gooodally",
+   "body_len": 34889,
+   "code_links": [],
+   "comments": 1,
+   "labels": [
+    "use-case"
+   ],
+   "req_rows": 21,
+   "state": "open",
+   "tables": 5,
+   "title": "[Use Case] <Anchoring agent identity in digital identifiers: how enterprises delegate authority to cross-platform agents, and how relying parties verify it>",
+   "updated_at": "2026-12-03T21:58:36Z"
+  },
+  "62": {
+   "author": "arjhun-alt",
+   "body_len": 8429,
+   "code_links": [],
+   "comments": 9,
+   "labels": [
+    "use-case"
+   ],
+   "req_rows": 6,
+   "state": "open",
+   "tables": 3,
+   "title": "[Use Case] A principal who can no longer withdraw their agent",
+   "updated_at": "2026-12-01T02:54:59Z"
+  },
+  "63": {
+   "author": "adk-decipher-id",
+   "body_len": 24635,
+   "code_links": [
+    "github.com/FG-TIDA/themes",
+    "github.com/FG-TIDA/use-cases",
+    "github.com/fg-tida-wg0/use-cases"
+   ],
+   "comments": 1,
+   "labels": [
+    "use-case"
+   ],
+   "req_rows": 12,
+   "state": "open",
+   "tables": 3,
+   "title": "[Use Case] Cross-Border Verifier/RP Network Registrar",
+   "updated_at": "2026-12-01T02:55:03Z"
+  },
+  "65": {
+   "author": "chinthave657",
+   "body_len": 10421,
+   "code_links": [],
+   "comments": 4,
+   "labels": [],
+   "req_rows": 7,
+   "state": "open",
+   "tables": 3,
+   "title": "[Use Case] AI agents changing live state in an operator network: bounded authority, action-bound approval, pre-change checks and rollback",
+   "updated_at": "2026-12-03T22:01:41Z"
+  },
+  "67": {
+   "author": "thebenignhacker",
+   "body_len": 5802,
+   "code_links": [
+    "github.com/opena2a-org/three-party-demo"
+   ],
+   "comments": 2,
+   "labels": [
+    "use-case"
+   ],
+   "req_rows": 9,
+   "state": "open",
+   "tables": 3,
+   "title": "[Use Case] AI assistant pays a supplier invoice on the customer's authority",
+   "updated_at": "2026-12-03T12:24:44Z"
+  },
+  "68": {
+   "author": "sparrell",
+   "body_len": 12835,
+   "code_links": [],
+   "comments": 2,
+   "labels": [
+    "use-case"
+   ],
+   "req_rows": 10,
+   "state": "open",
+   "tables": 3,
+   "title": "[Use Case] Agents and humans in the software and AI supply chain",
+   "updated_at": "2026-12-06T10:57:05Z"
+  },
+  "7": {
+   "author": "syedofc",
+   "body_len": 19078,
+   "code_links": [
+    "github.com/FG-TIDA/themes"
+   ],
+   "comments": 12,
+   "labels": [
+    "use-case"
+   ],
+   "req_rows": 5,
+   "state": "open",
+   "tables": 5,
+   "title": "[Use Case] Maintaining agent identity and action-time state across changing executions",
+   "updated_at": "2026-11-09T15:54:22Z"
+  },
+  "70": {
+   "author": "rainkichen",
+   "body_len": 17553,
+   "code_links": [
+    "github.com/FG-TIDA/themes",
+    "github.com/FG-TIDA/use-cases",
+    "github.com/fg-tida-wg0/use-cases"
+   ],
+   "comments": 2,
+   "labels": [
+    "use-case"
+   ],
+   "req_rows": 7,
+   "state": "open",
+   "tables": 3,
+   "title": "[Use Case] Agent Identity Verification and Continuous Trustworthiness Assessment in AI Commerce",
+   "updated_at": "2026-11-23T15:54:53Z"
+  },
+  "71": {
+   "author": "mmilenkovic",
+   "body_len": 13131,
+   "code_links": [],
+   "comments": 25,
+   "labels": [
+    "use-case"
+   ],
+   "req_rows": 4,
+   "state": "open",
+   "tables": 3,
+   "title": "[Use Case] How old may the authority check be when an agent pays? One revocation under two payment timings",
+   "updated_at": "2026-12-08T13:10:28Z"
+  },
+  "72": {
+   "author": "AlexandreLeforestierITU",
+   "body_len": 24848,
+   "code_links": [
+    "github.com/FG-TIDA/themes",
+    "github.com/FG-TIDA/use-cases",
+    "github.com/dakleyer/structural-awareness-contributions"
+   ],
+   "comments": 0,
+   "labels": [
+    "use-case"
+   ],
+   "req_rows": 13,
+   "state": "open",
+   "tables": 6,
+   "title": "[Use Case] <Agent Identity and Rights Evidence for Published Text>",
+   "updated_at": "2026-11-23T17:09:08Z"
+  },
+  "73": {
+   "author": "AbdelNoubli",
+   "body_len": 18323,
+   "code_links": [],
+   "comments": 2,
+   "labels": [
+    "use-case"
+   ],
+   "req_rows": 17,
+   "state": "open",
+   "tables": 3,
+   "title": "One day, one family, one small business: every person has a twin, every agent has an identity, and nothing gets through without proof",
+   "updated_at": "2026-11-26T15:50:23Z"
+  },
+  "75": {
+   "author": "AntoBud",
+   "body_len": 13811,
+   "code_links": [],
+   "comments": 5,
+   "labels": [
+    "use-case"
+   ],
+   "req_rows": 5,
+   "state": "open",
+   "tables": 3,
+   "title": "[Use Case] Curtailment dispatched under withdrawn authority",
+   "updated_at": "2026-12-03T21:58:32Z"
+  },
+  "76": {
+   "author": "med-ali-00",
+   "body_len": 10228,
+   "code_links": [],
+   "comments": 4,
+   "labels": [
+    "use-case"
+   ],
+   "req_rows": 6,
+   "state": "open",
+   "tables": 3,
+   "title": "[Use Case] Citizen without a device delegates to a public-service agent through a kiosk attendant, under low identity assurance and intermittent connectivity",
+   "updated_at": "2026-11-27T14:35:54Z"
+  },
+  "77": {
+   "author": "wwumit",
+   "body_len": 11909,
+   "code_links": [
+    "github.com/FG-TIDA/themes",
+    "github.com/fg-tida-wg0/use-cases",
+    "github.com/in-toto/attestation",
+    "github.com/wwumit/cha2a-conformance"
+   ],
+   "comments": 4,
+   "labels": [],
+   "req_rows": 5,
+   "state": "open",
+   "tables": 4,
+   "title": "[Use Case] Cross-organizational reuse of scoped assurance findings for agentic AI components",
+   "updated_at": "2026-12-01T02:46:53Z"
+  },
+  "78": {
+   "author": "NiyokwizerwaJC",
+   "body_len": 11328,
+   "code_links": [
+    "github.com/user-attachments/files"
+   ],
+   "comments": 1,
+   "labels": [
+    "use-case"
+   ],
+   "req_rows": 9,
+   "state": "open",
+   "tables": 3,
+   "title": "AI assistant for a public official whose role is attested by the national identity authority",
+   "updated_at": "2026-12-03T22:11:09Z"
+  },
+  "79": {
+   "author": "NiyokwizerwaJC",
+   "body_len": 12647,
+   "code_links": [],
+   "comments": 1,
+   "labels": [
+    "use-case"
+   ],
+   "req_rows": 12,
+   "state": "open",
+   "tables": 3,
+   "title": "Minimum-age assurance that survives delegation to an AI agent",
+   "updated_at": "2026-12-03T22:11:10Z"
+  },
+  "80": {
+   "author": "NiyokwizerwaJC",
+   "body_len": 13106,
+   "code_links": [],
+   "comments": 1,
+   "labels": [
+    "use-case"
+   ],
+   "req_rows": 13,
+   "state": "open",
+   "tables": 3,
+   "title": "One person, bounded agents: unique-human assurance from a foundational identity for agent-mediated public participation",
+   "updated_at": "2026-12-03T22:11:11Z"
+  },
+  "81": {
+   "author": "NiyokwizerwaJC",
+   "body_len": 13657,
+   "code_links": [],
+   "comments": 2,
+   "labels": [
+    "use-case"
+   ],
+   "req_rows": 12,
+   "state": "open",
+   "tables": 3,
+   "title": "No one left behind by the agent: assurance-equivalent access for people outside the default identity path",
+   "updated_at": "2026-12-08T15:06:47Z"
+  },
+  "82": {
+   "author": "victor-davidenko",
+   "body_len": 9674,
+   "code_links": [],
+   "comments": 4,
+   "labels": [
+    "use-case"
+   ],
+   "req_rows": 6,
+   "state": "open",
+   "tables": 3,
+   "title": "[Use Case] A voice agent calls a business on behalf of a person to book, complain or negotiate",
+   "updated_at": "2026-12-08T03:02:22Z"
+  },
+  "83": {
+   "author": "victor-davidenko",
+   "body_len": 9737,
+   "code_links": [],
+   "comments": 1,
+   "labels": [
+    "use-case"
+   ],
+   "req_rows": 5,
+   "state": "open",
+   "tables": 3,
+   "title": "[Use Case] A cross-border engineering engagement whose deliverable a third party relies on",
+   "updated_at": "2026-12-01T02:46:52Z"
+  },
+  "84": {
+   "author": "victor-davidenko",
+   "body_len": 11694,
+   "code_links": [],
+   "comments": 1,
+   "labels": [
+    "use-case"
+   ],
+   "req_rows": 5,
+   "state": "open",
+   "tables": 3,
+   "title": "[Use Case] A service provider's agent processes customer data inside a company's systems, with the authority to act",
+   "updated_at": "2026-12-01T02:52:22Z"
+  },
+  "85": {
+   "author": "angesylivine2026",
+   "body_len": 13400,
+   "code_links": [],
+   "comments": 4,
+   "labels": [
+    "use-case"
+   ],
+   "req_rows": 5,
+   "state": "open",
+   "tables": 3,
+   "title": "[Use Case] Fitness-for-Purpose Assessment of Aggregated Public-Health Data Used by AI Agents",
+   "updated_at": "2026-12-08T15:06:15Z"
+  },
+  "86": {
+   "author": "Teslim-Bukoye",
+   "body_len": 17066,
+   "code_links": [
+    "github.com/FG-TIDA/themes"
+   ],
+   "comments": 2,
+   "labels": [
+    "use-case"
+   ],
+   "req_rows": 0,
+   "state": "open",
+   "tables": 0,
+   "title": "[Use Case] <Multilevel Behavioural Trust-Failure Diagnosis for Effective Human Oversight and Safety by Design in Agentic AI Systems>",
+   "updated_at": "2026-12-08T13:11:22Z"
+  },
+  "9": {
+   "author": "pdixon-wpf",
+   "body_len": 18248,
+   "code_links": [
+    "github.com/FG-TIDA/themes"
+   ],
+   "comments": 3,
+   "labels": [
+    "use-case"
+   ],
+   "req_rows": 0,
+   "state": "open",
+   "tables": 0,
+   "title": "[Use Case] A national payment rail defers agentic deployment until authority can be traced to a principal",
+   "updated_at": "2026-11-24T10:19:08Z"
+  }
+ },
+ "method": "uc30/neighbours/scan.py（字段定义见文件头）",
+ "repo": "FG-TIDA/use-cases"
+}

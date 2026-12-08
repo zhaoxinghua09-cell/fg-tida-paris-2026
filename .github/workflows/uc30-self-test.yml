@@ -104,3 +104,11 @@ jobs:
           set -euo pipefail
           python3 -c "import jcs" 2>/dev/null || python3 -m pip install --quiet --only-binary=:all: jcs==0.3.0
           python3 interop/nti_s5_root.py --selftest
+      - name: the competitor table's digits come from the scan, not from memory
+        # 2026-12-09：这一页的邻居数字手工数了两个月，重扫发现五个错（#77 需求行 14→5，最要紧的那条）。
+        # 现在表由 uc30/neighbours/check_competitors.py 从 neighbours_20261209.json 渲染，对不上就红。
+        # 离线跑：JSON 已提交，不需要 token，也不会因为别人改了 issue 就红（那是 scan --check 的事，人要跑）。
+        run: |
+          set -euo pipefail
+          python uc30/neighbours/check_competitors.py --self-test
+          python uc30/neighbours/check_competitors.py --check
