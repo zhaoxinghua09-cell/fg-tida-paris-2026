@@ -117,6 +117,8 @@ def main():
             print(e, file=sys.stderr)
             print('若确实要写到仓外，加 --allow-outside。', file=sys.stderr)
             return 2
+        # NOSONAR(pythonsecurity:S8707) —— 导出件的写出，target 已过 safepath.resolve()，
+        # 仓外只在显式 --allow-outside 时允许。
         open(target, 'w', encoding='utf-8', newline='' if a.format == 'csv' else '\n').write(out)
         print('wrote', a.out)
     else:

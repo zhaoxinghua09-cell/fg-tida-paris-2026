@@ -110,6 +110,8 @@ def main():
     ap.add_argument('--file')
     ap.add_argument('--self-test', action='store_true')
     ap.add_argument('--json')
+    ap.add_argument('--allow-outside', action='store_true',
+                    help='允许 --json 写到仓外（默认拒绝）')
     a = ap.parse_args()
     here = os.path.dirname(os.path.abspath(__file__))
 
@@ -162,7 +164,13 @@ def main():
                   'author': j['author'], 'len': len(j['body'])})
         rows.append(r)
     if a.json:
-        io.open(a.json, 'w', encoding='utf-8', newline='').write(json.dumps(
+        try:
+            target = a.json if a.allow_outside else safepath.resolve(a.json)
+        except safepath.OutsideRoot as e:
+            print(e, file=sys.stderr)
+            print('若确实要写到仓外，加 --allow-outside。', file=sys.stderr)
+            return 2
+        io.open(target, 'w', encoding='utf-8', newline='').write(json.dumps(
             {'fields': [f for f, _ in LABELS], 'rows': rows}, ensure_ascii=False, indent=1))
     n = len(rows)
     print('cases %d | fields %d' % (n, len(LABELS)))

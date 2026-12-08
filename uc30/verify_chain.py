@@ -29,6 +29,8 @@ def load_chain(d):
         p = os.path.join(d, s + '.json')
         if not os.path.exists(p):
             return None, 'missing stage file: ' + p
+        # NOSONAR(pythonsecurity:S8707) —— d 的边界由调用方收口：uc30/cli.py 用 safepath.resolve()，
+        # MCP 用 uc30_mcp.inside()；verify() 自己的自测要跑 tempdir，故不在函数内再限制。
         recs[s] = json.load(open(p, encoding='utf-8'))
     return recs, None
 
@@ -41,6 +43,7 @@ def verify(d):
     pp = os.path.join(d, 'passport.json')
     if not os.path.exists(pp):
         return False, 'missing passport.json', rows
+    # NOSONAR(pythonsecurity:S8707) —— 同 load_chain：pp 由 d 派生，d 的边界在入口收过。
     passport = json.load(open(pp, encoding='utf-8'))
     for s in STAGES:
         r = recs[s]
