@@ -75,3 +75,8 @@ jobs:
           set -euo pipefail
           python uc30/claims_map.py --md
           git diff --exit-code CLAIMS-MAP.md claims_map.json
+      - name: interop — our reading of NTI's merkle_root is at least stable
+        # 这一步只证明我们自己的实现确定、可复现；是否与 NTI 一致，要他们给数。
+        run: |
+          set -euo pipefail
+          python3 interop/nti_s5_root.py --selftest
