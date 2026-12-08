@@ -8,6 +8,8 @@
 import hashlib, datetime, json, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'uc30'))
+import safepath  # noqa: E402
 FX = os.path.join(HERE, 'fixtures')
 
 STAGE_ORDER = ['candidate', 'verified', 'released', 'monitored']
@@ -138,8 +140,6 @@ def check(doc):
 
 def one(p, quiet=False):
     # 2026-12-09：case 名来自 EXPECTED.json 内容（S2083）。夹具在仓内，越界即 exit 2。
-    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'uc30'))
-    import safepath
     doc = safepath.load_json(p)
     v, r, d = check(doc)
     if not quiet:
@@ -183,7 +183,7 @@ if __name__ == '__main__':
         exp = [r['case'] for r in json.load(open(os.path.join(FX, 'EXPECTED.json'), encoding='utf-8'))['expected']]
         print('case\t' + '\t'.join(SEQ) + '\tverdict\treason')
         for c in exp:
-            doc = json.load(open(os.path.join(FX, c + '.json'), encoding='utf-8'))
+            doc = safepath.load_json(os.path.join(FX, c + '.json'))
             f = fields(doc)
             v, r, _ = check(doc)
             print(c + '\t' + '\t'.join({'ok': 'ok', 'fail': 'FAIL', 'ne': 'NE'}[f[k][0]] for k in SEQ)

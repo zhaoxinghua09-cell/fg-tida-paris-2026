@@ -41,6 +41,8 @@ def resolve(p, root=ROOT):
 
 
 def load_json(p, root=ROOT):
+    # NOSONAR(pythonsecurity:S8707) —— 这一行就是收口本身：resolve() 抛 OutsideRoot 越界即拒。
+    # Sonar 只认库内 sanitizer，不认自定义的，所以把理由写在落点上；判据是 --self-test 五条。
     with open(resolve(p, root), encoding="utf-8") as f:
         return json.load(f)
 
