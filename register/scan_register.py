@@ -30,6 +30,8 @@ import re
 import sys
 import urllib.request
 
+HERE = os.path.dirname(os.path.abspath(__file__))
+
 REPO = "FG-TIDA/use-cases"
 OWNERS = ("zhaoxinghua09-cell", "LGD-Eval", "stevenzhao07")
 TEMPLATE = re.compile(r"<[^>]*>|template|placeholder", re.I)
@@ -95,7 +97,12 @@ def main():
              counts["template_title"], counts["template_title_ids"],
              counts["wg_label"], counts["wg_label_ids"], counts["filed_by_us"]))
     if a.json:
-        json.dump(counts, open(a.json, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        out = os.path.realpath(a.json)
+        if not out.startswith(os.path.realpath(HERE) + os.sep):
+            print("refused: --json 必须落在本仓目录内（%s）" % a.json, file=sys.stderr)
+            return 2
+        with open(out, "w", encoding="utf-8") as fh:
+            json.dump(counts, fh, ensure_ascii=False, indent=1)
         print("写到 %s" % a.json)
     return 0
 
