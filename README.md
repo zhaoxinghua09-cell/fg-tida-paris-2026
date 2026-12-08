@@ -82,7 +82,7 @@ python check_uc30.py --self-test     # 43 synthetic records, 16 field checks, 18
 python check_uc30.py --metric        # the case's own counting rule: decided vs cannot-determine, plus a histogram
 ```
 
-- `uc30/UC30_field_matrix.pdf` — 50 records × 19 checks on one page; **the column that broke**, not an argument about the verdict.
+- `uc30/UC30_field_matrix.pdf` — 52 records × 19 checks on one page; **the column that broke**, not an argument about the verdict.
 - `uc30/UC30_seven_gates.pdf` — which of seven gates we can answer, which are partial, which is empty and why.
 - `uc30/REQUIREMENTS_MAP.md` — R1–R5: what would evidence each, what we hold, what is missing.
 - `uc30/R4_SLOTS_DRAFT.md` — a **draft** map onto EU MDR Annex II §3/§4/§6 and 21 CFR 807.87/807.92, ending at three questions for a regulatory reader. It counts as no evidence until someone answers them.
