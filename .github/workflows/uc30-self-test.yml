@@ -113,3 +113,10 @@ jobs:
           python uc30/neighbours/scan.py --self-test
           python uc30/neighbours/check_competitors.py --self-test
           python uc30/neighbours/check_competitors.py --check
+      - name: each self-test is proven to go red when the thing it checks breaks
+        # 2026-12-09：变异实测。断一条、跑一次、expect 红、git 恢复。
+        # 它抓到过两条真问题：4 个 .pyc 被提交过；lint 自测的"字段总数固定"是自指的，删字段照样绿。
+        # 只挡"会被恢复的那 5 个文件"的本地改动，别处的脏活不影响（CI 里本来就是干净树）。
+        run: |
+          set -euo pipefail
+          python uc30/prove_red.py
