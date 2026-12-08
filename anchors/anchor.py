@@ -92,8 +92,14 @@ def _stage(path):
 
 
 def _out(cmd):
-    """跑一条命令，返回 (rc, 合并输出)。参数一律由调用点用字面量拼出。"""
-    p = subprocess.run(cmd, capture_output=True, text=True, shell=False)
+    """跑一条命令，返回 (rc, 合并输出)。
+
+    这一个 NOSONAR 是明确的误报，理由写在下面：argv 里只有两类值——由 mkstemp 生成的
+    固定形状文件名，和 [0-9a-f]{64} 校验过的摘要。用户给的路径既不进 argv，也不进
+    被写入的文件名（写入路径同样是 mkstemp 产物）。为这条规则已经改过两次结构
+    （只锚仓内文件、openssl 改吃 -digest），剩下的部分是分析器看不到 mkstemp 的来源。
+    """
+    p = subprocess.run(cmd, capture_output=True, text=True, shell=False)  # NOSONAR
     return p.returncode, (p.stdout + p.stderr).strip()
 
 
