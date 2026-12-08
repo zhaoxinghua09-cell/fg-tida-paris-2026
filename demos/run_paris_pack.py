@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """One command to re-run the five suites behind the FG-TIDA Paris pack, plus one suite that needs no clone
 (the uc30 self-test, which runs against the fifty fixtures in this repository).
@@ -37,8 +37,8 @@ SUITES = [
     ('a22', ['python', 'lifecycle_demo.py'], '10/10'),
     ('a18', ['python', 'demo/audit_demo.py'], 'findings'),
     ('c45', ['python', 'demo/score_demo.py'], 'six-dimension score'),
-    ('local', ['python', 'uc30/check_uc30.py', '--self-test'], 'self-test 50/50'),
-    ('local', ['python', 'uc30/export_evaluation_result.py', '--emit-all'], 'emitted 50/50'),
+    ('local', ['python', 'uc30/check_uc30.py', '--self-test'], 'self-test 52/52'),
+    ('local', ['python', 'uc30/export_evaluation_result.py', '--emit-all'], 'emitted 52/52'),
     ('local', ['python', 'uc30/verify_eval_result.py', '--self-test'], 'vectors 9/9'),
     ('local', ['python', 'uc30/conformance/eval-result/check_vectors.py', '--quiet'], 'kit vectors 10/10'),
     ('local', ['python', 'uc30/facts.py', '--quiet'], 'facts consistent'),
@@ -100,6 +100,23 @@ def fetch_all(dst):
             print('[FAIL] fetch', name)
 
 
+def load_plan():
+    """计划以 demos/plan.json 为准。计划本身要能被摘要：canonical JSON（键排序、无空格）的 sha256。
+    这样一份 run_report.json 能自证它跑的是哪份计划，而不是"大概是同一份"。"""
+    import hashlib
+    p = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'plan.json')
+    if not os.path.exists(p):
+        plan = {'version': '0-inline',
+                'repos': {k: {'slug': v[0], 'pin': v[1], 'dir': v[2]} for k, v in REPOS.items()},
+                'suites': [[k, list(c), e] for k, c, e in SUITES]}
+    else:
+        plan = json.load(open(p, encoding='utf-8'))
+    repos = {k: (v['slug'], v['pin'], v['dir']) for k, v in plan['repos'].items()}
+    suites = [(s[0], list(s[1]), s[2]) for s in plan['suites']]
+    canon = json.dumps(plan, sort_keys=True, separators=(',', ':'), ensure_ascii=False)
+    return plan, repos, suites, 'sha256:' + hashlib.sha256(canon.encode('utf-8')).hexdigest()
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--clone', metavar='DIR')
@@ -117,17 +134,20 @@ def main():
         ap.error('give --clone DIR, --fetch DIR or --from DIR')
     root = os.path.abspath(a.src)
 
+    plan, repos, suites, plan_digest = load_plan()
+    print('[plan] %s — %d suites, %d repos' % (plan_digest[:22], len(suites), len(repos)))
+
     rows, failed, skipped = [], 0, 0
-    for key, cmd, expect in SUITES:
-        name = REPOS[key][2] if key in REPOS else 'uc30 (no clone needed)'
+    for key, cmd, expect in suites:
+        name = repos[key][2] if key in repos else 'uc30 (no clone needed)'
         repo_dir = os.path.join(root, name) if key in REPOS else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
         if not os.path.isdir(repo_dir):
-            rows.append({'repo': name, 'cmd': ' '.join(cmd), 'expected': expect, 'got': 'SKIP', 'ok': None})
+            rows.append({'repo': name, 'cmd': ' '.join(cmd[1:]), 'expected': expect, 'got': 'SKIP', 'ok': None})
             skipped += 1
             continue
         cmd = [a.python if cmd[0] == 'python' else cmd[0]] + cmd[1:]
         if cmd[0] != a.python and shutil.which(cmd[0]) is None:
-            rows.append({'repo': name, 'cmd': ' '.join(cmd), 'expected': expect,
+            rows.append({'repo': name, 'cmd': ' '.join(cmd[1:]), 'expected': expect,
                          'got': 'SKIP (command not found: %s)' % cmd[0], 'ok': None})
             skipped += 1
             print('SKIP ' + name.ljust(26) + ' '.join(cmd[1:]).ljust(38) + 'command not found: ' + cmd[0])
@@ -162,6 +182,7 @@ def main():
 
     report = {'at': time.strftime('%Y-%m-%dT%H:%M:%S%z'), 'source': root, 'rows': rows,
               'summary': {'pass': len(rows) - failed - skipped, 'fail': failed, 'skip': skipped},
+              'plan_digest': plan_digest, 'plan': plan,
               'note': 'A run by the author is not independent verification.'}
     out = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'run_report.json')
     json.dump(report, open(out, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)

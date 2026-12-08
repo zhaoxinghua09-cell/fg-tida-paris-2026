@@ -22,7 +22,7 @@
 
 ## What changed in the instrument
 
-- `lifecycle` is an **optional** object in `schema/evidence_record.schema.json`; records without it remain valid (the original 50 fixtures are unchanged).
+- `lifecycle` is an **optional** object in `schema/evidence_record.schema.json`; records without it remain valid (the original 52 fixtures are unchanged).
 - Three fields appended to `SEQ`: `stage_declared`, `stage_evidence`, `stage_trace`. Total 15 fields.
 - Four new reason codes: `STAGE_EVIDENCE_MISSING`, `STAGE_TRACE_MISSING`, `STAKEHOLDER_EVIDENCE_MISSING`, `PREDECESSOR_DIGEST_MISSING`.
 - `build_lifecycle_fixtures.py` regenerates the twelve fixtures deterministically.
@@ -34,7 +34,7 @@ python uc30/build_lifecycle_fixtures.py
 python uc30/check_uc30.py --self-test     # 50/50
 python uc30/check_uc30.py --metric        # 50 artefacts, reason-code histogram
 python uc30/check_uc30.py --fields        # 45 × 16 grid
-python uc30/check_uc30.py --report        # 850 field slots
+python uc30/check_uc30.py --report        # 988 field slots
 ```
 
 ## Regulatory anchors (2026-11-29, documentary only)
