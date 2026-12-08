@@ -1,7 +1,7 @@
 {
  "generated_for": "FG-TIDA Paris 2026 pack",
  "sources": {
-  "uc30_report": "uc30_report.json (50 records / 850 field slots)",
+  "uc30_report": "uc30_report.json (52 records / 988 field slots)",
   "run_report": "demos/run_report.json (15 suites)",
   "verify_texts": "submitted/verify_texts.py (15/15 hashes)",
   "sources_md": "SOURCES.md (external citations, with observation point)",
@@ -1027,7 +1027,7 @@
      "kind": "checkable"
     },
     {
-     "sentence": "Source: uc30_report.json (50 records / 850 field slots), run_report.json (15 suites), SITE_MANIFEST.json.",
+     "sentence": "Source: uc30_report.json (52 records / 988 field slots), run_report.json (15 suites), SITE_MANIFEST.json.",
      "source": "run_report",
      "kind": "checkable"
     },

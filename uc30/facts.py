@@ -22,6 +22,9 @@ DOCS = [
     'README.md', 'ADVANTAGES.md', 'COMPETITORS.md', 'COMPLETION.md',
     'MEDICAL_DEVICE_PACK.md', 'OPEN-ACCESS.md', 'STATUS_UC30.md', 'LIFECYCLE.md',
     '../README.md',
+    # 2026-12-08：这几份一直在讲现值，但没进审计名单，于是 52/52 上线后它们还写着 50/50、
+    # 17 checks、15 reason codes、850 slots。审计半径不覆盖 = 数字可以随便漂。
+    'THEORY-ADVANTAGE.md', 'PASSPORT.md', 'RUN_RECORD.md',
 ]
 
 CLAIMS = [
