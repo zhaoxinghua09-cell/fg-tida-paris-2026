@@ -14,8 +14,8 @@
 |---|---|
 | `ANCHOR-20261209.txt` | 被锚定的字节：main 的 commit、四个数据文件的 sha256、当期 claims 读数 |
 | `ANCHOR-20261209.txt.tsq` | 时间戳请求（sha256 + 随机 nonce） |
-| `ANCHOR-20261209.txt.tsr` | Sectigo 的回执，**Granted**，genTime 2026-12-08 17:23:35 UTC |
-| `ANCHOR-20261209.txt.tsr2` | rfc3161.ai.moda 的回执，**Granted**，genTime 2026-12-08 17:23:36 UTC |
+| `ANCHOR-20261209.txt.tsr` | Sectigo 的回执，**Granted**，genTime 2026-12-08 17:29:12 UTC |
+| `ANCHOR-20261209.txt.tsr2` | rfc3161.ai.moda 的回执，**Granted**，genTime 2026-12-08 17:29:14 UTC |
 | `ANCHOR-20261209.txt.tsr-digicert` | 同一次提交里 DigiCert 的回执（Granted，17:18:51 UTC），**经 HTTP 取得**，见下 |
 
 两家同时锚，是为了不把这条链吊在一家机构上。

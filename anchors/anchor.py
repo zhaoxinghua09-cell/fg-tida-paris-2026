@@ -27,10 +27,12 @@ Usage
     python anchors/anchor.py --verify anchors/ANCHOR-20261209.txt
 """
 import argparse
+import hashlib
 import os
+import re
 import subprocess
-import tempfile
 import sys
+import tempfile
 
 # 两家都用 HTTPS。DigiCert 的 HTTPS 端点对这台上游返回 503（HTTP 才 200），
 # 不为了凑一家机构去走明文，故不再配置它；首条锚里那份 DigiCert 回执保留为 .tsr-digicert，并注明是 HTTP 取得。
@@ -55,6 +57,25 @@ def _inside(path):
     return ap
 
 
+def _hexdigest(path):
+    """算出文件的 sha256（十六进制）。
+
+    命令行上只出现这串 hex，不出现任何路径：openssl 的 -digest 接受摘要本身。
+    这样"路径"这个概念从子进程参数里彻底消失，不是靠校验挡住，是根本没传。
+    """
+    src = os.path.realpath(path)
+    if not src.startswith(os.path.realpath(ROOT) + os.sep):
+        raise SystemExit('refused: 只处理本仓目录内的文件（%s）' % path)
+    h = hashlib.sha256()
+    with open(src, 'rb') as fh:
+        for chunk in iter(lambda: fh.read(65536), b''):
+            h.update(chunk)
+    dg = h.hexdigest()
+    if not re.fullmatch(r'[0-9a-f]{64}', dg):
+        raise SystemExit('refused: 摘要形状不对')
+    return dg
+
+
 def _stage(path):
     """把文件字节搬进临时目录，命令行上只出现临时路径。
 
@@ -76,9 +97,9 @@ def sh(cmd):
 
 
 def make_query(path):
-    staged = _stage(path)
+    dg = _hexdigest(path)
     tsq = tempfile.mkstemp(prefix='anchor-', suffix='.tsq')[1]
-    rc, out = sh(['openssl', 'ts', '-query', '-data', staged, '-sha256', '-cert', '-out', tsq])
+    rc, out = sh(['openssl', 'ts', '-query', '-digest', dg, '-sha256', '-cert', '-out', tsq])
     if rc != 0:
         raise SystemExit('造 TSQ 失败：%s' % out)
     return tsq
@@ -92,7 +113,8 @@ def stamp(tsq, out, url):
 
 
 def verify(path, tsr):
-    rc, out = sh(['openssl', 'ts', '-verify', '-data', _stage(path), '-in', _stage(tsr),
+    dg = _hexdigest(path)
+    rc, out = sh(['openssl', 'ts', '-verify', '-digest', dg, '-in', _stage(tsr),
                   '-CApath', '/etc/ssl/certs'])
     return rc == 0, out.splitlines()[-1] if out else ''
 
@@ -132,9 +154,9 @@ def run(path):
 
 def selftest():
     import tempfile
-    with tempfile.NamedTemporaryFile('w', suffix='.txt', delete=False) as fh:
+    fd, tmp = tempfile.mkstemp(prefix='selftest-', suffix='.txt', dir=ROOT)
+    with os.fdopen(fd, 'w') as fh:
         fh.write('selftest %s\n' % os.getpid())
-        tmp = fh.name
     try:
         tsq = make_query(tmp)
         size = os.path.getsize(tsq)
