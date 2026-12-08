@@ -40,6 +40,21 @@ TSAS = [
 ]
 
 
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def _inside(path):
+    """只接受落在本仓目录内的路径。
+
+    锚的是仓里的东西；允许随便一个绝对路径进来，等于把"读任意文件"和"写任意 .tsq"
+    都开在命令行上。限制在仓内之后，`--verify ../..` 这种事结构上就做不到了。
+    """
+    ap = os.path.realpath(path)
+    if not ap.startswith(os.path.realpath(ROOT) + os.sep):
+        raise SystemExit('refused: 只锚本仓目录内的文件（%s）' % path)
+    return ap
+
+
 def _stage(path):
     """把文件字节搬进临时目录，命令行上只出现临时路径。
 
@@ -142,6 +157,7 @@ def main():
         return selftest()
     if not a.path:
         return selftest()
+    a.path = _inside(a.path)
     if a.verify:
         bad = 0
         for name, url, suffix in TSAS:
