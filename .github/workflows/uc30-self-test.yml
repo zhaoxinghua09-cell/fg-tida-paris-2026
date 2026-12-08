@@ -77,6 +77,8 @@ jobs:
           git diff --exit-code CLAIMS-MAP.md claims_map.json
       - name: interop — our reading of NTI's merkle_root is at least stable
         # 这一步只证明我们自己的实现确定、可复现；是否与 NTI 一致，要他们给数。
+        # 需要 jcs（RFC 8785）。缺依赖就装，装不上就红——不写成"没装就跳过"。
         run: |
           set -euo pipefail
+          python3 -c "import jcs" 2>/dev/null || python3 -m pip install --quiet jcs
           python3 interop/nti_s5_root.py --selftest
