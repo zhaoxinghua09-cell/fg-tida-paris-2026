@@ -10,12 +10,12 @@
 | M4 | **Lifecycle stage governance** | 12 stages + `requirements/provided` | `fx_lc_*` | stages are a model, not a regulatory pathway |
 | M5 | **Ecosystem stakeholder mapping** | `stakeholders` + `stakeholder_evidence` | `fx_eco_*` (12 roles) | synthetic parties; no PII |
 | M6 | **Record chain + passport** | `predecessor_digest`, `passport_root`, `verify_chain.py` | 12/12 chain; tamper rejected | links records, not real-world custody |
-| M7 | **Claims → source mapping** | `claims_map.py`, `CLAIMS-MAP.md` | 240/240 mapped | maps sentences to files, not truth |
+| M7 | **Claims → source mapping** | `claims_map.py`, `CLAIMS-MAP.md` | 215/240 mapped (25 listed unmapped) | maps sentences to files, not truth |
 | M8 | **Pre-release review P1–P17** | `docs/PRE-RELEASE-REVIEW.md` | B1–B7; 404-block link ledger | process, not a certification |
 | M9 | **Red team / zero-context review** | fresh subagents; `reports/pre-release-*` | caught the broken chain and the 23-vs-50 overwrite | same-vendor review is not external AI |
 | M10 | **Evidence grading** | E0–E4; L1–L6 | no claim upgraded without receipt | grades evidence, not the device |
 | M11 | **Benchmark matrix with lead/lag** | `BENCHMARKS.md` | per-cell comparison, no aggregate | "lead" only where the cell says |
-| M12 | **Link ledger** | `check_links.py` / `links.json` | 40 URLs, 0 dead | 403/network is a warning, not proof |
+| M12 | **Link ledger** | `check_links.py` / `links.json` | 50 URLs: 48 ok, 2 warn (403), 0 fail | 403/network is a warning, not proof |
 | M13 | **Negative-control-first instrument design** | tamper, missing evidence, expired grant | a passing checker must also be able to fail | checks the instrument, not the world |
 | M14 | **External receipt protocol (G5)** | `RERUN-INVITATION.md`, `runs/self/` | 2 unrelated receipts, one with a finding | one receipt is not adoption |
 | M15 | **Regulatory anchor mapping** | `LIFECYCLE.md`, `COMPETITORS.md` | MDR/FDA/ISO/AI Act/EN 18286 anchored | documentary anchors, no conformity claim |

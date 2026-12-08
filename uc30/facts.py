@@ -25,6 +25,8 @@ DOCS = [
     # 2026-12-08：这几份一直在讲现值，但没进审计名单，于是 52/52 上线后它们还写着 50/50、
     # 17 checks、15 reason codes、850 slots。审计半径不覆盖 = 数字可以随便漂。
     'THEORY-ADVANTAGE.md', 'PASSPORT.md', 'RUN_RECORD.md',
+    # 2026-12-09：M7 写着 240/240、M12 写着 40 URLs 0 dead，两条都早就不是真的。
+    'METHODOLOGY.md',
 ]
 
 CLAIMS = [
@@ -67,6 +69,28 @@ def derived():
 
 
 
+def _mapped_check(problems):
+    """METHODOLOGY 里的 "X/Y mapped" 必须等于 claims_map.json 的台账。
+
+    2026-12-09：M7 那句 240/240 至少两周没对过（真值 215/240），而 CLAIMS 的正则
+    认不出 "X/Y mapped" 这种形状，所以补一条专用判据。
+    """
+    with open(os.path.join(HERE, '..', 'claims_map.json'), encoding='utf-8') as fh:
+        cm = json.load(fh)
+    want = (int(cm.get('mapped_claims') or 0), int(cm.get('total_claims') or 0))
+    meth = os.path.normpath(os.path.join(HERE, 'METHODOLOGY.md'))
+    if not os.path.exists(meth):
+        return
+    with open(meth, encoding='utf-8', errors='replace') as fh:
+        lines = list(fh)
+    for lineno, line in enumerate(lines, 1):
+        for mm in re.finditer(r'(\d+)/(\d+) mapped', line):
+            got = (int(mm.group(1)), int(mm.group(2)))
+            if got != want:
+                problems.append((os.path.relpath(meth, ROOT), lineno, 'mapped',
+                                 '%d/%d' % got, '%d/%d' % want))
+
+
 def main():
     quiet = '--quiet' in sys.argv
     truth = derived()
@@ -85,12 +109,10 @@ def main():
                         continue
                     if got != want:
                         problems.append((os.path.relpath(path, ROOT), lineno, name, got, want))
+    _mapped_check(problems)
     if '--quiet' not in sys.argv:
         for rel, lineno, name, got, want in problems:
-            if isinstance(got, float) or isinstance(want, float):
-                print('%-28s:%d  %s says %s, artefact says %s' % (rel, lineno, name, got, want))
-            else:
-                print('%-28s:%d  %s says %d, artefact says %d' % (rel, lineno, name, got, want))
+            print('%-28s:%d  %s says %s, artefact says %s' % (rel, lineno, name, got, want))
     print('facts consistent: %d checks, %d reason codes, %d slots, %d records, %d suites, claims %.1f%%'
           % (truth['checks'], truth['reason codes'], truth['field slots'], truth['fixtures'],
              truth['suites'], truth['coverage'])
