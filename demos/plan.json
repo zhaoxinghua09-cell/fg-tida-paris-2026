@@ -1,0 +1,154 @@
+{
+ "version": "1",
+ "note": "这一份是 pack 的唯一计划来源：跑什么、跑在哪个 pin 上、期望看到哪一行。plan_digest 是它的 canonical JSON（键排序、无空格）的 sha256。digest 进 run_report.json，因此一份报告能自证它跑的是哪份计划。",
+ "repos": {
+  "d4": {
+   "slug": "zhaoxinghua09-cell/d4-evidence-authorization",
+   "pin": "03dd47e9d9e2487de81a8adfebaeddae58df8729",
+   "dir": "d4-evidence-authorization"
+  },
+  "a22": {
+   "slug": "zhaoxinghua09-cell/a22-trust-lifecycle",
+   "pin": "9a822384",
+   "dir": "a22-trust-lifecycle"
+  },
+  "a18": {
+   "slug": "zhaoxinghua09-cell/a18-skill-supply-chain",
+   "pin": "4279a57b",
+   "dir": "a18-skill-supply-chain"
+  },
+  "c45": {
+   "slug": "zhaoxinghua09-cell/c45-skill-metrics",
+   "pin": "bea1738f",
+   "dir": "c45-skill-metrics"
+  }
+ },
+ "suites": [
+  [
+   "d4",
+   [
+    "python",
+    "d4conformance/conformance.py"
+   ],
+   "11/11"
+  ],
+  [
+   "d4",
+   [
+    "python",
+    "d4conformance/chain_head.py"
+   ],
+   "4/4"
+  ],
+  [
+   "d4",
+   [
+    "python",
+    "d4conformance/error_codes.py"
+   ],
+   "unmapped 0"
+  ],
+  [
+   "d4",
+   [
+    "python",
+    "d4conformance/verify_order.py"
+   ],
+   "14/14"
+  ],
+  [
+   "d4",
+   [
+    "python",
+    "d4conformance/corpus.py",
+    "--selfcheck"
+   ],
+   "SELF 14/14"
+  ],
+  [
+   "d4",
+   [
+    "python",
+    "d4conformance/wire.py"
+   ],
+   "8/8"
+  ],
+  [
+   "d4",
+   [
+    "node",
+    "d4conformance/wire.mjs"
+   ],
+   "8/8"
+  ],
+  [
+   "a22",
+   [
+    "python",
+    "lifecycle_demo.py"
+   ],
+   "10/10"
+  ],
+  [
+   "a18",
+   [
+    "python",
+    "demo/audit_demo.py"
+   ],
+   "findings"
+  ],
+  [
+   "c45",
+   [
+    "python",
+    "demo/score_demo.py"
+   ],
+   "six-dimension score"
+  ],
+  [
+   "local",
+   [
+    "python",
+    "uc30/check_uc30.py",
+    "--self-test"
+   ],
+   "self-test 52/52"
+  ],
+  [
+   "local",
+   [
+    "python",
+    "uc30/export_evaluation_result.py",
+    "--emit-all"
+   ],
+   "emitted 52/52"
+  ],
+  [
+   "local",
+   [
+    "python",
+    "uc30/verify_eval_result.py",
+    "--self-test"
+   ],
+   "vectors 9/9"
+  ],
+  [
+   "local",
+   [
+    "python",
+    "uc30/conformance/eval-result/check_vectors.py",
+    "--quiet"
+   ],
+   "kit vectors 10/10"
+  ],
+  [
+   "local",
+   [
+    "python",
+    "uc30/facts.py",
+    "--quiet"
+   ],
+   "facts consistent"
+  ]
+ ]
+}

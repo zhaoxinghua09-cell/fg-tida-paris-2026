@@ -29,6 +29,21 @@ jobs:
         run: |
           set -euo pipefail
           python uc30/check_ask_text.py
+      - name: every declared reason code is either exercised or listed as not
+        run: |
+          set -euo pipefail
+          python uc30/check_code_coverage.py
+      - name: docs counts must match the artefact
+        run: |
+          set -euo pipefail
+          python uc30/facts.py --quiet
+      - name: plan digest must be reconstructible from a run report
+        # 报告里"PASS n / FAIL 0"只说明那天跑成了，不说明跑的是哪份计划。
+        # 这一条先跑一遍（远端不在就 SKIP，SKIP 不算过），再要求摘要能从报告重建且等于 plan.json。
+        run: |
+          set -euo pipefail
+          python demos/run_paris_pack.py --from . || echo "pack exit $? — SKIP 不算通过，这一步只断言摘要"
+          python demos/verify_plan_digest.py
       - name: counts must agree
         run: |
           set -euo pipefail
