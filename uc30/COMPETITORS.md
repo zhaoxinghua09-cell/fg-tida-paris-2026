@@ -1,4 +1,4 @@
-# UC30 — competitor and state-of-the-art scan (2026-11-29)
+# UC30 — competitor and state-of-the-art scan（读数 2026-12-09；第 2 节的表由脚本产出）
 
 > Question this file answers: on a full medical-device lifecycle, what do the nearest objects already cover, what is the current regulatory/technical state, and where can UC30 honestly claim to lead?
 > Rule: only claims with a source and a date; no blanket "superior".
@@ -7,21 +7,43 @@
 
 > **关于本页里的 "verifiable"**：本页多处 "verifiable" 出现在对手与标准的原文术语里（例如 ISO/IEC 42001 的 "verifiable requirements"、W3C 的 "Verifiable Credentials"），是引用，不是我们的主张。我们的主张边界：不证明记录为真、不证明有人真的按它做过事、不证明第三方认同我们的判定；只证明同一份输入在我们这套检查器下给出同一个结论。
 
-- **FG-TIDA neighbours**: issue bodies read through the GitHub API on 2026-11-29; metrics from `uc30/neighbours/neighbours_20261129.json` (length, requirement rows, code mentions, decision question, placeholders).
+- **FG-TIDA neighbours（2026-12-09 重扫）**: `uc30/neighbours/scan.py` 走 GitHub API 取 `FG-TIDA/use-cases` 全部 issue（state=all，去 PR），字段定义写在脚本文件头。产物 `uc30/neighbours/neighbours_20261209.json`。
+  第 2 节的表**由 `uc30/neighbours/check_competitors.py` 从这份 JSON 渲染**，`--check` 对不上就红。散文仍是人写的，这一条只保证数字不漂。
+  复核：`python3 uc30/neighbours/scan.py --check uc30/neighbours/neighbours_20261209.json`（要网），`python3 uc30/neighbours/check_competitors.py --check`（不用网）。
 - **External objects**: in-toto attestation `#565` (37 comments, updated 2026-11-29), ACS `#297` (9 comments, updated 2026-11-29), NTI-1, AAF.
 - **Latest regulatory/technical**: EU AI Act + MDR single-evidence discussion, FDA 2026 docket FDA-2026-N-7874, ISO/IEC 42001 + EN 18286, GB/Z 185-2026.
 
 ## 2. FG-TIDA neighbours (the same register)
 
-| # | State | Req rows | Code mentions | What it covers | Relative to UC30 |
-|---|---|---:|---:|---|---|
-| **30 (ours)** | open | 6 | 5 | record-level gated release; 12-stage lifecycle; 52 fixtures; 19 checks | baseline |
-| 14 | closed | 9 | 2 | agent-team compliance work (earlier version of ours) | superseded by #30 |
-| 25 | closed | 0 | 1 | cross-jurisdiction evidence signals | narrower; no runnable set |
-| 42 | open | 6 | 5 | post-execution evidence gap in metered agent settlement; anchor code in four repos | **ahead on code spread**, narrower lifecycle |
-| 44 | closed | 13 | 0 | IEC 61499 OT control across critical infrastructure | **ahead on requirement rows**, no runnable evidence |
-| 49 | open | 0 | 0 | patient-delegated caregiver agent, regulated healthcare transactions | narrower; no machine-checkable set |
-| 77 | open | 14 | 9 | cross-org reuse of scoped assurance findings; links the in-toto predicate | **ahead on reuse/standard link**, not lifecycle |
+这 7 个是**跟踪中的**邻居（同一登记册里与我们问题最接近的几个）。表只放脚本能复算的列；"它覆盖什么、相对我们如何"是判断，写在上一段的散文里，不混进数字表。
+
+<!-- SCAN:BEGIN -->
+| # | 状态 | 需求行 | 表格 | 代码链接 | 评论 | 最后更新 |
+|---|---|---:|---:|---:|---:|---|
+| 14 | closed | 8 | 3 | 2 | 5 | 2026-11-17 |
+| 25 | closed | 0 | 2 | 1 | 2 | 2026-11-17 |
+| 30 | open | 5 | 3 | 1 | 6 | 2026-11-29 |
+| 42 | open | 5 | 3 | 4 | 1 | 2026-11-19 |
+| 44 | closed | 12 | 4 | 0 | 2 | 2026-11-10 |
+| 49 | open | 0 | 0 | 0 | 1 | 2026-11-17 |
+| 77 | open | 5 | 4 | 4 | 4 | 2026-12-01 |
+<!-- SCAN:END -->
+
+上一版（2026-11-29）这张表有一列 `Code mentions`，是手工数的，没有脚本能复现——本轮去掉，换成 `code_links`（正文里 `github.com/...` 的去重计数）。判断结论因此改了三条，见 2.1。
+
+### 2.1 更正：2026-11-29 那版有五个数字是错的
+
+| # | 旧值 | 实测（2026-12-09） | 差异原因 |
+|---|---:|---:|---|
+| 14 | 9 | 8 | 把表头行当成了需求行 |
+| 30 | 6 | 5 | 同上 |
+| 42 | 6 | 5 | 同上 |
+| 44 | 13 | 12 | 同上 |
+| 77 | **14** | **5** | 不是表头问题：正文 `## 5. Requirements` 只有 R1–R5 五行。旧的 14 没有出处，改按 5 计 |
+
+因为 #77 从 14 掉到 5，"#77 在需求行上领先我们"这句**不再成立**。现在还领先我们需求行的只有 **#44（12 行）**，以及我们自己 11 月底那版 **#14（8 行）**——后者是我们自己的旧版本，说明这一版把需求行写少了。
+
+另外整体登记册的规模：旧文写"77 use cases scanned"，实测是 **59 个 issue**（state=all，去 PR；53 open / 6 closed）。77 这个数复现不出来，按 59 计。
 
 ## 3. External objects
 
@@ -44,10 +66,10 @@
 | Dimension | UC30 | Best neighbour / external | Verdict |
 |---|---|---|---|
 | Lifecycle stages covered | **12/12** (concept → retirement) | #42/#44/#49/#77: 1–3 stages each | **lead** |
-| Runnable fixtures | **35** (23 record + 12 stage) | #42: anchor code in 4 repos; #77: one predicate link | **lead on breadth** |
+| Runnable fixtures | **52** records / 15 suites | #42: anchor code in 4 repos; #77: one predicate link | **lead on breadth** |
 | Negative controls | 1 tamper control + 12 deliberate defects | not stated in neighbours | **lead** |
-| Check count | 15 (12 record + 3 stage) | ACS: one predicate; in-toto: one predicate | **lead on stage checks** |
-| Requirement rows | 6 | #44: 13; #77: 14 | **lag** |
+| Check count | **19** checks / 18 reason codes | ACS: one predicate; in-toto: one predicate | **lead on stage checks** |
+| Requirement rows | 5 | #44: 12；#14（我们自己的旧版）: 8 | **lag** |
 | Standard linkage | 12 anchors, no formal crosswalk | #77 links in-toto predicate | **partial lag** |
 | External/independent run | **0** | #42/#77 also no unrelated run | **tie at zero** |
 | Adoption | 0 | 0 | tie |
@@ -66,9 +88,9 @@
 5. Open a follow-up: a formal crosswalk to in-toto eval-result (one row in `claims_map.json`), not a claim of replacement.
 
 
-## 8. Wider FG-TIDA register (77 use cases scanned, 2026-11-29)
+## 8. Wider FG-TIDA register（59 issues scanned, 2026-12-09）
 
-Scan: all 77 issues in `fg-tida-wg0/use-cases` (state=all), keyword score over title+body (evidence / lifecycle / authority / medical / record / audit / verification / trust / conformance). Top relevant beyond the seven already compared:
+Scan: all 59 issues in `FG-TIDA/use-cases` (state=all, PRs excluded; 53 open / 6 closed), keyword score over title+body (evidence / lifecycle / authority / medical / record / audit / verification / trust / conformance). Top relevant beyond the seven already compared:
 
 | # | State | Title (short) | Why relevant |
 |---|---|---|---|
@@ -111,8 +133,8 @@ None of the 12 carries a runnable, negative-controlled, stage-complete record se
 
 ## 11. Updated verdict
 
-- **Lead**: only object in this register with 12/12 lifecycle stages, 50 runnable fixtures, 19 checks, a negative control that fails, and three Python versions green.
-- **Lag**: #44/#77 have more requirement rows (13/14 vs 6); #77 has a direct in-toto link; nobody (including UC30) has an unrelated external run or adoption.
+- **Lead**: only object in this register with 12/12 lifecycle stages, 52 records across 15 suites, 19 checks, a negative control that fails, and three Python versions green.
+- **Lag**: #44 has more requirement rows (12 vs 5)，我们自己 11 月底那版也有 8 行；#77 有直连 in-toto 的 predicate；外部独立复跑与采用，包括我们在内全是 0。
 - **Do not write**: "state of the art", "adopted", "independently verified". Write: "stage-complete record profile, clean-room reproducible, external run still 0".
 
 ## 11. 独立复算：三家竞品的包指纹（2026-12-09）
@@ -172,3 +194,10 @@ curl -sS https://registry.npmjs.org/<package> | python3 -c "import json,sys;d=js
 - 验证：`openssl ts -verify -data … -in … -CApath /etc/ssl/certs` → **Verification: OK**
 
 于是读数改为 **外部时间锚 1 条（两家 TSA 同时锚）**。**这不改善 G5/G11**：盖章的机构并不跑我们的东西，"有人验过时间"和"有人跑过"是两件事，这里分开数。
+
+## 12. 这一节怎么复核
+
+- 邻居表：`python3 uc30/neighbours/scan.py --check uc30/neighbours/neighbours_20261209.json`（要网与 token；不一致会列出 drift / 新增 / 消失）
+- 页面数字：`python3 uc30/neighbours/check_competitors.py --check`（离线，CI 每次跑）
+- 包与自限句：第 11 节的 curl 命令逐条可重跑；引文只用 200 的机器端点，不用对非浏览器返回 403 的页面
+- 仍然没有的：竞品包里到底怎么实现的、有没有人跑过它们的验证器、有没有人用它们的回执。**一条都没有**，所以这一页只写"存在与自述"，不写"效果"

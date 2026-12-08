@@ -54,7 +54,7 @@ would be evidence of case consistency only — that caveat is use case 12's, and
 
 - **`UC30_vs_neighbours.pdf`** — seven cases on one page (#30, #14, #25 ours; #42, #44, #49, #77 others), with
   requirement rows and character counts read off the bodies. Three of them are ahead on one count each: #42 ships
-  anchor code in four repositories, #44 tables thirteen requirements, #77 links the in-toto predicate a receiver
+  anchor code in four repositories, #44 tables twelve requirements, #77 links the in-toto predicate a receiver
   would already hold.
 - **The gap this comparison claimed, and the correction** — the first page said #42, #44 and #77 ask the decision as
   one question and our posted body does not. A line-wrapped read disproved it: #30 asks it at character 2,134, inside
@@ -62,3 +62,14 @@ would be evidence of case consistency only — that caveat is use case 12's, and
   distinguished nothing), the correction is printed on the page, `BODY_PATCH_decision.md` now holds the withdrawal
   instead of a patch, and the new lint pins the assertion in its self-test.
 - No requirement row was added or reworded, no fixture touched, no claim of superiority on the page.
+
+## Added 2026-12-09, after the register was re-scanned by a script
+
+- The counts in the paragraph above came from a one-off read. `uc30/neighbours/scan.py` now derives them from the
+  API and `uc30/neighbours/check_competitors.py --check` refuses a `COMPETITORS.md` whose table disagrees with the
+  JSON. Re-scanning found five numbers wrong, one of them material: **#77 has five requirement rows, not fourteen**
+  (its `## 5. Requirements` section holds R1–R5). "Thirteen" above is corrected to twelve for the same reason —
+  the old count included the table's header row. The register itself is 59 issues, not 77.
+- What survives: #44 still has more requirement rows than we do (12 vs 5); #42 still ships anchor code in four
+  repositories; #77 still links the in-toto predicate. Nothing here gets fixed by recounting — the recount only
+  removes a claim we could not support.
