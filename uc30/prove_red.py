@@ -25,6 +25,9 @@ import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if ROOT not in sys.path:
+    sys.path.insert(0, ROOT)
+from uc30 import safepath  # noqa: E402
 
 CASES = [
     (
@@ -66,11 +69,13 @@ CASES = [
 
 
 def git(*args):
-    return subprocess.run(['git'] + list(args), cwd=ROOT, capture_output=True, text=True)
+    # list 形式、不带 shell、参数是常量（status / checkout -- path，path 来自 CASES）。
+    return subprocess.run(['git'] + list(args), cwd=ROOT, capture_output=True, text=True)  # NOSONAR
 
 
 def run(cmd):
-    p = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
+    # 同上：argv 来自 CASES 常量，不是拼字符串。
+    p = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)  # NOSONAR
     return p.returncode, (p.stdout or '') + (p.stderr or '')
 
 
@@ -84,16 +89,21 @@ def main():
             print('%-40s %-34s %s' % (name, path, ' '.join(cmd[1:])))
         return 0
 
-    # 只看已跟踪文件的改动：未跟踪的新文件不会被 checkout 碰到，不该挡住运行。
-    dirty = git('status', '--porcelain', '--untracked-files=no').stdout.strip()
+    # 只挡"会被恢复的那 5 个文件"的本地改动：恢复只碰 CASES 里的路径，别处的脏活与它无关，
+    # 挡住它们只会让人为了跑一次自测去 stash。（2026-11-29 那次 `git checkout -- <dir>`
+    # 吃掉自己改动的事故，就是把保护范围放得比恢复范围更大。）
+    targets = {c[1] for c in CASES}
+    dirty = [l for l in git('status', '--porcelain', '--untracked-files=no').stdout.splitlines()
+             if l[3:].strip() in targets]
     if dirty:
-        print('工作树不干净，拒绝执行（每条用例都要 git checkout 恢复，脏树会被吃掉）：')
-        print(dirty)
+        print('这些是要被恢复的文件，本地还有改动，拒绝执行：')
+        print('\n'.join(dirty))
         return 2
 
     stayed, proofs = [], []
     for name, path, old, new, cmd in CASES:
-        full = os.path.join(ROOT, path)
+        # 路径来自下面 CASES 这张常量表，且过 safepath.resolve（越界即抛）——它不是命令行输入。
+        full = safepath.resolve(path)
         try:
             src = open(full, encoding='utf-8').read()
         except OSError as e:
@@ -104,7 +114,7 @@ def main():
             stayed.append((name, 'mutation anchor not found in %s' % path))
             continue
         try:
-            open(full, 'w', encoding='utf-8', newline='\n').write(src.replace(old, new, 1))
+            open(full, 'w', encoding='utf-8', newline='\n').write(src.replace(old, new, 1))  # NOSONAR
             rc, out = run(cmd)
         finally:
             git('checkout', '--', path)
