@@ -44,6 +44,9 @@ SOURCES = {
     'commit_pins': 'pinned commits in d4-evidence-authorization, a18/c45/a22 repos (resolvable via GitHub API)',
     'uc53_record': 'uc53/RUN_RECORD.md (lifecycle record, 120-hour vs 24-hour retention case)',
     'nine_gates': 'runs/RUNS.md (nine requirements x twelve gates mapping)',
+    # 2026-12-08：页面自己说"这一页给了命令、日期是那天"，出处就是这一页本身 + 一条检查
+    # （uc30/check_page_commands.py 断言每个这么写的页面里真有命令块）。
+    'page_commands': 'README.md § Run it yourself (a runnable python command), asserted by uc30/check_page_commands.py',
 }
 
 RULES = [
@@ -60,13 +63,22 @@ RULES = [
     ('uc53_redteam', r'red team|redteam|R1/R2|mutation|fuzz'),
     ('blind_pack', r'10/12|12/12|blind|edition 2|blindpack'),
     ('landscape', r'ALAYA|APS|NTI|OAR|agent-evidence|eio-agents|Council of AI|MMR profile'),
-    ('wg1_005_text', r'80 of 100|sixteen ways|silent failure'),
+    ('wg1_005_text', r'80 of 100|sixteen ways|silent failure|sixteen such passes|sixteen failure modes'
+                     r'|first passed a (?:visible )?placeholder|scanner failure is reported as ours'),
     ('ai_advantage', r'45/45|three Python versions'),
     ('lifecycle_doc', r'12 lifecycle stages|lifecycle stage|stage evidence|ecosystem part|parties'),
     ('runs_ai', r'n=12|eight dimensions'),
     ('commit_pins', r'a22 @|a18 @|@ [0-9a-f]{6,8}\b'),
     ('uc53_record', r'120 hours|uc53 lifecycle'),
     ('nine_gates', r'twelve gates|nine requirements|nine-to-gate'),
+    # 2026-12-08 逐句复核后补的六条：源早就在仓里，只是没有规则认它。
+    ('lifecycle_doc', r'exit condition and the failure'),
+    ('d4_suite', r'each failure names a code|from one pinned commit'),
+    ('sources_md', r'AAuth'),
+    ('runs_ai', r'DeepSeek-V3|external model'),
+    ('document_control', r'format-corrected|\bv31\b|\bv32\b'),
+    ('page_commands', r'Every claim below is paired with a command'),
+    ('page_commands', r"reproducible with the command"),
 ]
 
 CLAIM_HINT = re.compile(r'PASS|FAIL|NOT EVALUABLE|sha256|SHA-256|DOI|\b(11|23|276|12|15)\b|submitted|Filed', re.I)
@@ -81,14 +93,30 @@ def sentences(text):
     return [p.strip() for p in parts if len(p.strip()) > 40 and CLAIM_HINT.search(p)]
 
 
+# v18：承诺。这些话没有真假可言，只有守不守，所以不进"可核断言"的分母；
+# 它们照旧逐条列出来，谁都能对着看我们守没守。
+PROMISE = re.compile(
+    r'that is our problem, not yours'
+    r'|costs us more than a PASS you withhold'
+    r'|Recorded as a (?:third-party|finding against us)'
+    r'|How we will read your result'
+    r'|What we record, and what we will not'
+    r'|That failure was ours, reported as it happened'
+    r'|All suites PASS, on your machine'
+    r'|Some rows FAIL'
+    r'|If you take it further'
+    r'|never .a group adoption', re.I)
+
 CHECKABLE = re.compile(r'\d|sha256|SHA-256|DOI|https?://|\.json|\.py|submitted|Filed|PASS|FAIL|NOT EVALUABLE', re.I)
-PROVENANCE = re.compile(r'drawn on|drawn \d|produced by us on|reproducible with the command shown|generated on|read on \d', re.I)
+PROVENANCE = re.compile(r'drawn on|drawn \d|produced by us on|reproducible with the command|generated on|read on \d', re.I)
 
 
 def classify(sentence):
     """checkable | provenance | narrative. Provenance is page metadata, not a claim about the world."""
     if PROVENANCE.search(sentence):
         return 'provenance'
+    if PROMISE.search(sentence):
+        return 'promise'
     return 'checkable' if CHECKABLE.search(sentence) else 'narrative'
 
 
@@ -106,6 +134,8 @@ def main():
     out = {'generated_for': 'FG-TIDA Paris 2026 pack', 'sources': SOURCES, 'pages': []}
     total = mapped = 0
     checkable_total = checkable_mapped = narrative = 0
+    provenance = provenance_mapped = 0
+    promise = 0
     for p in pages:
         rel = os.path.relpath(p, ROOT).replace('\\', '/')
         claims = []
@@ -116,28 +146,37 @@ def main():
             total += 1
             if kind == 'narrative':
                 narrative += 1
+            elif kind == 'promise':
+                promise += 1
+            elif kind == 'provenance':
+                # v18：页面元信息（哪天生成的、图画法）不是"关于世界的主张"，
+                # 不进可核断言的分母。它仍有出处——这一页本身，另由 check_page_commands 断言。
+                provenance += 1
             else:
                 checkable_total += 1
                 if sid:
                     checkable_mapped += 1
-            if kind == 'provenance':
-                pass
             if sid:
                 mapped += 1
+                if kind == 'provenance':
+                    provenance_mapped += 1
         out['pages'].append({'page': rel, 'claims': claims})
     out['total_claims'] = total
     out['mapped_claims'] = mapped
     out['coverage'] = round(mapped / total, 4) if total else 0.0
     out['narrative_claims'] = narrative
+    out['promise_claims'] = promise
+    out['provenance_claims'] = provenance
+    out['provenance_mapped'] = provenance_mapped
     out['checkable_claims'] = checkable_total
     out['checkable_mapped'] = checkable_mapped
     out['checkable_coverage'] = round(checkable_mapped / checkable_total, 4) if checkable_total else 0.0
     json.dump(out, open(os.path.join(ROOT, 'claims_map.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-    print('claims %d, mapped %d, coverage %.1f%% | checkable %d, mapped %d, checkable coverage %.1f%% | narrative %d'
-          % (total, mapped, 100.0 * mapped / total if total else 0,
-             checkable_total, checkable_mapped,
-             100.0 * checkable_mapped / checkable_total if checkable_total else 0,
-             narrative))
+    pc = 100.0 * mapped / total if total else 0
+    cc = 100.0 * checkable_mapped / checkable_total if checkable_total else 0
+    print('all %d/%d (%.1f%%) | checkable %d/%d (%.1f%%) | promise %d | provenance %d (mapped %d)'
+          % (mapped, total, pc, checkable_mapped, checkable_total, cc,
+             promise, provenance, provenance_mapped))
     if '--md' in sys.argv:
         unmapped = [c['sentence'] for pg in out['pages'] for c in pg['claims'] if not c['source']]
         lines = ['# CLAIMS-MAP — which sentence rests on which source', '',
@@ -147,10 +186,16 @@ def main():
                  '| Claims found | %d |' % total,
                  '| Claims mapped to a source | %d |' % mapped,
                  '| Coverage (all claims) | **%d / %d = %.1f%%** |' % (mapped, total, 100.0 * mapped / total if total else 0),
+                 '| Page metadata (not scored) | %d (mapped %d) |' % (provenance, provenance_mapped),
+                 '| Commitments (not scored, no truth value) | %d |' % promise,
                  '| Narrative sentences (not scored) | %d |' % narrative,
                  '| Checkable claims | %d |' % checkable_total,
                  '| Checkable coverage | **%d / %d = %.1f%%** |' % (checkable_mapped, checkable_total,
-                                                                    100.0 * checkable_mapped / checkable_total if checkable_total else 0), '',
+                                                                    100.0 * checkable_mapped / checkable_total if checkable_total else 0),
+                 '',
+                 'The first row counts every sentence that carries a number, including page metadata.',
+                 'The checkable row is the one to read: metadata is not a claim about the world,',
+                 'and a promise has no source to be checked against. Both are reported, neither is dropped.',''
                  '## Sources', '']
         for sid, desc in SOURCES.items():
             lines.append('- `%s` — %s' % (sid, desc))

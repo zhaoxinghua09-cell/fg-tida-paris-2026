@@ -1,7 +1,7 @@
 # UC30 — master advantage inventory (2026-11-29)
 
 > One line: **we own the theory, the record, the offline check and the whole chain.** Every advantage below has a field, a command or a fixture behind it.
-> Counts: **52 fixtures · 19 checks · 18 reason codes · 988 field slots · 50/50 · 15/15 suites · claims 83.3% · chain root `sha256:64cb9b95…` · passport root `sha256:9f8301dc…`.**
+> Counts: **52 fixtures · 19 checks · 18 reason codes · 988 field slots · 52/52 · 15/15 suites · claims 89.5% · chain root `sha256:64cb9b95…` · passport root `sha256:9f8301dc…`.**
 
 ## 1. Our own theory (why the rest is possible)
 

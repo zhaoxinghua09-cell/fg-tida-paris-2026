@@ -63,3 +63,15 @@ jobs:
           assert len(cases) == len(rows) == 52, (len(cases), len(rows))
           assert len(SEQ) == 19, len(SEQ)
           PY
+      - name: pages that promise "the commands are in README" must be right
+        # 2026-12-08：九个页脚原写 "reproducible with the command shown"，页面里一条命令都没有。
+        # 现在指向 README § Run it yourself，这一步断言那一段真在、真有 python 命令。
+        run: |
+          set -euo pipefail
+          python uc30/check_page_commands.py
+      - name: CLAIMS-MAP.md must match a fresh run
+        # 口径表是脚本算出来的，不是手写的；页面改了而表没重算，这一步就红。
+        run: |
+          set -euo pipefail
+          python uc30/claims_map.py --md
+          git diff --exit-code CLAIMS-MAP.md claims_map.json

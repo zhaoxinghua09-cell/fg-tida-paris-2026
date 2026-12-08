@@ -35,7 +35,7 @@ python demos/run_paris_pack.py --clone ./_work     # clones the four repos at th
 python demos/run_paris_pack.py --from ./_work      # if you already cloned them
 ```
 
-One of those suites needs no clone at all: the runner also executes `uc30/check_uc30.py --self-test` against the fifty fixtures in this repository, so a reader who only has this folder still gets one suite that runs.
+One of those suites needs no clone at all: the runner also executes `uc30/check_uc30.py --self-test` against the 52 fixtures in this repository, so a reader who only has this folder still gets one suite that runs.
 
 It prints one line per suite with `expected` and `got`, writes `run_report.json`, and exits 0 only if every line matches. `SKIP` means a repository was not found — it is not a pass.
 
@@ -78,7 +78,7 @@ that, and it is **runnable from here** — no clone, no credential, no network:
 
 ```bash
 cd uc30
-python check_uc30.py --self-test     # 43 synthetic records, 16 field checks, 18 reason codes
+python check_uc30.py --self-test     # 52 synthetic records, 19 field checks, 18 reason codes
 python check_uc30.py --metric        # the case's own counting rule: decided vs cannot-determine, plus a histogram
 ```
 

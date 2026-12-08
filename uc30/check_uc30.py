@@ -244,7 +244,7 @@ def metric():
     return 0 if decided == len(exp) else 1
 
 
-def report():
+def report(path=None):
     """Write per-field results for the ten fixtures as machine-readable JSON; a field-level not-evaluated is no longer one sentence for the whole record."""
     exp = json.load(open(os.path.join(FX, 'EXPECTED.json'), encoding='utf-8'))['expected']
     rows = []
@@ -258,7 +258,9 @@ def report():
            'note': 'Per-field results over synthetic fixtures. Field-level "ne" is the not-evaluated marker '
                    'use case 30 asks for (R5); it is produced here, not inferred.',
            'records': rows}
-    p = os.path.join(HERE, 'uc30_report.json')
+    # 2026-12-08：uc30_report.json 是 2026-11-29 那次的日期记录，不是缓存。
+    # 读数方（check_ask_text.py、CI）必须落到临时文件，不能把这份记录改写掉。
+    p = path or os.path.join(HERE, 'uc30_report.json')
     json.dump(out, open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     ne = sum(1 for x in rows for k in SEQ if x['fields'][k]['status'] == 'ne')
     failed = sum(1 for x in rows for k in SEQ if x['fields'][k]['status'] == 'fail')
@@ -289,6 +291,8 @@ if __name__ == '__main__':
         sys.exit(matrix())
     if a == ['--report']:
         sys.exit(report())
+    if len(a) == 2 and a[0] == '--report-to':
+        sys.exit(report(a[1]))
     if len(a) == 1:
         sys.exit(0 if one(a[0])[0] != 'FAIL' else 1)
     print(__doc__)

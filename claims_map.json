@@ -20,7 +20,8 @@
   "runs_ai": "runs/ai receipts (n=12 model review, eight dimensions)",
   "commit_pins": "pinned commits in d4-evidence-authorization, a18/c45/a22 repos (resolvable via GitHub API)",
   "uc53_record": "uc53/RUN_RECORD.md (lifecycle record, 120-hour vs 24-hour retention case)",
-  "nine_gates": "runs/RUNS.md (nine requirements x twelve gates mapping)"
+  "nine_gates": "runs/RUNS.md (nine requirements x twelve gates mapping)",
+  "page_commands": "README.md § Run it yourself (a runnable python command), asserted by uc30/check_page_commands.py"
  },
  "pages": [
   {
@@ -143,7 +144,7 @@
     },
     {
      "sentence": "Includes a control run where the scanner first passed a placeholder, then failed it once the verdict went fail-closed.",
-     "source": null,
+     "source": "wg1_005_text",
      "kind": "checkable"
     },
     {
@@ -158,7 +159,7 @@
     },
     {
      "sentence": "3′ Take the stages The chapter names the stage; our page gives the exit condition and the failure it leaves.",
-     "source": null,
+     "source": "lifecycle_doc",
      "kind": "checkable"
     }
    ]
@@ -188,7 +189,7 @@
     },
     {
      "sentence": "10′ Run d4 Conformance, order, corpus and wire suites from one pinned commit; each failure names a code.",
-     "source": null,
+     "source": "d4_suite",
      "kind": "checkable"
     },
     {
@@ -228,7 +229,7 @@
     },
     {
      "sentence": "The scanner failure is reported as ours, dated.",
-     "source": null,
+     "source": "wg1_005_text",
      "kind": "checkable"
     },
     {
@@ -264,7 +265,7 @@
     {
      "sentence": "If you take it further You send We record All suites PASS, on your machine “Third party re-ran it” — never “a group adopted it” One suite FAIL A finding against us; we change the page, re-seal, and credit you SKIP with a reason Only the reason; SKIP is not a pass What we are not asking for: a work i",
      "source": null,
-     "kind": "checkable"
+     "kind": "promise"
     },
     {
      "sentence": "two If someone will run it, hand them the outsider kit: three steps, three files back, and how a PASS, a FAIL or a SKIP is recorded.",
@@ -357,14 +358,14 @@
      "kind": "checkable"
     },
     {
-     "sentence": "Every number on this page was produced by us on 2026-11-28 22:56 +0800 and is reproducible with the command shown.",
-     "source": null,
+     "sentence": "Every number on this page was produced by us on 2026-11-28 22:56 +0800 and is reproducible with the commands in README.md, section \"Run it yourself\".",
+     "source": "page_commands",
      "kind": "provenance"
     },
     {
      "sentence": "If a command fails on your machine that is our problem, not yours.",
      "source": null,
-     "kind": "checkable"
+     "kind": "promise"
     },
     {
      "sentence": "Submitted is not adopted: nothing here is a group decision, and the d4 selection is unconfirmed.",
@@ -488,7 +489,7 @@
     },
     {
      "sentence": "O16 An AAuth-style proof-of-possession binding at request time Not a check Found by reading the OpenID Foundation's AAuth working group announcement (2026-11-24).",
-     "source": null,
+     "source": "sources_md",
      "kind": "checkable"
     },
     {
@@ -539,21 +540,21 @@
     {
      "sentence": "How we will read your result Your result What we record, and what we will not All rows PASS Recorded as a third-party run of this pack on your machine, with the commit and the date.",
      "source": null,
-     "kind": "checkable"
+     "kind": "promise"
     },
     {
      "sentence": "Some rows FAIL Recorded as a finding against us, with your command and output quoted.",
      "source": null,
-     "kind": "checkable"
+     "kind": "promise"
     },
     {
      "sentence": "A FAIL you report costs us more than a PASS you withhold, so please send it.",
      "source": null,
-     "kind": "checkable"
+     "kind": "promise"
     },
     {
      "sentence": "Read test: on 2026-11-29 an external model (DeepSeek-V3, SiliconFlow, separate vendor from our local models) was given only this page and two companion pages.",
-     "source": null,
+     "source": "runs_ai",
      "kind": "checkable"
     },
     {
@@ -598,7 +599,7 @@
     },
     {
      "sentence": "The four Word documents were format-corrected on 2026-11-28 at 07:15 (v31) and 08:15 (v32) after the Secretariat's template note; claim text unchanged, earlier files stay on record.",
-     "source": null,
+     "source": "document_control",
      "kind": "checkable"
     },
     {
@@ -607,14 +608,14 @@
      "kind": "checkable"
     },
     {
-     "sentence": "Every figure on this page was produced by us on 2026-11-28 22:42 +0800 and is reproducible with the command shown.",
-     "source": null,
+     "sentence": "Every figure on this page was produced by us on 2026-11-28 22:42 +0800 and is reproducible with the commands in README.md, section \"Run it yourself\".",
+     "source": "page_commands",
      "kind": "provenance"
     },
     {
      "sentence": "If a command fails on your machine that is our problem, not yours.",
      "source": null,
-     "kind": "checkable"
+     "kind": "promise"
     },
     {
      "sentence": "Submitted is not adopted: nothing here is a group decision, and the d4 selection is unconfirmed.",
@@ -662,14 +663,14 @@
      "kind": "checkable"
     },
     {
-     "sentence": "Every figure on this page was produced by us on 2026-11-28 22:42 +0800 and is reproducible with the command shown.",
-     "source": null,
+     "sentence": "Every figure on this page was produced by us on 2026-11-28 22:42 +0800 and is reproducible with the commands in README.md, section \"Run it yourself\".",
+     "source": "page_commands",
      "kind": "provenance"
     },
     {
      "sentence": "If a command fails on your machine that is our problem, not yours.",
      "source": null,
-     "kind": "checkable"
+     "kind": "promise"
     },
     {
      "sentence": "Submitted is not adopted: nothing here is a group decision, and the d4 selection is unconfirmed.",
@@ -707,14 +708,14 @@
      "kind": "checkable"
     },
     {
-     "sentence": "Every figure on this page was produced by us on 2026-11-28 22:42 +0800 and is reproducible with the command shown.",
-     "source": null,
+     "sentence": "Every figure on this page was produced by us on 2026-11-28 22:42 +0800 and is reproducible with the commands in README.md, section \"Run it yourself\".",
+     "source": "page_commands",
      "kind": "provenance"
     },
     {
      "sentence": "If a command fails on your machine that is our problem, not yours.",
      "source": null,
-     "kind": "checkable"
+     "kind": "promise"
     },
     {
      "sentence": "Submitted is not adopted: nothing here is a group decision, and the d4 selection is unconfirmed.",
@@ -762,14 +763,14 @@
      "kind": "checkable"
     },
     {
-     "sentence": "Every figure on this page was produced by us on 2026-11-28 22:42 +0800 and is reproducible with the command shown.",
-     "source": null,
+     "sentence": "Every figure on this page was produced by us on 2026-11-28 22:42 +0800 and is reproducible with the commands in README.md, section \"Run it yourself\".",
+     "source": "page_commands",
      "kind": "provenance"
     },
     {
      "sentence": "If a command fails on your machine that is our problem, not yours.",
      "source": null,
-     "kind": "checkable"
+     "kind": "promise"
     },
     {
      "sentence": "Submitted is not adopted: nothing here is a group decision, and the d4 selection is unconfirmed.",
@@ -812,14 +813,14 @@
      "kind": "checkable"
     },
     {
-     "sentence": "python d4conformance/wire.py · node d4conformance/wire.mjs Every figure on this page was produced by us on 2026-11-28 22:42 +0800 and is reproducible with the command shown.",
+     "sentence": "python d4conformance/wire.py · node d4conformance/wire.mjs Every figure on this page was produced by us on 2026-11-28 22:42 +0800 and is reproducible with the commands in README.md, section \"Run it yourself\".",
      "source": "d4_suite",
      "kind": "provenance"
     },
     {
      "sentence": "If a command fails on your machine that is our problem, not yours.",
      "source": null,
-     "kind": "checkable"
+     "kind": "promise"
     },
     {
      "sentence": "Submitted is not adopted: nothing here is a group decision, and the d4 selection is unconfirmed.",
@@ -1027,7 +1028,7 @@
      "kind": "checkable"
     },
     {
-     "sentence": "Source: uc30_report.json (52 records / 988 field slots), run_report.json (15 suites), SITE_MANIFEST.json.",
+     "sentence": "Source: uc30_report.json (50 records / 850 field slots), run_report.json (15 suites), SITE_MANIFEST.json.",
      "source": "run_report",
      "kind": "checkable"
     },
@@ -1112,7 +1113,7 @@
      "kind": "checkable"
     },
     {
-     "sentence": "# text items need no run: check sha256 against the number printed above Every number here was produced by us on 2026-11-28 23:27 +0800 and is reproducible with the command shown.",
+     "sentence": "# text items need no run: check sha256 against the number printed above Every number here was produced by us on 2026-11-28 23:27 +0800 and is reproducible with the commands in README.md, section \"Run it yourself\".",
      "source": "verify_texts",
      "kind": "provenance"
     },
@@ -1133,7 +1134,7 @@
    "claims": [
     {
      "sentence": "Every claim below is paired with a command, so the group does not need us on the call to reproduce it, and a reader who disagrees can say exactly which line failed.",
-     "source": null,
+     "source": "page_commands",
      "kind": "checkable"
     },
     {
@@ -1148,7 +1149,7 @@
     },
     {
      "sentence": "Includes a control run where the scanner first passed a visible placeholder, then failed it once the verdict went fail-closed.",
-     "source": null,
+     "source": "wg1_005_text",
      "kind": "checkable"
     },
     {
@@ -1163,11 +1164,11 @@
     },
     {
      "sentence": "WG1-005 lists sixteen such passes, and WG1-004 gives each stage an exit condition with the failure it leaves behind — the two are meant to be read together, one as the map, one as the list of places the map can lie.",
-     "source": null,
+     "source": "wg1_005_text",
      "kind": "checkable"
     },
     {
-     "sentence": "python lifecycle_demo.py # WG1-004: 10/10 stages and exits python demo/audit_demo.py # WG1-006: what a static scan does and does not settle Every number here was produced by us on 2026-11-28 23:27 +0800 and is reproducible with the command shown.",
+     "sentence": "python lifecycle_demo.py # WG1-004: 10/10 stages and exits python demo/audit_demo.py # WG1-006: what a static scan does and does not settle Every number here was produced by us on 2026-11-28 23:27 +0800 and is reproducible with the commands in README.md, section \"Run it yourself\".",
      "source": "a18_a22_c45",
      "kind": "provenance"
     },
@@ -1212,7 +1213,7 @@
      "kind": "checkable"
     },
     {
-     "sentence": "python -m pytest -q # d4: conformance 14/14, order 14/14, corpus 14/14 node verify_wire.js # second-language reader: 8/8 vectors Every number here was produced by us on 2026-11-28 23:27 +0800 and is reproducible with the command shown.",
+     "sentence": "python -m pytest -q # d4: conformance 14/14, order 14/14, corpus 14/14 node verify_wire.js # second-language reader: 8/8 vectors Every number here was produced by us on 2026-11-28 23:27 +0800 and is reproducible with the commands in README.md, section \"Run it yourself\".",
      "source": "d4_suite",
      "kind": "provenance"
     },
@@ -1289,7 +1290,7 @@
     {
      "sentence": "That failure was ours, reported as it happened.",
      "source": null,
-     "kind": "checkable"
+     "kind": "promise"
     },
     {
      "sentence": "The page's second half is the part that earns the first: a check that cannot fail is decoration, so we collected sixteen ways a validation step reports success while nothing was validated, and split them by what can actually see them — eight by a text-level scan, eight only by runtime evidence.",
@@ -1370,10 +1371,13 @@
   }
  ],
  "total_claims": 239,
- "mapped_claims": 199,
- "coverage": 0.8326,
+ "mapped_claims": 214,
+ "coverage": 0.8954,
  "narrative_claims": 0,
- "checkable_claims": 239,
- "checkable_mapped": 199,
- "checkable_coverage": 0.8326
+ "promise_claims": 11,
+ "provenance_claims": 13,
+ "provenance_mapped": 10,
+ "checkable_claims": 215,
+ "checkable_mapped": 204,
+ "checkable_coverage": 0.9488
 }
