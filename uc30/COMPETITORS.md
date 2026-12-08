@@ -136,3 +136,31 @@ curl -sS https://registry.npmjs.org/<package> | python3 -c "import json,sys;d=js
 3. `@ninelives/agent-governance-sdk` 的 latest 是 **5.0.1（2026-08-19）**，不是"预览版"；说人"公开预览"会让读者低估其成熟度，同样是一种失真。
 
 **我们不因此改变任何判定**：拿到包 ≠ 读过实现，这只是一条"东西存在"的读数。谁跑过他们的验证器、得出什么结论，我们手上是 0 条。
+
+### 11.2 三家的自限句：逐字抄，附可解析的地址
+
+上一段里的"Allowly §7.1 说回执不证明签署时间/动作发生/用户知情"是**转述**——那个编号我没有直读到。
+今天改成直读原文，地址用 registry 的 JSON 端点（200，机器可取；`www.npmjs.com` 对非浏览器返回 403，不能当引用）：
+
+**Allowly**（`https://registry.npmjs.org/@allowly%2Fsdk`，readme，直读 2026-12-09）：
+
+> The signature authenticates the recorded client report, not a named human's identity or approval.
+> [receipt evidence] is not independent proof of execution or business completion.
+> `decodeReceipt` only reads claims for display; it does not prove their signature or grant permission.
+
+**Ratify Protocol**（`https://docs.identities.ai/v2/concepts/receipts/`，200）：
+
+> A receipt is evidence of the Protocol evaluation. On its own it does not prove that a decision was released or that a receiver performed an action.
+
+**Asqav**（`https://www.asqav.com/docs/multi-witness-anchoring`，200）：
+
+> What it proves: when the receipt existed, established by timestamp witnesses with different trust properties.
+> A receipt that claims an anchor it cannot prove is refused, the same way a receipt that claims a policy decision it never made is refused.
+
+### 11.3 抄完之后发现我们差在哪：时间锚
+
+三家里面有两家把"什么时候"当成**必须外部锚定**的东西：Asqav 用 OpenTimestamps 落到比特币区块 + 自签 RFC3161 令牌，并写明"声称有锚却拿不出证明的回执要拒收"；Ratify 用独立故障域的 checkpoint 顺序确认。
+
+我们这边：回执有哈希、有判定、有前序摘要，**但没有一个外部时间锚**。`issued_at` 是我们自己写的字段，读的人只能选择信或不信。这不是实现细节，是"回执能证明什么"的边界上少了一大块。
+
+记下，不假装能补：**外部时间锚 0 条。** 能补的最小形态是把 merkle_root 提交到任意不可回改的公共日志、把凭据存进仓，但那要一个我们控制不了的第三方接收方——和 G5 是同一堵墙。
