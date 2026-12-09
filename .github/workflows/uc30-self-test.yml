@@ -79,6 +79,14 @@ jobs:
           out=$(python uc30/freshness.py uc30/fixtures/fx_authorized.json --not-before 2026-12-01T00:00:00Z || true)
           echo "$out"
           echo "$out" | grep -q "^STALE .*STALE_SNAPSHOT"
+      - name: the erasure-resurrection gap must stay visible (and stay honest)
+        # 2026-12-09：ABSENCE-PROOF.md 先写了期望判定，这一步断言"今天还没做到"。
+        # 一旦有人真的实现了缺席证明，这条会红——那正是提醒：改文档、改计数、别让表继续骗人。
+        run: |
+          set -euo pipefail
+          out=$(python uc30/prove_absence_gap.py)
+          echo "$out"
+          echo "$out" | grep -q "disagreements: 3 of 4"
       - name: pages that promise "the commands are in README" must be right
         # 2026-12-08：九个页脚原写 "reproducible with the command shown"，页面里一条命令都没有。
         # 现在指向 README § Run it yourself，这一步断言那一段真在、真有 python 命令。
