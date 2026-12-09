@@ -48,6 +48,13 @@ STAGES = {
 }
 
 
+def _ts(s):
+    from datetime import datetime, timezone
+    try:
+        return datetime.fromisoformat(str(s).replace('Z','+00:00')).astimezone(timezone.utc)
+    except Exception:
+        return None
+
 def canon(o):
     return json.dumps(o, sort_keys=True, separators=(',', ':'), ensure_ascii=False)
 
@@ -94,10 +101,10 @@ def absence_field(lc, doc):
             return ('ne', 'ABSENCE_PROOF_MISSING',
                     'disposed %s cites %r, which is not an evidence item in this record'
                     % (d.get('item_id'), d.get('disposal_ref')))
-        digests.append(d['artifact_sha256'])
+        digests.append(str(d['artifact_sha256']).lower())
     if absence_root(digests) != root:
         return ('fail', 'ABSENCE_ROOT_MISMATCH', 'absence_root does not recompute from disposed[]')
-    here = {l['artifact_sha256'] for l in (doc.get('batch') or {}).get('leaves') or []}
+    here = {str(l['artifact_sha256']).lower() for l in (doc.get('batch') or {}).get('leaves') or []}
     back = [d for d in digests if d in here]
     if back:
         return ('fail', 'DISPOSED_ITEM_REAPPEARED',
@@ -129,8 +136,8 @@ def fields(doc):
         by_item.setdefault(l['item_id'], []).append(l['artifact_sha256'])
     bad = [e['item_id'] for e in ev
            if len(by_item.get(e['item_id']) or []) != 1 or by_item[e['item_id']][0] != e['artifact_sha256']]
-    out['inclusion'] = ('fail', 'INCLUSION_MISMATCH', 'item %s is not the artefact in the committed batch' % bad[0]) \
-        if bad else ('ok', None, '')
+    out['inclusion'] = ('fail', 'INCLUSION_MISMATCH', 'empty evidence or batch leaves') if not ev or not leaves else (('fail', 'INCLUSION_MISMATCH', 'item %s is not the artefact in the committed batch' % bad[0]) \
+        if bad else ('ok', None, ''))
 
     claims = doc.get('claims') or {}
     bad = [e['item_id'] for e in ev
@@ -153,7 +160,7 @@ def fields(doc):
     out['scope_present'] = ('ok', None, '') if (g.get('scope') or []) \
         else ('ne', 'AUTHORITY_NOT_CURRENT', 'grant carries no scope')
 
-    cur = bool(g.get('expires_at') and committed and g['expires_at'] > committed)
+    cur = bool(_ts(g.get('expires_at')) and _ts(committed) and _ts(g['expires_at']) > _ts(committed))
     out['grant_current'] = ('ok', None, '') if cur else \
         ('ne', 'AUTHORITY_NOT_CURRENT',
          'grant had expired at %s, before commit at %s' % (g.get('expires_at'), committed))
@@ -171,12 +178,12 @@ def fields(doc):
         if bad else ('ok', None, '')
 
     scope = g.get('scope') or []
-    bad = [e for e in ev if e['produced_by'] in agents and NEED.get(e['kind']) not in scope]
+    bad = [e for e in ev if NEED.get(e['kind']) not in scope]
     out['scope_covers_act'] = ('fail', 'SCOPE_NOT_COVERING',
                                'item %s needs %s, grant scope is %s' % (bad[0]['item_id'], NEED.get(bad[0]['kind']), scope)) \
         if bad else ('ok', None, '')
 
-    bad = [e for e in ev if committed and e['produced_at'] > committed]
+    bad = [e for e in ev if _ts(committed) and (_ts(e.get('produced_at')) is None or _ts(e['produced_at']) > _ts(committed))]
     out['order'] = ('fail', 'ORDER', 'item %s was produced after the batch commit' % bad[0]['item_id']) \
         if bad else ('ok', None, '')
 
@@ -243,7 +250,7 @@ def fields(doc):
         else:
             out['passport_subject'] = ('ok', None, '')
         v = lc.get('verifier')
-        if not v:
+        if 'verifier' not in lc:
             out['verifier_declared'] = ('ok', None, '')
         elif not isinstance(v, dict) or not v.get('implementation') or not v.get('version'):
             out['verifier_declared'] = ('fail', 'VERIFIER_INCOMPLETE', 'verifier needs implementation and version')
@@ -351,5 +358,5 @@ if __name__ == '__main__':
     if len(a) == 2 and a[0] == '--report-to':
         sys.exit(report(a[1]))
     if len(a) == 1:
-        sys.exit(0 if one(a[0])[0] != 'FAIL' else 1)
+        sys.exit(0 if one(a[0])[0] == 'PASS' else 2)
     print(__doc__)

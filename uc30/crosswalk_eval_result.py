@@ -19,14 +19,8 @@ VERDICT = {'PASS': 'pass', 'FAIL': 'fail', 'NOT EVALUABLE': 'cannotDetermine'}
 
 
 def verdict(doc):
-    # Keep this independent of check_uc30.py: the statement is emitted for a record,
-    # and the record's own expected verdict is in fixtures/EXPECTED.json when present.
-    exp = os.path.join(FX, 'EXPECTED.json')
-    if os.path.exists(exp):
-        for row in json.load(open(exp, encoding='utf-8'))['expected']:
-            if row['case'] == doc.get('case'):
-                return row['verdict']
-    return doc.get('verdict') or 'PASS'
+    import check_uc30
+    return check_uc30.check(doc)[0]
 
 
 def statement(doc):

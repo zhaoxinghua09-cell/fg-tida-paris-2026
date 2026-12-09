@@ -60,9 +60,9 @@ def main(argv=None):
                                 min_state_version=a.min_state_version)
             print('%-8s %-16s %s' % (fv, fc or '-', fd))
             if fv == 'PASS':
-                return 0 if v in ("PASS", "NOT EVALUABLE") else 2
+                return 0 if v == "PASS" else 2
             return 3
-        return 0 if v in ("PASS", "NOT EVALUABLE") else 2
+        return 0 if v == "PASS" else 2
     if a.cmd == "chain":
         from .verify_chain import verify
         from . import safepath
