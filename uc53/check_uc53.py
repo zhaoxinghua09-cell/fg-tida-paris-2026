@@ -190,5 +190,5 @@ if __name__ == '__main__':
                   + '\t' + v + '\t' + (r or '-'))
         sys.exit(0)
     if len(a) == 1:
-        sys.exit(0 if one(a[0])[0] != 'FAIL' else 1)
+        sys.exit(0 if one(a[0])[0] == 'PASS' else 2)
     print(__doc__)
