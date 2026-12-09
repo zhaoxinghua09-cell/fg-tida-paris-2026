@@ -26,7 +26,8 @@ NEED = {'draft-deliverable': 'prepare-deliverable',
 SEQ = ['registry_root', 'duplicate_item', 'inclusion', 'claim', 'state_version',
        'grantee_enrolled', 'scope_present', 'grant_current', 'producer_enrolled',
        'authority_ref', 'scope_covers_act', 'order',
-       'stage_declared', 'stage_evidence', 'stage_trace', 'stakeholder_evidence', 'jurisdiction_evidence', 'passport_subject', 'verifier_declared']
+       'stage_declared', 'stage_evidence', 'stage_trace', 'stakeholder_evidence', 'jurisdiction_evidence', 'passport_subject', 'verifier_declared',
+       'absence']
 
 # Full medical-device lifecycle: each stage declares the evidence it must carry.
 # Standard anchors are documentary only; the check is that the record declares
@@ -53,6 +54,55 @@ def canon(o):
 
 def root_of(members):
     return 'sha256:' + hashlib.sha256(canon(members).encode('utf-8')).hexdigest()
+
+
+ABSENCE_PREFIX = 'absence-v1:'
+
+
+def absence_leaves(digests):
+    return sorted(ABSENCE_PREFIX + d for d in digests)
+
+
+def absence_root(digests):
+    """Root over "absence-v1:"+digest, sorted, canon(), SHA-256 — same construction as registry_root."""
+    return 'sha256:' + hashlib.sha256(canon(absence_leaves(digests)).encode('utf-8')).hexdigest()
+
+
+def absence_field(lc, doc):
+    """Erasure resurrection (T10): what a retirement record disposed of must not come back.
+
+    Absence of proof is NOT EVALUABLE, never PASS; a commitment that does not recompute is FAIL.
+    Boundary: this reads one record. It cannot see a *later* record; a verifier that holds two
+    records must compare `disposed[]` against the later batch itself (see uc30/ABSENCE-PROOF.md).
+    """
+    disposed = lc.get('disposed')
+    root = lc.get('absence_root')
+    if not disposed and not root:
+        return ('ok', None, '')
+    if not isinstance(disposed, list) or not disposed:
+        return ('ne', 'ABSENCE_PROOF_MISSING',
+                'absence_root without a disposed[] list — nothing to check against')
+    root = root or ''
+    if not re.fullmatch(r'sha256:[0-9a-f]{64}', root):
+        return ('ne', 'ABSENCE_PROOF_MISSING', 'disposed[] without a well-formed absence_root')
+    ev_ids = {e['item_id'] for e in (doc.get('evidence') or [])}
+    digests = []
+    for d in disposed:
+        if not isinstance(d, dict) or not d.get('artifact_sha256'):
+            return ('fail', 'ABSENCE_ROOT_MISMATCH', 'a disposed entry carries no artifact_sha256')
+        if d.get('disposal_ref') not in ev_ids:
+            return ('ne', 'ABSENCE_PROOF_MISSING',
+                    'disposed %s cites %r, which is not an evidence item in this record'
+                    % (d.get('item_id'), d.get('disposal_ref')))
+        digests.append(d['artifact_sha256'])
+    if absence_root(digests) != root:
+        return ('fail', 'ABSENCE_ROOT_MISMATCH', 'absence_root does not recompute from disposed[]')
+    here = {l['artifact_sha256'] for l in (doc.get('batch') or {}).get('leaves') or []}
+    back = [d for d in digests if d in here]
+    if back:
+        return ('fail', 'DISPOSED_ITEM_REAPPEARED',
+                'disposed artefact %s is still inside this batch' % back[0][:12])
+    return ('ok', None, '')
 
 
 def fields(doc):
@@ -199,6 +249,7 @@ def fields(doc):
             out['verifier_declared'] = ('fail', 'VERIFIER_INCOMPLETE', 'verifier needs implementation and version')
         else:
             out['verifier_declared'] = ('ok', None, '')
+    out['absence'] = absence_field(lc, doc)
     return out
 
 
