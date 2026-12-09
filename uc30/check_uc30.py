@@ -27,7 +27,7 @@ SEQ = ['registry_root', 'duplicate_item', 'inclusion', 'claim', 'state_version',
        'grantee_enrolled', 'scope_present', 'grant_current', 'producer_enrolled',
        'authority_ref', 'scope_covers_act', 'order',
        'stage_declared', 'stage_evidence', 'stage_trace', 'stakeholder_evidence', 'jurisdiction_evidence', 'passport_subject', 'verifier_declared',
-       'absence']
+       'absence','delegation_chain']
 
 # Full medical-device lifecycle: each stage declares the evidence it must carry.
 # Standard anchors are documentary only; the check is that the record declares
@@ -257,6 +257,30 @@ def fields(doc):
         else:
             out['verifier_declared'] = ('ok', None, '')
     out['absence'] = absence_field(lc, doc)
+    chain = g.get('delegation_chain')
+    if not chain:
+        if g.get('revoked'):
+            out['delegation_chain'] = ('ne','AUTHORITY_NOT_CURRENT','grant revoked')
+        elif g.get('issued_at') and _ts(committed) and (_ts(g['issued_at']) is None or _ts(g['issued_at']) > _ts(committed)):
+            out['delegation_chain'] = ('fail','ORDER','grant issued after commit')
+        else:
+            out['delegation_chain'] = ('ok',None,'')
+    else:
+        seen=set(); prev_scope=None; prev_exp=None; bad=None
+        for hop in chain:
+            a=hop.get('agent')
+            if a in seen: bad=('fail','DELEGATION_CYCLE','agent %s repeats'%a);break
+            seen.add(a)
+            if hop.get('revoked'): bad=('ne','AUTHORITY_NOT_CURRENT','hop %s revoked'%a);break
+            sc=set(hop.get('scope') or [])
+            if prev_scope is not None and not sc <= prev_scope: bad=('fail','SCOPE_WIDENING','hop %s widens scope'%a);break
+            exp=_ts(hop.get('expires_at'))
+            if exp is None or (_ts(committed) and exp <= _ts(committed)): bad=('ne','AUTHORITY_NOT_CURRENT','hop %s expired'%a);break
+            if prev_exp and exp > prev_exp: bad=('fail','EXPIRY_WIDENING','hop %s extends expiry'%a);break
+            prev_scope,prev_exp=sc,exp
+        if not bad and chain[-1].get('agent') != g.get('grantee'):
+            bad=('fail','GRANTEE_BINDING','chain ends %s, grantee %s'%(chain[-1].get('agent'),g.get('grantee')))
+        out['delegation_chain'] = bad or ('ok',None,'')
     return out
 
 
