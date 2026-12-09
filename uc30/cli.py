@@ -17,6 +17,10 @@ def main(argv=None):
 
     p = sub.add_parser("check", help="check one record")
     p.add_argument("record")
+    # 2026-12-09：记录自洽 ≠ 记录是当前的。两个可选参数把"现在"与"我见过的最低版本"
+    # 从外面传进来；不给就与从前完全一样（这是重点：不给就不多一层保护）。
+    p.add_argument("--not-before", help="reject a snapshot committed before this instant")
+    p.add_argument("--min-state-version", help="reject a record whose lowest psv-NNN is below this")
 
     sub.add_parser("report", help="write uc30_report.json")
     sub.add_parser("self-test", help="run the fixture self-test")
@@ -44,10 +48,20 @@ def main(argv=None):
         from .check_uc30 import one
         from . import safepath
         try:
-            v, r = one(safepath.resolve(a.record))
+            target = safepath.resolve(a.record)
         except safepath.OutsideRoot as e:
             print(e, file=sys.stderr)
             return 2
+        v, r = one(target)
+        if a.not_before or a.min_state_version:
+            from .freshness import assess
+            # 走 safepath.load_json，与 check 同一条边界；不在这里自己 open()。
+            fv, fc, fd = assess(safepath.load_json(target), not_before=a.not_before,
+                                min_state_version=a.min_state_version)
+            print('%-8s %-16s %s' % (fv, fc or '-', fd))
+            if fv == 'PASS':
+                return 0 if v in ("PASS", "NOT EVALUABLE") else 2
+            return 3
         return 0 if v in ("PASS", "NOT EVALUABLE") else 2
     if a.cmd == "chain":
         from .verify_chain import verify

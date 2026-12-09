@@ -70,6 +70,15 @@ jobs:
           assert len(cases) == len(rows) == 52, (len(cases), len(rows))
           assert len(SEQ) == 19, len(SEQ)
           PY
+      - name: freshness constraint — a self-consistent old snapshot must not pass as current
+        # 2026-12-09：一份 2020 年的记录，内部完全自洽，check_uc30 判 PASS——这不是 bug，是那层的边界。
+        # 这一层把"现在"和"最低版本"从外面传进来。assert 不改变 19 个字段、不改变 52 份夹具的结论。
+        run: |
+          set -euo pipefail
+          python uc30/freshness.py --self-test
+          out=$(python uc30/freshness.py uc30/fixtures/fx_authorized.json --not-before 2026-12-01T00:00:00Z || true)
+          echo "$out"
+          echo "$out" | grep -q "^STALE .*STALE_SNAPSHOT"
       - name: pages that promise "the commands are in README" must be right
         # 2026-12-08：九个页脚原写 "reproducible with the command shown"，页面里一条命令都没有。
         # 现在指向 README § Run it yourself，这一步断言那一段真在、真有 python 命令。

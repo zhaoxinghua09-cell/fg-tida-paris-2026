@@ -14,7 +14,7 @@
 | Attestation Result (Verifier) | `check_uc30.py` verdict + `uc30_report.json` | shape only | local checker output, not a signed Verifier result |
 | Verifier identity/policy | `lifecycle.verifier` (`implementation`, `version`, `runtime`, `crypto_backend`) | **added 2026-11-29** | optional; no policy identifier yet |
 | Status / epoch / revocation | `grant.expires_at`; no epoch | **gap** | no monotonic epoch, no status service, no revocation object |
-| Challenge / nonce / replay | none | **gap** | no protocol exchange |
+| Challenge / nonce / replay | none | **gap in the record**; caller-side constraint added 2026-12-09 | no protocol exchange. `uc30/freshness.py` rejects a whole replayed old snapshot when the caller supplies `not_before` / `min_state_version` — that is a constraint on the caller, not a field, and it is **not** counted in the 19 |
 | Relying-party admission decision | `result` (PASS/FAIL/NE) | partial | record-level verdict, not an RP admission |
 | Negative tests | 52 fixtures incl. tamper/expiry | partial | JSON fixtures, not RATS test vectors |
 
@@ -38,3 +38,17 @@
 - **COSE / EAT envelope**: that is transport/signing. The in-toto and SCITT crosswalks carry the record; UC30 does not need to re-implement CBOR.
 
 Naming them as gaps means a reader can see the boundary; it does not mean the next commit should add them.
+
+## Replay and erasure, stated plainly (2026-12-09)
+
+Working draft 2's UC-9 review (list message `0022`, 2026-12-08) scores T9 (snapshot rollback) and T10 (erasure resurrection) as **accepted** at 8/10 when commitments stay inside the store, and **rejected** at 10/10 once an off-store, erasure-aware commitment is added.
+
+Against our 19 fields: **none of them corresponds to T9 or T10.** `order` compares two timestamps inside one record; `state_version` checks only the `psv-NNN` shape; `predecessor_digest` links lifecycle stages, not time; `inclusion` only requires an item to match the committed batch, which a 2020 record does just as well. Reproduce with `probe_rollback.py` in the project notes, or with:
+
+```
+python uc30/check_uc30.py uc30/fixtures/fx_authorized.json          # PASS
+# rewind produced_at / committed_at / expires_at / state_version to 2020 → still PASS
+python uc30/freshness.py <that record> --not-before 2026-01-01T00:00:00Z   # STALE / STALE_SNAPSHOT
+```
+
+So: rollback is now **detectable by the caller, not by the record**. Erasure resurrection is not addressed at all — there is no tombstone or absence proof anywhere in this repository (`tombstone`: 0 hits, `resurrect`: 0 hits). That is a gap we are behind on, not a difference in wording.
