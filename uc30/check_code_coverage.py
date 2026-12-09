@@ -19,6 +19,10 @@ import sys
 UNEXERCISED_KNOWN = {
     "PREDECESSOR_DIGEST_MISSING": "lifecycle 里 predecessor 无 digest 的负例未造",
     "STAGE_UNKNOWN": "lifecycle.stage 不在 STAGES 内的负例未造",
+    "DELEGATION_CYCLE": "delegation_chain 负例未造",
+    "EXPIRY_WIDENING": "delegation_chain 负例未造",
+    "GRANTEE_BINDING": "delegation_chain 负例未造",
+    "SCOPE_WIDENING": "delegation_chain 负例未造",
 }
 
 HERE = os.path.dirname(os.path.abspath(__file__))

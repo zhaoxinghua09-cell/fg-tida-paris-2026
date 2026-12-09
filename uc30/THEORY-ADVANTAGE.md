@@ -1,7 +1,7 @@
 # UC30 — theory × medical-device practice: the full advantage sheet (2026-11-29)
 
 > One sentence: **the theory is not a preface — every law becomes a field, a check, a fixture and a failure.** This sheet lists all of it, with the medical example and the test that proves it.
-> Counts at this revision: **56 fixtures · 20 checks · 21 reason codes · 1120 field slots · 56/56 · 15/15 suites · claims 89.6% · chain root `sha256:6a80ec83…`**.
+> Counts at this revision: **56 fixtures · 21 checks · 25 reason codes · 1176 field slots · 56/56 · 15/15 suites · claims 89.6% · chain root `sha256:6a80ec83…`**.
 
 ## 1. The three laws, turned into checks
 
