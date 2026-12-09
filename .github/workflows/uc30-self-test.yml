@@ -68,7 +68,7 @@ jobs:
           rows = json.load(open("uc30/fixtures/EXPECTED.json", encoding="utf-8"))["expected"]
           print("cases", len(cases), "rows", len(rows), "checks", len(SEQ))
           assert len(cases) == len(rows) == 56, (len(cases), len(rows))
-          assert len(SEQ) == 20, len(SEQ)
+          assert len(SEQ) == 21, len(SEQ)
           PY
       - name: freshness constraint — a self-consistent old snapshot must not pass as current
         # 2026-12-09：一份 2020 年的记录，内部完全自洽，check_uc30 判 PASS——这不是 bug，是那层的边界。
