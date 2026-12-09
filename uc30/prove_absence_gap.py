@@ -6,8 +6,8 @@
 
     python uc30/prove_absence_gap.py
 
-exit 0 —— 四条形状今天全部被判 PASS（即缺口确实存在、与文档一致）
-exit 1 —— 有哪条今天已经被挡住（说明文档过时，或有人已经做了这件事）
+exit 0 —— 四条形状与 `uc30/ABSENCE-PROOF.md` 的期望一致（实现与文档对得上）
+exit 1 —— 有哪条不一致：要么实现漏了一条，要么文档还停在"未实现"的旧话上
 
 必须说清它证明不了什么：它证明的是"我们没覆盖"，不是"别人覆盖了"，也不是"我们弱于谁"。
 数字也不动：52 份夹具、19 个检查、18 个码，一个没改。
@@ -41,23 +41,26 @@ def shapes():
     lc['stage'] = 'retirement'
     lc['requirements'] = ['retention_plan', 'disposal_record', 'final_review']
     lc['provided'] = {'retention_plan': 'd1', 'disposal_record': 'd2', 'final_review': 'd3'}
-    disposed = base['evidence'][1]['artifact_sha256']          # d2 被处置
+    in_batch = base['batch']['leaves'][0]['artifact_sha256']   # 本批次里就有的摘要
+    gone = 'aa' * 32                                          # 早已不在任何批次里的旧制品
     out = []
 
     # A 处置记录形状正确，absence_root 重算得出
     a = copy.deepcopy(base)
-    a['lifecycle']['disposed'] = [{'item_id': 'd2', 'artifact_sha256': disposed,
+    a['lifecycle']['disposed'] = [{'item_id': 'old-art', 'artifact_sha256': gone,
                                    'disposed_at': '2026-12-09T13:40:00Z', 'disposal_ref': 'd2'}]
-    a['lifecycle']['absence_root'] = absence_root([disposed])
+    a['lifecycle']['absence_root'] = absence_root([gone])
     out.append(('A  well-formed disposal', a, 'PASS'))
 
     # B 同一份记录，但它的批次里就有被处置的那件——按期望应 FAIL / DISPOSED_ITEM_REAPPEARED
     b = copy.deepcopy(a)
+    b['lifecycle']['disposed'][0]['artifact_sha256'] = in_batch
+    b['lifecycle']['absence_root'] = absence_root([in_batch])
     out.append(('B  disposed digest is inside this very batch', b, 'FAIL DISPOSED_ITEM_REAPPEARED'))
 
     # C 有 disposed[]，没有 absence_root——按期望 NOT EVALUABLE / ABSENCE_PROOF_MISSING
     c = copy.deepcopy(base)
-    c['lifecycle']['disposed'] = [{'item_id': 'd2', 'artifact_sha256': disposed,
+    c['lifecycle']['disposed'] = [{'item_id': 'old-art', 'artifact_sha256': gone,
                                    'disposed_at': '2026-12-09T13:40:00Z', 'disposal_ref': 'd2'}]
     out.append(('C  disposed list without a root', c, 'NOT EVALUABLE ABSENCE_PROOF_MISSING'))
 
@@ -83,11 +86,11 @@ def main():
     print()
     print('disagreements: %d of %d' % (gaps, len(rows)))
     if gaps:
-        print('结论：缺口与 uc30/ABSENCE-PROOF.md 的表述一致——擦除复活不在覆盖范围。')
-        print('这份脚本不证明别人覆盖了，也不证明我们比谁差；只证明这一项我们还没有。')
-        return 0
-    print('结论：四条形状今天已按期望判定——文档过时，请重写 ABSENCE-PROOF.md。')
-    return 1
+        print('结论：有 %d 条与 ABSENCE-PROOF.md 的期望不符——实现漏了，或文档过时。' % gaps)
+        return 1
+    print('结论：四条形状与 ABSENCE-PROOF.md 的期望一致，缺席证明这一层已生效。')
+    print('它只说明"这一条我们能判了"，不说明与别人可比，也不说明擦除复活问题被解决。')
+    return 0
 
 
 if __name__ == '__main__':

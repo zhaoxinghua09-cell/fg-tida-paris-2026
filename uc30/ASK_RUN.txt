@@ -16,8 +16,8 @@ python check_uc30.py --self-test
 python check_uc30.py --report
 ```
 
-The first should print `self-test 52/52 as expected`. The second writes `uc30_report.json`. There are 52
-synthetic records and 19 field checks; 18 reason codes, 16 of which a fixture must fail on. I expect it to pass, because I
+The first should print `self-test 56/56 as expected`. The second writes `uc30_report.json`. There are 56
+synthetic records and 20 field checks; 21 reason codes, 19 of which a fixture must fail on. I expect it to pass, because I
 wrote both the records and the checks — that is exactly why your run matters more than mine.
 
 Please send back, unedited: the two outputs, your OS and Python version, and one sentence on whether any

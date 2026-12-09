@@ -21,7 +21,9 @@
 - 挡得住：把整份旧记录原样重放——只要调用方给得出"现在"或"我见过的最低版本"。
 - 挡不住：库外的那一份。如果持有人能提供一个**更新**的自洽记录（例如撤销后重签），
   这里判不出来；那是签名与状态服务的事，本模块不声称解决。
-- 挡不住：擦除复活。要判"某件已处置的物品又出现了"，需要缺席证明（墓碑），本模块没有。
+- 挡不住：擦除复活。要判"某件已处置的物品又出现了"，需要缺席证明（墓碑），那已由
+  `check_uc30.absence_field` 接管（见 `uc30/ABSENCE-PROOF.md`），且只覆盖记录内的一半；
+  跨记录那一半（后来的批次里又出现）仍要两记录核对器，本模块不管。
 """
 import argparse
 import json
@@ -127,7 +129,7 @@ def self_test():
 
     print('\nfreshness self-test %d/%d as expected' % (ok, len(rows)))
     print('覆盖：整份旧快照重放（需 not_before）、版本回退（需 min_state_version）。')
-    print('不覆盖：擦除复活、更新记录伪造、签名——见模块 docstring。')
+    print('不覆盖：擦除复活（已移交给 check_uc30.absence，跨记录那半仍未做）、更新记录伪造、签名。')
     return 0 if ok == len(rows) else 1
 
 
