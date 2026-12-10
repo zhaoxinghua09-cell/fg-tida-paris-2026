@@ -13,9 +13,9 @@ exit 0：摘要对得上，且报告里的行与计划一一对应；
 exit 3：摘要对不上（计划被改过）或行与计划不一一对应；
 exit 4：报告里没有 plan / plan_digest（老格式），无法核对。
 
-不带参数时按 REPORT_PREFERENCE 的顺序挑第一份带 plan 的报告：仓里 demos/run_report.json
-是 2026-11 那次远端跑的旧格式（没有摘要），所以直接读它会一律 exit 4。干净 clone 上
-`python demos/verify_plan_digest.py` 必须能跑出结论，否则"摘要可重建"就只是纸面话。
+不带参数时按 REPORT_PREFERENCE 的顺序挑第一份带 plan 的报告：`run_report.json` 是
+`run_paris_pack.py` 刚写出的那份，应优先；旧格式（没有 plan/plan_digest）会被跳过，
+继续回落到两份 2026-12-08 的已提交报告。干净 clone 上若没有新报告，仍能核对旧报告。
 """
 # NOSONAR 说明：报告路径来自命令行，是 demo 的输入；读之前先 isfile 判过。
 import hashlib
@@ -28,9 +28,9 @@ def canonical(obj):
     return json.dumps(obj, sort_keys=True, separators=(',', ':'), ensure_ascii=False)
 
 
-REPORT_PREFERENCE = ('run_report.linux-20261208.json',
+REPORT_PREFERENCE = ('run_report.json',
                      'run_report.local-20261208.json',
-                     'run_report.json')
+                     'run_report.linux-20261208.json')
 
 
 def pick_report(here):
