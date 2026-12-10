@@ -78,7 +78,7 @@ that, and it is **runnable from here** — no clone, no credential, no network:
 
 ```bash
 cd uc30
-python check_uc30.py --self-test     # 52 synthetic records, 19 field checks, 25 reason codes
+python check_uc30.py --self-test     # 56 synthetic records, 21 field checks, 25 reason codes
 python check_uc30.py --metric        # the case's own counting rule: decided vs cannot-determine, plus a histogram
 ```
 
@@ -105,7 +105,7 @@ The subject is different from #30 — not one batch of three acts, but a sequenc
 stop: `candidate → verified → released → monitored`, plus `withdrawn` as a terminal stop that
 nothing may follow. Every stage must carry its own gate record, a version that advances, evidence
 whose digest is in the committed batch, an enrolled actor, and a grant that is live at the moment
-of entry. 21 checks; 25 reason codes; 50 synthetic records, one defect each, expected verdicts
+of entry. 21 checks; 25 reason codes; 56 synthetic records, one defect each, expected verdicts
 fixed before the first run — two of those records were built by a red team against our own checker,
 which is how two holes were found.
 
