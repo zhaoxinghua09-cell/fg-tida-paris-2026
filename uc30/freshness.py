@@ -99,9 +99,10 @@ def self_test():
     # 2 整份旧记录重放：committed / produced / expires / psv 一起退到 2020
     old = json.loads(json.dumps(base))
     old['batch']['committed_at'] = '2020-01-01T01:00:00Z'
+    old['grant']['issued_at'] = '2020-01-01T00:00:00Z'
     old['grant']['expires_at'] = '2020-06-01T00:00:00Z'
     for i, e in enumerate(old['evidence']):
-        e['produced_at'] = '2020-01-01T0%d:00:00Z' % (0 if i == 0 else 1)
+        e['produced_at'] = '2020-01-01T00:%02d:00Z' % i
         if e.get('state_version'):
             e['state_version'] = 'psv-001'
     # 这一层单独看仍然是自洽的——正是要说明"记录自洽 ≠ 记录是当前的"
