@@ -201,3 +201,13 @@ curl -sS https://registry.npmjs.org/<package> | python3 -c "import json,sys;d=js
 - 页面数字：`python3 uc30/neighbours/check_competitors.py --check`（离线，CI 每次跑）
 - 包与自限句：第 11 节的 curl 命令逐条可重跑；引文只用 200 的机器端点，不用对非浏览器返回 403 的页面
 - 仍然没有的：竞品包里到底怎么实现的、有没有人跑过它们的验证器、有没有人用它们的回执。**一条都没有**，所以这一页只写"存在与自述"，不写"效果"
+
+## 13. 2026-12 新增邻居（直读 2026-12-11，未跑其实现）
+
+| 对象 | 它占的位 | 它不覆盖 |
+|---|---|---|
+| [draft-chueayen-attestation-receipts-06](https://www.ietf.org/ietf-ftp/internet-drafts/draft-chueayen-attestation-receipts-06.html) | 两个紧凑 JSON 记录，Ed25519 离线可验；inference 回执绑 request hash；human approval 绑精确 action 值、单次、可过期；78 个 receipt/action 向量；可作 COSE_Sign1/SCITT 载体 | 器械生命周期的阶段、grant/scope、链；也没有我们的负控与缺席证明 |
+| [draft-dobson-ai-decision-receipt-01](https://www.ietf.org/ietf-ftp/internet-drafts/draft-dobson-ai-decision-receipt-01.html) | HTTP 响应头携带 decision receipt：决定了什么、记录在哪、请求指纹、无需信任 issuer 即可验；profile 到 SCITT | 不是生命周期记录，不定义 grant/权威/前序链 |
+| [RFC 10103](https://auth48-transition.rfc-editor.org/authors/rfc10103-rfcdiff.html)（2026-12） | SCITT Reference APIs：签发回执、构造 Transparent Statement | 不定义器械记录语义 |
+
+读数：**这一格已经很挤**，但挤的是 per-action / per-inference receipt；我们的格子仍是"器械生命周期的记录剖面"。不要把 UC30 说成"比它们好"，也不要把它们说成"没覆盖我们"——它们不覆盖阶段、grant/scope、12 阶段链和负控；我们也不覆盖它们的 wire/HTTP 头/签名套件。
