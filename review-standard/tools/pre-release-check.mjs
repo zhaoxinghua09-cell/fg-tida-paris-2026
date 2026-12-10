@@ -294,11 +294,24 @@ function judge(okV1, okV2, detailOk, detailBad) {
     gate('P9', '证据标注', j.ok, j.detail, true, j.warn);
   }
 }
-// P10 authorization
+// P10 authorization（v2：授权必须绑到具体字节——auth 里的 sha256 与 manifest 声明一致）
 {
   const t = read('authorization.md');
-  const ok = !!t && /(授权|authorization)/i.test(t) && /(发|send|APPROVED)/.test(t) && !BAD.test(t);
-  gate('P10', 'L3 单件授权', ok, t ? '有授权记录' : '缺 authorization.md');
+  if (!t) gate('P10', 'L3 单件授权', false, '缺 authorization.md', true);
+  else {
+    const v1 = /(授权|authorization)/i.test(t) && /(发|send|APPROVED)/.test(t) && !BAD.test(t);
+    const hashInAuth = (t.match(/\b[0-9a-f]{64}\b/i) || [])[0] || null;
+    let bound = false;
+    try {
+      const m = JSON.parse(read('publish-manifest.json') || 'null');
+      if (m && hashInAuth && m.approved_sha256 &&
+          String(m.approved_sha256).toLowerCase() === hashInAuth.toLowerCase()) bound = true;
+    } catch {}
+    const v2 = v1 && !!hashInAuth && bound;
+    const j = judge(v1, v2, `授权绑定 sha256 ${hashInAuth ? hashInAuth.slice(0, 12) + '…' : ''}`,
+      `授权含哈希=${!!hashInAuth}，与 manifest.approved_sha256 一致=${bound}`);
+    gate('P10', 'L3 单件授权', j.ok, j.detail, true, j.warn);
+  }
 }
 // P11 citation check（v2：≥5 条"主张→一手源位置→判定"，位置要能落到行/章节/URL）
 {
@@ -369,16 +382,22 @@ function judge(okV1, okV2, detailOk, detailBad) {
 // P16 stats & judge honesty
 {
   const t = read('stats-and-judge.md');
-  let ok = false, detail = '缺 stats-and-judge.md';
-  if (t) {
+  if (!t) gate('P16', '统计与评委诚实', false, '缺 stats-and-judge.md', true);
+  else {
     const na = /N\/A|不适用|no judge|no agent/i.test(t);
     const ci = /(bootstrap|CI|置信区间)/i.test(t);
-    const judge = /(kappa|judge|评委)/i.test(t);
+    const judgeWord = /(kappa|judge|评委)/i.test(t);
     const floor = /(detection|检测下限|pass\^k)/i.test(t);
-    ok = na || (ci && judge && floor);
-    detail = ok ? (na ? 'N/A（本件无 judge/agent，已述原因）' : '含 CI/kappa/检测下限') : '缺 CI 或 kappa 或 检测下限';
+    const v1 = na || (ci && judgeWord && floor);
+    // v2：要的是数，不是词——样本量、置信水平、kappa 数值
+    const nSize = /(n\s*=\s*\d+|\b\d{2,}\s*(例|条|samples|cases))/i.test(t);
+    const ciNum = /(95\s*%|0\.9[0-9])/.test(t);
+    const kappaNum = /(kappa\s*[=:：]?\s*0?\.\d+|κ\s*[=:：]?\s*0?\.\d+)/i.test(t);
+    const v2 = na || (ci && judgeWord && floor && nSize && ciNum);
+    const j = judge(v1, v2, '含样本量/置信水平/（如适用）kappa 数值',
+      `样本量=${nSize}，95%=${ciNum}，kappa数=${kappaNum}，CI=${ci}，检测下限=${floor}`);
+    gate('P16', '统计与评委诚实', j.ok, j.detail, true, j.warn);
   }
-  gate('P16', '统计与评委诚实', ok, detail);
 }
 
 // P15 publish manifest (all outbound releases)
@@ -520,11 +539,21 @@ if (live) {
       && !/(NOT VERIFIED|NV|未完成|未做|未执行|not |no |pending|无\s)/i.test(line));
   }
   const e3 = read('E3-replication.md');
-  let ok; let detail;
-  if (!claimsE3) { ok = true; detail = '未声称独立/第三方复现（N/A）'; }
-  else if (!e3) { ok = false; detail = '声称独立/第三方复现，但缺 E3-replication.md'; }
-  else { ok = /(E3|第三方|independent|external)/i.test(e3) && !BAD.test(e3); detail = ok ? '有 E3 记录' : 'E3 记录缺要素（执行方/环境/回执）'; }
-  gate('P14', '对外主张的证据等级', ok, detail);
+  let j;
+  if (!claimsE3) {
+    j = { ok: true, detail: '未声称独立/第三方复现（N/A）', warn: false };
+  } else if (!e3) {
+    j = judge(false, false, '', '声称独立/第三方复现，但缺 E3-replication.md');
+  } else {
+    // v2：E3 记录必须能追——外部方身份 + 日期 + 至少一个哈希
+    const v1 = /(E3|第三方|independent|external)/i.test(e3) && !BAD.test(e3);
+    const who = /(外部方|第三方|external (party|reviewer)|执行方\s*[:：]|by\s+[A-Z])/i.test(e3);
+    const dated = /20\d{2}-\d{2}-\d{2}/.test(e3);
+    const hashed = /\b[0-9a-f]{32,64}\b/i.test(e3);
+    const v2 = v1 && who && dated && hashed;
+    j = judge(v1, v2, 'E3 记录含外部方/日期/哈希', `外部方=${who}，日期=${dated}，哈希=${hashed}`);
+  }
+  gate('P14', '对外主张的证据等级', j.ok, j.detail, true, j.warn);
 }
 
 // 历史件 grandfather：门是在该件授权之后才生效的，后加门不回溯追责。

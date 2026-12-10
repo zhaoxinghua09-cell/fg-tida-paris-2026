@@ -31,7 +31,7 @@
 
 <div class="cards">
   <div class="card"><div class="n">20</div><div class="l">门（P1–P20）</div></div>
-  <div class="card"><div class="n">15</div><div class="l">本轮收紧为结构判据</div></div>
+  <div class="card"><div class="n">18</div><div class="l">本轮收紧为结构判据</div></div>
   <div class="card"><div class="n">2 / 13</div><div class="l">历史包当前 PASS（v1 口径）</div></div>
   <div class="card"><div class="n">13/13</div><div class="l">新旧检查器裁决一致</div></div>
 </div>
@@ -66,8 +66,8 @@
   <td><strong>P9</strong></td><td>证据标注</td><td>每条主张带档位（≥3 处）</td><td><code>evidence.md</code></td>
   <td><span class="chip v2">v2 结构</span></td></tr>
 <tr>
-  <td><strong>P10</strong></td><td>L3 授权</td><td>信封 + 逐件“发”</td><td><code>authorization.md</code></td>
-  <td><span class="chip muted">v1</span></td></tr>
+  <td><strong>P10</strong></td><td>L3 授权</td><td>授权绑定 sha256（与 manifest 一致）</td><td><code>authorization.md</code></td>
+  <td><span class="chip v2">v2 结构</span></td></tr>
 <tr>
   <td><strong>P11</strong></td><td>回源核验</td><td>≥5 处可定位源（行/§/URL）</td><td><code>citation-check.md</code></td>
   <td><span class="chip v2">v2 结构</span></td></tr>
@@ -78,14 +78,14 @@
   <td><strong>P13</strong></td><td>B1 专家签署</td><td>具名专家 + 结论 + 日期</td><td><code>expert-signoff.md</code></td>
   <td><span class="chip v2">v2 结构</span></td></tr>
 <tr>
-  <td><strong>P14</strong></td><td>证据等级</td><td>E3 才可称第三方复现</td><td><code>E3-replication.md</code></td>
-  <td><span class="chip muted">v1</span></td></tr>
+  <td><strong>P14</strong></td><td>证据等级</td><td>E3 含外部方/日期/哈希</td><td><code>E3-replication.md</code></td>
+  <td><span class="chip v2">v2 结构</span></td></tr>
 <tr>
   <td><strong>P15</strong></td><td>发布物清单</td><td>manifest 覆盖全部 20 门</td><td><code>publish-manifest.json</code></td>
   <td><span class="chip v2">v2 结构</span></td></tr>
 <tr>
-  <td><strong>P16</strong></td><td>统计诚实</td><td>CI/kappa/检测下限</td><td><code>stats-and-judge.md</code></td>
-  <td><span class="chip muted">v1</span></td></tr>
+  <td><strong>P16</strong></td><td>统计诚实</td><td>样本量 + 95% CI + kappa 数值</td><td><code>stats-and-judge.md</code></td>
+  <td><span class="chip v2">v2 结构</span></td></tr>
 <tr>
   <td><strong>P17</strong></td><td>零上下文评审</td><td>≥5 条 + ≥2 视角 + 零上下文声明</td><td><code>zero-context-review.md</code></td>
   <td><span class="chip v2">v2 结构</span></td></tr>
@@ -106,79 +106,79 @@
   <td><code>uibc-season1-20261129</code></td>
   <td><span class="chip bad">BLOCKED</span></td>
   <td><span class="chip bad">P6</span> <span class="chip bad">P13</span></td>
-  <td><span class="chip warn">P2</span> <span class="chip warn">P4</span> <span class="chip warn">P5</span> <span class="chip warn">P7</span> <span class="chip warn">P8</span> <span class="chip warn">P18</span></td>
+  <td><span class="chip warn">P2</span> <span class="chip warn">P4</span> <span class="chip warn">P5</span> <span class="chip warn">P7</span> <span class="chip warn">P8</span> <span class="chip warn">P10</span> <span class="chip warn">P11</span> <span class="chip warn">P15</span> <span class="chip warn">P18</span> <span class="chip warn">P19</span> <span class="chip warn">P20</span></td>
 </tr>
 <tr>
   <td><code>lgd-protocol-v0.1-20261109</code></td>
   <td><span class="chip ok">PASS</span></td>
   <td><span class="muted">—</span></td>
-  <td><span class="chip warn">P2</span> <span class="chip warn">P3</span> <span class="chip warn">P4</span> <span class="chip warn">P5</span> <span class="chip warn">P7</span> <span class="chip warn">P15</span> <span class="chip warn">P13</span> <span class="chip warn">P18</span> <span class="chip warn">P19</span> <span class="chip warn">P20</span></td>
+  <td><span class="chip warn">P2</span> <span class="chip warn">P3</span> <span class="chip warn">P4</span> <span class="chip warn">P5</span> <span class="chip warn">P7</span> <span class="chip warn">P10</span> <span class="chip warn">P15</span> <span class="chip warn">P13</span> <span class="chip warn">P18</span> <span class="chip warn">P19</span> <span class="chip warn">P20</span></td>
 </tr>
 <tr>
   <td><code>nti1-matrix-20261129</code></td>
   <td><span class="chip bad">BLOCKED</span></td>
   <td><span class="chip bad">P8</span></td>
-  <td><span class="chip warn">P3</span> <span class="chip warn">P4</span> <span class="chip warn">P5</span> <span class="chip warn">P6</span> <span class="chip warn">P7</span> <span class="chip warn">P18</span></td>
+  <td><span class="chip warn">P3</span> <span class="chip warn">P4</span> <span class="chip warn">P5</span> <span class="chip warn">P6</span> <span class="chip warn">P7</span> <span class="chip warn">P10</span> <span class="chip warn">P17</span> <span class="chip warn">P15</span> <span class="chip warn">P18</span> <span class="chip warn">P19</span> <span class="chip warn">P20</span></td>
 </tr>
 <tr>
   <td><code>nti-correction-20261109</code></td>
   <td><span class="chip ok">PASS</span></td>
   <td><span class="muted">—</span></td>
-  <td><span class="chip warn">P3</span> <span class="chip warn">P4</span> <span class="chip warn">P5</span> <span class="chip warn">P7</span> <span class="chip warn">P13</span> <span class="chip warn">P18</span></td>
+  <td><span class="chip warn">P3</span> <span class="chip warn">P4</span> <span class="chip warn">P5</span> <span class="chip warn">P7</span> <span class="chip warn">P10</span> <span class="chip warn">P15</span> <span class="chip warn">P13</span> <span class="chip warn">P18</span> <span class="chip warn">P19</span> <span class="chip warn">P20</span></td>
 </tr>
 <tr>
   <td><code>trust-portal-20261109</code></td>
   <td><span class="chip bad">BLOCKED</span></td>
   <td><span class="chip bad">P8</span></td>
-  <td><span class="chip warn">P2</span> <span class="chip warn">P3</span> <span class="chip warn">P4</span> <span class="chip warn">P5</span> <span class="chip warn">P7</span> <span class="chip warn">P18</span></td>
+  <td><span class="chip warn">P2</span> <span class="chip warn">P3</span> <span class="chip warn">P4</span> <span class="chip warn">P5</span> <span class="chip warn">P7</span> <span class="chip warn">P10</span> <span class="chip warn">P11</span> <span class="chip warn">P17</span> <span class="chip warn">P15</span> <span class="chip warn">P18</span> <span class="chip warn">P19</span> <span class="chip warn">P20</span></td>
 </tr>
 <tr>
   <td><code>external-results-20261129</code></td>
   <td><span class="chip bad">BLOCKED</span></td>
   <td><span class="chip bad">P13</span></td>
-  <td><span class="chip warn">P4</span> <span class="chip warn">P5</span> <span class="chip warn">P6</span> <span class="chip warn">P7</span> <span class="chip warn">P8</span> <span class="chip warn">P18</span></td>
+  <td><span class="chip warn">P4</span> <span class="chip warn">P5</span> <span class="chip warn">P6</span> <span class="chip warn">P7</span> <span class="chip warn">P8</span> <span class="chip warn">P10</span> <span class="chip warn">P11</span> <span class="chip warn">P15</span> <span class="chip warn">P18</span> <span class="chip warn">P19</span> <span class="chip warn">P20</span></td>
 </tr>
 <tr>
   <td><code>dsh-plugin-lgd-trust-20261109</code></td>
   <td><span class="chip bad">BLOCKED</span></td>
   <td><span class="chip bad">P8</span></td>
-  <td><span class="chip warn">P2</span> <span class="chip warn">P3</span> <span class="chip warn">P4</span> <span class="chip warn">P5</span> <span class="chip warn">P7</span> <span class="chip warn">P13</span> <span class="chip warn">P18</span></td>
+  <td><span class="chip warn">P2</span> <span class="chip warn">P3</span> <span class="chip warn">P4</span> <span class="chip warn">P5</span> <span class="chip warn">P7</span> <span class="chip warn">P10</span> <span class="chip warn">P11</span> <span class="chip warn">P15</span> <span class="chip warn">P13</span> <span class="chip warn">P18</span> <span class="chip warn">P19</span> <span class="chip warn">P20</span></td>
 </tr>
 <tr>
   <td><code>itu-paris-3items</code></td>
   <td><span class="chip bad">BLOCKED</span></td>
   <td><span class="chip bad">P8</span> <span class="chip bad">P13</span></td>
-  <td><span class="chip warn">P2</span> <span class="chip warn">P3</span> <span class="chip warn">P4</span> <span class="chip warn">P5</span> <span class="chip warn">P6</span> <span class="chip warn">P7</span> <span class="chip warn">P18</span></td>
+  <td><span class="chip warn">P2</span> <span class="chip warn">P3</span> <span class="chip warn">P4</span> <span class="chip warn">P5</span> <span class="chip warn">P6</span> <span class="chip warn">P7</span> <span class="chip warn">P10</span> <span class="chip warn">P15</span> <span class="chip warn">P18</span> <span class="chip warn">P19</span> <span class="chip warn">P20</span></td>
 </tr>
 <tr>
   <td><code>itu-fg-tida-60-20261109</code></td>
   <td><span class="chip bad">BLOCKED</span></td>
   <td><span class="chip bad">P11</span> <span class="chip bad">P17</span></td>
-  <td><span class="chip warn">P3</span> <span class="chip warn">P4</span> <span class="chip warn">P5</span> <span class="chip warn">P7</span> <span class="chip warn">P13</span> <span class="chip warn">P18</span></td>
+  <td><span class="chip warn">P3</span> <span class="chip warn">P4</span> <span class="chip warn">P5</span> <span class="chip warn">P7</span> <span class="chip warn">P10</span> <span class="chip warn">P15</span> <span class="chip warn">P13</span> <span class="chip warn">P18</span> <span class="chip warn">P19</span> <span class="chip warn">P20</span></td>
 </tr>
 <tr>
   <td><code>w3c-sagentcomm-20261129</code></td>
   <td><span class="chip bad">BLOCKED</span></td>
   <td><span class="chip bad">P8</span> <span class="chip bad">P13</span></td>
-  <td><span class="chip warn">P2</span> <span class="chip warn">P3</span> <span class="chip warn">P4</span> <span class="chip warn">P5</span> <span class="chip warn">P6</span> <span class="chip warn">P7</span> <span class="chip warn">P18</span></td>
+  <td><span class="chip warn">P2</span> <span class="chip warn">P3</span> <span class="chip warn">P4</span> <span class="chip warn">P5</span> <span class="chip warn">P6</span> <span class="chip warn">P7</span> <span class="chip warn">P10</span> <span class="chip warn">P17</span> <span class="chip warn">P15</span> <span class="chip warn">P18</span> <span class="chip warn">P19</span> <span class="chip warn">P20</span></td>
 </tr>
 <tr>
   <td><code>nist-0133-20261129</code></td>
   <td><span class="chip bad">BLOCKED</span></td>
   <td><span class="chip bad">P6</span> <span class="chip bad">P13</span></td>
-  <td><span class="chip warn">P5</span> <span class="chip warn">P18</span></td>
+  <td><span class="chip warn">P5</span> <span class="chip warn">P10</span> <span class="chip warn">P15</span> <span class="chip warn">P18</span> <span class="chip warn">P19</span> <span class="chip warn">P20</span></td>
 </tr>
 <tr>
   <td><code>itu-paris-contribution-20261110</code></td>
   <td><span class="chip bad">BLOCKED</span></td>
   <td><span class="chip bad">P5</span> <span class="chip bad">P8</span> <span class="chip bad">P13</span></td>
-  <td><span class="chip warn">P2</span> <span class="chip warn">P3</span> <span class="chip warn">P4</span> <span class="chip warn">P6</span> <span class="chip warn">P7</span> <span class="chip warn">P18</span></td>
+  <td><span class="chip warn">P2</span> <span class="chip warn">P3</span> <span class="chip warn">P4</span> <span class="chip warn">P6</span> <span class="chip warn">P7</span> <span class="chip warn">P10</span> <span class="chip warn">P15</span> <span class="chip warn">P18</span> <span class="chip warn">P19</span> <span class="chip warn">P20</span></td>
 </tr>
 <tr>
   <td><code>w3c-submission-20261108</code></td>
   <td><span class="chip bad">BLOCKED</span></td>
   <td><span class="chip bad">P12</span></td>
-  <td><span class="chip warn">P2</span> <span class="chip warn">P3</span> <span class="chip warn">P4</span> <span class="chip warn">P5</span> <span class="chip warn">P7</span> <span class="chip warn">P18</span></td>
+  <td><span class="chip warn">P2</span> <span class="chip warn">P3</span> <span class="chip warn">P4</span> <span class="chip warn">P5</span> <span class="chip warn">P7</span> <span class="chip warn">P10</span> <span class="chip warn">P18</span> <span class="chip warn">P19</span> <span class="chip warn">P20</span></td>
 </tr>
 </tbody></table>
 
