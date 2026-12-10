@@ -180,7 +180,7 @@ def main():
     out['checkable_claims'] = checkable_total
     out['checkable_mapped'] = checkable_mapped
     out['checkable_coverage'] = round(checkable_mapped / checkable_total, 4) if checkable_total else 0.0
-    json.dump(out, open(os.path.join(ROOT, 'claims_map.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    json.dump(out, open(os.path.join(ROOT, 'claims_map.json'), 'w', encoding='utf-8', newline='\n'), ensure_ascii=False, indent=1)
     pc = 100.0 * mapped / total if total else 0
     cc = 100.0 * checkable_mapped / checkable_total if checkable_total else 0
     print('all %d/%d (%.1f%%) | checkable %d/%d (%.1f%%) | promise %d | provenance %d (mapped %d)'
