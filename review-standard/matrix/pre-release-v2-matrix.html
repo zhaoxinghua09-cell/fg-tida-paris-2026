@@ -26,12 +26,12 @@
   .muted{color:var(--dim)}
   .foot{margin-top:24px;color:var(--dim);font-size:12px}
 </style></head><body><div class="wrap">
-<h1>发布前审查 · 18 门矩阵（B1–B7 机器判据 v2）</h1>
+<h1>发布前审查 · 20 门矩阵（B1–B7 机器判据 v2）</h1>
 <div class="sub">2026-12-11 · 依据 Steven 令「使用专家、走流程、全面调研、红队、外人及外部 AI 全量实跑、链接直达、可视化、GitHub 全部外人角度实测，全部进发布前审查」</div>
 
 <div class="cards">
-  <div class="card"><div class="n">18</div><div class="l">门（P1–P18）</div></div>
-  <div class="card"><div class="n">9</div><div class="l">本轮收紧为结构判据</div></div>
+  <div class="card"><div class="n">20</div><div class="l">门（P1–P20）</div></div>
+  <div class="card"><div class="n">15</div><div class="l">本轮收紧为结构判据</div></div>
   <div class="card"><div class="n">2 / 13</div><div class="l">历史包当前 PASS（v1 口径）</div></div>
   <div class="card"><div class="n">13/13</div><div class="l">新旧检查器裁决一致</div></div>
 </div>
@@ -63,14 +63,14 @@
   <td><strong>P8</strong></td><td>B7 GitHub 外人</td><td>匿名 clone + pin + 命令/哈希 + 负控 + 覆盖</td><td><code>github-outsider.md</code></td>
   <td><span class="chip v2">v2 结构</span></td></tr>
 <tr>
-  <td><strong>P9</strong></td><td>证据标注</td><td>L1–L6 / E0–E4 档位</td><td><code>evidence.md</code></td>
-  <td><span class="chip muted">v1</span></td></tr>
+  <td><strong>P9</strong></td><td>证据标注</td><td>每条主张带档位（≥3 处）</td><td><code>evidence.md</code></td>
+  <td><span class="chip v2">v2 结构</span></td></tr>
 <tr>
   <td><strong>P10</strong></td><td>L3 授权</td><td>信封 + 逐件“发”</td><td><code>authorization.md</code></td>
   <td><span class="chip muted">v1</span></td></tr>
 <tr>
-  <td><strong>P11</strong></td><td>回源核验</td><td>≥5 条 主张→一手源→判定</td><td><code>citation-check.md</code></td>
-  <td><span class="chip muted">v1</span></td></tr>
+  <td><strong>P11</strong></td><td>回源核验</td><td>≥5 处可定位源（行/§/URL）</td><td><code>citation-check.md</code></td>
+  <td><span class="chip v2">v2 结构</span></td></tr>
 <tr>
   <td><strong>P12</strong></td><td>权属与锚定</td><td>8 项印章 / 短式权利行</td><td><code>文件内</code></td>
   <td><span class="chip muted">v1</span></td></tr>
@@ -81,16 +81,22 @@
   <td><strong>P14</strong></td><td>证据等级</td><td>E3 才可称第三方复现</td><td><code>E3-replication.md</code></td>
   <td><span class="chip muted">v1</span></td></tr>
 <tr>
-  <td><strong>P15</strong></td><td>发布物清单</td><td>manifest 13 门状态齐全</td><td><code>publish-manifest.json</code></td>
-  <td><span class="chip muted">v1</span></td></tr>
+  <td><strong>P15</strong></td><td>发布物清单</td><td>manifest 覆盖全部 20 门</td><td><code>publish-manifest.json</code></td>
+  <td><span class="chip v2">v2 结构</span></td></tr>
 <tr>
   <td><strong>P16</strong></td><td>统计诚实</td><td>CI/kappa/检测下限</td><td><code>stats-and-judge.md</code></td>
   <td><span class="chip muted">v1</span></td></tr>
 <tr>
-  <td><strong>P17</strong></td><td>零上下文评审</td><td>≥5 条批评 + 处置</td><td><code>zero-context-review.md</code></td>
-  <td><span class="chip muted">v1</span></td></tr>
+  <td><strong>P17</strong></td><td>零上下文评审</td><td>≥5 条 + ≥2 视角 + 零上下文声明</td><td><code>zero-context-review.md</code></td>
+  <td><span class="chip v2">v2 结构</span></td></tr>
 <tr>
   <td><strong>P18</strong></td><td>证据包自验</td><td>每件证据 sha256 绑定且校验通过</td><td><code>evidence-manifest.json</code></td>
+  <td><span class="chip v2">v2 结构</span></td></tr>
+<tr>
+  <td><strong>P19</strong></td><td>独立性与利益冲突</td><td>执行方/资助/隶属/自评四要素</td><td><code>coi.md</code></td>
+  <td><span class="chip v2">v2 结构</span></td></tr>
+<tr>
+  <td><strong>P20</strong></td><td>复跑稳定性</td><td>两次复跑哈希与结论一致</td><td><code>rerun-stability.md</code></td>
   <td><span class="chip v2">v2 结构</span></td></tr>
 </tbody></table>
 
@@ -106,7 +112,7 @@
   <td><code>lgd-protocol-v0.1-20261109</code></td>
   <td><span class="chip ok">PASS</span></td>
   <td><span class="muted">—</span></td>
-  <td><span class="chip warn">P2</span> <span class="chip warn">P3</span> <span class="chip warn">P4</span> <span class="chip warn">P5</span> <span class="chip warn">P7</span> <span class="chip warn">P13</span> <span class="chip warn">P18</span></td>
+  <td><span class="chip warn">P2</span> <span class="chip warn">P3</span> <span class="chip warn">P4</span> <span class="chip warn">P5</span> <span class="chip warn">P7</span> <span class="chip warn">P15</span> <span class="chip warn">P13</span> <span class="chip warn">P18</span> <span class="chip warn">P19</span> <span class="chip warn">P20</span></td>
 </tr>
 <tr>
   <td><code>nti1-matrix-20261129</code></td>

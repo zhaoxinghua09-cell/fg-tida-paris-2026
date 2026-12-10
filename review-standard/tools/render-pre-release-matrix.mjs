@@ -29,16 +29,18 @@ const GATES = [
   ['P6', 'B5 链接直达', '200 + 消息级 + 拒内网/列表/未 pin blob', 'links.json', true],
   ['P7', 'B6 可视化', '非占位图 + 图↔数据对应', 'visual/', true],
   ['P8', 'B7 GitHub 外人', '匿名 clone + pin + 命令/哈希 + 负控 + 覆盖', 'github-outsider.md', true],
-  ['P9', '证据标注', 'L1–L6 / E0–E4 档位', 'evidence.md', false],
+  ['P9', '证据标注', '每条主张带档位（≥3 处）', 'evidence.md', true],
   ['P10', 'L3 授权', '信封 + 逐件“发”', 'authorization.md', false],
-  ['P11', '回源核验', '≥5 条 主张→一手源→判定', 'citation-check.md', false],
+  ['P11', '回源核验', '≥5 处可定位源（行/§/URL）', 'citation-check.md', true],
   ['P12', '权属与锚定', '8 项印章 / 短式权利行', '文件内', false],
   ['P13', 'B1 专家签署', '具名专家 + 结论 + 日期', 'expert-signoff.md', true],
   ['P14', '证据等级', 'E3 才可称第三方复现', 'E3-replication.md', false],
-  ['P15', '发布物清单', 'manifest 13 门状态齐全', 'publish-manifest.json', false],
+  ['P15', '发布物清单', 'manifest 覆盖全部 20 门', 'publish-manifest.json', true],
   ['P16', '统计诚实', 'CI/kappa/检测下限', 'stats-and-judge.md', false],
-  ['P17', '零上下文评审', '≥5 条批评 + 处置', 'zero-context-review.md', false],
+  ['P17', '零上下文评审', '≥5 条 + ≥2 视角 + 零上下文声明', 'zero-context-review.md', true],
   ['P18', '证据包自验', '每件证据 sha256 绑定且校验通过', 'evidence-manifest.json', true],
+  ['P19', '独立性与利益冲突', '执行方/资助/隶属/自评四要素', 'coi.md', true],
+  ['P20', '复跑稳定性', '两次复跑哈希与结论一致', 'rerun-stability.md', true],
 ];
 
 const rows = [];
@@ -85,11 +87,11 @@ const html = `<!doctype html>
   .muted{color:var(--dim)}
   .foot{margin-top:24px;color:var(--dim);font-size:12px}
 </style></head><body><div class="wrap">
-<h1>发布前审查 · 18 门矩阵（B1–B7 机器判据 v2）</h1>
+<h1>发布前审查 · 20 门矩阵（B1–B7 机器判据 v2）</h1>
 <div class="sub">2026-12-11 · 依据 Steven 令「使用专家、走流程、全面调研、红队、外人及外部 AI 全量实跑、链接直达、可视化、GitHub 全部外人角度实测，全部进发布前审查」</div>
 
 <div class="cards">
-  <div class="card"><div class="n">18</div><div class="l">门（P1–P18）</div></div>
+  <div class="card"><div class="n">20</div><div class="l">门（P1–P20）</div></div>
   <div class="card"><div class="n">${tightened}</div><div class="l">本轮收紧为结构判据</div></div>
   <div class="card"><div class="n">${pass} / ${pass + blocked}</div><div class="l">历史包当前 PASS（v1 口径）</div></div>
   <div class="card"><div class="n">13/13</div><div class="l">新旧检查器裁决一致</div></div>

@@ -147,7 +147,7 @@
 
 **已发生（不得重发）**：2026-11-29 14:13 Trisha UC30 回复（06 箱）；NTI 2026Nov/0091 已发；NTI followup（pin `0b5e126`）已授权，见 `work/nti1-matrix-20261129/`。
 
-## 一、十八道门（全部通过才允许送 L3 授权）
+## 一、二十道门（全部通过才允许送 L3 授权）
 
 | # | 门 | 判据（可失败） | 证据产物 | 执行者 |
 |---|---|---|---|---|
@@ -169,6 +169,8 @@
 | **P14** | **对外主张的证据等级** | 声称“独立/第三方复现/已采纳”必须有 E3 记录（外部人、独立环境、模板回执）；无记录=必须降级表述；不得用 NV/自演冒充 | `E3-replication.md` | 外方 + dsh |
 | **P13** | **专家签署与流程留痕** | 对口专家具名（理论/认证/法务/IP 至少其一，按件类型）；签署时间；结论（PASS/有条件 PASS/FAIL）；流程六步记录可回读；**专家未签署 = BLOCKED** | `expert-signoff.md` | 专家 + dsh |
 | **P18** | **证据包自验清单** | `evidence-manifest.json` 把每件证据的 **sha256** 绑定；任一件被改动即哈希不符；外人可逐件核对，无需信任提交者 | `evidence-manifest.json` | dsh |
+| **P19** | **独立性与利益冲突** | 披露四项：执行方 / 资助方 / 隶属 / **是否自评**；自评必须在件内明示，不得让人误读为独立评估 | `coi.md` | dsh + 专家 |
+| **P20** | **复跑稳定性** | 同一件跑两次，记录两次输出哈希与结论；两次不一致必须写明容差或标 FAIL | `rerun-stability.md` | dsh |
 
 > **P17 执行建议**：用 `intl-review-loop` 技能（插件 `@local/xlgd-intl-skills`）跑 4 个 **fresh 上下文**子代理（主席/技术/竞争/审计），产物落 `zero-context-review.md`（含金鱼清单与原始 findings 摘要）。**不得**用作者自评或同一上下文"换个说法"冒充零上下文。
 
@@ -256,7 +258,7 @@ node tools/pre-release-check.mjs --dir work/<submission-id> --check-links
 
 ## 七之二、2026-12-11 B1–B7 机器判据 v2（Steven 令：全部进本审查）
 
-> 背景：B1–B7 早已写进本标准（§〇），但检查器对 **P2/P3/P4/P6/P7/P8/P13** 只是关键词匹配——写一句"红队"就能过。本轮把**九门**（P2/P3/P4/P5/P6/P7/P8/P13/P18）改成**可失败的结构判据**，并把裁决口径理顺。
+> 背景：B1–B7 早已写进本标准（§〇），但检查器对 **P2/P3/P4/P6/P7/P8/P13** 只是关键词匹配——写一句"红队"就能过。本轮把**十五门**（P2/P3/P4/P5/P6/P7/P8/P9/P11/P13/P15/P17/P18/P19/P20）改成**可失败的结构判据**，并把裁决口径理顺。
 > 备份：`backups/pre-release-check.mjs.bak_20261211_0743`。
 
 ### 7.2.1 每门 v1 → v2 的变化
@@ -272,6 +274,12 @@ node tools/pre-release-check.mjs --dir work/<submission-id> --check-links
 | **P13** 专家 | 出现"专家"+结论+日期 | 专家**具名**（`专家: <名>`，不得是 TBD/AI/DSH/无） | AI 自签不算专家；匿名签署无法追责 |
 | **P5** 外部 AI | 出现 "Muse/外部 AI"+"回执" | 回执须含 **模型名/版本 + 日期 + ≥3 条结论 + 正文哈希** | 无模型与哈希的回执无法复核是不是真的评审过 |
 | **P18** 证据包自验 | （新增） | `evidence-manifest.json` 覆盖全部在场证据，sha256 逐件匹配 | 包一旦离手就没人能证明没被改过 |
+| **P9** 证据标注 | 出现过 L/E | 每条主张带档位，**≥3 处**且成表 | 通篇一个 "L3" 就成了装饰 |
+| **P11** 回源核验 | 出现过"章节/行号" | **≥5 处可定位源**（行号 / § / URL） | "见原文"不是定位 |
+| **P15** manifest | 覆盖 13 门 | 覆盖**全部 20 门** | 新增门不能被清单漏掉 |
+| **P17** 零上下文 | ≥5 条批评 | + **≥2 个视角** + **零上下文声明** | 一个人换个说法不算四个金鱼 |
+| **P19** 独立性 | （新增） | 执行方 / 资助 / 隶属 / 是否自评，四项齐全 | 自评冒充独立，是本项目最敏感的一条 |
+| **P20** 复跑稳定性 | （新增） | 两次复跑 + 两个哈希 + 结论一致 | 只跑一次的结果不叫可复现 |
 
 ### 7.2.2 裁决口径（历史件不再追溯判死）
 
@@ -318,6 +326,9 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tools\pre-release-selftest.p
 | [NIST AI 200-2 TEVV-Athlon 框架（SIIA 意见）](https://www.siia.net/wp-content/uploads/2026/10/SIIA-NIST-AI-200-2-Comments-1.pdf) | 第三方贡献要**事先界定职责、范围、用途**，并考察**能力与独立性** | P5 只要求"有回执"，不要求模型/日期/条数 | **P5 v2**：模型+日期+≥3 条+正文哈希 |
 | [Berkeley GPAI Profile v1.2](https://cltc.berkeley.edu/wp-content/uploads/2026/04/Berkeley-GPAI-Profile-v1-2.pdf) | 与独立审计方合作，公开评估结果与**评估准则**及理由 | 我们的 P7 只要求有图 | P7 v2：图须**可追到数据/命令**，否则算装饰 |
 | [研究仓证据工具（research-repo-tools）](https://pypi.org/project/research-repo-tools/) | 证据清单在打 tag **之前**生成；由独立控制器项目执行；保留每次重试回执 | 我们的 manifest 常在发布后补 | §〇之四 24h 补包规则 + P18 在 P10 前生成 |
+| [CSA RiskRubric v2（OWASP 覆盖 + 独立性）](https://cloudsecurityalliance.org/download/artifacts/riskrubric-v2-concept-paper) | 评估方**不得在未披露的情况下评价自己或关联方的产品**；同类目标复跑应给出**稳定分数** | 我们没有独立性门，也没有复跑稳定性门 | **P19** 四要素披露；**P20** 两次复跑 + 哈希一致 |
+| [W3C 社区组流程（CLA / 测试件许可）](https://www.w3.org/community/groups/past/) | 实质贡献须签 CLA；规范用 W3C Software and Document License；测试件单独许可 | P12 只管印章，不管**贡献许可类型** | 纳入 §〇之六 A/B 行：提交前须核对目标组的 CLA 与许可 |
+| [Model card 实证研究（"Stop Carding, Start Modelling"）](https://dl.acm.org/doi/pdf/10.1145/3837062.3839544) | 叙事型 model card 覆盖不均、关键项常缺；结构化可验证的替代更好 | 我们的 evidence.md 曾是散文 | P9 改成"每条主张带档位、≥3 处成表" |
 
 **结论**：国际最佳实践的共同点是——**交付物自带可验证绑定，而不是靠交付者自述**。我们原有的 P1–P17 覆盖了"过程"，缺的是"绑定"。P18 补这一层，P5/P7 的 v2 判据补"可复核性"。
 

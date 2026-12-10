@@ -281,11 +281,18 @@ function judge(okV1, okV2, detailOk, detailBad) {
     gate('P8', 'GitHub 外人角度实测', j.ok, j.detail, true, j.warn);
   }
 }
-// P9 evidence grades
+// P9 evidence grades（v2：每条主张都要有档位，而不是文中出现过 L/E 就算）
 {
   const t = read('evidence.md');
-  const ok = !!t && /(L[1-6]|E[0-4])/.test(t) && !BAD.test(t);
-  gate('P9', '证据标注', ok, t ? '有档位表' : '缺 evidence.md');
+  if (!t) gate('P9', '证据标注', false, '缺 evidence.md', true);
+  else {
+    const v1 = /(L[1-6]|E[0-4])/.test(t) && !BAD.test(t);
+    const rows = (t.match(/^\s*\|.*\|\s*$/gm) || []).length;
+    const graded = (t.match(/\b(L[1-6]|E[0-4])\b/g) || []).length;
+    const v2 = v1 && graded >= 3 && (rows >= 3 || graded >= 5);
+    const j = judge(v1, v2, `档位 ${graded} 处、${rows} 行表`, `档位=${graded}（需≥3），表行=${rows}`);
+    gate('P9', '证据标注', j.ok, j.detail, true, j.warn);
+  }
 }
 // P10 authorization
 {
@@ -293,11 +300,18 @@ function judge(okV1, okV2, detailOk, detailBad) {
   const ok = !!t && /(授权|authorization)/i.test(t) && /(发|send|APPROVED)/.test(t) && !BAD.test(t);
   gate('P10', 'L3 单件授权', ok, t ? '有授权记录' : '缺 authorization.md');
 }
-// P11 citation check
+// P11 citation check（v2：≥5 条"主张→一手源位置→判定"，位置要能落到行/章节/URL）
 {
   const t = read('citation-check.md');
-  const ok = !!t && /(章节|行号|§|meta|Date|原文|归档)/.test(t) && /(成立|不成立|PASS|FAIL|判定)/.test(t) && !BAD.test(t);
-  gate('P11', '回源核验', ok, t ? '有引用核验表' : '缺 citation-check.md');
+  if (!t) gate('P11', '回源核验', false, '缺 citation-check.md', true);
+  else {
+    const v1 = /(章节|行号|§|meta|Date|原文|归档)/.test(t) && /(成立|不成立|PASS|FAIL|判定)/.test(t) && !BAD.test(t);
+    const rows = (t.match(/^\s*\|.*\|\s*$/gm) || []).length;
+    const locators = (t.match(/(第\s*\d+\s*行|L\d+|§\s*\d|line\s*\d+|https?:\/\/)/g) || []).length;
+    const v2 = v1 && locators >= 5;
+    const j = judge(v1, v2, `${locators} 处可定位源、${rows} 行`, `可定位=${locators}（需≥5），表行=${rows}`);
+    gate('P11', '回源核验', j.ok, j.detail, true, j.warn);
+  }
 }
 // P12 rights & anchors
 {
@@ -337,15 +351,19 @@ function judge(okV1, okV2, detailOk, detailBad) {
 // P17 zero-context review (Goldfish pass)
 {
   const t = read('zero-context-review.md');
-  let ok = false, detail = '缺 zero-context-review.md';
-  if (t) {
+  if (!t) gate('P17', '零上下文评审（Goldfish pass）', false, '缺 zero-context-review.md', true);
+  else {
     const items = (t.match(/\bP[012]\b/g) || []).length;
     const hasDispo = /(采纳|不采纳|处置|disposition)/i.test(t);
     const noSelf = !/作者自评|self-review only/i.test(t);
-    ok = items >= 5 && hasDispo && noSelf;
-    detail = ok ? (`${items} 条批评 + 处置`) : `批评条数=${items}，处置=${hasDispo}`;
+    const v1 = items >= 5 && hasDispo && noSelf;
+    const roles = (t.match(/(主席|技术|竞争|审计|chair|technical|competit|audit)/gi) || []).length;
+    const fresh = /(无历史|零上下文|fresh context|no prior context)/i.test(t);
+    const v2 = v1 && roles >= 2 && fresh;
+    const j = judge(v1, v2, `${items} 条批评 + 处置（${roles} 个视角，零上下文已声明）`,
+      `批评条数=${items}，处置=${hasDispo}，视角=${roles}，零上下文声明=${fresh}`);
+    gate('P17', '零上下文评审（Goldfish pass）', j.ok, j.detail, true, j.warn);
   }
-  gate('P17', '零上下文评审（Goldfish pass）', ok, detail);
 }
 
 // P16 stats & judge honesty
@@ -370,16 +388,26 @@ function judge(okV1, okV2, detailOk, detailBad) {
   if (t) {
     try {
       const m = JSON.parse(t);
-      const gates = m.gates || {};
-      const keys = ['P1','P2','P3','P4','P5','P6','P7','P8','P9','P10','P11','P12','P13'];
-      const missing = keys.filter(k => !gates[k]);
-      const vals = keys.map(k => gates[k]);
-      const valid = vals.every(v => ['PASS','FAIL','NV'].includes(v));
-      ok = !!(m.id && m.url) && missing.length === 0 && valid;
-      detail = ok ? ('manifest ok; NV=' + vals.filter(v => v === 'NV').join(',') ) : ('缺键:' + missing.join(',') + ' 或非法状态');
-    } catch (e) { detail = 'manifest JSON 解析失败'; }
+      const g = m.gates || {};
+      const LEGACY_KEYS = ['P1','P2','P3','P4','P5','P6','P7','P8','P9','P10','P11','P12','P13'];
+      const FULL_KEYS = LEGACY_KEYS.concat(['P14','P15','P16','P17','P18','P19','P20']);
+      const missingOld = LEGACY_KEYS.filter(k => !g[k]);
+      const missingAll = FULL_KEYS.filter(k => !g[k]);
+      const vals = LEGACY_KEYS.map(k => g[k]);
+      const validOld = vals.every(v => ['PASS','FAIL','NV'].includes(v));
+      const okV1 = !!(m.id && m.url) && missingOld.length === 0 && validOld;
+      const valsAll = FULL_KEYS.map(k => g[k]).filter(Boolean);
+      const validAll = valsAll.every(v => ['PASS','FAIL','NV'].includes(v));
+      const okV2 = !!(m.id && m.url) && missingAll.length === 0 && validAll;
+      const j = judge(okV1, okV2,
+        `manifest 覆盖 ${FULL_KEYS.length} 门；NV=${valsAll.filter(v => v === 'NV').join(',') || '无'}`,
+        `缺键: ${missingAll.join(',') || '无'} 或非法状态`);
+      gate('P15', '发布物清单（manifest）', j.ok, j.detail, true, j.warn);
+      ok = j.ok;
+    } catch (e) { gate('P15', '发布物清单（manifest）', false, 'manifest JSON 解析失败', true); }
+  } else {
+    gate('P15', '发布物清单（manifest）', false, detail, true);
   }
-  gate('P15', '发布物清单（manifest）', ok, detail);
 }
 // 可选：实时链接探活
 if (live) {
@@ -550,6 +578,43 @@ if (live) {
     // 新门：历史件（v1=true）只告警；新件按真实判据
     const j = judge(true, okV2, '每件证据 sha256 已绑定且校验通过', detailBad);
     gate('P18', '证据包自验清单', j.ok, j.detail, true, j.warn);
+  }
+}
+
+// P19 独立性与利益冲突（2026-12-11 新增）：评估/测评件必须披露谁做的、谁出钱、隶属、
+// 是否自评。依据：CSA RiskRubric 的独立性与冲突披露要求——"扫描器不得在未披露的情况下
+// 评价自己或关联方的产品"。
+{
+  const t = read('coi.md') || read('COI.md');
+  if (!t) {
+    const j = judge(true, false, '独立性四要素齐全', '缺 coi.md');
+    gate('P19', '独立性与利益冲突', j.ok, j.detail, true, j.warn);
+  } else {
+    const na = /(N\/A|不适用)/.test(t) && !BAD.test(t);
+    const actor = /(执行方|执行者|evaluator|who (ran|performed))/i.test(t);
+    const funding = /(资助|经费|funding|funded)/i.test(t);
+    const affil = /(隶属|任职|雇主|affiliation|employer)/i.test(t);
+    const selfEval = /(自评|self-?evaluat|本方产品|own product|our product)/i.test(t);
+    const v2 = na || (actor && funding && affil && selfEval);
+    const j = judge(true, v2, '独立性四要素齐全', `执行方=${actor}，资助=${funding}，隶属=${affil}，自评声明=${selfEval}`);
+    gate('P19', '独立性与利益冲突', j.ok, j.detail, true, j.warn);
+  }
+}
+// P20 复跑稳定性（2026-12-11 新增）：同一件跑两次，记录两次输出哈希与结论是否一致。
+// 依据：CSA RiskRubric 的 reproducibility 要求（同类目标复跑应给出稳定分数）。
+{
+  const t = read('rerun-stability.md');
+  if (!t) {
+    const j = judge(true, false, '两次复跑哈希一致', '缺 rerun-stability.md');
+    gate('P20', '复跑稳定性', j.ok, j.detail, true, j.warn);
+  } else {
+    const na = /(N\/A|不适用)/.test(t) && !BAD.test(t);
+    const twoRuns = /(run\s*1|第一次|run\s*A)/i.test(t) && /(run\s*2|第二次|run\s*B)/i.test(t);
+    const hashes = (t.match(/\b[0-9a-f]{32,64}\b/gi) || []).length >= 2;
+    const same = /(一致|identical|stable|相同|within tolerance)/i.test(t);
+    const v2 = na || (twoRuns && hashes && same);
+    const j = judge(true, v2, '两次复跑哈希一致', `两次=${twoRuns}，哈希≥2=${hashes}，一致=${same}`);
+    gate('P20', '复跑稳定性', j.ok, j.detail, true, j.warn);
   }
 }
 
