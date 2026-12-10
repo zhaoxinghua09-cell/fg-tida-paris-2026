@@ -46,7 +46,7 @@ Anonymous read of this repository was verified on 2026-11-28 without any credent
 ## What is not in this repository, and why
 
 - **The six extracted texts are not republished here.** Their sha256 prefixes are given above; the texts themselves stay with the group's own submission record. A description is not a republication of someone else's document.
-- **No run here is independent verification.** Every suite was run by the author; the receipt says so in its own field. G5 and G9 remain 0/4 for that reason.
+- **No run here is independent verification.** Every suite in this eleven-item pack was run by the author; the receipt says so in its own field, and G5/G9 remain 0/4 for the pack. Scope note (2026-12-11): UC30 alone has three unrelated outside runs — Abisheek, Lars, Konrad — recorded in `uc30/RUN_RECORD.md`; none is an adoption or a certification.
 - **WG0 is written-only at Paris.** The co-chair has confirmed the presentation is in person only, so no speaking slot is assumed in these pages.
 - **Submitted is not adopted.** Nothing here is a group decision, and the d4 selection is unconfirmed.
 
