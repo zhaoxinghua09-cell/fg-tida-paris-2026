@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<title>发布前审查 · 17 门矩阵（v2 · 2026-12-11）</title>
+<style>
+  :root{--bg:#0f1115;--panel:#161a21;--line:#252b36;--fg:#e6e9ef;--dim:#98a2b3;--ok:#3fb950;--bad:#f85149;--warn:#d29922;--accent:#58a6ff}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC",sans-serif}
+  .wrap{max-width:1180px;margin:0 auto;padding:32px 24px 64px}
+  h1{font-size:22px;margin:0 0 6px}
+  .sub{color:var(--dim);margin-bottom:24px}
+  .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 28px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+  .card .n{font-size:26px;font-weight:600}
+  .card .l{color:var(--dim);font-size:12px;margin-top:2px}
+  h2{font-size:15px;margin:28px 0 10px;color:var(--accent)}
+  table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:#1b2028;color:var(--dim);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+  tr:last-child td{border-bottom:0}
+  code{background:#11151b;border:1px solid var(--line);border-radius:4px;padding:1px 5px;font-size:12px}
+  .chip{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:600}
+  .v2{background:#1f2d3d;color:#79c0ff;border:1px solid #2a4a6b}
+  .ok{background:#12261a;color:#3fb950;border:1px solid #1f4d2c}
+  .bad{background:#2b1416;color:#f85149;border:1px solid #5a2024}
+  .warn{background:#2a230f;color:#d29922;border:1px solid #5a4a1a}
+  .muted{color:var(--dim)}
+  .foot{margin-top:24px;color:var(--dim);font-size:12px}
+</style></head><body><div class="wrap">
+<h1>发布前审查 · 20 门矩阵（B1–B7 机器判据 v2）</h1>
+<div class="sub">2026-12-11 · 依据 Steven 令「使用专家、走流程、全面调研、红队、外人及外部 AI 全量实跑、链接直达、可视化、GitHub 全部外人角度实测，全部进发布前审查」</div>
+
+<div class="cards">
+  <div class="card"><div class="n">20</div><div class="l">门（P1–P20）</div></div>
+  <div class="card"><div class="n">15</div><div class="l">本轮收紧为结构判据</div></div>
+  <div class="card"><div class="n">2 / 13</div><div class="l">历史包当前 PASS（v1 口径）</div></div>
+  <div class="card"><div class="n">13/13</div><div class="l">新旧检查器裁决一致</div></div>
+</div>
+
+<h2>门 × B 要求 × v2 判据</h2>
+<table><thead><tr><th>门</th><th>对应 B</th><th>v2 判据（可失败）</th><th>证据产物</th><th>版本</th></tr></thead><tbody>
+<tr>
+  <td><strong>P1</strong></td><td>B1 专家走流程</td><td>账号对表 + 流程六步 + gh-guard 输出</td><td><code>evidence/account-table.md</code></td>
+  <td><span class="chip muted">v1</span></td></tr>
+<tr>
+  <td><strong>P2</strong></td><td>B2 全面调研</td><td>一手源≥3 行 + 日期 + NV</td><td><code>research.md</code></td>
+  <td><span class="chip v2">v2 结构</span></td></tr>
+<tr>
+  <td><strong>P3</strong></td><td>B3 红队</td><td>四视角齐全 + 逐条处置 + 负控</td><td><code>redteam.md</code></td>
+  <td><span class="chip v2">v2 结构</span></td></tr>
+<tr>
+  <td><strong>P4</strong></td><td>B4 外人实测</td><td>干净环境 + 全量不抽样 + 负控</td><td><code>outsider-test.md</code></td>
+  <td><span class="chip v2">v2 结构</span></td></tr>
+<tr>
+  <td><strong>P5</strong></td><td>B4 外部 AI</td><td>模型+日期+≥3 条+正文哈希</td><td><code>external-ai-review.md</code></td>
+  <td><span class="chip v2">v2 结构</span></td></tr>
+<tr>
+  <td><strong>P6</strong></td><td>B5 链接直达</td><td>200 + 消息级 + 拒内网/列表/未 pin blob</td><td><code>links.json</code></td>
+  <td><span class="chip v2">v2 结构</span></td></tr>
+<tr>
+  <td><strong>P7</strong></td><td>B6 可视化</td><td>非占位图 + 图↔数据对应</td><td><code>visual/</code></td>
+  <td><span class="chip v2">v2 结构</span></td></tr>
+<tr>
+  <td><strong>P8</strong></td><td>B7 GitHub 外人</td><td>匿名 clone + pin + 命令/哈希 + 负控 + 覆盖</td><td><code>github-outsider.md</code></td>
+  <td><span class="chip v2">v2 结构</span></td></tr>
+<tr>
+  <td><strong>P9</strong></td><td>证据标注</td><td>每条主张带档位（≥3 处）</td><td><code>evidence.md</code></td>
+  <td><span class="chip v2">v2 结构</span></td></tr>
+<tr>
+  <td><strong>P10</strong></td><td>L3 授权</td><td>信封 + 逐件“发”</td><td><code>authorization.md</code></td>
+  <td><span class="chip muted">v1</span></td></tr>
+<tr>
+  <td><strong>P11</strong></td><td>回源核验</td><td>≥5 处可定位源（行/§/URL）</td><td><code>citation-check.md</code></td>
+  <td><span class="chip v2">v2 结构</span></td></tr>
+<tr>
+  <td><strong>P12</strong></td><td>权属与锚定</td><td>8 项印章 / 短式权利行</td><td><code>文件内</code></td>
+  <td><span class="chip muted">v1</span></td></tr>
+<tr>
+  <td><strong>P13</strong></td><td>B1 专家签署</td><td>具名专家 + 结论 + 日期</td><td><code>expert-signoff.md</code></td>
+  <td><span class="chip v2">v2 结构</span></td></tr>
+<tr>
+  <td><strong>P14</strong></td><td>证据等级</td><td>E3 才可称第三方复现</td><td><code>E3-replication.md</code></td>
+  <td><span class="chip muted">v1</span></td></tr>
+<tr>
+  <td><strong>P15</strong></td><td>发布物清单</td><td>manifest 覆盖全部 20 门</td><td><code>publish-manifest.json</code></td>
+  <td><span class="chip v2">v2 结构</span></td></tr>
+<tr>
+  <td><strong>P16</strong></td><td>统计诚实</td><td>CI/kappa/检测下限</td><td><code>stats-and-judge.md</code></td>
+  <td><span class="chip muted">v1</span></td></tr>
+<tr>
+  <td><strong>P17</strong></td><td>零上下文评审</td><td>≥5 条 + ≥2 视角 + 零上下文声明</td><td><code>zero-context-review.md</code></td>
+  <td><span class="chip v2">v2 结构</span></td></tr>
+<tr>
+  <td><strong>P18</strong></td><td>证据包自验</td><td>每件证据 sha256 绑定且校验通过</td><td><code>evidence-manifest.json</code></td>
+  <td><span class="chip v2">v2 结构</span></td></tr>
+<tr>
+  <td><strong>P19</strong></td><td>独立性与利益冲突</td><td>执行方/资助/隶属/自评四要素</td><td><code>coi.md</code></td>
+  <td><span class="chip v2">v2 结构</span></td></tr>
+<tr>
+  <td><strong>P20</strong></td><td>复跑稳定性</td><td>两次复跑哈希与结论一致</td><td><code>rerun-stability.md</code></td>
+  <td><span class="chip v2">v2 结构</span></td></tr>
+</tbody></table>
+
+<h2>历史包对账（v1 裁决 / v2 告警）</h2>
+<table><thead><tr><th>包</th><th>裁决</th><th>未过门</th><th>v2 告警</th></tr></thead><tbody>
+<tr>
+  <td><code>uibc-season1-20261129</code></td>
+  <td><span class="chip bad">BLOCKED</span></td>
+  <td><span class="chip bad">P6</span> <span class="chip bad">P13</span></td>
+  <td><span class="chip warn">P2</span> <span class="chip warn">P4</span> <span class="chip warn">P5</span> <span class="chip warn">P7</span> <span class="chip warn">P8</span> <span class="chip warn">P18</span></td>
+</tr>
+<tr>
+  <td><code>lgd-protocol-v0.1-20261109</code></td>
+  <td><span class="chip ok">PASS</span></td>
+  <td><span class="muted">—</span></td>
+  <td><span class="chip warn">P2</span> <span class="chip warn">P3</span> <span class="chip warn">P4</span> <span class="chip warn">P5</span> <span class="chip warn">P7</span> <span class="chip warn">P15</span> <span class="chip warn">P13</span> <span class="chip warn">P18</span> <span class="chip warn">P19</span> <span class="chip warn">P20</span></td>
+</tr>
+<tr>
+  <td><code>nti1-matrix-20261129</code></td>
+  <td><span class="chip bad">BLOCKED</span></td>
+  <td><span class="chip bad">P8</span></td>
+  <td><span class="chip warn">P3</span> <span class="chip warn">P4</span> <span class="chip warn">P5</span> <span class="chip warn">P6</span> <span class="chip warn">P7</span> <span class="chip warn">P18</span></td>
+</tr>
+<tr>
+  <td><code>nti-correction-20261109</code></td>
+  <td><span class="chip ok">PASS</span></td>
+  <td><span class="muted">—</span></td>
+  <td><span class="chip warn">P3</span> <span class="chip warn">P4</span> <span class="chip warn">P5</span> <span class="chip warn">P7</span> <span class="chip warn">P13</span> <span class="chip warn">P18</span></td>
+</tr>
+<tr>
+  <td><code>trust-portal-20261109</code></td>
+  <td><span class="chip bad">BLOCKED</span></td>
+  <td><span class="chip bad">P8</span></td>
+  <td><span class="chip warn">P2</span> <span class="chip warn">P3</span> <span class="chip warn">P4</span> <span class="chip warn">P5</span> <span class="chip warn">P7</span> <span class="chip warn">P18</span></td>
+</tr>
+<tr>
+  <td><code>external-results-20261129</code></td>
+  <td><span class="chip bad">BLOCKED</span></td>
+  <td><span class="chip bad">P13</span></td>
+  <td><span class="chip warn">P4</span> <span class="chip warn">P5</span> <span class="chip warn">P6</span> <span class="chip warn">P7</span> <span class="chip warn">P8</span> <span class="chip warn">P18</span></td>
+</tr>
+<tr>
+  <td><code>dsh-plugin-lgd-trust-20261109</code></td>
+  <td><span class="chip bad">BLOCKED</span></td>
+  <td><span class="chip bad">P8</span></td>
+  <td><span class="chip warn">P2</span> <span class="chip warn">P3</span> <span class="chip warn">P4</span> <span class="chip warn">P5</span> <span class="chip warn">P7</span> <span class="chip warn">P13</span> <span class="chip warn">P18</span></td>
+</tr>
+<tr>
+  <td><code>itu-paris-3items</code></td>
+  <td><span class="chip bad">BLOCKED</span></td>
+  <td><span class="chip bad">P8</span> <span class="chip bad">P13</span></td>
+  <td><span class="chip warn">P2</span> <span class="chip warn">P3</span> <span class="chip warn">P4</span> <span class="chip warn">P5</span> <span class="chip warn">P6</span> <span class="chip warn">P7</span> <span class="chip warn">P18</span></td>
+</tr>
+<tr>
+  <td><code>itu-fg-tida-60-20261109</code></td>
+  <td><span class="chip bad">BLOCKED</span></td>
+  <td><span class="chip bad">P11</span> <span class="chip bad">P17</span></td>
+  <td><span class="chip warn">P3</span> <span class="chip warn">P4</span> <span class="chip warn">P5</span> <span class="chip warn">P7</span> <span class="chip warn">P13</span> <span class="chip warn">P18</span></td>
+</tr>
+<tr>
+  <td><code>w3c-sagentcomm-20261129</code></td>
+  <td><span class="chip bad">BLOCKED</span></td>
+  <td><span class="chip bad">P8</span> <span class="chip bad">P13</span></td>
+  <td><span class="chip warn">P2</span> <span class="chip warn">P3</span> <span class="chip warn">P4</span> <span class="chip warn">P5</span> <span class="chip warn">P6</span> <span class="chip warn">P7</span> <span class="chip warn">P18</span></td>
+</tr>
+<tr>
+  <td><code>nist-0133-20261129</code></td>
+  <td><span class="chip bad">BLOCKED</span></td>
+  <td><span class="chip bad">P6</span> <span class="chip bad">P13</span></td>
+  <td><span class="chip warn">P5</span> <span class="chip warn">P18</span></td>
+</tr>
+<tr>
+  <td><code>itu-paris-contribution-20261110</code></td>
+  <td><span class="chip bad">BLOCKED</span></td>
+  <td><span class="chip bad">P5</span> <span class="chip bad">P8</span> <span class="chip bad">P13</span></td>
+  <td><span class="chip warn">P2</span> <span class="chip warn">P3</span> <span class="chip warn">P4</span> <span class="chip warn">P6</span> <span class="chip warn">P7</span> <span class="chip warn">P18</span></td>
+</tr>
+<tr>
+  <td><code>w3c-submission-20261108</code></td>
+  <td><span class="chip bad">BLOCKED</span></td>
+  <td><span class="chip bad">P12</span></td>
+  <td><span class="chip warn">P2</span> <span class="chip warn">P3</span> <span class="chip warn">P4</span> <span class="chip warn">P5</span> <span class="chip warn">P7</span> <span class="chip warn">P18</span></td>
+</tr>
+</tbody></table>
+
+<div class="foot">
+  口径：v2 生效线 <code>2026-12-11T00:00+08:00</code>；新件硬判，历史件按 v1 裁决、v2 只告警；<code>--strict</code> 可强制。<br>
+  复跑：<code>node tools/pre-release-check.mjs --dir work/&lt;id&gt;</code> ｜ 自检：<code>tools\pre-release-selftest.ps1</code>
+</div>
+</div></body></html>
