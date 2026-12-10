@@ -36,9 +36,9 @@ VERIFIER = os.path.join(HERE, 'verify_plan_digest.py')
 # 用哪份报告来打：优先 run_report.json；它若还是旧格式（没有 plan），退到本机实跑那份。
 # 两份都在仓里，所以这条命令不需要联网，也不需要先跑 pack。
 CANDIDATES = [
-    os.path.join(HERE, 'run_report.linux-20261208.json'),
-    os.path.join(HERE, 'run_report.local-20261208.json'),
     os.path.join(HERE, 'run_report.json'),
+    os.path.join(HERE, 'run_report.local-20261208.json'),
+    os.path.join(HERE, 'run_report.linux-20261208.json'),
 ]
 
 
