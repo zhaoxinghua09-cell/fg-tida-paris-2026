@@ -1,6 +1,6 @@
 {
  "dir": "work/itu-paris-contribution-20261110",
- "checkedAt": "2026-12-11T02:45:03.834Z",
+ "checkedAt": "2026-12-11T03:04:20.972Z",
  "gates": [
   {
    "id": "P1",
@@ -126,9 +126,9 @@
    "id": "P21",
    "name": "九项基本要求对账",
    "ok": true,
-   "detail": "缺 basic_requirements（九项）（历史件仅告警）",
+   "detail": "九项齐备且证据在位",
    "v2": true,
-   "warn": true
+   "warn": false
   },
   {
    "id": "P13",

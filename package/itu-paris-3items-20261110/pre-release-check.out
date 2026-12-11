@@ -14,7 +14,7 @@
 [PASS] P17 零上下文评审（Goldfish pass） — 20 条批评 + 处置（6 个视角，零上下文已声明）
 [PASS] P16 统计与评委诚实 — 含样本量/置信水平/（如适用）kappa 数值
 [PASS] P15 发布物清单（manifest） — manifest 覆盖 21 门；NV=NV
-[WARN] P21 九项基本要求对账 — 缺 basic_requirements（九项）（历史件仅告警）
+[PASS] P21 九项基本要求对账 — 九项齐备且证据在位
 [PASS] P13 专家签署与流程留痕 — 有具名专家签署件
 [PASS] P14 对外主张的证据等级 — 未声称独立/第三方复现（N/A）
 [PASS] P18 证据包自验清单 — 每件证据 sha256 已绑定且校验通过
