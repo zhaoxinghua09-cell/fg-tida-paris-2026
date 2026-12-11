@@ -7,6 +7,13 @@
 
 > 签署方式：**A（文件内声明 + 桥仓提交作为证据）**。由人类专家本人确认；席位只记录，不改结论。
 
+## 生成物说明
+
+本轮签署覆盖 50 个文件。其中 `pre-release-check.out` 与 `pre-release-report.json` 是检查器的**生成物**：
+重跑检查器会更新它们，属正常；重跑后以 `evidence-manifest.json` ↔ `publish-manifest.json` 的闭环复算为准
+（两者必须互相一致），**无需因生成物更新而重新签署**；若证据件本身（research/redteam/outsider/external-ai/links/
+github-outsider/citation-check/authorization/coi/signoff 等）改动，则签署失效，需重新确认。
+
 ## 签署（第二轮确认，2026-12-11 10:4x）
 
 > 第一轮签署因字节变更失效（7 个证据文件 + manifest 更新）。签署人于 2026-12-11 明确确认

@@ -13,12 +13,12 @@
 [PASS] P12 权属与锚定 — 短式权利行
 [PASS] P17 零上下文评审（Goldfish pass） — 20 条批评 + 处置（6 个视角，零上下文已声明）
 [PASS] P16 统计与评委诚实 — 含样本量/置信水平/（如适用）kappa 数值
-[PASS] P15 发布物清单（manifest） — manifest 覆盖 21 门；NV=NV,NV,NV,NV,NV,NV,NV,NV,NV,NV
-[PASS] P21 九项基本要求对账 — 九项齐备且证据在位
+[FAIL] P15 发布物清单（manifest） — 缺键: 无 或非法状态
+[WARN] P21 九项基本要求对账 — 缺 basic_requirements（九项）（历史件仅告警）
 [PASS] P13 专家签署与流程留痕 — 有具名专家签署件
 [PASS] P14 对外主张的证据等级 — 未声称独立/第三方复现（N/A）
-[PASS] P18 证据包自验清单 — 每件证据 sha256 已绑定且校验通过
+[FAIL] P18 证据包自验清单 — 已绑定=13/13，未绑定=[]，哈希不符=[expert-signoff.md]
 [PASS] P19 独立性与利益冲突 — 独立性四要素齐全
 [PASS] P20 复跑稳定性 — 两次复跑哈希一致
 
-VERDICT: PASS
+VERDICT: BLOCKED (2 门未过)
