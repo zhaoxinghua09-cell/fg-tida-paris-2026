@@ -24,10 +24,11 @@
   "checked": "2026-11-10"
  },
  {
-  "url": "https://github.com/FG-TIDA",
+  "url": "https://github.com/FG-TIDA/spec-template",
   "status": 200,
   "what": "Circular §7 所称 focus group's GitHub page（org，8 仓）",
-  "checked": "2026-11-10"
+  "checked": "2026-11-10",
+  "note": "原引用为组织页（非消息级），按 P6 改为具体仓页；组织页仅作背景，不作为直达证据"
  },
  {
   "url": "https://github.com/FG-TIDA/spec-template",
