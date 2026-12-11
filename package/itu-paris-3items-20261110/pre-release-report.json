@@ -1,6 +1,6 @@
 {
- "dir": "work\\itu-paris-contribution-20261110",
- "checkedAt": "2026-12-11T00:52:59.024Z",
+ "dir": "work/itu-paris-contribution-20261110",
+ "checkedAt": "2026-12-11T01:07:40.679Z",
  "gates": [
   {
    "id": "P1",
@@ -14,9 +14,9 @@
    "id": "P2",
    "name": "全面调研",
    "ok": true,
-   "detail": "一手源 2 条，含日期与 NV｜v2 将 FAIL（历史件仅告警）",
+   "detail": "一手源 6 条，含日期与 NV",
    "v2": true,
-   "warn": true
+   "warn": false
   },
   {
    "id": "P3",
@@ -30,25 +30,25 @@
    "id": "P4",
    "name": "外人零凭据实测",
    "ok": true,
-   "detail": "干净环境+全量+负控｜v2 将 FAIL（历史件仅告警）",
+   "detail": "干净环境+全量+负控",
    "v2": true,
-   "warn": true
+   "warn": false
   },
   {
    "id": "P5",
    "name": "外部 AI 全量实跑",
    "ok": true,
-   "detail": "模型+日期+6 条+哈希｜v2 将 FAIL（历史件仅告警）",
+   "detail": "模型+日期+6 条+哈希",
    "v2": true,
-   "warn": true
+   "warn": false
   },
   {
    "id": "P6",
    "name": "引用链接直达",
    "ok": true,
-   "detail": "14 条全部 200 且消息级直达｜v2 将 FAIL（历史件仅告警）",
+   "detail": "14 条全部 200 且消息级直达",
    "v2": true,
-   "warn": true
+   "warn": false
   },
   {
    "id": "P7",
@@ -78,9 +78,9 @@
    "id": "P10",
    "name": "L3 单件授权",
    "ok": true,
-   "detail": "授权绑定 sha256 ｜v2 将 FAIL（历史件仅告警）",
+   "detail": "授权绑定 sha256 3084929ee1cc…",
    "v2": true,
-   "warn": true
+   "warn": false
   },
   {
    "id": "P11",
@@ -117,8 +117,8 @@
   {
    "id": "P15",
    "name": "发布物清单（manifest）",
-   "ok": false,
-   "detail": "缺键: 无 或非法状态",
+   "ok": true,
+   "detail": "manifest 覆盖 21 门；NV=NV,NV,NV,NV,NV,NV,NV,NV,NV,NV",
    "v2": true,
    "warn": false
   },
@@ -150,26 +150,26 @@
    "id": "P18",
    "name": "证据包自验清单",
    "ok": true,
-   "detail": "每件证据 sha256 已绑定且校验通过｜v2 将 FAIL（历史件仅告警）",
+   "detail": "每件证据 sha256 已绑定且校验通过",
    "v2": true,
-   "warn": true
+   "warn": false
   },
   {
    "id": "P19",
    "name": "独立性与利益冲突",
    "ok": true,
-   "detail": "独立性四要素齐全｜v2 将 FAIL（历史件仅告警）",
+   "detail": "独立性四要素齐全",
    "v2": true,
-   "warn": true
+   "warn": false
   },
   {
    "id": "P20",
    "name": "复跑稳定性",
    "ok": true,
-   "detail": "两次复跑哈希一致｜v2 将 FAIL（历史件仅告警）",
+   "detail": "两次复跑哈希一致",
    "v2": true,
-   "warn": true
+   "warn": false
   }
  ],
- "verdict": "BLOCKED"
+ "verdict": "PASS"
 }

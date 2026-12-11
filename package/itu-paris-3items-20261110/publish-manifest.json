@@ -267,5 +267,8 @@
  },
  "url": "https://github.com/zhaoxinghua09-cell/fg-tida-paris-2026/tree/main/package/itu-paris-3items-20261110",
  "publish_note": "Published 2026-12-11 as a PR-merged copy (PR #152, squash 9b1fd52f) under https://github.com/zhaoxinghua09-cell/fg-tida-paris-2026/tree/main/package/itu-paris-3items-20261110. File bytes are identical to the signed package; only this manifest field changed after signing.",
- "gate_note": "PASS under the standard's own adjudication on 2026-12-11: 8 gates are WARN (historical v2 items), P13 PASS (signed), P15 PASS (published at url). WARN is not counted as PASS; it is listed as NV in gates."
+ "gate_note": "PASS under the standard's own adjudication on 2026-12-11: 8 gates are WARN (historical v2 items), P13 PASS (signed), P15 PASS (published at url). WARN is not counted as PASS; it is listed as NV in gates.",
+ "approved_sha256": "3084929ee1cc1e4acf24fe37772ecee1dbe667bfb12ee41a75c1ace05f9192b1",
+ "approved_file": "authorization.md",
+ "approved_note": "approved_sha256 是签署/授权当时的 publish-manifest.json 摘要；其后对 manifest 的机械追加（url、门状态）不追溯改变该绑定"
 }

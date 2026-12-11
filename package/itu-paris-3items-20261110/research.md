@@ -45,3 +45,14 @@ Circular 179 的 DOCX 正文第 7 段带两个超链接，逐字解出：
 - 调研顺序：先查知识库（WeKnora 10 库 6740 条已拉取）→ 再查官方一手源 → 最后才自研脚本。
 - 未使用二手摘要当源；Circular 正文由 DOCX 直取，超链接由 rels 映射逐条解出。
 - 所有 URL 于 2026-11-10 实测；失败项如实标 NV，未以推测补写。
+
+## 四、一手源复核清单（2026-12-11 本机实测，逐条带日期）
+
+| # | 一手源 | URL | 访问日期 | 实测状态 |
+|---|---|---|---|---|
+| S1 | Circular 179 落地页 | https://www.itu.int/md/T25-TSB-CIR-0179/en | 2026-12-11 | HTTP 200；English DOCX 55,553 B；Posted 2026-10-19；Document Date 2026-10-05；Access: Public |
+| S2 | FG-TIDA 官方 ToR 页 | https://www.itu.int/en/ITU-T/focusgroups/tida/Pages/ToR.aspx | 2026-12-11 | HTTP 200；92,822 B |
+| S3 | FG-TIDA/spec-template（投稿模板仓） | https://github.com/FG-TIDA/spec-template | 2026-12-11 | 匿名 clone 成功，HEAD `f739b7d2461ecf963248f004f058f73e4fded26d` |
+| S4 | FG-TIDA/themes（主题提案仓） | https://github.com/FG-TIDA/themes | 2026-12-11 | 匿名 clone 成功，HEAD `95402c08a65e33e748bf7c332870ec96b04bcb1b` |
+
+口径：以上仅证明“源可达且内容在某日期如此”，不证明其后的变化；任何引用须连同访问日期一起使用。

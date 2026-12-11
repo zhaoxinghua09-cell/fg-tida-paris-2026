@@ -41,3 +41,11 @@
 - 14/14 引用链接匿名可达，无死链。
 - 校验脚本在干净环境可复跑，输出与 Annex A 逐字一致。
 - 两项外部依赖（DataTracker、公开仓库/构建产物）尚未闭环，已列入 `publish-manifest.json` 的 NV。
+
+## 四、负控（negative control，必须 FAIL）
+
+| 项 | 做法 | 结果 |
+|---|---|---|
+| 篡改记录 | 复制 `meta-itu-wg0-usecases.json`，把首个记录换成 `{"tampered": true}`，存 `.tmp-negctl.json`，跑 `python act_content_check.py .tmp-negctl.json` | **exit=1**，输出 `no act_binding object: record does not identify the act content` |
+
+结论：检查器会红。干净环境、无凭据、全量路径（自测 7 向量 + 样例记录 + 负控各跑一遍）。
