@@ -4,7 +4,7 @@
 
 | Object | Scope | Record-level checks | Negative controls | Verifier identity | Offline runnable | Licence | External receipt |
 |---|---|---|---|---|---|---|---|
-| **UC30** | 20-stage device lifecycle model + 12 roles | **21 checks, 85 fixtures** | **yes** (tamper, missing evidence, expired grant) | **`lifecycle.verifier`** (optional) | yes (stdlib) | CC BY 4.0 / MIT | **G5 = 2** (minimal; one full-pack partial) |
+| **UC30** | 23-stage device lifecycle model + 12 roles | **21 checks, 91 fixtures** | **yes** (tamper, missing evidence, expired grant) | **`lifecycle.verifier`** (optional) | yes (stdlib) | CC BY 4.0 / MIT | **G5 = 2** (minimal; one full-pack partial) |
 | **RATS AI model admission** (draft-elekula, 2026-11-29) | model → runtime admission protocol | conformance §17, negative tests §18 | required by §18 | verifier policy/keys; not implementation version | no (CBOR/COSE) | IETF draft | none |
 | **VeritasBench** (Zenodo 19403624) | agent governability benchmark | benchmark dimensions | benchmark controls | not applicable | likely | Apache-2.0 | n/a |
 | **Baseerat** (Zenodo 22080740) | oversight-gap benchmark | benchmark parity | sighted control | not applicable | n/a | n/a | n/a |
@@ -16,7 +16,7 @@
 
 ## Where UC30 leads (narrow)
 
-1. **Device-lifecycle coverage**: 20 stages and 12 roles in one record set; none of the others has that.
+1. **Device-lifecycle coverage**: 23 stages and 12 roles in one record set; none of the others has that.
 2. **Runnable negative controls**: 52 fixtures, three Python versions, tamper rejection.
 3. **Verifier identity at record level**: RATS pins operator/policy, not implementation version; UC30 now has `implementation/version/runtime/crypto_backend`.
 

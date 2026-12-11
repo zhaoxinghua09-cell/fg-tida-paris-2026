@@ -53,6 +53,9 @@ STAGES = {
     'complaints': ['complaint_record', 'feedback_trend', 'nonconforming_record'],
     'clinical_investigation': ['protocol', 'ethics_approval', 'statistical_analysis'],
     'benefit_risk': ['benefit_risk_analysis', 'residual_risk', 'risk_acceptability'],
+    'packaging_transport': ['packaging_validation', 'transport_validation', 'shelf_life_stability'],
+    'supplier_change': ['change_request', 'impact_assessment', 'change_approval'],
+    'multi_jurisdiction': ['jurisdiction_map', 'local_requirements', 'cross_border_review'],
 }
 
 

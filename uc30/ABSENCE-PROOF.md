@@ -72,7 +72,7 @@ never PASS.** B and D are structural: a broken claim is a failure, not an unknow
 - Checks: 19 → **20** — the new field is `absence`, and it reads one record only. The cross-record half
   of the property is therefore *not* claimed by the checker; a two-record verifier would have to do it.
 - Every published count moved: `facts.py` listed 47 places across 12 documents, all updated in the same
-  commit. Field slots 988 → 1785. This is the visible cost of the change, recorded rather than absorbed.
+  commit. Field slots 988 → 1911. This is the visible cost of the change, recorded rather than absorbed.
 
 ## What this does not fix
 

@@ -1,7 +1,7 @@
 # UC30 — master advantage inventory (2026-11-29)
 
 > One line: **we own the theory, the record, the offline check and the whole chain.** Every advantage below has a field, a command or a fixture behind it.
-> Counts: **85 fixtures · 21 checks · 25 reason codes · 1785 field slots · 85/85 · 15/15 suites · claims 89.6% · chain root `sha256:64cb9b95…` · passport root `sha256:9f8301dc…`.**
+> Counts: **91 fixtures · 21 checks · 25 reason codes · 1911 field slots · 91/91 · 15/15 suites · claims 89.6% · chain root `sha256:64cb9b95…` · passport root `sha256:9f8301dc…`.**
 
 ## 1. Our own theory (why the rest is possible)
 
@@ -10,7 +10,7 @@
 | A1 | **LGD three laws** — registered / evidenced / gated — are fields and checks, not a preface | `THEORY-ADVANTAGE.md` §1 |
 | A2 | **Capability ≠ Authority** — four separate checks (grantee, currency, reference, scope) | `fx_md_expired_grant`, `fx_md_ifu_revision_scope` |
 | A3 | **Evidence-gated release** — PASS / FAIL / NOT EVALUABLE, no composite score | `fx_md_class3_pacemaker_vigilance` |
-| A4 | **Lifecycle governance** — 20 stages, each declares its evidence | `fx_lc_*` |
+| A4 | **Lifecycle governance** — 23 stages, each declares its evidence | `fx_lc_*` |
 | A5 | **Full-ecosystem governance** — 10 party fixtures, not only the manufacturer | `fx_eco_*` |
 
 ## 2. Record advantages (记录)
