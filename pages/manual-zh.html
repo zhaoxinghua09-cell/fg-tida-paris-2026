@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UC30 文档 — 产品手册 v0.8.0</title>
+<meta name="description" content="UC30 产品手册：28 阶段可检查生命周期记录。安装、CLI、记录格式、21 项检查、25 个 reason code、链、导出、MCP。">
+<style>
+:root{--blue:#4d6bfe;--blue-2:#6f86ff;--ink:#1a1a1a;--muted:#6b7280;--line:#e5e7eb;--bg:#f7f8fa;--card:#ffffff;--code:#0d1117;--hero:#111827;--hero2:#1e2a78}
+[data-theme="dark"]{--ink:#e5e7eb;--muted:#9ca3af;--line:#2a2f3a;--bg:#0e1116;--card:#151a21;--code:#0b0f14;--hero:#0b0f14;--hero2:#151c3a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.7;font-size:15px}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.topbar{position:sticky;top:0;z-index:20;height:60px;display:flex;align-items:center;gap:18px;padding:0 26px;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:9px;font-weight:700;font-size:16px;color:var(--ink)}
+.logo i{width:10px;height:10px;border-radius:50%;background:var(--blue);display:inline-block}
+.topnav{display:flex;gap:18px;margin-left:10px;font-size:13.5px;color:var(--muted)}
+.topnav a{color:var(--muted)}.topnav a:hover{color:var(--blue);text-decoration:none}
+.spacer{flex:1}
+.pill{font-size:12px;color:var(--blue);background:color-mix(in srgb,var(--blue) 10%,transparent);border:1px solid color-mix(in srgb,var(--blue) 25%,transparent);padding:4px 9px;border-radius:999px}
+.iconbtn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:9px;padding:6px 10px;cursor:pointer;font-size:12.5px}
+.layout{display:grid;grid-template-columns:290px minmax(0,1fr);max-width:1440px;margin:0 auto}
+aside{position:sticky;top:60px;height:calc(100vh - 60px);overflow:auto;padding:24px 18px 40px;border-right:1px solid var(--line);background:var(--card)}
+.search{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);font-size:13px;margin-bottom:12px;outline:none}
+.search:focus{border-color:var(--blue)}
+nav a{display:block;padding:6px 9px;border-radius:7px;font-size:13px;color:var(--muted)}
+nav a:hover{background:color-mix(in srgb,var(--blue) 8%,transparent);color:var(--blue);text-decoration:none}
+.sidefoot{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font-size:11.5px;color:var(--muted)}
+main{padding:26px 30px 80px;min-width:0}
+.hero{background:linear-gradient(135deg,var(--hero) 0%,var(--hero2) 55%,#3b55d9 100%);border-radius:18px;padding:34px 36px;color:#fff;margin-bottom:22px;box-shadow:0 10px 30px rgba(30,42,120,.18)}
+.hero h1{margin:0 0 10px;font-size:32px;line-height:1.2;letter-spacing:-.5px}
+.hero p{margin:0;color:#c7d2fe;max-width:760px;font-size:15px}
+.hero .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.hero .meta span{font-size:12px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);padding:5px 9px;border-radius:999px}
+.doc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:30px 36px;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+.doc h1{display:none}
+.doc h2{font-size:22px;margin:36px 0 10px;padding-top:10px;border-top:1px solid var(--line);color:var(--ink)}
+.doc h2:first-of-type{border-top:0;margin-top:4px}
+.doc h3{font-size:16.5px;margin:22px 0 8px}
+.doc p{margin:0 0 13px;color:var(--ink)}
+.doc blockquote{margin:16px 0;padding:12px 16px;border-left:3px solid var(--blue);background:color-mix(in srgb,var(--blue) 6%,transparent);border-radius:0 8px 8px 0;color:var(--muted)}
+.doc code{background:color-mix(in srgb,var(--blue) 7%,transparent);color:var(--blue);padding:2px 5px;border-radius:5px;font-size:.9em}
+.doc pre{background:var(--code);color:#e6edf3;padding:16px 18px;border-radius:11px;overflow:auto;font-size:13px;line-height:1.55;border:1px solid rgba(255,255,255,.06)}
+.doc pre code{background:none;color:inherit;padding:0}
+.doc table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:13.5px;display:block;overflow:auto}
+.doc th,.doc td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top;white-space:nowrap}
+.doc th{background:color-mix(in srgb,var(--blue) 5%,transparent);font-weight:600;color:var(--muted);font-size:12.5px;text-transform:uppercase;letter-spacing:.03em}
+.doc tr:hover td{background:color-mix(in srgb,var(--blue) 3%,transparent)}
+.doc ul,.doc ol{padding-left:22px;margin:0 0 14px}
+.doc li{margin:4px 0}
+.hidden{display:none!important}
+@media(max-width:1000px){.layout{grid-template-columns:1fr}aside{position:relative;top:0;height:auto;border-right:0;border-bottom:1px solid var(--line)}main{padding:18px 14px 60px}.doc{padding:22px 18px}.hero{padding:26px 22px}.hero h1{font-size:26px}.topnav{display:none}}
+@media print{aside,.topbar,.search,.iconbtn{display:none}.layout{display:block}main{padding:0}.hero{box-shadow:none;border-radius:0}.doc{border:0;box-shadow:none;padding:0}.doc h2{break-after:avoid}pre,table{break-inside:avoid}}
+</style></head><body>
+<header class="topbar">
+  <div class="logo"><i></i>UC30<span style="font-weight:400;color:var(--muted);font-size:13px;margin-left:6px">文档</span></div>
+  <nav class="topnav"><a href="#1-uc30-是什么">概览</a><a href="#5-安装">安装</a><a href="#6-cli">CLI</a><a href="#7-28-个阶段">阶段</a><a href="#13-mcp-服务">MCP</a></nav>
+  <div class="spacer"></div>
+  <span class="pill">v0.8.0</span>
+  <button class="iconbtn" id="theme">暗色</button>
+  <a class="iconbtn" href="https://github.com/zhaoxinghua09-cell/fg-tida-paris-2026" target="_blank" rel="noopener">GitHub</a>
+  <a class="iconbtn" href="https://pypi.org/project/uc30/0.8.0/" target="_blank" rel="noopener">PyPI</a>
+  <a class="iconbtn" href="manual.html">EN</a>
+</header>
+<div class="layout">
+<aside>
+  <input class="search" id="q" placeholder="搜索章节…" aria-label="搜索章节">
+  <nav id="toc"><a href="#1-uc30-是什么">1. UC30 是什么</a><a href="#2-五分钟快速开始">2. 五分钟快速开始</a><a href="#3-架构">3. 架构</a><a href="#4-核心概念">4. 核心概念</a><a href="#5-安装">5. 安装</a><a href="#6-cli">6. CLI</a><a href="#7-28-个阶段">7. 28 个阶段</a><a href="#8-记录格式">8. 记录格式</a><a href="#9-判定与检查">9. 判定与检查</a><a href="#10-reason-codes-25-个">10. Reason codes（25 个）</a><a href="#11-链-根与锚">11. 链、根与锚</a><a href="#12-导出">12. 导出</a><a href="#13-mcp-服务">13. MCP 服务</a><a href="#14-工作流">14. 工作流</a><a href="#15-安全与运维">15. 安全与运维</a><a href="#16-故障排查">16. 故障排查</a><a href="#17-版本-许可-支持">17. 版本、许可、支持</a><a href="#附录-a-夹具命令">附录 A — 夹具命令</a></nav>
+  <div class="sidefoot">UC30 是开放记录剖面，不是认证。<br>代码 MIT · 内容 CC-BY-4.0</div>
+</aside>
+<main>
+  <section class="hero">
+    <h1>UC30 产品手册</h1>
+    <p>面向医疗器械的可检查生命周期记录。28 个阶段、101 个夹具、21 项检查，每个阶段一个负控。</p>
+    <div class="meta"><span>28 阶段</span><span>101 夹具</span><span>28 条链</span><span>21 项检查</span><span>不是认证</span></div>
+  </section>
+  <article class="doc" id="doc"><h1 id="uc30-v080">UC30 产品手册（v0.8.0）</h1>
+<blockquote>
+<p>面向 <code>uc30==0.8.0</code> 的产品手册。说明工具做什么、怎么安装、28 阶段模型、记录格式、判定语义、链、MCP 服务和边界。<strong>它不是 QMS 手册，不是认证指南，也不是监管提交材料。</strong></p>
+</blockquote>
+<h2 id="1-uc30">1. UC30 是什么</h2>
+<p>UC30 检查一份医疗器械生命周期记录是否<strong>可检查</strong>：记录是否声明了证据、证据是否在已提交批次里、前序是否绑定、授权是否当前有效，以及缺失项是否 fail-closed（不会被当成通过）。</p>
+<p>它是：</p>
+<ul>
+<li>一个记录剖面：28 个阶段，每阶段 3 个规范证据名；</li>
+<li>一个检查器：21 项字段检查 + 阶段/生命周期检查；</li>
+<li>一个链校验器：28 条记录、前序摘要、清单根；</li>
+<li>一个导出器：in-toto、DSSE、CSV、VC 形状 JSON；</li>
+<li>一个 MCP 服务：4 个只读工具。</li>
+</ul>
+<p>它不是：</p>
+<ul>
+<li>QMS、eQMS、PLM 或文档控制系统；</li>
+<li>认证、监管判定或临床评价；</li>
+<li>多租户服务（没有 RBAC/SSO/Part 11/SLA）；</li>
+<li>真实患者或器械数据来源（夹具全部是合成的）。</li>
+</ul>
+<h2 id="2">2. 五分钟快速开始</h2>
+<pre><code class="language-bash">python -m pip install uc30==0.8.0
+uc30 self-test
+uc30 check path/to/record.json
+uc30 chain
+uc30 export uc30/fixtures/fx_authorized.json --format in-toto
+</code></pre>
+<p>从源码运行：</p>
+<pre><code class="language-bash">python -m uc30.cli self-test
+python -m uc30.cli check uc30/fixtures/fx_authorized.json
+python -m uc30.cli chain
+</code></pre>
+<p>预期：<code>self-test 101/101 as expected</code>，<code>fx_authorized</code> 为 <code>PASS</code>，链为 <code>28 stages, sha256:08d62299…</code>。</p>
+<h2 id="3">3. 架构</h2>
+<pre><code>record.json
+  ├─ batch      叶子：item_id + artifact_sha256
+  ├─ claims     每个 item 一条 claim
+  ├─ evidence   item 字节 + 生产者/时间/状态版本
+  ├─ grant      grantee、scope、签发/过期
+  ├─ registry   成员 + registry_root
+  ├─ lifecycle  stage、requirements、provided、predecessor
+  ├─ verifier   可选的已声明检查
+  └─ absence    可选的缺席证明
+        ↓
+check_uc30.py → PASS / FAIL / NOT EVALUABLE + reason
+        ↓
+build_chain.py → chain.json（28 条记录、根）
+verify_chain.py → 根/记录/护照
+</code></pre>
+<h2 id="4">4. 核心概念</h2>
+<table>
+<thead>
+<tr>
+<th>概念</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>record</td>
+<td>一个阶段的一份 JSON 记录</td>
+</tr>
+<tr>
+<td>batch</td>
+<td>已提交的叶子；每个证据项必须在其中</td>
+</tr>
+<tr>
+<td>claim</td>
+<td>某个证据项要支撑的句子</td>
+</tr>
+<tr>
+<td>evidence</td>
+<td>证据字节 + 元数据</td>
+</tr>
+<tr>
+<td>grant</td>
+<td>谁在什么时间内可以做什么</td>
+</tr>
+<tr>
+<td>registry</td>
+<td>已登记成员与角色</td>
+</tr>
+<tr>
+<td>lifecycle</td>
+<td>阶段、要求、provided 映射、前序</td>
+</tr>
+<tr>
+<td>verdict</td>
+<td>PASS / FAIL / NOT EVALUABLE，fail-closed</td>
+</tr>
+<tr>
+<td>chain</td>
+<td>有序记录，每条带 predecessor_digest</td>
+</tr>
+<tr>
+<td>passport</td>
+<td>身份 + passport_root，绑定主体</td>
+</tr>
+</tbody>
+</table>
+<h2 id="5">5. 安装</h2>
+<h3 id="pypi">PyPI</h3>
+<pre><code class="language-bash">python -m pip install uc30==0.8.0
+</code></pre>
+<p>要求 Python 3.10+；核心检查器无第三方运行时依赖。</p>
+<h3 id="_1">源码</h3>
+<pre><code class="language-bash">git clone https://github.com/zhaoxinghua09-cell/fg-tida-paris-2026.git
+cd fg-tida-paris-2026
+python -m uc30.cli self-test
+</code></pre>
+<h3 id="mcp">MCP</h3>
+<pre><code class="language-json">{
+  &quot;mcpServers&quot;: {
+    &quot;uc30&quot;: { &quot;command&quot;: &quot;uc30-mcp&quot;, &quot;args&quot;: [&quot;--stdio&quot;] }
+  }
+}
+</code></pre>
+<h2 id="6-cli">6. CLI</h2>
+<table>
+<thead>
+<tr>
+<th>命令</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>uc30 check &lt;record&gt;</code></td>
+<td>检查一条记录；<code>--not-before</code>、<code>--min-state-version</code></td>
+</tr>
+<tr>
+<td><code>uc30 report</code></td>
+<td>写 <code>uc30_report.json</code></td>
+</tr>
+<tr>
+<td><code>uc30 self-test</code></td>
+<td>跑 101 个夹具；预期 101/101</td>
+</tr>
+<tr>
+<td><code>uc30 chain [dir]</code></td>
+<td>校验 28 条链 + 护照</td>
+</tr>
+<tr>
+<td><code>uc30 export &lt;record&gt; --format {in-toto,dsse,csv,vc}</code></td>
+<td>导出</td>
+</tr>
+<tr>
+<td><code>uc30 mcp</code></td>
+<td>启动 stdio MCP 服务</td>
+</tr>
+</tbody>
+</table>
+<p>退出码：<code>0</code> 预期；<code>1</code> 不匹配/失败；<code>2</code> 用法/IO。负例夹具的 FAIL 是预期结果，要看 reason，不只看退出码。</p>
+<h2 id="7-28">7. 28 个阶段</h2>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>要求 1</th>
+<th>要求 2</th>
+<th>要求 3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>concept</code></td>
+<td><code>need_statement</code></td>
+<td><code>intended_use</code></td>
+<td><code>classification</code></td>
+</tr>
+<tr>
+<td><code>design</code></td>
+<td><code>design_input</code></td>
+<td><code>design_output</code></td>
+<td><code>design_review</code></td>
+</tr>
+<tr>
+<td><code>risk</code></td>
+<td><code>risk_plan</code></td>
+<td><code>risk_analysis</code></td>
+<td><code>risk_control</code></td>
+</tr>
+<tr>
+<td><code>vv</code></td>
+<td><code>unit_verification</code></td>
+<td><code>integration_test</code></td>
+<td><code>usability_validation</code></td>
+</tr>
+<tr>
+<td><code>clinical</code></td>
+<td><code>clinical_evaluation</code></td>
+<td><code>pmcf_plan</code></td>
+<td><code>pmcf_report</code></td>
+</tr>
+<tr>
+<td><code>supplier</code></td>
+<td><code>supplier_audit</code></td>
+<td><code>incoming_qc</code></td>
+<td><code>supplier_approval</code></td>
+</tr>
+<tr>
+<td><code>production</code></td>
+<td><code>process_validation</code></td>
+<td><code>batch_record</code></td>
+<td><code>release_decision</code></td>
+</tr>
+<tr>
+<td><code>registration</code></td>
+<td><code>technical_documentation</code></td>
+<td><code>udi_assignment</code></td>
+<td><code>submission_record</code></td>
+</tr>
+<tr>
+<td><code>postmarket</code></td>
+<td><code>pms_report</code></td>
+<td><code>vigilance_record</code></td>
+<td><code>trend_report</code></td>
+</tr>
+<tr>
+<td><code>capa</code></td>
+<td><code>root_cause</code></td>
+<td><code>corrective_action</code></td>
+<td><code>effectiveness_check</code></td>
+</tr>
+<tr>
+<td><code>fsca</code></td>
+<td><code>fsca_plan</code></td>
+<td><code>customer_notification</code></td>
+<td><code>recall_decision</code></td>
+</tr>
+<tr>
+<td><code>retirement</code></td>
+<td><code>retention_plan</code></td>
+<td><code>disposal_record</code></td>
+<td><code>final_review</code></td>
+</tr>
+<tr>
+<td><code>sterilization</code></td>
+<td><code>sterilization_validation</code></td>
+<td><code>sterility_assurance</code></td>
+<td><code>packaging_integrity</code></td>
+</tr>
+<tr>
+<td><code>labeling</code></td>
+<td><code>label_content</code></td>
+<td><code>ifu_version</code></td>
+<td><code>udi_carrier</code></td>
+</tr>
+<tr>
+<td><code>installation_service</code></td>
+<td><code>installation_record</code></td>
+<td><code>service_record</code></td>
+<td><code>acceptance_test</code></td>
+</tr>
+<tr>
+<td><code>cybersecurity</code></td>
+<td><code>threat_model</code></td>
+<td><code>sbom</code></td>
+<td><code>vulnerability_disposition</code></td>
+</tr>
+<tr>
+<td><code>software</code></td>
+<td><code>safety_class</code></td>
+<td><code>soup_inventory</code></td>
+<td><code>maintenance_plan</code></td>
+</tr>
+<tr>
+<td><code>complaints</code></td>
+<td><code>complaint_record</code></td>
+<td><code>feedback_trend</code></td>
+<td><code>nonconforming_record</code></td>
+</tr>
+<tr>
+<td><code>clinical_investigation</code></td>
+<td><code>protocol</code></td>
+<td><code>ethics_approval</code></td>
+<td><code>statistical_analysis</code></td>
+</tr>
+<tr>
+<td><code>benefit_risk</code></td>
+<td><code>benefit_risk_analysis</code></td>
+<td><code>residual_risk</code></td>
+<td><code>risk_acceptability</code></td>
+</tr>
+<tr>
+<td><code>packaging_transport</code></td>
+<td><code>packaging_validation</code></td>
+<td><code>transport_validation</code></td>
+<td><code>shelf_life_stability</code></td>
+</tr>
+<tr>
+<td><code>supplier_change</code></td>
+<td><code>change_request</code></td>
+<td><code>impact_assessment</code></td>
+<td><code>change_approval</code></td>
+</tr>
+<tr>
+<td><code>multi_jurisdiction</code></td>
+<td><code>jurisdiction_map</code></td>
+<td><code>local_requirements</code></td>
+<td><code>cross_border_review</code></td>
+</tr>
+<tr>
+<td><code>pccp</code></td>
+<td><code>modification_description</code></td>
+<td><code>impact_assessment</code></td>
+<td><code>verification_plan</code></td>
+</tr>
+<tr>
+<td><code>design_transfer</code></td>
+<td><code>transfer_plan</code></td>
+<td><code>transfer_acceptance</code></td>
+<td><code>production_equivalence</code></td>
+</tr>
+<tr>
+<td><code>udi</code></td>
+<td><code>udi_di_assignment</code></td>
+<td><code>udi_pi_rules</code></td>
+<td><code>udi_label_verification</code></td>
+</tr>
+<tr>
+<td><code>pmcf</code></td>
+<td><code>pmcf_plan</code></td>
+<td><code>pmcf_data</code></td>
+<td><code>pmcf_report</code></td>
+</tr>
+<tr>
+<td><code>usability</code></td>
+<td><code>use_specification</code></td>
+<td><code>hazard_related_use_scenarios</code></td>
+<td><code>summative_evaluation</code></td>
+</tr>
+</tbody>
+</table>
+<p>阶段证据按这张表校验，<strong>不按记录自己声明的</strong> <code>lifecycle.requirements</code>。</p>
+<h2 id="8">8. 记录格式</h2>
+<p>必需的顶层段：</p>
+<ul>
+<li><code>case</code>：记录 id。</li>
+<li><code>batch</code>：<code>batch_id</code>、<code>committed_at</code>、<code>leaves[]</code>（<code>item_id</code>、<code>artifact_sha256</code>）。</li>
+<li><code>claims</code>：每个 item 一条。</li>
+<li><code>evidence</code>：<code>item_id</code>、<code>artifact_sha256</code>、<code>kind</code>、<code>produced_by</code>、<code>produced_at</code>、<code>state_version</code>、<code>authority_ref</code>。</li>
+<li><code>grant</code>：<code>grant_id</code>、<code>grantee</code>、<code>granted_by</code>、<code>issued_at</code>、<code>expires_at</code>、<code>scope[]</code>。</li>
+<li><code>registry</code>：<code>members[]</code>、<code>registry_root</code>。</li>
+<li><code>lifecycle</code>：<code>stage</code>、<code>requirements[]</code>、<code>provided{}</code>，可选 <code>predecessor</code>、<code>predecessor_digest</code>、<code>stakeholders</code>、<code>jurisdictions</code>、<code>verifier</code>、<code>passport_root</code>。</li>
+</ul>
+<p>可选：<code>subject</code>、<code>device_context</code>、<code>device_class</code>、<code>verifier</code>、<code>absence</code>、<code>delegation_chain</code>。</p>
+<p>Schema：<code>schema/evidence_record.schema.json</code>；校验器：<code>schema/validate_record.py</code>。</p>
+<h2 id="9">9. 判定与检查</h2>
+<p>21 项检查：</p>
+<p><code>registry_root</code>、<code>duplicate_item</code>、<code>inclusion</code>、<code>claim</code>、<code>state_version</code>、<code>grantee_enrolled</code>、<code>scope_present</code>、<code>grant_current</code>、<code>producer_enrolled</code>、<code>authority_ref</code>、<code>scope_covers_act</code>、<code>order</code>、<code>stage_declared</code>、<code>stage_evidence</code>、<code>stage_trace</code>、<code>stakeholder_evidence</code>、<code>jurisdiction_evidence</code>、<code>passport_subject</code>、<code>verifier_declared</code>、<code>absence</code>、<code>delegation_chain</code>。</p>
+<p>规则：</p>
+<ul>
+<li>PASS：所有必需检查都成立。</li>
+<li>FAIL：检查执行了并且失败。</li>
+<li>NOT EVALUABLE：输入缺失或未知；<strong>不等于 PASS</strong>。</li>
+<li>缺证据不能变成静默通过。</li>
+</ul>
+<h2 id="10-reason-codes25">10. Reason codes（25 个）</h2>
+<p><code>ABSENCE_PROOF_MISSING</code>、<code>ABSENCE_ROOT_MISMATCH</code>、<code>AUTHORITY_NOT_CURRENT</code>、<code>CLAIM_UNMAPPED</code>、<code>DELEGATION_CYCLE</code>、<code>DISPOSED_ITEM_REAPPEARED</code>、<code>DUPLICATE_ITEM</code>、<code>EXPIRY_WIDENING</code>、<code>GRANTEE_BINDING</code>、<code>INCLUSION_MISMATCH</code>、<code>JURISDICTION_EVIDENCE_MISSING</code>、<code>ORDER</code>、<code>PASSPORT_MISMATCH</code>、<code>PREDECESSOR_DIGEST_MISSING</code>、<code>PRODUCER_NOT_ENROLLED</code>、<code>REGISTRY_ROOT_MISMATCH</code>、<code>SCOPE_NOT_COVERING</code>、<code>SCOPE_WIDENING</code>、<code>STAGE_EVIDENCE_MISSING</code>、<code>STAGE_TRACE_MISSING</code>、<code>STAGE_UNKNOWN</code>、<code>STAKEHOLDER_EVIDENCE_MISSING</code>、<code>STATE_VERSION_MALFORMED</code>、<code>STATE_VERSION_MISSING</code>、<code>VERIFIER_INCOMPLETE</code>。</p>
+<h2 id="11">11. 链、根与锚</h2>
+<ul>
+<li><code>chain.json</code> 列出 <code>stages</code>、<code>records</code>（每条一个摘要）和 <code>chain_root</code>。</li>
+<li><code>verify_chain.py</code> 重算每条记录摘要和根；必须与 <code>chain.json</code> 一致。</li>
+<li>尾记录被根绑定；替换它会改变根。</li>
+<li><code>build_chain.py --check</code> 比对重算根；<code>--write</code> 从记录重写清单。</li>
+<li><code>anchors/</code> 保存 RFC3161 回执（Sectigo、rfc3161.ai.moda）。锚只证明“这些字节在某时刻存在”，不证明内容为真。</li>
+</ul>
+<h2 id="12">12. 导出</h2>
+<table>
+<thead>
+<tr>
+<th>格式</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>in-toto</code></td>
+<td>Statement v1 + EvaluationResult predicate</td>
+</tr>
+<tr>
+<td><code>dsse</code></td>
+<td>包住 statement 的 DSSE envelope</td>
+</tr>
+<tr>
+<td><code>csv</code></td>
+<td>表格用扁平字段</td>
+</tr>
+<tr>
+<td><code>vc</code></td>
+<td>VC 形状 JSON，用于互操作实验</td>
+</tr>
+</tbody>
+</table>
+<p>导出不是签名。没有 signer 的 DSSE 只是容器，不是 attestation。</p>
+<h2 id="13-mcp">13. MCP 服务</h2>
+<table>
+<thead>
+<tr>
+<th>工具</th>
+<th>输入</th>
+<th>输出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>uc30_check</code></td>
+<td><code>record_path</code></td>
+<td>verdict、reason、detail</td>
+</tr>
+<tr>
+<td><code>uc30_verify_chain</code></td>
+<td><code>chain_dir</code>（可选）</td>
+<td>ok、root/message、stages</td>
+</tr>
+<tr>
+<td><code>uc30_export</code></td>
+<td><code>record_path</code>、<code>format</code></td>
+<td>导出对象</td>
+</tr>
+<tr>
+<td><code>uc30_fields</code></td>
+<td><code>record_path</code></td>
+<td>逐字段表</td>
+</tr>
+</tbody>
+</table>
+<p>资源：<code>uc30://chain/full</code>。服务只读，不写记录。</p>
+<h2 id="14">14. 工作流</h2>
+<h3 id="_2">单条记录</h3>
+<pre><code class="language-bash">uc30 check my_record.json
+</code></pre>
+<h3 id="_3">全生命周期</h3>
+<ol>
+<li>每个阶段建一份记录（28 条）。</li>
+<li>设置 <code>lifecycle.stage</code> 和 3 个规范要求。</li>
+<li>每条记录链接到前一条摘要。</li>
+<li>运行 <code>uc30 chain ./chains/full</code>。</li>
+</ol>
+<h3 id="ci">CI 门禁</h3>
+<pre><code class="language-bash">uc30 self-test
+uc30 chain
+</code></pre>
+<p>非零退出即失败。负例夹具 FAIL 是预期，不是工具坏了；对照 <code>EXPECTED.json</code>。</p>
+<h3 id="mcp-agent">MCP agent</h3>
+<ol>
+<li>启动 <code>uc30-mcp --stdio</code>。</li>
+<li>调 <code>uc30_check</code>，传本地路径。</li>
+<li>用 <code>uc30_fields</code> 看逐字段表。</li>
+<li><code>uc30_export</code> 只当容器，签名另行处理。</li>
+</ol>
+<h2 id="15">15. 安全与运维</h2>
+<ul>
+<li>核心检查器不联网。</li>
+<li>检查器和 MCP 服务不读凭据。</li>
+<li>记录可能含敏感元数据；工具不加密。</li>
+<li>不要把患者数据放进夹具。</li>
+<li>部署前核对包哈希/DOI。</li>
+<li>CI 中固定版本。</li>
+</ul>
+<h2 id="16">16. 故障排查</h2>
+<table>
+<thead>
+<tr>
+<th>现象</th>
+<th>原因</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>STAGE_EVIDENCE_MISSING</code></td>
+<td>规范要求未提供，或 item 不在</td>
+<td>补 item 并映射</td>
+</tr>
+<tr>
+<td><code>STAGE_TRACE_MISSING</code></td>
+<td>非 concept 阶段没有前序</td>
+<td>补 predecessor/digest</td>
+</tr>
+<tr>
+<td><code>INCLUSION_MISMATCH</code></td>
+<td>证据哈希不在 batch 叶子</td>
+<td>补叶子或修哈希</td>
+</tr>
+<tr>
+<td><code>CLAIM_UNMAPPED</code></td>
+<td>item 没有 claim</td>
+<td>补 claim</td>
+</tr>
+<tr>
+<td><code>AUTHORITY_NOT_CURRENT</code></td>
+<td>grant 过期/未生效</td>
+<td>修 issued/expires</td>
+</tr>
+<tr>
+<td><code>SCOPE_NOT_COVERING</code></td>
+<td>scope 不含该动作</td>
+<td>扩 scope 或改动作</td>
+</tr>
+<tr>
+<td><code>STATE_VERSION_MISSING</code></td>
+<td>没有 <code>psv-NNN</code></td>
+<td>补 state_version</td>
+</tr>
+<tr>
+<td><code>NOT EVALUABLE</code></td>
+<td>输入缺失/未知</td>
+<td>不要当 PASS</td>
+</tr>
+<tr>
+<td>链根不匹配</td>
+<td>记录在清单后被改</td>
+<td>仅在有意变更时重跑 <code>build_chain.py --write</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="17">17. 版本、许可、支持</h2>
+<ul>
+<li>版本：<code>0.8.0</code>；tag <code>uc30-release-20261211-v23</code>。</li>
+<li>代码 MIT；内容 CC-BY-4.0。</li>
+<li>源 DOI：<code>10.5281/zenodo.25092173</code>。</li>
+<li>问题：GitHub 仓库。</li>
+<li>无 SLA；不提供认证支持；不提供监管意见。</li>
+</ul>
+<h2 id="a">附录 A — 夹具命令</h2>
+<pre><code class="language-bash">uc30 self-test
+uc30 check uc30/fixtures/fx_lc_risk.json
+uc30 check uc30/fixtures/fx_lc_risk_missing.json
+uc30 chain
+uc30 export uc30/fixtures/fx_authorized.json --format dsse
+</code></pre></article>
+</main>
+</div>
+<script>
+const root=document.documentElement,btn=document.getElementById('theme');
+function setTheme(t){root.setAttribute('data-theme',t);btn.textContent=t==='dark'?'亮色':'暗色';localStorage.setItem('uc30-theme',t)}
+setTheme(localStorage.getItem('uc30-theme')||'light');
+btn.onclick=()=>setTheme(root.getAttribute('data-theme')==='dark'?'light':'dark');
+const q=document.getElementById('q');
+q.addEventListener('input',()=>{const v=q.value.toLowerCase().trim();document.querySelectorAll('#doc h2').forEach(h=>{let n=h,show=!v||h.textContent.toLowerCase().includes(v);while((n=n.nextElementSibling)&&n.tagName!=='H2'){if(n.textContent.toLowerCase().includes(v))show=true}n.classList.toggle('hidden',false);h.classList.toggle('hidden',!show)})});
+</script>
+</body></html>
