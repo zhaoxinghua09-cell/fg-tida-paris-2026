@@ -35,12 +35,13 @@ const GATES = [
   ['P12', '权属与锚定', '8 项印章 / 短式权利行', '文件内', false],
   ['P13', 'B1 专家签署', '具名专家 + 结论 + 日期', 'expert-signoff.md', true],
   ['P14', '证据等级', 'E3 含外部方/日期/哈希', 'E3-replication.md', true],
-  ['P15', '发布物清单', 'manifest 覆盖全部 20 门', 'publish-manifest.json', true],
+  ['P15', '发布物清单', 'manifest 覆盖全部 21 门', 'publish-manifest.json', true],
   ['P16', '统计诚实', '样本量 + 95% CI + kappa 数值', 'stats-and-judge.md', true],
   ['P17', '零上下文评审', '≥5 条 + ≥2 视角 + 零上下文声明', 'zero-context-review.md', true],
   ['P18', '证据包自验', '每件证据 sha256 绑定且校验通过', 'evidence-manifest.json', true],
   ['P19', '独立性与利益冲突', '执行方/资助/隶属/自评四要素', 'coi.md', true],
   ['P20', '复跑稳定性', '两次复跑哈希与结论一致', 'rerun-stability.md', true],
+  ['P21', 'B1–B9 对账', '九项齐备；写 PASS 必须有证据文件', 'publish-manifest.json', true],
 ];
 
 const rows = [];
@@ -87,11 +88,11 @@ const html = `<!doctype html>
   .muted{color:var(--dim)}
   .foot{margin-top:24px;color:var(--dim);font-size:12px}
 </style></head><body><div class="wrap">
-<h1>发布前审查 · 20 门矩阵（B1–B7 机器判据 v2）</h1>
+<h1>发布前审查 · 21 门矩阵（B1–B9 机器判据 v2）</h1>
 <div class="sub">2026-12-11 · 依据 Steven 令「使用专家、走流程、全面调研、红队、外人及外部 AI 全量实跑、链接直达、可视化、GitHub 全部外人角度实测，全部进发布前审查」</div>
 
 <div class="cards">
-  <div class="card"><div class="n">20</div><div class="l">门（P1–P20）</div></div>
+  <div class="card"><div class="n">21</div><div class="l">门（P1–P21）</div></div>
   <div class="card"><div class="n">${tightened}</div><div class="l">本轮收紧为结构判据</div></div>
   <div class="card"><div class="n">${pass} / ${pass + blocked}</div><div class="l">历史包当前 PASS（v1 口径）</div></div>
   <div class="card"><div class="n">13/13</div><div class="l">新旧检查器裁决一致</div></div>
