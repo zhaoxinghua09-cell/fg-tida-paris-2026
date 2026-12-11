@@ -2,19 +2,19 @@
 
 > 工具：`tools/check-subprocess-encoding.py`（AST 扫描，只判 `subprocess.*` 且 `text=True` 且无 `encoding=`）
 > 六仓 292 处（发布时）。这份清单把"还差多少"从一个感觉变成一张表。
-> 2026-12-11 更新：`aitb-bench` 已清零并合并（PR #12），其余五仓 290 处。
+> 2026-12-11 更新：`aitb-bench`(2)、`lgd-gate`(5) 已清零合并；`uibc-bench` 的 tools 6 处已改（PR #33 等外部端点）。余 279 处。
 
 ## 一、存量
 
 | 仓库 | 未固定编码的调用 | 主要分布 |
 |---|---|---|
 | UIBC/uibc-core | **230** | tests 200、tools 13、docs 6、audit 3、uibc_core 3 |
-| UIBC/uibc-bench | **30** | harness 20、tools 6、根 4 |
+| UIBC/uibc-bench | **24** | tools 已清（PR #33 待外部端点恢复）；余 harness 20、根 4 |
 | zhaoxinghua09-cell/skillgate | **22** | 根 12、tools 8 |
-| LGD-Eval/lgd-gate | **5** | audit 3、根 2 |
+| LGD-Eval/lgd-gate | **0** | ✅ 已清并合并（PR #41，`b6c757d1`） |
 | SynomosAI/open-review-bench | **3** | 全在 `acceptance.py` |
 | AITB-Bench/aitb-bench | **0** | ✅ 已清并合并（PR #12，`2e4eeb7f`） |
-| **合计** | **290** | 本清单发布时为 292，aitb-bench 已清零 |
+| **合计** | **279** | 发布时 292；aitb-bench(2)、lgd-gate(5)、uibc-bench tools(6) 已清 |
 
 ## 二、这张表解释了一件事
 
