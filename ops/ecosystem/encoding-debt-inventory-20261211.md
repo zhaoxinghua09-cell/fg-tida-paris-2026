@@ -1,7 +1,8 @@
 # 编码风险存量清单（2026-12-11）
 
 > 工具：`tools/check-subprocess-encoding.py`（AST 扫描，只判 `subprocess.*` 且 `text=True` 且无 `encoding=`）
-> 六仓 292 处。这份清单把"还差多少"从一个感觉变成一张表。
+> 六仓 292 处（发布时）。这份清单把"还差多少"从一个感觉变成一张表。
+> 2026-12-11 更新：`aitb-bench` 已清零并合并（PR #12），其余五仓 290 处。
 
 ## 一、存量
 
@@ -12,8 +13,8 @@
 | zhaoxinghua09-cell/skillgate | **22** | 根 12、tools 8 |
 | LGD-Eval/lgd-gate | **5** | audit 3、根 2 |
 | SynomosAI/open-review-bench | **3** | 全在 `acceptance.py` |
-| AITB-Bench/aitb-bench | **2** | `aitb_bench/tools/`、`tools/` |
-| **合计** | **292** | |
+| AITB-Bench/aitb-bench | **0** | ✅ 已清并合并（PR #12，`2e4eeb7f`） |
+| **合计** | **290** | 本清单发布时为 292，aitb-bench 已清零 |
 
 ## 二、这张表解释了一件事
 
