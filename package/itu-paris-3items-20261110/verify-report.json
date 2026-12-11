@@ -1,0 +1,8 @@
+{
+ "ok": 51,
+ "total": 51,
+ "bad": [],
+ "manifest_sha256": "0e04754c6e9d3fa538879686b81b445f0089899bcd0937d80ec32bb189905ad5",
+ "verdict": "PASS",
+ "gates": 21
+}
