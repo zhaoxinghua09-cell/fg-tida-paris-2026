@@ -40,8 +40,8 @@ Fixtures: `fx_passport_linked` (PASS), `fx_passport_wrong` (FAIL: root without s
 
 ```bash
 python uc30/build_chain.py                 # writes 12 records + chain.json + passport.json
-python uc30/verify_chain.py --self-test    # 23/23 stages, passport match, tamper control
-python uc30/check_uc30.py --self-test      # 56/91 fixtures
+python uc30/verify_chain.py --self-test    # 23/24 stages, passport match, tamper control
+python uc30/check_uc30.py --self-test      # 56/93 fixtures
 ```
 
 ## 5. What this proves

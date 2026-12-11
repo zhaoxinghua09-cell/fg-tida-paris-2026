@@ -23,7 +23,8 @@
   "benefit_risk",
   "packaging_transport",
   "supplier_change",
-  "multi_jurisdiction"
+  "multi_jurisdiction",
+  "pccp"
  ],
  "records": [
   "sha256:67a5786445fa961d6c53f8c4ff93564dd0571210fd9ee35acdb9aec79a9cb314",
@@ -48,9 +49,10 @@
   "sha256:b153bf6c160e8943dd2bdd8b28babf84f6cb0e883f6a31834d75dddf6ec91fbc",
   "sha256:639be1c9d10ff8fc4cb01127605f7d0511d19535750004bc755fe4d169623f79",
   "sha256:555fbe7c18c623b335552ff1d314b275590d0b0a328a72fabb8aafc5dbae3ae0",
-  "sha256:8109da3ac2cf438f86d1fbcdeb01ff8d17f608a2846962c3fd25189e8aa18cad"
+  "sha256:8109da3ac2cf438f86d1fbcdeb01ff8d17f608a2846962c3fd25189e8aa18cad",
+  "sha256:919e90e7922dc346979de4738bc5e1393f2dfb7a1c8af18e7f75eb426da5811a"
  ],
- "chain_root": "sha256:a82618269e1fc1eb2045fa3bf3235f0a258b5f5dbbc9aece142ae39727ed0330",
+ "chain_root": "sha256:663baf78314079ea1931d6a754134957cc1b1afe024d930c66dfb3ca285fb26f",
  "subject_id": "dev-ip400",
  "passport_root": "sha256:9f8301dc9c27a4846180ee06965104f3c28a9ac1a7caab08d7722fefa61c2439"
 }

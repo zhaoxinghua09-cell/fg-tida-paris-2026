@@ -6,7 +6,7 @@
 
 ```bash
 pip install uc30==0.1.0                 # PyPI package
-uc30-mcp --self-test                    # 3 tools; chain 23/23
+uc30-mcp --self-test                    # 3 tools; chain 24/24
 uc30-mcp --stdio                        # MCP over stdin/stdout
 ```
 
@@ -33,7 +33,7 @@ DSH profile entry (example):
 | `uc30_export` | `record_path`, `format` (`in-toto` / `dsse` / `csv` / `vc`) | exported object |
 | `uc30_fields` | `record_path` | per-field table |
 
-Resources: `uc30://chain/full` (the 23-stage `chain.json`).
+Resources: `uc30://chain/full` (the 24-stage `chain.json`).
 
 ## Security boundary
 
@@ -52,7 +52,7 @@ Resources: `uc30://chain/full` (the 23-stage `chain.json`).
 ## Test evidence
 
 ```text
-mcp self-test: 3 tools ok; chain 23/23
+mcp self-test: 3 tools ok; chain 24/24
 initialize  -> protocolVersion 2025-06-18
 tools/list  -> 4 tools
 uc30_check  -> {"verdict": "PASS", "detail": "all 19 fields hold"}
