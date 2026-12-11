@@ -64,3 +64,7 @@ python anchors/anchor.py anchors/<新文件>.txt      # 造 TSQ + 取两家回�
 ```
 
 `--selftest` 只造 TSQ 不发网络请求，CI 可跑。
+## 2026-12-11 重新签（新哈希）
+
+`ANCHOR-20261211.txt` 锚定当前 main `1edf738d5c78` 与四份数据文件的新 sha256；`.tsr`（Sectigo）与 `.tsr2`（rfc3161.ai.moda）为同一份请求的两家回执。旧的 `ANCHOR-20261209` 保留，不覆盖。
+
