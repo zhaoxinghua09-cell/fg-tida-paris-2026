@@ -39,10 +39,12 @@
 
 | 仓库 | commits | authors | **Contributor Absence Factor** | 首位作者占比 |
 |---|---|---|---|---|
-| UIBC/uibc-core | 484 | 5 | **1** | 97% |
-| SynomosAI/open-review-bench | 2992 | 9 | **1** | 76% |
+| UIBC/uibc-core | 479 | 3 | **1** | 98.1% |
+| SynomosAI/open-review-bench | 2992 | 7 | **1** | 98.4% |
 | AITB-Bench/aitb-bench | 2 | 1 | **1** | 100% |
 | UIBC/uibc-bench | 1 | 1 | **1** | 100% |
+
+（此表由 `tools/ecosystem-metrics.py` 复算：排除 bot，按邮箱合并同名作者。手算版本把 dependabot 计入作者、且未合并同一邮箱的两个姓名，得出的 97%/76% 是错的。）
 
 **CAF=1 的含义**（CHAOSS 定义：承担 50% 贡献所需的最小贡献者人数）：**一个人离开，这些仓就停摆**。Elephant Factor 同理为 1（全部来自同一组织）。
 
@@ -66,7 +68,14 @@
 
 **是 github-actions 机器人在建单 10 秒后自动留言**，不是人。若照抄 CHAOSS 的 TTFR 而不排除 bot，这个仓会得到满分，而实际上没有一个字是人写的。
 
-**方法论结论**：TTFR 必须限定为"首次由人类维护者作出的回应"，且分母只算外部作者开的 issue；否则该指标衡量的只是工作流配置。
+排除 bot、并且只算"非开单人的人类回复"之后，真实数字是：
+
+| 仓库 | 外部作者开的 issue | 已获人类回复 | 中位 | 最长 |
+|---|---|---|---|---|
+| UIBC/uibc-core | 0 | 0 | — | — |
+| SynomosAI/open-review-bench | 4（3 位作者） | 3 | **4.44h** | 20.25h |
+
+**方法论结论**：TTFR 必须限定为"首次由人类维护者作出的回应"，且分母只算外部作者开的 issue；否则该指标衡量的只是工作流配置。上表由 `tools/ecosystem-metrics.py` 计算，可复跑。
 
 ## 五、最重要的一条：外部侧不是零，两份审计都漏了
 
