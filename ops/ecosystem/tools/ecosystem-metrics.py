@@ -47,6 +47,7 @@ def git(repo, *args):
 
 def local_metrics(path):
     """Contributor Absence Factor from the commit log, bots excluded, emails merged."""
+    shallow = git(path, "rev-parse", "--is-shallow-repository").strip() == "true"
     raw = git(path, "shortlog", "-sne", "HEAD")
     by_email = {}
     for line in raw.splitlines():
@@ -61,7 +62,8 @@ def local_metrics(path):
             continue
         by_email[email] = by_email.get(email, 0) + int(count)
     if not by_email:
-        return {"commits": 0, "people": 0, "caf": None, "top_share": None}
+        return {"commits": 0, "people": 0, "caf": None, "top_share": None,
+                "history_shallow": shallow}
     total = sum(by_email.values())
     ordered = sorted(by_email.items(), key=lambda kv: -kv[1])
     acc, caf = 0, 0
@@ -76,6 +78,7 @@ def local_metrics(path):
         "caf": caf,
         "top_share": round(100.0 * ordered[0][1] / total, 1),
         "top_email": ordered[0][0],
+        "history_shallow": shallow,
     }
 
 
@@ -137,8 +140,9 @@ def main():
         print("%s" % a.local)
         m = out["local"]
         if m["people"]:
-            print("  commits=%d people=%d CAF=%d top_share=%s%%" %
-                  (m["commits"], m["people"], m["caf"], m["top_share"]))
+            print("  commits=%d people=%d CAF=%d top_share=%s%%%s" %
+                  (m["commits"], m["people"], m["caf"], m["top_share"],
+                   "   [SHALLOW: history incomplete, CAF not meaningful]" if m.get("history_shallow") else ""))
         else:
             print("  no non-bot commits")
     if a.remote:
