@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Verify a full-lifecycle record chain: 12 stages, one each, each linked to its predecessor by digest.
+"""Verify a full-lifecycle record chain: 23 stages, one each, each linked to its predecessor by digest.
 
     python uc30/verify_chain.py --chain uc30/chains/full
     python uc30/verify_chain.py --self-test      # includes a tamper negative control
@@ -8,8 +8,10 @@
 import argparse, copy, hashlib, json, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-STAGES = ['concept', 'design', 'risk', 'vv', 'clinical', 'supplier', 'production',
-          'registration', 'postmarket', 'capa', 'fsca', 'retirement']
+try:
+    from .check_uc30 import STAGES
+except ImportError:
+    from check_uc30 import STAGES
 
 
 def canon(o):

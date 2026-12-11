@@ -1,6 +1,6 @@
 # UC30 full-chain traceability (2026-11-29)
 
-> Two dimensions at once: **lifecycle** (a 12-record chain, a subset of the 23-stage model; each record links to its predecessor by digest) and **ecosystem** (each record names its stakeholders and the evidence they contributed).
+> Two dimensions at once: **lifecycle** (a 23-record chain; each record links to its predecessor by digest) and **ecosystem** (each record names its stakeholders and the evidence they contributed).
 
 ## 1. The chain
 
@@ -22,7 +22,7 @@ Each record carries:
 
 ```bash
 python uc30/build_chain.py              # rebuild 12 records + chain.json
-python uc30/verify_chain.py --self-test # 12/12 linked + tamper control
+python uc30/verify_chain.py --self-test # 23/23 linked + tamper control
 ```
 
 Output:

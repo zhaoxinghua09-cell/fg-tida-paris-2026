@@ -65,7 +65,7 @@
 
 | Dimension | UC30 | Best neighbour / external | Verdict |
 |---|---|---|---|
-| Lifecycle stages covered | **12/12** (concept → retirement) | #42/#44/#49/#77: 1–3 stages each | **lead** |
+| Lifecycle stages covered | **23/23** (concept → retirement) | #42/#44/#49/#77: 1–3 stages each | **lead** |
 | Runnable fixtures | **52** records / 15 suites | #42: anchor code in 4 repos; #77: one predicate link | **lead on breadth** |
 | Negative controls | 1 tamper control + 12 deliberate defects | not stated in neighbours | **lead** |
 | Check count | **19** checks / 25 reason codes | ACS: one predicate; in-toto: one predicate | **lead on stage checks** |
@@ -133,7 +133,7 @@ None of the 12 carries a runnable, negative-controlled, stage-complete record se
 
 ## 11. Updated verdict
 
-- **Lead**: only object in this register with 12/12 lifecycle stages, 91 records across 15 suites, 21 checks, a negative control that fails, and three Python versions green.
+- **Lead**: only object in this register with 23/23 lifecycle stages, 91 records across 15 suites, 21 checks, a negative control that fails, and three Python versions green.
 - **Lag**: #44 has more requirement rows (12 vs 5)，我们自己 11 月底那版也有 8 行；#77 有直连 in-toto 的 predicate；外部独立复跑与采用，包括我们在内全是 0。
 - **Do not write**: "state of the art", "adopted", "independently verified". Write: "stage-complete record profile, clean-room reproducible, external run still 0".
 

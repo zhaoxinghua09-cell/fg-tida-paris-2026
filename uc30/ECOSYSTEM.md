@@ -31,7 +31,7 @@
 
 ## Full-chain artifact
 
-`uc30/CHAIN.md` links all 12 stage records by predecessor digest and names the parties in each; `python uc30/verify_chain.py --self-test` returns 12/12 and rejects a tampered chain.
+`uc30/CHAIN.md` links all 23 stage records by predecessor digest and names the parties in each; `python uc30/verify_chain.py --self-test` returns 23/23 and rejects a tampered chain.
 
 ## Remaining (not a party gap)
 
