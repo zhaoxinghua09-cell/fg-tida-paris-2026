@@ -1,0 +1,175 @@
+{
+ "dir": "work\\itu-paris-contribution-20261110",
+ "checkedAt": "2026-12-11T00:52:59.024Z",
+ "gates": [
+  {
+   "id": "P1",
+   "name": "专家走流程/账号对表",
+   "ok": true,
+   "detail": "存在",
+   "v2": false,
+   "warn": false
+  },
+  {
+   "id": "P2",
+   "name": "全面调研",
+   "ok": true,
+   "detail": "一手源 2 条，含日期与 NV｜v2 将 FAIL（历史件仅告警）",
+   "v2": true,
+   "warn": true
+  },
+  {
+   "id": "P3",
+   "name": "红队测试",
+   "ok": true,
+   "detail": "四视角+处置+负控",
+   "v2": true,
+   "warn": false
+  },
+  {
+   "id": "P4",
+   "name": "外人零凭据实测",
+   "ok": true,
+   "detail": "干净环境+全量+负控｜v2 将 FAIL（历史件仅告警）",
+   "v2": true,
+   "warn": true
+  },
+  {
+   "id": "P5",
+   "name": "外部 AI 全量实跑",
+   "ok": true,
+   "detail": "模型+日期+6 条+哈希｜v2 将 FAIL（历史件仅告警）",
+   "v2": true,
+   "warn": true
+  },
+  {
+   "id": "P6",
+   "name": "引用链接直达",
+   "ok": true,
+   "detail": "14 条全部 200 且消息级直达｜v2 将 FAIL（历史件仅告警）",
+   "v2": true,
+   "warn": true
+  },
+  {
+   "id": "P7",
+   "name": "可视化",
+   "ok": true,
+   "detail": "1 个非占位图，数据可追于 publish-manifest.json",
+   "v2": true,
+   "warn": false
+  },
+  {
+   "id": "P8",
+   "name": "GitHub 外人角度实测",
+   "ok": true,
+   "detail": "匿名 clone + pin + 命令/哈希 + 负控",
+   "v2": true,
+   "warn": false
+  },
+  {
+   "id": "P9",
+   "name": "证据标注",
+   "ok": true,
+   "detail": "档位 27 处、15 行表",
+   "v2": true,
+   "warn": false
+  },
+  {
+   "id": "P10",
+   "name": "L3 单件授权",
+   "ok": true,
+   "detail": "授权绑定 sha256 ｜v2 将 FAIL（历史件仅告警）",
+   "v2": true,
+   "warn": true
+  },
+  {
+   "id": "P11",
+   "name": "回源核验",
+   "ok": true,
+   "detail": "14 处可定位源、21 行",
+   "v2": true,
+   "warn": false
+  },
+  {
+   "id": "P12",
+   "name": "权属与锚定",
+   "ok": true,
+   "detail": "短式权利行",
+   "v2": false,
+   "warn": false
+  },
+  {
+   "id": "P17",
+   "name": "零上下文评审（Goldfish pass）",
+   "ok": true,
+   "detail": "20 条批评 + 处置（6 个视角，零上下文已声明）",
+   "v2": true,
+   "warn": false
+  },
+  {
+   "id": "P16",
+   "name": "统计与评委诚实",
+   "ok": true,
+   "detail": "含样本量/置信水平/（如适用）kappa 数值",
+   "v2": true,
+   "warn": false
+  },
+  {
+   "id": "P15",
+   "name": "发布物清单（manifest）",
+   "ok": false,
+   "detail": "缺键: 无 或非法状态",
+   "v2": true,
+   "warn": false
+  },
+  {
+   "id": "P21",
+   "name": "九项基本要求对账",
+   "ok": true,
+   "detail": "九项齐备且证据在位",
+   "v2": true,
+   "warn": false
+  },
+  {
+   "id": "P13",
+   "name": "专家签署与流程留痕",
+   "ok": true,
+   "detail": "有具名专家签署件",
+   "v2": true,
+   "warn": false
+  },
+  {
+   "id": "P14",
+   "name": "对外主张的证据等级",
+   "ok": true,
+   "detail": "未声称独立/第三方复现（N/A）",
+   "v2": true,
+   "warn": false
+  },
+  {
+   "id": "P18",
+   "name": "证据包自验清单",
+   "ok": true,
+   "detail": "每件证据 sha256 已绑定且校验通过｜v2 将 FAIL（历史件仅告警）",
+   "v2": true,
+   "warn": true
+  },
+  {
+   "id": "P19",
+   "name": "独立性与利益冲突",
+   "ok": true,
+   "detail": "独立性四要素齐全｜v2 将 FAIL（历史件仅告警）",
+   "v2": true,
+   "warn": true
+  },
+  {
+   "id": "P20",
+   "name": "复跑稳定性",
+   "ok": true,
+   "detail": "两次复跑哈希一致｜v2 将 FAIL（历史件仅告警）",
+   "v2": true,
+   "warn": true
+  }
+ ],
+ "verdict": "BLOCKED"
+}

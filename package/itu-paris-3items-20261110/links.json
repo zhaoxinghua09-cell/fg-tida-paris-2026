@@ -1,0 +1,86 @@
+[
+ {
+  "url": "https://www.itu.int/md/T25-TSB-CIR-0179/en",
+  "status": 200,
+  "what": "Circular 179 落地页（Date 2026-10-05 / Posted 2026-10-19 / Public）",
+  "checked": "2026-11-10"
+ },
+ {
+  "url": "https://www.itu.int/en/ITU-T/focusgroups/tida/Pages/ToR.aspx",
+  "status": 200,
+  "what": "FG-TIDA ToR（§2 排除项与 A.7 非重复条款；§3.1/§3.3/§4.3）",
+  "checked": "2026-11-10"
+ },
+ {
+  "url": "https://www.itu.int/en/ITU-T/focusgroups/tida/Pages/default.aspx",
+  "status": 200,
+  "what": "FG-TIDA 主页（注册强制、GitHub space、第二会期）",
+  "checked": "2026-11-10"
+ },
+ {
+  "url": "https://www.itu.int/rec/T-REC-A.7",
+  "status": 200,
+  "what": "Recommendation ITU-T A.7 (08/24)，in force",
+  "checked": "2026-11-10"
+ },
+ {
+  "url": "https://github.com/FG-TIDA",
+  "status": 200,
+  "what": "Circular §7 所称 focus group's GitHub page（org，8 仓）",
+  "checked": "2026-11-10"
+ },
+ {
+  "url": "https://github.com/FG-TIDA/spec-template",
+  "status": 200,
+  "what": "Circular §7 所称 dedicated page（投稿模板，Sphinx/RST）",
+  "checked": "2026-11-10"
+ },
+ {
+  "url": "https://fg-tida.github.io/.github/",
+  "status": 200,
+  "what": "官方 How to contribute（spec-template → DataTracker 表单）",
+  "checked": "2026-11-10"
+ },
+ {
+  "url": "https://www.rfc-editor.org/info/rfc8785/",
+  "status": 200,
+  "what": "RFC 8785（仅作 related work，未采用）",
+  "checked": "2026-11-10"
+ },
+ {
+  "url": "https://github.com/FG-TIDA/themes/issues/5",
+  "status": 200,
+  "what": "themes#5 Provenance of Authority for Agentic AI（conferral record）",
+  "checked": "2026-11-10"
+ },
+ {
+  "url": "https://github.com/FG-TIDA/themes/issues/42",
+  "status": 200,
+  "what": "themes#42 Evidence Grading for Verifier Decisions",
+  "checked": "2026-11-10"
+ },
+ {
+  "url": "https://github.com/FG-TIDA/themes/issues/43",
+  "status": 200,
+  "what": "themes#43 Evidence-Graded Authorization Verdicts",
+  "checked": "2026-11-10"
+ },
+ {
+  "url": "https://github.com/FG-TIDA/themes/issues/59",
+  "status": 200,
+  "what": "themes#59 Agentic AI trust control plane（ToR A.2.7 提案）",
+  "checked": "2026-11-10"
+ },
+ {
+  "url": "https://github.com/FG-TIDA/themes/issues/60",
+  "status": 200,
+  "what": "themes#60 Inputs the enforcement point reads at decision time",
+  "checked": "2026-11-10"
+ },
+ {
+  "url": "https://github.com/FG-TIDA/themes/pull/15",
+  "status": 200,
+  "what": "themes PR #15 Provenance of Authority（originating issue #5）",
+  "checked": "2026-11-10"
+ }
+]

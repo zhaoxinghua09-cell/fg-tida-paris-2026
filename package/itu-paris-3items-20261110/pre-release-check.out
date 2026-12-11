@@ -1,0 +1,24 @@
+发布前审查 · work\itu-paris-contribution-20261110
+[PASS] P1 专家走流程/账号对表 — 存在
+[WARN] P2 全面调研 — 一手源 2 条，含日期与 NV｜v2 将 FAIL（历史件仅告警）
+[PASS] P3 红队测试 — 四视角+处置+负控
+[WARN] P4 外人零凭据实测 — 干净环境+全量+负控｜v2 将 FAIL（历史件仅告警）
+[WARN] P5 外部 AI 全量实跑 — 模型+日期+6 条+哈希｜v2 将 FAIL（历史件仅告警）
+[WARN] P6 引用链接直达 — 14 条全部 200 且消息级直达｜v2 将 FAIL（历史件仅告警）
+[WARN] P7 可视化 — 1 个非占位图，数据可追于 ｜v2 将 FAIL（历史件仅告警）
+[PASS] P8 GitHub 外人角度实测 — 匿名 clone + pin + 命令/哈希 + 负控
+[PASS] P9 证据标注 — 档位 27 处、15 行表
+[WARN] P10 L3 单件授权 — 授权绑定 sha256 ｜v2 将 FAIL（历史件仅告警）
+[PASS] P11 回源核验 — 14 处可定位源、21 行
+[PASS] P12 权属与锚定 — 短式权利行
+[PASS] P17 零上下文评审（Goldfish pass） — 20 条批评 + 处置（6 个视角，零上下文已声明）
+[PASS] P16 统计与评委诚实 — 含样本量/置信水平/（如适用）kappa 数值
+[WARN] P15 发布物清单（manifest） — manifest 覆盖 21 门；NV=NV,NV｜v2 将 FAIL（历史件仅告警）
+[WARN] P21 九项基本要求对账 — 缺 basic_requirements（九项）（历史件仅告警）
+[FAIL] P13 专家签署与流程留痕 — manifest 标记 P13=NV（发送字节待人工逐字确认）
+[PASS] P14 对外主张的证据等级 — 未声称独立/第三方复现（N/A）
+[WARN] P18 证据包自验清单 — 每件证据 sha256 已绑定且校验通过｜v2 将 FAIL（历史件仅告警）
+[WARN] P19 独立性与利益冲突 — 独立性四要素齐全｜v2 将 FAIL（历史件仅告警）
+[WARN] P20 复跑稳定性 — 两次复跑哈希一致｜v2 将 FAIL（历史件仅告警）
+
+VERDICT: BLOCKED (1 门未过)
