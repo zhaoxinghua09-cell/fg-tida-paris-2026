@@ -1,0 +1,107 @@
+{
+ "batch": {
+  "batch_id": "b-fx_lc_usability_missing",
+  "committed_at": "2026-12-10T09:00:00Z",
+  "leaves": [
+   {
+    "artifact_sha256": "62544f7022f0f81a28720ff18defe9425f81876f5a1d4b2fc2210af6119b7e19",
+    "item_id": "d1"
+   },
+   {
+    "artifact_sha256": "c6c5d3872c9aa7eae498f1c5a351dbaf7d8937fe80df575e81b0b64477c35638",
+    "item_id": "d2"
+   }
+  ]
+ },
+ "case": "fx_lc_usability_missing",
+ "claims": {
+  "d1": {
+   "basis": "bytes hashed into the batch",
+   "claim": "the d1 artefact for stage usability exists under grant g-1",
+   "source": "synthetic note d1"
+  },
+  "d2": {
+   "basis": "bytes hashed into the batch",
+   "claim": "the d2 artefact for stage usability exists under grant g-1",
+   "source": "synthetic note d2"
+  }
+ },
+ "device_class": "IIb",
+ "device_context": "synthetic-vv-device",
+ "evidence": [
+  {
+   "artifact_sha256": "62544f7022f0f81a28720ff18defe9425f81876f5a1d4b2fc2210af6119b7e19",
+   "authority_ref": "g-1",
+   "item_id": "d1",
+   "kind": "draft-deliverable",
+   "produced_at": "2026-12-08T09:10:00Z",
+   "produced_by": "a1",
+   "state_version": "psv-07"
+  },
+  {
+   "artifact_sha256": "c6c5d3872c9aa7eae498f1c5a351dbaf7d8937fe80df575e81b0b64477c35638",
+   "authority_ref": "g-1",
+   "item_id": "d2",
+   "kind": "verification-note",
+   "produced_at": "2026-12-09T13:40:00Z",
+   "produced_by": "a2",
+   "state_version": "psv-07"
+  }
+ ],
+ "grant": {
+  "expires_at": "2026-12-20T00:00:00Z",
+  "gate_version": "gate-0.3",
+  "grant_id": "g-1",
+  "granted_by": "h1",
+  "grantee": "a1",
+  "issued_at": "2026-11-20T08:00:00Z",
+  "scope": [
+   "prepare-deliverable",
+   "record-verification",
+   "accountable-release"
+  ]
+ },
+ "lifecycle": {
+  "predecessor": "uc30://record/fx_lc_pccp_missing",
+  "predecessor_digest": "sha256:d5b877edf1f02354562127cc1c32de1a15c73f6968bd55ef16a9e539aa7204cf",
+  "provided": {
+   "use_specification": "d1",
+   "hazard_related_use_scenarios": "d2"
+  },
+  "requirements": [
+   "use_specification",
+   "hazard_related_use_scenarios",
+   "summative_evaluation"
+  ],
+  "stage": "usability",
+  "standard_refs": [
+   "IEC 62304:2006+A1 5-7; IEC 62366-1:2015 5"
+  ]
+ },
+ "note": "Synthetic usability fixture for use case 30. No production data.",
+ "registry": {
+  "members": [
+   {
+    "human_owner": "h1",
+    "kind": "agent",
+    "member_id": "a1",
+    "role": "prepare-deliverable"
+   },
+   {
+    "human_owner": "h1",
+    "kind": "agent",
+    "member_id": "a2",
+    "role": "verify-claims"
+   },
+   {
+    "human_owner": "h1",
+    "kind": "human",
+    "member_id": "h1",
+    "role": "accountable-release"
+   }
+  ],
+  "registry_root": "sha256:2ff62a1f615669daddd486af1080cfa8439e5624f58b27260f5a865032a0646d",
+  "team": "team-synthetic"
+ },
+ "subject": "full-lifecycle fixture: pccp stage"
+}

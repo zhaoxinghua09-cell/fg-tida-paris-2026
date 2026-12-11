@@ -1,0 +1,133 @@
+{
+ "batch": {
+  "batch_id": "b-chain_postmarket",
+  "committed_at": "2026-12-10T09:00:00Z",
+  "leaves": [
+   {
+    "artifact_sha256": "d06da5aaa02e1e822b88d5d41d9f61c80e4f6cb8158431e2edc946b7b3f0bfd5",
+    "item_id": "d1"
+   },
+   {
+    "artifact_sha256": "db23c4e1631acc4911929da929035fd28b9810615b3cc76761a1daec35c4dcee",
+    "item_id": "d2"
+   },
+   {
+    "artifact_sha256": "af1ebe3ba0dc2947f2ade51a69f265fc47e661c9c8303ab7595b09f95912d8c8",
+    "item_id": "d3"
+   }
+  ]
+ },
+ "case": "chain_postmarket",
+ "claims": {
+  "d1": {
+   "basis": "bytes hashed into the batch",
+   "claim": "the d1 artefact exists",
+   "source": "synthetic note d1"
+  },
+  "d2": {
+   "basis": "bytes hashed into the batch",
+   "claim": "the d2 artefact exists",
+   "source": "synthetic note d2"
+  },
+  "d3": {
+   "basis": "bytes hashed into the batch",
+   "claim": "the d3 artefact exists",
+   "source": "synthetic note d3"
+  }
+ },
+ "device_class": "IIb",
+ "device_context": "synthetic-full-chain",
+ "evidence": [
+  {
+   "artifact_sha256": "d06da5aaa02e1e822b88d5d41d9f61c80e4f6cb8158431e2edc946b7b3f0bfd5",
+   "authority_ref": "g-1",
+   "item_id": "d1",
+   "kind": "draft-deliverable",
+   "produced_at": "2026-12-08T09:10:00Z",
+   "produced_by": "a1",
+   "state_version": "psv-07"
+  },
+  {
+   "artifact_sha256": "db23c4e1631acc4911929da929035fd28b9810615b3cc76761a1daec35c4dcee",
+   "authority_ref": "g-1",
+   "item_id": "d2",
+   "kind": "verification-note",
+   "produced_at": "2026-12-09T13:40:00Z",
+   "produced_by": "a2",
+   "state_version": "psv-07"
+  },
+  {
+   "artifact_sha256": "af1ebe3ba0dc2947f2ade51a69f265fc47e661c9c8303ab7595b09f95912d8c8",
+   "authority_ref": "g-1",
+   "item_id": "d3",
+   "kind": "release-block-decision",
+   "produced_at": "2026-12-10T08:30:00Z",
+   "produced_by": "h1",
+   "state_version": "psv-07"
+  }
+ ],
+ "grant": {
+  "expires_at": "2026-12-20T00:00:00Z",
+  "gate_version": "gate-0.3",
+  "grant_id": "g-1",
+  "granted_by": "h1",
+  "grantee": "a1",
+  "issued_at": "2026-11-20T08:00:00Z",
+  "scope": [
+   "prepare-deliverable",
+   "record-verification",
+   "accountable-release"
+  ]
+ },
+ "lifecycle": {
+  "passport_root": "sha256:9f8301dc9c27a4846180ee06965104f3c28a9ac1a7caab08d7722fefa61c2439",
+  "predecessor": "chains/full/registration.json",
+  "predecessor_digest": "sha256:1369b830c204ba0d29625b77fa7d8d9feeb8ed840c5e9223ae0bbb736d057524",
+  "provided": {
+   "pms_report": "d1",
+   "trend_report": "d3",
+   "vigilance_record": "d2"
+  },
+  "requirements": [
+   "pms_report",
+   "vigilance_record",
+   "trend_report"
+  ],
+  "stage": "postmarket",
+  "stakeholder_evidence": {
+   "distributor": "d2",
+   "hospital": "d1"
+  },
+  "stakeholders": [
+   "hospital",
+   "distributor"
+  ],
+  "subject_id": "dev-ip400"
+ },
+ "note": "Synthetic full-chain record. No production data.",
+ "registry": {
+  "members": [
+   {
+    "human_owner": "h1",
+    "kind": "agent",
+    "member_id": "a1",
+    "role": "prepare-deliverable"
+   },
+   {
+    "human_owner": "h1",
+    "kind": "agent",
+    "member_id": "a2",
+    "role": "verify-claims"
+   },
+   {
+    "human_owner": "h1",
+    "kind": "human",
+    "member_id": "h1",
+    "role": "accountable-release"
+   }
+  ],
+  "registry_root": "sha256:2ff62a1f615669daddd486af1080cfa8439e5624f58b27260f5a865032a0646d",
+  "team": "team-synthetic"
+ },
+ "subject": "full-chain postmarket record"
+}

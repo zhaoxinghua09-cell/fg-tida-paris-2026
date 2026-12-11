@@ -1,0 +1,126 @@
+{
+ "batch": {
+  "batch_id": "b-fx_lc_udi",
+  "committed_at": "2026-12-10T09:00:00Z",
+  "leaves": [
+   {
+    "artifact_sha256": "e0dcd72221f55a263e9200bd976ff58267eb92f2a374807aaa10cf9f245fdcde",
+    "item_id": "d1"
+   },
+   {
+    "artifact_sha256": "539ac1db6bdd2bb305de9074681a02670642764511dc77ffaf475ba7b14db5a2",
+    "item_id": "d2"
+   },
+   {
+    "artifact_sha256": "d4cfe6fcaf7aeb6a5966971daae6a2d474dffa0de65e42ab803784e2839da4e0",
+    "item_id": "d3"
+   }
+  ]
+ },
+ "case": "fx_lc_udi",
+ "claims": {
+  "d1": {
+   "basis": "bytes hashed into the batch",
+   "claim": "the d1 artefact for stage udi exists under grant g-1",
+   "source": "synthetic note d1"
+  },
+  "d2": {
+   "basis": "bytes hashed into the batch",
+   "claim": "the d2 artefact for stage udi exists under grant g-1",
+   "source": "synthetic note d2"
+  },
+  "d3": {
+   "basis": "bytes hashed into the batch",
+   "claim": "the d3 artefact for stage udi exists under grant g-1",
+   "source": "synthetic note d3"
+  }
+ },
+ "device_class": "IIb",
+ "device_context": "synthetic-vv-device",
+ "evidence": [
+  {
+   "artifact_sha256": "e0dcd72221f55a263e9200bd976ff58267eb92f2a374807aaa10cf9f245fdcde",
+   "authority_ref": "g-1",
+   "item_id": "d1",
+   "kind": "draft-deliverable",
+   "produced_at": "2026-12-08T09:10:00Z",
+   "produced_by": "a1",
+   "state_version": "psv-07"
+  },
+  {
+   "artifact_sha256": "539ac1db6bdd2bb305de9074681a02670642764511dc77ffaf475ba7b14db5a2",
+   "authority_ref": "g-1",
+   "item_id": "d2",
+   "kind": "verification-note",
+   "produced_at": "2026-12-09T13:40:00Z",
+   "produced_by": "a2",
+   "state_version": "psv-07"
+  },
+  {
+   "artifact_sha256": "d4cfe6fcaf7aeb6a5966971daae6a2d474dffa0de65e42ab803784e2839da4e0",
+   "authority_ref": "g-1",
+   "item_id": "d3",
+   "kind": "release-block-decision",
+   "produced_at": "2026-12-10T08:30:00Z",
+   "produced_by": "h1",
+   "state_version": "psv-07"
+  }
+ ],
+ "grant": {
+  "expires_at": "2026-12-20T00:00:00Z",
+  "gate_version": "gate-0.3",
+  "grant_id": "g-1",
+  "granted_by": "h1",
+  "grantee": "a1",
+  "issued_at": "2026-11-20T08:00:00Z",
+  "scope": [
+   "prepare-deliverable",
+   "record-verification",
+   "accountable-release"
+  ]
+ },
+ "lifecycle": {
+  "predecessor": "uc30://record/fx_lc_pccp",
+  "predecessor_digest": "sha256:d5b877edf1f02354562127cc1c32de1a15c73f6968bd55ef16a9e539aa7204cf",
+  "provided": {
+   "udi_di_assignment": "d1",
+   "udi_pi_rules": "d2",
+   "udi_label_verification": "d3"
+  },
+  "requirements": [
+   "udi_di_assignment",
+   "udi_pi_rules",
+   "udi_label_verification"
+  ],
+  "stage": "udi",
+  "standard_refs": [
+   "IEC 62304:2006+A1 5-7; IEC 62366-1:2015 5"
+  ]
+ },
+ "note": "Synthetic udi fixture for use case 30. No production data.",
+ "registry": {
+  "members": [
+   {
+    "human_owner": "h1",
+    "kind": "agent",
+    "member_id": "a1",
+    "role": "prepare-deliverable"
+   },
+   {
+    "human_owner": "h1",
+    "kind": "agent",
+    "member_id": "a2",
+    "role": "verify-claims"
+   },
+   {
+    "human_owner": "h1",
+    "kind": "human",
+    "member_id": "h1",
+    "role": "accountable-release"
+   }
+  ],
+  "registry_root": "sha256:2ff62a1f615669daddd486af1080cfa8439e5624f58b27260f5a865032a0646d",
+  "team": "team-synthetic"
+ },
+ "subject": "full-lifecycle fixture: pccp stage"
+}

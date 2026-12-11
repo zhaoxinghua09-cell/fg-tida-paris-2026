@@ -1,0 +1,126 @@
+{
+ "batch": {
+  "batch_id": "b-fx_lc_design_transfer",
+  "committed_at": "2026-12-10T09:00:00Z",
+  "leaves": [
+   {
+    "artifact_sha256": "5bba0512d83e5b4c2979fbb08b397d1ec875b2035793bfd6175087d6439f88ac",
+    "item_id": "d1"
+   },
+   {
+    "artifact_sha256": "331384dc13b61ecd6ddb67d022e7ed2643c587baa977a3ca929f993463e9f1e3",
+    "item_id": "d2"
+   },
+   {
+    "artifact_sha256": "6c14a3850d36fa93631808e49775099967a580c3756ed20090d4075911e9fc2f",
+    "item_id": "d3"
+   }
+  ]
+ },
+ "case": "fx_lc_design_transfer",
+ "claims": {
+  "d1": {
+   "basis": "bytes hashed into the batch",
+   "claim": "the d1 artefact for stage design_transfer exists under grant g-1",
+   "source": "synthetic note d1"
+  },
+  "d2": {
+   "basis": "bytes hashed into the batch",
+   "claim": "the d2 artefact for stage design_transfer exists under grant g-1",
+   "source": "synthetic note d2"
+  },
+  "d3": {
+   "basis": "bytes hashed into the batch",
+   "claim": "the d3 artefact for stage design_transfer exists under grant g-1",
+   "source": "synthetic note d3"
+  }
+ },
+ "device_class": "IIb",
+ "device_context": "synthetic-vv-device",
+ "evidence": [
+  {
+   "artifact_sha256": "5bba0512d83e5b4c2979fbb08b397d1ec875b2035793bfd6175087d6439f88ac",
+   "authority_ref": "g-1",
+   "item_id": "d1",
+   "kind": "draft-deliverable",
+   "produced_at": "2026-12-08T09:10:00Z",
+   "produced_by": "a1",
+   "state_version": "psv-07"
+  },
+  {
+   "artifact_sha256": "331384dc13b61ecd6ddb67d022e7ed2643c587baa977a3ca929f993463e9f1e3",
+   "authority_ref": "g-1",
+   "item_id": "d2",
+   "kind": "verification-note",
+   "produced_at": "2026-12-09T13:40:00Z",
+   "produced_by": "a2",
+   "state_version": "psv-07"
+  },
+  {
+   "artifact_sha256": "6c14a3850d36fa93631808e49775099967a580c3756ed20090d4075911e9fc2f",
+   "authority_ref": "g-1",
+   "item_id": "d3",
+   "kind": "release-block-decision",
+   "produced_at": "2026-12-10T08:30:00Z",
+   "produced_by": "h1",
+   "state_version": "psv-07"
+  }
+ ],
+ "grant": {
+  "expires_at": "2026-12-20T00:00:00Z",
+  "gate_version": "gate-0.3",
+  "grant_id": "g-1",
+  "granted_by": "h1",
+  "grantee": "a1",
+  "issued_at": "2026-11-20T08:00:00Z",
+  "scope": [
+   "prepare-deliverable",
+   "record-verification",
+   "accountable-release"
+  ]
+ },
+ "lifecycle": {
+  "predecessor": "uc30://record/fx_lc_pccp",
+  "predecessor_digest": "sha256:d5b877edf1f02354562127cc1c32de1a15c73f6968bd55ef16a9e539aa7204cf",
+  "provided": {
+   "transfer_plan": "d1",
+   "transfer_acceptance": "d2",
+   "production_equivalence": "d3"
+  },
+  "requirements": [
+   "transfer_plan",
+   "transfer_acceptance",
+   "production_equivalence"
+  ],
+  "stage": "design_transfer",
+  "standard_refs": [
+   "IEC 62304:2006+A1 5-7; IEC 62366-1:2015 5"
+  ]
+ },
+ "note": "Synthetic design_transfer fixture for use case 30. No production data.",
+ "registry": {
+  "members": [
+   {
+    "human_owner": "h1",
+    "kind": "agent",
+    "member_id": "a1",
+    "role": "prepare-deliverable"
+   },
+   {
+    "human_owner": "h1",
+    "kind": "agent",
+    "member_id": "a2",
+    "role": "verify-claims"
+   },
+   {
+    "human_owner": "h1",
+    "kind": "human",
+    "member_id": "h1",
+    "role": "accountable-release"
+   }
+  ],
+  "registry_root": "sha256:2ff62a1f615669daddd486af1080cfa8439e5624f58b27260f5a865032a0646d",
+  "team": "team-synthetic"
+ },
+ "subject": "full-lifecycle fixture: pccp stage"
+}

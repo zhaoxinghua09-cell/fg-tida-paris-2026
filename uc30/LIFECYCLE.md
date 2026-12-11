@@ -1,9 +1,11 @@
-# UC30 full-lifecycle coverage — twelve stages (2026-11-29)
+# UC30 lifecycle coverage — 28 stages (2026-11-29)
 
-> Scope: one synthetic fixture per lifecycle stage. Each record declares its stage, the evidence names that stage requires, and the predecessor record. `check_uc30.py` now checks three lifecycle fields on top of the twelve record-integrity fields: `stage_declared`, `stage_evidence`, `stage_trace`.
+> Scope: one synthetic fixture per lifecycle stage. Each record declares its stage, the evidence names that stage requires, and the predecessor record. `check_uc30.py` now checks three lifecycle fields on top of the 21 record-integrity fields: `stage_declared`, `stage_evidence`, `stage_trace`.
 > This makes the **record unit** lifecycle-addressable. It does not make a device or a QMS compliant, and it is not a regulatory finding.
 
 ## Stage table
+
+> The 12 main-chain stages are shown below. The 12 cross-cutting stages and the 4 extension stages (`design_transfer`, `udi`, `pmcf`, `usability`) are listed in `STAGES`; each has a positive and a `_missing` fixture (101 total). This table is not the whole 28-stage list.
 
 | # | Stage | Anchor (documentary) | Fixture | Verdict | What it proves | Not covered by this fixture |
 |---|---|---|---|---|---|---|
@@ -22,19 +24,19 @@
 
 ## What changed in the instrument
 
-- `lifecycle` is an **optional** object in `schema/evidence_record.schema.json`; records without it remain valid (the original 93 fixtures are unchanged).
+- `lifecycle` is an **optional** object in `schema/evidence_record.schema.json`; records without it remain valid (records without a lifecycle object remain valid).
 - Three fields appended to `SEQ`: `stage_declared`, `stage_evidence`, `stage_trace`. Total 15 fields.
 - Four new reason codes: `STAGE_EVIDENCE_MISSING`, `STAGE_TRACE_MISSING`, `STAKEHOLDER_EVIDENCE_MISSING`, `PREDECESSOR_DIGEST_MISSING`.
-- `build_lifecycle_fixtures.py` regenerates the twelve fixtures deterministically.
+- `build_lifecycle_fixtures.py` regenerates the 101 fixtures deterministically.
 
 ## Run
 
 ```bash
 python uc30/build_lifecycle_fixtures.py
-python uc30/check_uc30.py --self-test     # 50/50
-python uc30/check_uc30.py --metric        # 50 artefacts, reason-code histogram
-python uc30/check_uc30.py --fields        # 45 × 16 grid
-python uc30/check_uc30.py --report        # 1953 field slots
+python uc30/check_uc30.py --self-test     # 101/101
+python uc30/check_uc30.py --metric        # 101 artefacts, reason-code histogram
+python uc30/check_uc30.py --fields        # 101 × 21 grid
+python uc30/check_uc30.py --report        # 2121 field slots
 ```
 
 ## Regulatory anchors (2026-11-29, documentary only)

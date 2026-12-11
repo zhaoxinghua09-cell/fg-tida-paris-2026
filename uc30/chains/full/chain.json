@@ -24,7 +24,11 @@
   "packaging_transport",
   "supplier_change",
   "multi_jurisdiction",
-  "pccp"
+  "pccp",
+  "design_transfer",
+  "udi",
+  "pmcf",
+  "usability"
  ],
  "records": [
   "sha256:67a5786445fa961d6c53f8c4ff93564dd0571210fd9ee35acdb9aec79a9cb314",
@@ -50,9 +54,13 @@
   "sha256:639be1c9d10ff8fc4cb01127605f7d0511d19535750004bc755fe4d169623f79",
   "sha256:555fbe7c18c623b335552ff1d314b275590d0b0a328a72fabb8aafc5dbae3ae0",
   "sha256:8109da3ac2cf438f86d1fbcdeb01ff8d17f608a2846962c3fd25189e8aa18cad",
-  "sha256:919e90e7922dc346979de4738bc5e1393f2dfb7a1c8af18e7f75eb426da5811a"
+  "sha256:919e90e7922dc346979de4738bc5e1393f2dfb7a1c8af18e7f75eb426da5811a",
+  "sha256:d8183da7eb7c23381fd07425585b9ed149ef6ea29275c6adcc5c7ddf6f2bc6e3",
+  "sha256:9acac5accd64c36b141a62d2f5e5467b599b3ea3fa634f60c8e37950d1751ad2",
+  "sha256:00b8412b69d39f4fde8086e34d56ee5d7a5e1e0187589327476b90be9e4a1f41",
+  "sha256:efdba9cd589b4314c78df4e346038d6b973f3e105e93174c657f6272c9f0b318"
  ],
- "chain_root": "sha256:663baf78314079ea1931d6a754134957cc1b1afe024d930c66dfb3ca285fb26f",
+ "chain_root": "sha256:08d6229949b64b668bc5130cd14a5697e02c79f3d87682b1ad5c0085ceef6ff9",
  "subject_id": "dev-ip400",
  "passport_root": "sha256:9f8301dc9c27a4846180ee06965104f3c28a9ac1a7caab08d7722fefa61c2439"
 }

@@ -76,13 +76,13 @@
 
 ## 6. What "超越" means here — and what it does not
 
-- **Means**: UC30 is the only object in this register that covers all 24 lifecycle stages with a runnable, negative-controlled record set (93 fixtures, 21 checks, 3 Python versions).
+- **Means**: UC30 is the only object in this register that covers all 24 lifecycle stages with a runnable, negative-controlled record set (101 fixtures, 21 checks, 3 Python versions).
 - **Does not mean**: better requirements (44/77 have more rows), better standard integration (77), or adoption (nobody has it). Do not write "state of the art" without the qualifier.
 
 ## 7. Changes this scan drives
 
-1. Pages: "93 fixtures · 6 classes · **24 stages**"; checker "21 checks".
-2. `RUN_RECORD.md`: 93 fixtures, 21 checks, 25 reason codes.
+1. Pages: "101 fixtures · 6 classes · **24 stages**"; checker "21 checks".
+2. `RUN_RECORD.md`: 101 fixtures, 21 checks, 25 reason codes.
 3. `OUTSIDER.md`: clean-room 11/11 and a negative control; its 50/50 row is a 2026-11 count, not the current 93.
 4. Open a follow-up: add AI Act Art. 9/12/72 and ISO/IEC 42001/EN 18286 anchors to `LIFECYCLE.md` (documentary only).
 5. Open a follow-up: a formal crosswalk to in-toto eval-result (one row in `claims_map.json`), not a claim of replacement.
@@ -133,7 +133,7 @@ None of the 12 carries a runnable, negative-controlled, stage-complete record se
 
 ## 11. Updated verdict
 
-- **Lead**: only object in this register with 24/24 lifecycle stages, 93 records across 15 suites, 21 checks, a negative control that fails, and three Python versions green.
+- **Lead**: only object in this register with 24/24 lifecycle stages, 101 records across 15 suites, 21 checks, a negative control that fails, and three Python versions green.
 - **Lag**: #44 has more requirement rows (12 vs 5)，我们自己 11 月底那版也有 8 行；#77 有直连 in-toto 的 predicate；外部独立复跑与采用，包括我们在内全是 0。
 - **Do not write**: "state of the art", "adopted", "independently verified". Write: "stage-complete record profile, clean-room reproducible, external run still 0".
 

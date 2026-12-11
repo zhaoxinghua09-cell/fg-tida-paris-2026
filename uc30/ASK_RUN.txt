@@ -1,4 +1,4 @@
-# Ask one person to run it — twelve lines, nothing else
+﻿# Ask one person to run it — twelve lines, nothing else
 
 Send this. Do not paraphrase it, and do not add a claim about what the result will show.
 
@@ -16,7 +16,7 @@ python check_uc30.py --self-test
 python check_uc30.py --report
 ```
 
-The first should print `self-test 93/93 as expected`. The second writes `uc30_report.json`. There are 93
+The first should print `self-test 101/101 as expected`. The second writes `uc30_report.json`. There are 101
 synthetic records and 21 field checks; 25 reason codes, 19 of which a fixture must fail on. I expect it to pass, because I
 wrote both the records and the checks — that is exactly why your run matters more than mine.
 
