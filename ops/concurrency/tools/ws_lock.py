@@ -27,14 +27,32 @@ LOCKDIR = os.path.join(ROOT, '.state', 'locks')
 DEFAULT_TTL = 120  # minutes
 
 
+def session_tag():
+    sid = os.environ.get('DSH_SESSION_ID')
+    return sid.replace('session-', '')[:8] if sid else ''
+
+
 def holder_default():
     # Keep the holder ASCII-only: Windows hostnames are often non-ASCII and would end up
     # mojibake in the lock file and in console output.
     host = socket.gethostname().encode('ascii', 'ignore').decode('ascii') or 'host'
-    sid = os.environ.get('DSH_SESSION_ID')
-    if sid:
-        return sid.replace('session-', '')[:8] + '@' + host
+    tag = session_tag()
+    if tag:
+        return tag + '@' + host
     return '%s:%d' % (host, os.getpid())
+
+
+def qualify(holder):
+    """Append the session id to a hand-supplied holder.
+
+    Both sessions in this workspace run as agent "lead", so an explicit --holder lead
+    made two different sessions indistinguishable in the lock file (observed 2026-12-11).
+    Qualifying it keeps the human-readable part and adds the discriminator.
+    """
+    tag = session_tag()
+    if not tag or '#' in (holder or ''):
+        return holder
+    return '%s#%s' % (holder, tag)
 
 
 def path_for(key):
@@ -128,7 +146,7 @@ def main():
     ap.add_argument('--ttl', type=int, default=DEFAULT_TTL, help='minutes before a lock is considered stale')
     ap.add_argument('--steal', action='store_true', help='take a lock held by another session (say why)')
     a = ap.parse_args()
-    a.holder = a.holder or holder_default()
+    a.holder = qualify(a.holder) if a.holder else holder_default()
     if a.cmd in ('check', 'acquire', 'release') and not a.key:
         print('--key required'); return 2
     return {'status': cmd_status, 'check': cmd_check,

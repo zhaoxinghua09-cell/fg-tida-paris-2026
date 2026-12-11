@@ -1,24 +1,13 @@
-# Concurrency: an advisory lock per shared artefact
+# Ownership: who edits what
 
-Two sessions were editing this workspace at the same time. Nothing was lost — pushes use `base_tree` — but both sides believed their edit was live:
+Two sessions share this workspace. Within one day they duplicated the same reconciliation on `docs/PRE-RELEASE-REVIEW.md` and `tools/render-pre-release-matrix.mjs`, and — because both run as agent `lead` — the lock could not tell them apart.
 
-| evidence | detail |
-|---|---|
-| same file, two writers | `tools/pre-release-check.mjs` edited 17 seconds apart by two sessions |
-| remote moved between read and write | my merge was `24a9d234`; the next push read head `5cdb0609` |
-| PR numbers skipped | #137 then #141; #138–#140 belonged to the other session |
+`docs/OWNERSHIP.md` splits the workspace by **who consumes each artefact**, not by directory, and marks shared files (the gate machinery, `AGENTS.md`, the published mirror) with three rules: append rather than restructure, take the lock before editing, re-read the remote head before publishing.
 
-`ws_lock.py` makes the second writer visible **before** they start: one JSON file per resource under `.state/locks/`, keyed by file or file family.
+## Fix shipped with it
 
-    python tools/ws_lock.py check   --key tools/pre-release-check.mjs   # 0 free/mine, 3 held
-    python tools/ws_lock.py acquire --key tools/pre-release-check.mjs --why "P21 fix"
-    python tools/ws_lock.py release --key tools/pre-release-check.mjs
-    python tools/ws_lock.py status
+`ws_lock.py` now qualifies a hand-supplied holder with the session id: `--holder lead` is stored as `lead#4739a381`. Before this, both sessions wrote the same holder string and each believed it held the lock.
 
-- holder = first 8 chars of `DSH_SESSION_ID` + ASCII hostname;
-- TTL 120 minutes: a stale lock is taken over automatically with a printed warning, so a crashed session does not block the workspace;
-- `--steal "<reason>"` only when the other session is confirmed gone.
+## Status of the split
 
-It is advisory by design: it does not prevent an edit, it only makes the collision visible. Real protection comes from `base_tree` pushes (never overwrite), the TTL (never deadlock), and this protocol (never forget).
-
-Verified 2026-12-11: free/mine/held/refused/takeover all behave as stated (see `docs/CONCURRENCY-PROTOCOL.md` §六).
+The division is a **proposal** — the other session has not confirmed it. What is already enforced is the mechanical part: distinguishable holders, TTL takeover, and `base_tree` pushes that never overwrite.
