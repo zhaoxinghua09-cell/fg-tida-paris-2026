@@ -1,0 +1,3 @@
+[console_scripts]
+uc30 = uc30.cli:main
+uc30-mcp = uc30.uc30_mcp:main

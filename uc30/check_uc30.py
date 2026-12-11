@@ -57,6 +57,10 @@ STAGES = {
     'supplier_change': ['change_request', 'impact_assessment', 'change_approval'],
     'multi_jurisdiction': ['jurisdiction_map', 'local_requirements', 'cross_border_review'],
     'pccp': ['modification_description', 'impact_assessment', 'verification_plan'],
+    'design_transfer': ['transfer_plan', 'transfer_acceptance', 'production_equivalence'],
+    'udi': ['udi_di_assignment', 'udi_pi_rules', 'udi_label_verification'],
+    'pmcf': ['pmcf_plan', 'pmcf_data', 'pmcf_report'],
+    'usability': ['use_specification', 'hazard_related_use_scenarios', 'summative_evaluation'],
 }
 
 

@@ -1,0 +1,135 @@
+{
+ "batch": {
+  "batch_id": "b-chain_fsca",
+  "committed_at": "2026-12-10T09:00:00Z",
+  "leaves": [
+   {
+    "artifact_sha256": "cbf8c25956788b384aec13a1cda4516e6438a93de17cc94cf29c05f34762d08d",
+    "item_id": "d1"
+   },
+   {
+    "artifact_sha256": "86bfaaf419c593e15e51a01950c53c79c3cea2f31966df88be7474497f2adb34",
+    "item_id": "d2"
+   },
+   {
+    "artifact_sha256": "aeeaee6f2531e78e8606b8165bc756f3a44984f2c3f303425c0d1bd0fe6dfd5b",
+    "item_id": "d3"
+   }
+  ]
+ },
+ "case": "chain_fsca",
+ "claims": {
+  "d1": {
+   "basis": "bytes hashed into the batch",
+   "claim": "the d1 artefact exists",
+   "source": "synthetic note d1"
+  },
+  "d2": {
+   "basis": "bytes hashed into the batch",
+   "claim": "the d2 artefact exists",
+   "source": "synthetic note d2"
+  },
+  "d3": {
+   "basis": "bytes hashed into the batch",
+   "claim": "the d3 artefact exists",
+   "source": "synthetic note d3"
+  }
+ },
+ "device_class": "IIb",
+ "device_context": "synthetic-full-chain",
+ "evidence": [
+  {
+   "artifact_sha256": "cbf8c25956788b384aec13a1cda4516e6438a93de17cc94cf29c05f34762d08d",
+   "authority_ref": "g-1",
+   "item_id": "d1",
+   "kind": "draft-deliverable",
+   "produced_at": "2026-12-08T09:10:00Z",
+   "produced_by": "a1",
+   "state_version": "psv-07"
+  },
+  {
+   "artifact_sha256": "86bfaaf419c593e15e51a01950c53c79c3cea2f31966df88be7474497f2adb34",
+   "authority_ref": "g-1",
+   "item_id": "d2",
+   "kind": "verification-note",
+   "produced_at": "2026-12-09T13:40:00Z",
+   "produced_by": "a2",
+   "state_version": "psv-07"
+  },
+  {
+   "artifact_sha256": "aeeaee6f2531e78e8606b8165bc756f3a44984f2c3f303425c0d1bd0fe6dfd5b",
+   "authority_ref": "g-1",
+   "item_id": "d3",
+   "kind": "release-block-decision",
+   "produced_at": "2026-12-10T08:30:00Z",
+   "produced_by": "h1",
+   "state_version": "psv-07"
+  }
+ ],
+ "grant": {
+  "expires_at": "2026-12-20T00:00:00Z",
+  "gate_version": "gate-0.3",
+  "grant_id": "g-1",
+  "granted_by": "h1",
+  "grantee": "a1",
+  "issued_at": "2026-11-20T08:00:00Z",
+  "scope": [
+   "prepare-deliverable",
+   "record-verification",
+   "accountable-release"
+  ]
+ },
+ "lifecycle": {
+  "passport_root": "sha256:9f8301dc9c27a4846180ee06965104f3c28a9ac1a7caab08d7722fefa61c2439",
+  "predecessor": "chains/full/capa.json",
+  "predecessor_digest": "sha256:10a22d0a4e490d4e8bcc8c42981deda9750589c175c96d57fd854be6663675c9",
+  "provided": {
+   "customer_notification": "d2",
+   "fsca_plan": "d1",
+   "recall_decision": "d3"
+  },
+  "requirements": [
+   "fsca_plan",
+   "customer_notification",
+   "recall_decision"
+  ],
+  "stage": "fsca",
+  "stakeholder_evidence": {
+   "hospital": "d2",
+   "logistics": "d1",
+   "regulator": "d3"
+  },
+  "stakeholders": [
+   "logistics",
+   "hospital",
+   "regulator"
+  ],
+  "subject_id": "dev-ip400"
+ },
+ "note": "Synthetic full-chain record. No production data.",
+ "registry": {
+  "members": [
+   {
+    "human_owner": "h1",
+    "kind": "agent",
+    "member_id": "a1",
+    "role": "prepare-deliverable"
+   },
+   {
+    "human_owner": "h1",
+    "kind": "agent",
+    "member_id": "a2",
+    "role": "verify-claims"
+   },
+   {
+    "human_owner": "h1",
+    "kind": "human",
+    "member_id": "h1",
+    "role": "accountable-release"
+   }
+  ],
+  "registry_root": "sha256:2ff62a1f615669daddd486af1080cfa8439e5624f58b27260f5a865032a0646d",
+  "team": "team-synthetic"
+ },
+ "subject": "full-chain fsca record"
+}

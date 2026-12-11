@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/zhaoxinghua09-cell/fg-tida-paris-2026/uc30/schema/evidence_record.schema.json",
+  "title": "UC30 evidence record — shape only",
+  "description": "The shape a gated-release record must have before any semantic check can be meaningful. This schema says nothing about whether the evidence is true, whether the roster is complete, whether authority was current, or whether the artefact is the one in the committed batch. Those are in check_uc30.py. A record that validates here is well-formed, not correct.",
+  "type": "object",
+  "required": ["case", "registry", "batch", "evidence", "claims", "grant"],
+  "properties": {
+    "case": {"type": "string", "minLength": 1},
+    "note": {"type": "string"},
+    "registry": {
+      "type": "object",
+      "required": ["team", "registry_root", "members"],
+      "properties": {
+        "team": {"type": "string", "minLength": 1},
+        "registry_root": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+        "members": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["member_id", "kind", "role"],
+            "properties": {
+              "member_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]*$"},
+              "kind": {"enum": ["agent", "human"]},
+              "role": {"type": "string", "minLength": 1},
+              "human_owner": {"type": "string", "minLength": 1}
+            }
+          }
+        }
+      }
+    },
+    "batch": {
+      "type": "object",
+      "required": ["batch_id", "committed_at", "leaves"],
+      "properties": {
+        "batch_id": {"type": "string", "minLength": 1},
+        "committed_at": {"type": "string", "format": "date-time"},
+        "leaves": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["item_id", "artifact_sha256"],
+            "properties": {
+              "item_id": {"type": "string", "minLength": 1},
+              "artifact_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+            }
+          }
+        }
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["item_id", "kind", "artifact_sha256", "produced_by", "produced_at", "authority_ref", "state_version"],
+        "properties": {
+          "item_id": {"type": "string", "minLength": 1},
+          "kind": {"enum": ["draft-deliverable", "verification-note", "release-block-decision"]},
+          "artifact_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "produced_by": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]*$"},
+          "produced_at": {"type": "string", "format": "date-time"},
+          "authority_ref": {"type": "string", "minLength": 1},
+          "state_version": {"type": "string", "pattern": "^psv-[0-9]{1,4}$"}
+        }
+      }
+    },
+    "claims": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "required": ["claim", "source"],
+        "properties": {
+          "claim": {"type": "string", "minLength": 1},
+          "source": {"type": "string", "minLength": 1},
+          "basis": {"type": "string"}
+        }
+      }
+    },
+    "grant": {
+      "type": "object",
+      "required": ["grant_id", "grantee", "granted_by", "issued_at", "expires_at", "scope", "gate_version"],
+      "properties": {
+        "grant_id": {"type": "string", "minLength": 1},
+        "grantee": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]*$"},
+        "granted_by": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]*$"},
+        "issued_at": {"type": "string", "format": "date-time"},
+        "expires_at": {"type": "string", "format": "date-time"},
+        "scope": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"enum": ["prepare-deliverable", "record-verification", "accountable-release"]}
+        },
+        "gate_version": {"type": "string", "minLength": 1},
+        "max_check_age_hours": {"type": "integer", "minimum": 1}
+      }
+    },
+    "lifecycle": {
+      "type": "object",
+      "description": "Optional full-lifecycle declaration. When present, the record states which lifecycle stage it belongs to and which named evidence it carries for that stage. Legacy records without this object remain valid.",
+      "required": ["stage", "requirements"],
+      "properties": {
+        "stage": {
+          "enum": ["concept", "design", "risk", "vv", "clinical", "supplier",
+                   "production", "registration", "postmarket", "capa", "fsca", "retirement"]
+        },
+        "requirements": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+        "provided": {"type": "object", "additionalProperties": {"type": "string", "minLength": 1}},
+        "predecessor": {"type": "string", "minLength": 1},
+        "predecessor_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+        "standard_refs": {"type": "array", "items": {"type": "string"}},
+        "stakeholders": {
+          "type": "array",
+          "items": {"enum": ["manufacturer", "supplier", "contract_manufacturer", "logistics", "metrology_lab", "hospital",
+                             "cro", "sponsor", "notified_body", "regulator", "patient", "distributor", "pharmacy"]}
+        },
+        "stakeholder_evidence": {"type": "object", "additionalProperties": {"type": "string", "minLength": 1}},
+        "jurisdictions": {"type": "array", "items": {"enum": ["EU", "US", "CN", "JP", "CA", "AU"]}},
+        "jurisdiction_evidence": {"type": "object", "additionalProperties": {"type": "string", "minLength": 1}},
+        "subject_id": {"type": "string", "minLength": 1},
+        "passport_root": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"}
+      }
+    }
+  }
+}

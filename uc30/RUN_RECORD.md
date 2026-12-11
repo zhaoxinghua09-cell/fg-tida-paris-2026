@@ -5,7 +5,7 @@ case, not a box to type over. Write `none` only when you have checked that none 
 
 Case: FG-TIDA use case 30 — agent-team delivery of regulated medical-device compliance work.
 Instrument: `check_uc30.py` — fifteen checks (12 record + 3 lifecycle), three verdicts (PASS / FAIL / NOT EVALUABLE), seventeen reason codes.
-Fixtures: `fixtures/*.json` — 93 records: 26 pass, 19 fail, 7 not-evaluable. Expected answers are fixed in `fixtures/EXPECTED.json`.
+Fixtures: `fixtures/*.json` — 101 records: 26 pass, 19 fail, 7 not-evaluable. Expected answers are fixed in `fixtures/EXPECTED.json`.
 
 ## 1. Who, what, when
 
@@ -24,7 +24,7 @@ Fixtures: `fixtures/*.json` — 93 records: 26 pass, 19 fail, 7 not-evaluable. E
 | Field | Yours |
 |---|---|
 | Command as you typed it (one line, no editing) | |
-| Did `--self-test` pass 93/93 before you ran anything else? | |
+| Did `--self-test` pass 101/101 before you ran anything else? | |
 | Output of `--self-test` (paste, unedited) | |
 | Output of `--metric` (paste, unedited) | |
 

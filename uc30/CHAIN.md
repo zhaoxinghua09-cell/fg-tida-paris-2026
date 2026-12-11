@@ -22,7 +22,7 @@ Each record carries:
 
 ```bash
 python uc30/build_chain.py              # rebuild 12 records + chain.json
-python uc30/verify_chain.py --self-test # 24/24 linked + tamper control
+python uc30/verify_chain.py --self-test # 28/28 linked + tamper control
 ```
 
 Output:

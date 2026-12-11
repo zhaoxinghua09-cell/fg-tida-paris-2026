@@ -1,0 +1,133 @@
+{
+ "batch": {
+  "batch_id": "b-chain_registration",
+  "committed_at": "2026-12-10T09:00:00Z",
+  "leaves": [
+   {
+    "artifact_sha256": "a040b00a9f7b2e2776b442434b6896391afed07af77918cc5f828579afc558f2",
+    "item_id": "d1"
+   },
+   {
+    "artifact_sha256": "e4389e8649a282fc65bc39916845fdec985fb58924da2fe1593a3628ad26b108",
+    "item_id": "d2"
+   },
+   {
+    "artifact_sha256": "489add1ba692b0df0c7c24d752c5117197e080bccda338d6d6f63ea4f2659a71",
+    "item_id": "d3"
+   }
+  ]
+ },
+ "case": "chain_registration",
+ "claims": {
+  "d1": {
+   "basis": "bytes hashed into the batch",
+   "claim": "the d1 artefact exists",
+   "source": "synthetic note d1"
+  },
+  "d2": {
+   "basis": "bytes hashed into the batch",
+   "claim": "the d2 artefact exists",
+   "source": "synthetic note d2"
+  },
+  "d3": {
+   "basis": "bytes hashed into the batch",
+   "claim": "the d3 artefact exists",
+   "source": "synthetic note d3"
+  }
+ },
+ "device_class": "IIb",
+ "device_context": "synthetic-full-chain",
+ "evidence": [
+  {
+   "artifact_sha256": "a040b00a9f7b2e2776b442434b6896391afed07af77918cc5f828579afc558f2",
+   "authority_ref": "g-1",
+   "item_id": "d1",
+   "kind": "draft-deliverable",
+   "produced_at": "2026-12-08T09:10:00Z",
+   "produced_by": "a1",
+   "state_version": "psv-07"
+  },
+  {
+   "artifact_sha256": "e4389e8649a282fc65bc39916845fdec985fb58924da2fe1593a3628ad26b108",
+   "authority_ref": "g-1",
+   "item_id": "d2",
+   "kind": "verification-note",
+   "produced_at": "2026-12-09T13:40:00Z",
+   "produced_by": "a2",
+   "state_version": "psv-07"
+  },
+  {
+   "artifact_sha256": "489add1ba692b0df0c7c24d752c5117197e080bccda338d6d6f63ea4f2659a71",
+   "authority_ref": "g-1",
+   "item_id": "d3",
+   "kind": "release-block-decision",
+   "produced_at": "2026-12-10T08:30:00Z",
+   "produced_by": "h1",
+   "state_version": "psv-07"
+  }
+ ],
+ "grant": {
+  "expires_at": "2026-12-20T00:00:00Z",
+  "gate_version": "gate-0.3",
+  "grant_id": "g-1",
+  "granted_by": "h1",
+  "grantee": "a1",
+  "issued_at": "2026-11-20T08:00:00Z",
+  "scope": [
+   "prepare-deliverable",
+   "record-verification",
+   "accountable-release"
+  ]
+ },
+ "lifecycle": {
+  "passport_root": "sha256:9f8301dc9c27a4846180ee06965104f3c28a9ac1a7caab08d7722fefa61c2439",
+  "predecessor": "chains/full/production.json",
+  "predecessor_digest": "sha256:2a48fba447e0d1275603e361226c568ddb4e53ee522d876c086be42227bd4d8c",
+  "provided": {
+   "submission_record": "d3",
+   "technical_documentation": "d1",
+   "udi_assignment": "d2"
+  },
+  "requirements": [
+   "technical_documentation",
+   "udi_assignment",
+   "submission_record"
+  ],
+  "stage": "registration",
+  "stakeholder_evidence": {
+   "manufacturer": "d1",
+   "notified_body": "d2"
+  },
+  "stakeholders": [
+   "manufacturer",
+   "notified_body"
+  ],
+  "subject_id": "dev-ip400"
+ },
+ "note": "Synthetic full-chain record. No production data.",
+ "registry": {
+  "members": [
+   {
+    "human_owner": "h1",
+    "kind": "agent",
+    "member_id": "a1",
+    "role": "prepare-deliverable"
+   },
+   {
+    "human_owner": "h1",
+    "kind": "agent",
+    "member_id": "a2",
+    "role": "verify-claims"
+   },
+   {
+    "human_owner": "h1",
+    "kind": "human",
+    "member_id": "h1",
+    "role": "accountable-release"
+   }
+  ],
+  "registry_root": "sha256:2ff62a1f615669daddd486af1080cfa8439e5624f58b27260f5a865032a0646d",
+  "team": "team-synthetic"
+ },
+ "subject": "full-chain registration record"
+}
