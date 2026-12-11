@@ -31,17 +31,38 @@
 
 缺任一族 = P3 FAIL；每族必须记录“修前/修后”两次结果。
 
-## 〇、国际组织参与基本要求（Steven 2026-11-08 令 · 全部进本审查）
+## 〇、国际组织参与九项基本要求（Steven 2026-12-11 令 · 九项全部进本审查，机器门 P21）
 
-| # | 基本要求 | 对应门 | 硬判据（不过即 BLOCKED） |
-|---|---|---|---|
-| B1 | **使用专家、走流程** | P1 + **P13** | 对口专家具名；流程六步记录；无跳步；专家签署结论 |
-| B2 | **全面调研** | P2 | 一手源 ≥3；检索式/日期留痕；最新技术与政策覆盖；NV 显式 |
-| B3 | **红队测试** | P3 | 四视角各 ≥1 条反对；**负对照**必须能 FAIL；逐条处置 |
-| B4 | **外人及外部 AI 全面全量实跑** | P4 + P5 | 外人：干净环境、无凭据、**全量路径**；外部 AI：**全量非抽样**、回执全文落盘 |
-| B5 | **引用链接直达** | P6 | 每个 URL **HTTP 200**；**消息级 permalink**（GitHub comment / lists.w3.org 单封），不得用列表首页/搜索结果；锚点有效；无内网/登录墙；429 用第二客户端复核并记 `via=secondary` |
-| B6 | **可视化做到最好** | P7 | 一页 PNG/HTML；图中每个数字可追到 JSON/命令；100% 渲染后实读；对比件并排；不得只放装饰图 |
-| B7 | **GitHub 资料全部外人角度实测** | P8 | 所引仓/文件 **匿名 clone（无 token）**、pin commit、按 README/文档命令 **全量实跑**；记录环境/命令/输出/哈希；负控必须 FAIL；不可跑写 NV+原因；全量不抽样 |
+> 原七条（B1–B7）曾把「使用专家/走流程」「外人/外部 AI」各合并为一条。2026-12-11 起按 Steven 原话拆回**九项**，
+> 并由 **P21 九项基本要求对账**门做机器判据：`publish-manifest.json.basic_requirements` 必须出现 **B1–B9** 九项，
+> 每项 `status ∈ {PASS, FAIL, NV}`；**凡标 PASS，必须有存在的非空证据文件**；任一项 FAIL/NV = 本门 FAIL。
+
+| # | 基本要求（原话） | 实现门 | 硬判据（不过即 BLOCKED） | 机器读什么 |
+|---|---|---|---|---|
+| B1 | **使用专家** | P1 + P13 | 对口专家具名；不得 AI/待定占位；专家签署结论 | `evidence/account-table.md`、`evidence/expert-sign.md` |
+| B2 | **走流程** | P13 | 流程六步记录、无跳步、时点可追（P13 生效日之后） | `evidence/process.md` |
+| B3 | **全面调研** | P2 | 一手源 ≥3；检索式/日期留痕；最新技术与政策覆盖；NV 显式 | `research.md` |
+| B4 | **红队测试** | P3 | 四视角各 ≥1 条反对；**负对照必须能 FAIL**；逐条处置 | `redteam.md` |
+| B5 | **外人全量实跑** | P4 | 干净环境、无凭据、**全量不抽样**；负控 FAIL | `outsider-test.md` |
+| B6 | **外部 AI 全量实跑** | P5 | 全量非抽样；模型/日期/条数/哈希可核；回执全文落盘 | `external-ai-review.md` |
+| B7 | **引用链接直达** | P6 | 每个 URL **HTTP 200**；消息级 permalink；锚点有效；无内网/登录墙；429 二次核验记 `via=secondary` | `links.json` |
+| B8 | **可视化做到最好** | P7 | 一页 PNG/HTML；每个数字可追到 JSON/命令；100% 渲染后实读；对比件并排 | `visual/` + `visual.md` |
+| B9 | **GitHub 资料全部外人角度实测** | P8 | 匿名 clone（无 token）、pin 40 位 commit、按文档命令全量实跑、记环境/命令/输出/哈希、负控 FAIL | `github-outsider.md` |
+
+### 清单写法（P21 读这个）
+
+```json
+{
+  "basic_requirements": [
+    {"id": "B1", "status": "PASS", "evidence": "evidence/expert-sign.md"},
+    {"id": "B2", "status": "PASS", "evidence": "evidence/process.md"},
+    "...": "... 直到 B9"
+  ]
+}
+```
+
+> 也接受对象写法 `{"B1": {"status": "PASS", "evidence": "..."}}`。
+> 历史件（无 `basic_requirements`）：非 strict 记 **WARN**；`--strict` 判 **FAIL**（与 B1–B7 v2 同一豁免口径）。
 
 > 口径：**全量不抽样**；机器能查的必须机器查；任一 B 项无证据 = 整体 BLOCKED，不得送 L3。
 ## 〇之四、外发后 24h 补包（INC-20261129-01 后新增）
@@ -147,7 +168,7 @@
 
 **已发生（不得重发）**：2026-11-29 14:13 Trisha UC30 回复（06 箱）；NTI 2026Nov/0091 已发；NTI followup（pin `0b5e126`）已授权，见 `work/nti1-matrix-20261129/`。
 
-## 一、二十道门（全部通过才允许送 L3 授权）
+## 一、二十一道门（全部通过才允许送 L3 授权）
 
 | # | 门 | 判据（可失败） | 证据产物 | 执行者 |
 |---|---|---|---|---|
@@ -171,6 +192,7 @@
 | **P18** | **证据包自验清单** | `evidence-manifest.json` 把每件证据的 **sha256** 绑定；任一件被改动即哈希不符；外人可逐件核对，无需信任提交者 | `evidence-manifest.json` | dsh |
 | **P19** | **独立性与利益冲突** | 披露四项：执行方 / 资助方 / 隶属 / **是否自评**；自评必须在件内明示，不得让人误读为独立评估 | `coi.md` | dsh + 专家 |
 | **P20** | **复跑稳定性** | 同一件跑两次，记录两次输出哈希与结论；两次不一致必须写明容差或标 FAIL | `rerun-stability.md` | dsh |
+| **P21** | **九项基本要求对账** | `publish-manifest.json` 的 `basic_requirements` 覆盖 **B1–B9** 九项；status ∈ PASS/FAIL/NV；**任一项写成 PASS 就必须有存在且非空的证据文件**（相对包目录解析）；任一项 FAIL/NV = 本门 FAIL | `publish-manifest.json` → `basic_requirements` | dsh |
 
 > **P17 执行建议**：用 `intl-review-loop` 技能（插件 `@local/xlgd-intl-skills`）跑 4 个 **fresh 上下文**子代理（主席/技术/竞争/审计），产物落 `zero-context-review.md`（含金鱼清单与原始 findings 摘要）。**不得**用作者自评或同一上下文"换个说法"冒充零上下文。
 
@@ -258,7 +280,7 @@ node tools/pre-release-check.mjs --dir work/<submission-id> --check-links
 
 ## 七之二、2026-12-11 B1–B7 机器判据 v2（Steven 令：全部进本审查）
 
-> 背景：B1–B7 早已写进本标准（§〇），但检查器对 **P2/P3/P4/P6/P7/P8/P13** 只是关键词匹配——写一句"红队"就能过。本轮把**十八门**（P2/P3/P4/P5/P6/P7/P8/P9/P10/P11/P13/P14/P15/P16/P17/P18/P19/P20）改成**可失败的结构判据**，并把裁决口径理顺。
+> 背景：B1–B9 九项基本要求早已写进本标准（§〇），但检查器对 **P2/P3/P4/P6/P7/P8/P13** 只是关键词匹配——写一句"红队"就能过。本轮把**十九门**（P2/P3/P4/P5/P6/P7/P8/P9/P10/P11/P13/P14/P15/P16/P17/P18/P19/P20/P21）改成**可失败的结构判据**，并把裁决口径理顺。
 > 备份：`backups/pre-release-check.mjs.bak_20261211_0743`。
 
 ### 7.2.1 每门 v1 → v2 的变化

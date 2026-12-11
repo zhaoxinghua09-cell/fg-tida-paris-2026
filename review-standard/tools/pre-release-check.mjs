@@ -409,7 +409,7 @@ function judge(okV1, okV2, detailOk, detailBad) {
       const m = JSON.parse(t);
       const g = m.gates || {};
       const LEGACY_KEYS = ['P1','P2','P3','P4','P5','P6','P7','P8','P9','P10','P11','P12','P13'];
-      const FULL_KEYS = LEGACY_KEYS.concat(['P14','P15','P16','P17','P18','P19','P20']);
+      const FULL_KEYS = LEGACY_KEYS.concat(['P14','P15','P16','P17','P18','P19','P20','P21']);
       const missingOld = LEGACY_KEYS.filter(k => !g[k]);
       const missingAll = FULL_KEYS.filter(k => !g[k]);
       const vals = LEGACY_KEYS.map(k => g[k]);
@@ -428,6 +428,75 @@ function judge(okV1, okV2, detailOk, detailBad) {
     gate('P15', '发布物清单（manifest）', false, detail, true);
   }
 }
+// P21 九项基本要求逐项对账（Steven 2026-12-11 令：九项全部进审查）
+// manifest 里 basic_requirements 支持 { B1: {status, evidence}, ... } 或 [{id, status, evidence}]
+// 规则：九项齐全；status 只能是 PASS/FAIL/NV；PASS 必须有存在的非空证据文件；
+//       任一项 FAIL/NV => 本门 FAIL。缺失 basic_requirements 时：strict 判 FAIL，否则告警。
+{
+  const t = read('publish-manifest.json');
+  let ok = false, detail = '缺 publish-manifest.json 或 basic_requirements';
+  let present = false;
+  const NEED = ['B1','B2','B3','B4','B5','B6','B7','B8','B9'];
+  const NAMES = {
+    B1: '使用专家', B2: '走流程', B3: '全面调研', B4: '红队测试',
+    B5: '外人全量实跑', B6: '外部 AI 全量实跑', B7: '引用链接直达',
+    B8: '可视化最好', B9: 'GitHub 资料外人角度实测',
+  };
+  if (t) {
+    try {
+      const m = JSON.parse(t);
+      let br = m.basic_requirements;
+      present = !!br;
+      const norm = {};
+      if (Array.isArray(br)) { for (const e of br) if (e && e.id) norm[e.id] = e; }
+      else if (br && typeof br === 'object') { for (const k of Object.keys(br)) norm[k.slice(0,2)] = br[k]; }
+      const missing = NEED.filter(k => !norm[k]);
+      const bad = [];
+      const noEvidence = [];
+      for (const k of NEED) {
+        const e = norm[k];
+        if (!e) continue;
+        const st = typeof e === 'string' ? e : e.status;
+        if (!['PASS','FAIL','NV'].includes(st)) bad.push(k + '=' + String(st));
+        if (st === 'PASS') {
+          const ev = e.evidence;
+          if (!ev) noEvidence.push(k + '(无证据)');
+          else {
+            const f = String(ev);
+            const abs = P(f);   // 相对 manifest 所在包目录解析，而不是 CWD
+            if (!fs.existsSync(abs)) noEvidence.push(k + '(证据缺失:' + f + ')');
+            else {
+              const st2 = fs.statSync(abs);
+              if (st2.isDirectory()) {
+                // 证据可以是一个目录（如 visual/）：只要里面至少有一个非空文件即可。
+                const has = fs.readdirSync(abs).some((n) => {
+                  const q = path.join(abs, n);
+                  const s = fs.statSync(q);
+                  return s.isFile() && s.size > 0;
+                });
+                if (!has) noEvidence.push(k + '(证据目录为空:' + f + ')');
+              } else if (st2.size === 0) {
+                noEvidence.push(k + '(证据为空:' + f + ')');
+              }
+            }
+          }
+        } else {
+          bad.push(k + '=' + st);
+        }
+      }
+      ok = present && missing.length === 0 && bad.length === 0 && noEvidence.length === 0;
+      detail = !present ? '缺 basic_requirements（九项）'
+        : (missing.length ? '缺项:' + missing.join(',')
+          : (bad.length ? '未过:' + bad.join(',') : (noEvidence.length ? '证据问题:' + noEvidence.join(';') : '九项齐备且证据在位')));
+    } catch (e) { detail = 'publish-manifest.json 解析失败'; }
+  }
+  // 历史件豁免：无 basic_requirements 时非 strict 记 WARN（ok=true + warn），strict 判 FAIL
+  if (!present) {
+    if (STRICT) gate('P21', '九项基本要求对账', false, detail, true, false);
+    else gate('P21', '九项基本要求对账', true, detail + '（历史件仅告警）', true, true);
+  } else gate('P21', '九项基本要求对账', ok, detail, true, false);
+}
+
 // 可选：实时链接探活
 if (live) {
   const lf = read('links.json');
