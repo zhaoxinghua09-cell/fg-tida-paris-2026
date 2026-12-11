@@ -211,3 +211,25 @@ curl -sS https://registry.npmjs.org/<package> | python3 -c "import json,sys;d=js
 | [RFC 10103](https://auth48-transition.rfc-editor.org/authors/rfc10103-rfcdiff.html)（2026-12） | SCITT Reference APIs：签发回执、构造 Transparent Statement | 不定义器械记录语义 |
 
 读数：**这一格已经很挤**，但挤的是 per-action / per-inference receipt；我们的格子仍是"器械生命周期的记录剖面"。不要把 UC30 说成"比它们好"，也不要把它们说成"没覆盖我们"——它们不覆盖阶段、grant/scope、24 阶段模型链和负控；我们也不覆盖它们的 wire/HTTP 头/签名套件。
+
+## 14. “最好的竞品”按轴分开（2026-12-11）
+
+> 来源：PCCP-Bench `LANDSCAPE_20261126.md`（已核到原文链接）与各项目公开页；**未独立复跑其实现**，所以只写“它强在哪、弱在哪”，不写“它不如我们”。
+
+| 对象 | 最强的一轴 | 它不覆盖 / 更弱的一轴 | 来源 |
+|---|---|---|---|
+| **AEGIS**（npj Digital Medicine 9:789, 2026） | **真实临床数据**：PhysioNet 20,336 患者、11 轮迭代；四类决策 + 独立告警 | 无字节可验的生命周期记录链；无公开可复跑判定台 | [nature.com](https://www.nature.com/articles/s41746-026-03290-1) |
+| **RSNA / Radiology: AI**（Dayma 等，2026） | **真实器械样本**：170 台带 PCCP 的器械；两名独立标注者 ICC 0.93 | 不做可执行判定；不覆盖生产/供应链/ CAPA 链 | [pubs.rsna.org](https://pubs.rsna.org/doi/10.1148/ryai.260385) |
+| **PCCP-Bench**（`LGD-Eval/pccp-bench`） | **可复跑 + 字节可验**：42 题、公开/掩码落差、GitHub CI 验归档 | 单人标注、无人类 κ、无真实临床数据、2/42 已知分歧 | [repo](https://github.com/LGD-Eval/pccp-bench) / DOI `10.5281/zenodo.24551199` |
+| **eQMS 厂商**（Greenlight Guru、MasterControl、Veeva Vault、Qualio） | **企业流程**：文档控制、培训、CAPA、审计、Part 11 | 不做“记录级可检查链”；其证据仍是文档与工作流 | 各厂商官网（未逐条核） |
+| **UC30** | **生命周期记录级可检查性 + 每阶段负控**：24 阶段、24 链、93 夹具 | 无真实数据、无 PCCP 裁决、无企业级、外部验证少 | 本仓 |
+
+## 15. 由此得到的“最好”口径
+
+- **真实数据轴**：AEGIS / RSNA 比我们强，**不是我们最好**。
+- **可复跑 PCCP 判定轴**：PCCP-Bench 是我们手里最强，但**没有人类 κ**。
+- **生命周期记录链轴**：UC30 是唯一 24 阶段 + 24 链 + 每阶段负控的公开物；这是我们唯一能守的“最好”。
+- **企业流程轴**：eQMS 厂商远强于我们；我们不是 eQMS。
+
+**不能写**：全维度最好、全面碾压、企业级。  
+**能写**：在“生命周期记录级可检查性 + 负控”这一轴，目前没有同层对手。
