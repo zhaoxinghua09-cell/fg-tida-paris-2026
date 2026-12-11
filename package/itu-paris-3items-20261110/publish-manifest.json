@@ -18,7 +18,7 @@
   "P12": "PASS",
   "P17": "PASS",
   "P16": "PASS",
-  "P15": "NV",
+  "P15": "PASS",
   "P21": "NV",
   "P13": "PASS",
   "P14": "PASS",
@@ -264,5 +264,7 @@
   "signed_by": "Xinghua Zhao (Steven Zhao)",
   "date": "2026-12-11",
   "conclusion": "PASS (conditional)"
- }
+ },
+ "url": "https://github.com/zhaoxinghua09-cell/fg-tida-paris-2026/tree/main/package/itu-paris-3items-20261110",
+ "publish_note": "Published 2026-12-11 as a PR-merged copy (PR #152, squash 9b1fd52f) under https://github.com/zhaoxinghua09-cell/fg-tida-paris-2026/tree/main/package/itu-paris-3items-20261110. File bytes are identical to the signed package; only this manifest field changed after signing."
 }
