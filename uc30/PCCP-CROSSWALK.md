@@ -24,3 +24,4 @@ Two different objects, kept apart on purpose.
 
 - PCCP-Bench: strongest in the narrow “reproducible, byte-verifiable PCCP adjudication benchmark” slot; not best overall.
 - UC30: strongest in “lifecycle record-level checkability + per-stage negative controls”; it now **has a pccp stage**, but it is not a PCCP implementation.
+Byte-verifiable means the archive bytes match their manifest; it **does not prove** the adjudication is correct, and it **does not establish** clinical validity or regulatory acceptance.
