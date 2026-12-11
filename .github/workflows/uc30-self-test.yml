@@ -17,12 +17,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
-      - name: self-test must be 85/85
+      - name: self-test must be 91/91
         run: |
           set -euo pipefail
           out=$(python -m uc30.cli self-test)
           echo "$out"
-          echo "$out" | grep -q "self-test 85/85 as expected"
+          echo "$out" | grep -q "self-test 91/91 as expected"
       - name: input paths stay inside the repository
         # 2026-12-09：pythonsecurity:S8707/S2083 指的是"命令行/文件内容里的字符串直接进 open()"。
         # uc30 / uc53 / uc_lint 是核验器，输入本该只有仓内夹具，所以把边界写死并自测五条：
@@ -67,7 +67,7 @@ jobs:
           cases = [p for p in glob.glob("uc30/fixtures/*.json") if not p.endswith("EXPECTED.json")]
           rows = json.load(open("uc30/fixtures/EXPECTED.json", encoding="utf-8"))["expected"]
           print("cases", len(cases), "rows", len(rows), "checks", len(SEQ))
-          assert len(cases) == len(rows) == 85, (len(cases), len(rows))
+          assert len(cases) == len(rows) == 91, (len(cases), len(rows))
           assert len(SEQ) == 21, len(SEQ)
           PY
       - name: freshness constraint — a self-consistent old snapshot must not pass as current
