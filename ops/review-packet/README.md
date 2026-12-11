@@ -10,6 +10,6 @@ A reviewer should not have to open twelve files, click six links and trust that 
 
     node tools/make-review-packet.mjs --dir work/<submission-id> --out packet.html
 
-Sample included: `sample/packet-nti-correction.html` (124 KB, 13 files, 20 gates — 10 PASS, 10 WARN).
+Sample: `sample/packet-nti-correction.html` — 124 KB, 13 evidence files, **21 gates (10 PASS, 11 WARN)**.
 
-The packet is a **transport**, not a substitute for the gates: it shows what the checker found, including the failures.
+The packet is a **transport**, not a substitute for the gates: it shows what the checker found, including the failures. Regenerate it after the checker changes; a packet rendered against an older gate set quietly misreports the count.
