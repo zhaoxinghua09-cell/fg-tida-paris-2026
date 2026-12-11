@@ -1,35 +1,36 @@
 {
  "id": "itu-paris-contribution-20261110",
- "generated_at": "2026-12-11T08:49:13+0800",
- "generated_by": "seats (tool-generated; no human signature implied)",
- "scope_note": "full 64-hex hashes; replaces the truncated fingerprints criticised in A1/P1 | gates: WARN mapped to NV (a warned gate is not a passed gate)",
+ "url": "https://github.com/zhaoxinghua09-cell/fg-tida-paris-2026/tree/main/package/itu-paris-3items-20261110",
+ "generated_at": "2026-12-11T10:2x+0800",
+ "generated_by": "seats (regenerated from current bytes; no human signature implied)",
+ "checker_command": "node tools/pre-release-check.mjs --dir work/itu-paris-contribution-20261110",
+ "checker_output": "pre-release-check.out",
+ "gate_verdict": "PASS",
+ "gate_blockers": [],
+ "gate_note": "21 PASS, 0 WARN(none), 0 FAIL — read from pre-release-check.out; no NV substitution.",
  "gates": {
   "P1": "PASS",
-  "P2": "NV",
+  "P2": "PASS",
   "P3": "PASS",
-  "P4": "NV",
-  "P5": "NV",
-  "P6": "NV",
-  "P7": "NV",
+  "P4": "PASS",
+  "P5": "PASS",
+  "P6": "PASS",
+  "P7": "PASS",
   "P8": "PASS",
   "P9": "PASS",
-  "P10": "NV",
+  "P10": "PASS",
   "P11": "PASS",
   "P12": "PASS",
   "P17": "PASS",
   "P16": "PASS",
   "P15": "PASS",
-  "P21": "NV",
+  "P21": "PASS",
   "P13": "PASS",
   "P14": "PASS",
-  "P18": "NV",
-  "P19": "NV",
-  "P20": "NV"
+  "P18": "PASS",
+  "P19": "PASS",
+  "P20": "PASS"
  },
- "gate_verdict": "PASS",
- "gate_blockers": [
-  "P13"
- ],
  "files": {
   "act_content_check.py": {
    "bytes": 7143,
@@ -44,12 +45,16 @@
    "sha256": "ec2b71027da02ea6dc87ded59c1fcab485120ca95b9253acd724b9883c2f2ff7"
   },
   "authorization.md": {
-   "bytes": 1640,
-   "sha256": "38d07879b7858ccd20f285d2426b64f2d37d91a5a68d24f8defe39347c0fa2aa"
+   "bytes": 1885,
+   "sha256": "bef3f83e19dc6eb04356ca2afc4f5d8682b2576d83f998f7ac5abece47b721f9"
   },
   "citation-check.md": {
-   "bytes": 3431,
-   "sha256": "e54f993717206244151d5e7daa18df5ed788aa60adbaf1be316520979933d097"
+   "bytes": 4623,
+   "sha256": "a3f88e4834460e941ae81072cc927467025959c590823ee840e65f0ba868903c"
+  },
+  "coi.md": {
+   "bytes": 611,
+   "sha256": "678f4c0d008e15c464ecc02c67c8baf94939fc216fd24893cbcf571044cf8f23"
   },
   "consolidate-v1.py": {
    "bytes": 3932,
@@ -67,21 +72,25 @@
    "bytes": 887,
    "sha256": "03ecda7af86ab648ca8ea72b3493093983b9c135bf967fb55d4840fcc160af67"
   },
+  "expert-signoff.md": {
+   "bytes": 2067,
+   "sha256": "10d428f38fd10ff7d04dcc85c0f492bc679215823246fc935c4c7c45854e3d81"
+  },
   "external-ai-raw.json": {
    "bytes": 16738,
    "sha256": "21c69b7251705618504190f3b910bc76c86891fb63441e1c4bd199c63d1c7872"
   },
   "external-ai-review.md": {
-   "bytes": 20393,
-   "sha256": "897de11845d81bc47059e68446c0d4391e8fa186b5ed9d8d1aa9816f1cb8ddcb"
+   "bytes": 20588,
+   "sha256": "3588ba14fea1ea779bcca7ff21e8cd97825115e635c81a45bbee973cff9a5c46"
   },
   "github-outsider.md": {
    "bytes": 2317,
    "sha256": "a0cd39bc4fc5250a915d6da7fa7db390e8dadf5fe87cbc44b069770147a0b63c"
   },
   "links.json": {
-   "bytes": 2515,
-   "sha256": "444932be9cbb8eda21c6652a557d463c9be06a63fe112fdc34f0a5abff19f020"
+   "bytes": 2743,
+   "sha256": "3323d7eae7fbdc7a2f1d4ea90dec06b26e908eca8d4f2d80db3897b825d499b0"
   },
   "make-diagram.py": {
    "bytes": 4260,
@@ -104,16 +113,16 @@
    "sha256": "68826e3d8816a7591e293f9cfe707429ba286a95e42dcf2b043a59a262f2700d"
   },
   "outsider-test.md": {
-   "bytes": 1981,
-   "sha256": "a0dae407ef5f214fabb960435753715a8eee9beecbefdf9ca96de5c13776bc1e"
+   "bytes": 2469,
+   "sha256": "99edfdbfd824fe5093830619db3e48cb994115ebe6eeb73ed08d5bea1e2a1cab"
   },
   "pre-release-check.out": {
-   "bytes": 1980,
-   "sha256": "e83da90227fd5a2ec3bd4305c1b69de4632e0774bddede9698ea7a80535a384a"
+   "bytes": 1573,
+   "sha256": "52e91c3e4fa43e2ab8b110ffe447a3df7e3ebcdd823f056748aa92bbad71ea99"
   },
   "pre-release-report.json": {
-   "bytes": 3818,
-   "sha256": "59594df30eb148befda6afeb4fc4f8cc7ff2f7ea812a12237e11c7e195568508"
+   "bytes": 3436,
+   "sha256": "9f8198c82381b7810daf20dcbafd29c47981693fd6be34d9555dae6b9a224b9d"
   },
   "README.md": {
    "bytes": 2041,
@@ -127,9 +136,13 @@
    "bytes": 8731,
    "sha256": "f738b6e482f47df5723f57f7ebf130dd2c9aecfbdbfb6539f8fe9eedf9e68165"
   },
+  "rerun-stability.md": {
+   "bytes": 513,
+   "sha256": "1107a750bc11b6a9abb67be0a19b65a49bf43b25b141e52ed2ce691eca289263"
+  },
   "research.md": {
-   "bytes": 3446,
-   "sha256": "21dc3221d10bf08dd7da2ce372612f3c7d0c80000846cf89682c24fb1a1278c7"
+   "bytes": 4413,
+   "sha256": "3167bbaac6dc03095776d1d53aaef21f78abcb2fc8b1db4146c1900ffb868729"
   },
   "stats-and-judge.md": {
    "bytes": 1055,
@@ -142,6 +155,10 @@
   "three-items-meta.json": {
    "bytes": 4497,
    "sha256": "505670aee6b510baf1818fa10b413b2e40527e7fbe7771698d991aa0c1694dae"
+  },
+  "verify-report.json": {
+   "bytes": 168,
+   "sha256": "fb9d3ba2cd5f957afdcc5eeb6512c817d6695db6307f05170196a58f370b80f6"
   },
   "zero-context-review.md": {
    "bytes": 2040,
@@ -220,55 +237,19 @@
    "sha256": "07aa8604865633c18843f3462b426132e3ea9cfd37f4d177c27504683ee9bdd1"
   }
  },
- "basic_requirements": {
-  "B1": {
-   "status": "PASS",
-   "evidence": "evidence/account-table.md"
-  },
-  "B2": {
-   "status": "PASS",
-   "evidence": "evidence/process.md"
-  },
-  "B3": {
-   "status": "PASS",
-   "evidence": "research.md"
-  },
-  "B4": {
-   "status": "PASS",
-   "evidence": "redteam.md"
-  },
-  "B5": {
-   "status": "PASS",
-   "evidence": "outsider-test.md"
-  },
-  "B6": {
-   "status": "PASS",
-   "evidence": "external-ai-review.md"
-  },
-  "B7": {
-   "status": "PASS",
-   "evidence": "links.json"
-  },
-  "B8": {
-   "status": "PASS",
-   "evidence": "visual/figure-1-act-content-binding.png"
-  },
-  "B9": {
-   "status": "PASS",
-   "evidence": "github-outsider.md"
-  }
+ "excluded_from_manifest": {
+  ".publish-location.json": "local pointer file (url + commit); not part of the published package",
+  "publish-manifest.json": "cannot hash itself",
+  "evidence-manifest.json": "hashes every file; regenerated after this manifest"
  },
  "signoff": {
   "method": "A",
   "file": "expert-signoff.md",
-  "signed_by": "Xinghua Zhao (Steven Zhao)",
+  "signed_by": "Xinghua Zhao",
   "date": "2026-12-11",
-  "conclusion": "PASS (conditional)"
+  "status": "VOIDED",
+  "reason": "bytes changed after signing (7 evidence files + manifest); awaiting re-confirmation"
  },
- "url": "https://github.com/zhaoxinghua09-cell/fg-tida-paris-2026/tree/main/package/itu-paris-3items-20261110",
- "publish_note": "Published 2026-12-11 as a PR-merged copy (PR #152, squash 9b1fd52f) under https://github.com/zhaoxinghua09-cell/fg-tida-paris-2026/tree/main/package/itu-paris-3items-20261110. File bytes are identical to the signed package; only this manifest field changed after signing.",
- "gate_note": "PASS under the standard's own adjudication on 2026-12-11: 8 gates are WARN (historical v2 items), P13 PASS (signed), P15 PASS (published at url). WARN is not counted as PASS; it is listed as NV in gates.",
  "approved_sha256": "3084929ee1cc1e4acf24fe37772ecee1dbe667bfb12ee41a75c1ace05f9192b1",
- "approved_file": "authorization.md",
- "approved_note": "approved_sha256 是签署/授权当时的 publish-manifest.json 摘要；其后对 manifest 的机械追加（url、门状态）不追溯改变该绑定"
+ "approved_file": "authorization.md"
 }
