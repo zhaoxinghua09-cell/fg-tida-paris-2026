@@ -278,7 +278,7 @@ node tools/pre-release-check.mjs --dir work/<submission-id> --check-links
 
 **兼容性**：属**收紧**（靠内部件凑词的 P12 会由 PASS 变 FAIL，这是目的），同时**放宽**一处（定义行不再假失败）；D5 属**堵假通过**，历史件仍按真实 mtime 判定。回退：把备份文件复制回 `tools/pre-release-check.mjs`。
 
-## 七之二、2026-12-11 B1–B7 机器判据 v2（Steven 令：全部进本审查）
+## 七之二、2026-12-11 B1–B9 九项机器判据 v2（Steven 令：全部进本审查）
 
 > 背景：B1–B9 九项基本要求早已写进本标准（§〇），但检查器对 **P2/P3/P4/P6/P7/P8/P13** 只是关键词匹配——写一句"红队"就能过。本轮把**十九门**（P2/P3/P4/P5/P6/P7/P8/P9/P10/P11/P13/P14/P15/P16/P17/P18/P19/P20/P21）改成**可失败的结构判据**，并把裁决口径理顺。
 > 备份：`backups/pre-release-check.mjs.bak_20261211_0743`。
