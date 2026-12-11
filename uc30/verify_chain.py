@@ -65,6 +65,14 @@ def verify(d):
         rows.append((s, h(r), 'concept' if not prev else 'linked to ' + prev))
         prev, prev_digest = s, h(r)
     root = 'sha256:' + hashlib.sha256('|'.join(x[1] for x in rows).encode('utf-8')).hexdigest()
+    cp = os.path.join(d, 'chain.json')
+    if not os.path.exists(cp):
+        return False, 'missing chain.json (root not pinned)', rows
+    cj = json.load(open(cp, encoding='utf-8'))  # NOSONAR
+    if cj.get('chain_root') != root:
+        return False, 'chain.json root does not match recomputed root', rows
+    if cj.get('records') != [x[1] for x in rows]:
+        return False, 'chain.json records do not match recomputed records', rows
     return True, root, rows
 
 

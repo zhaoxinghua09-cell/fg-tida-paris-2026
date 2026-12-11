@@ -2,6 +2,13 @@
 
 All dates are Asia/Shanghai unless marked UTC. Hashes are SHA-256, first 16 hex.
 
+## 0.7.1 — 2026-12-11
+
+- **Stage evidence now validates against the canonical `STAGES[stage]` requirements**, not the record's self-declared `lifecycle.requirements`; a record can no longer pass a stage with a reduced requirement list (red-team P0).
+- **Chain verification now reads `chain.json` and requires the recomputed root and record list to match it**, so tampering the tail or replacing the final record is rejected (red-team P0).
+- `--metric` no longer counts `NOT EVALUABLE` as decided: `decided` = PASS+FAIL only.
+- MCP self-test covers all four tools, derives the stage count from `STAGES`, and the advertised chain is no longer hard-coded as 12.
+
 ## 0.2.2 — 2026-11-29
 
 - Added `uc30/COMPLETION.md` and `uc30/completion_card.html`: what is built on our side, and the four things that are not ours to do.

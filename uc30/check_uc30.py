@@ -212,7 +212,7 @@ def fields(doc):
         out['verifier_declared'] = ('ok', None, '')
     else:
         stage = lc.get('stage')
-        req = lc.get('requirements') or []
+        req = STAGES.get(stage) or []
         prov = lc.get('provided') or {}
         if stage not in STAGES or not isinstance(req, list) or not req:
             out['stage_declared'] = ('fail', 'STAGE_UNKNOWN',
@@ -336,7 +336,7 @@ def metric():
     decided, hist = 0, {}
     for row in exp:
         v, r = one(os.path.join(FX, row['case'] + '.json'), quiet=True)
-        if r or v == 'PASS':
+        if v in ('PASS', 'FAIL'):
             decided += 1
         hist[r or v] = hist.get(r or v, 0) + 1
     print('artefacts %d | decided %d | cannot determine %d' % (len(exp), decided, len(exp) - decided))

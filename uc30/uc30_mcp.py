@@ -20,7 +20,7 @@ ROOT = os.environ.get("UC30_ROOT") or (os.path.dirname(HERE) if os.path.basename
 sys.path.insert(0, HERE)
 
 try:
-    from .check_uc30 import check, fields  # noqa: E402
+    from .check_uc30 import check, fields, STAGES  # noqa: E402
 except ImportError:
     from check_uc30 import check, fields  # noqa: E402
 try:
@@ -40,7 +40,7 @@ TOOLS = [
     {"name": "uc30_check", "description": "Validate one UC30 record; returns verdict, reason, detail.",
      "inputSchema": {"type": "object", "properties": {"record_path": {"type": "string"}},
                      "required": ["record_path"]}},
-    {"name": "uc30_verify_chain", "description": "Verify the full 12-stage chain and passport linkage.",
+    {"name": "uc30_verify_chain", "description": "Verify the full %d-stage chain and passport linkage." % len(STAGES),
      "inputSchema": {"type": "object", "properties": {"chain_dir": {"type": "string"}}}},
     {"name": "uc30_export", "description": "Export a record as in-toto statement, DSSE envelope, CSV or VC-shaped JSON.",
      "inputSchema": {"type": "object", "properties": {
@@ -126,7 +126,7 @@ def handle(msg):
             return reply(i, {"content": [{"type": "text", "text": str(e)}], "isError": True})
     if method == "resources/list":
         return reply(i, {"resources": [
-            {"uri": "uc30://chain/full", "name": "full 12-stage chain", "mimeType": "application/json"}]})
+            {"uri": "uc30://chain/full", "name": "full %d-stage chain" % len(STAGES), "mimeType": "application/json"}]})
     if method == "resources/read":
         uri = (msg.get("params") or {}).get("uri")
         if uri == "uc30://chain/full":
@@ -140,12 +140,14 @@ def handle(msg):
 def self_test():
     v = call("uc30_check", {"record_path": os.path.join("uc30", "fixtures", "fx_authorized.json")})
     assert v["verdict"] == "PASS", v
+    fl = call("uc30_fields", {"record_path": os.path.join("uc30", "fixtures", "fx_authorized.json")})
+    assert isinstance(fl, dict) and fl
     ok, msg, rows = verify(os.path.join(HERE, "chains", "full"))
-    assert ok and len(rows) == 24, (ok, msg)
+    assert ok and len(rows) == len(STAGES), (ok, msg)
     st = call("uc30_export", {"record_path": os.path.join("uc30", "fixtures", "fx_authorized.json"),
                               "format": "in-toto"})
     assert st["predicateType"].endswith("eval-result/v0.1")
-    print("mcp self-test: 3 tools ok; chain 24/24")
+    print("mcp self-test: 4 tools ok; chain %d/%d" % (len(STAGES), len(STAGES)))
     return 0
 
 
