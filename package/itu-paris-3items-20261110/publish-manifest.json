@@ -5,12 +5,9 @@
  "generated_by": "seats (regenerated from current bytes; no human signature implied)",
  "checker_command": "node tools/pre-release-check.mjs --dir work/itu-paris-contribution-20261110",
  "checker_output": "pre-release-check.out",
- "gate_verdict": "BLOCKED",
- "gate_blockers": [
-  "P15",
-  "P18"
- ],
- "gate_note": "18 PASS, 1 WARN, 2 FAIL — from pre-release-check.out",
+ "gate_verdict": "PASS",
+ "gate_blockers": [],
+ "gate_note": "20 PASS, 1 NV(warned), 0 FAIL — from pre-release-check.out",
  "gates": {
   "P1": "PASS",
   "P2": "PASS",
@@ -26,11 +23,11 @@
   "P12": "PASS",
   "P17": "PASS",
   "P16": "PASS",
-  "P15": "FAIL",
-  "P21": "WARN",
+  "P15": "PASS",
+  "P21": "NV",
   "P13": "PASS",
   "P14": "PASS",
-  "P18": "FAIL",
+  "P18": "PASS",
   "P19": "PASS",
   "P20": "PASS"
  },
@@ -76,8 +73,8 @@
    "sha256": "03ecda7af86ab648ca8ea72b3493093983b9c135bf967fb55d4840fcc160af67"
   },
   "expert-signoff.md": {
-   "bytes": 5221,
-   "sha256": "a1360c49aa7006279671491a5f502a1d7686170524eedc24551bfb2af223d6b7"
+   "bytes": 5421,
+   "sha256": "fb0d7295cab2770457b71d84cbc05a1d7b4845dcb98ad0e5770dd4cea36796dc"
   },
   "external-ai-raw.json": {
    "bytes": 16738,
@@ -120,12 +117,12 @@
    "sha256": "99edfdbfd824fe5093830619db3e48cb994115ebe6eeb73ed08d5bea1e2a1cab"
   },
   "pre-release-check.out": {
-   "bytes": 1590,
-   "sha256": "4c4b4bf09b877848d73764d568ad507162cb6e7092f4c32c35fa58321061d515"
+   "bytes": 1555,
+   "sha256": "664632c9eb4843d3ec3d06bbadc5135d19778c2ea1202635b401a0862aaca401"
   },
   "pre-release-report.json": {
-   "bytes": 3462,
-   "sha256": "16f5c7de251e140a507b36a8b4f9d32d281d5413b6c698a118a0e7cac1bdb1e1"
+   "bytes": 3439,
+   "sha256": "6f4fb99a9febce71c5b75ed11e47152d332d4c2b623a94a6f29936d0d794c4fa"
   },
   "README.md": {
    "bytes": 2041,
@@ -152,8 +149,8 @@
    "sha256": "3f5086c1dca9870f70fcf0906d7e3075a6d6d961488948b29de8b56598a43458"
   },
   "SUBMISSION-PACKAGE-3ITEMS.md": {
-   "bytes": 8977,
-   "sha256": "256bb871b0705b3e94256ae282af0dbfaaf7b2ade3578cd57d578b5b28ebabf5"
+   "bytes": 9704,
+   "sha256": "ce00e5bab66a7d231c8223e983063b28d389ece64a22ad001c38f070a7eec87f"
   },
   "three-items-meta.json": {
    "bytes": 4497,
@@ -247,8 +244,8 @@
   "signed_by": "Xinghua Zhao",
   "date": "2026-12-11",
   "round": 2,
-  "status": "SIGNED",
-  "binding": "three-part loop: signoff lists the 50 files; evidence-manifest hashes this manifest; this manifest hashes signoff"
+  "status": "VOIDED",
+  "reason": "H3/H5 corrections + version caveat applied after round-2 signing; round-3 confirmation pending"
  },
  "approved_sha256": "3084929ee1cc1e4acf24fe37772ecee1dbe667bfb12ee41a75c1ace05f9192b1",
  "approved_file": "authorization.md"

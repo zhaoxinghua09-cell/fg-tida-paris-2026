@@ -1,6 +1,6 @@
 {
  "dir": "work/itu-paris-contribution-20261110",
- "checkedAt": "2026-12-11T02:28:09.808Z",
+ "checkedAt": "2026-12-11T02:42:33.042Z",
  "gates": [
   {
    "id": "P1",
@@ -117,8 +117,8 @@
   {
    "id": "P15",
    "name": "发布物清单（manifest）",
-   "ok": false,
-   "detail": "缺键: 无 或非法状态",
+   "ok": true,
+   "detail": "manifest 覆盖 21 门；NV=NV",
    "v2": true,
    "warn": false
   },
@@ -149,8 +149,8 @@
   {
    "id": "P18",
    "name": "证据包自验清单",
-   "ok": false,
-   "detail": "已绑定=13/13，未绑定=[]，哈希不符=[expert-signoff.md]",
+   "ok": true,
+   "detail": "每件证据 sha256 已绑定且校验通过",
    "v2": true,
    "warn": false
   },
@@ -171,5 +171,5 @@
    "warn": false
   }
  ],
- "verdict": "BLOCKED"
+ "verdict": "PASS"
 }

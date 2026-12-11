@@ -23,7 +23,7 @@
 | 本席 v1.0 内容 | 去向 |
 |---|---|
 | 三个协调术语（reference register / evidence / gate input） | **并入 #1**（#1 已有同义 Registry/Evidence/Gates 术语） |
-| act-content binding（行为内容绑定 + 替换检测 + 7 向量 checker） | **并入 #2**（#2 的 Effect 字段只记 resource/operation，未防"替换 act"；本席属性补这一缺口） |
+| act-content binding（行为内容绑定 + 替换检测 + 7 向量 checker） | **并入 #2**（据 2026-12-11 原件核对更正：**#2 的 Effect 字段只记 resource/operation/reversible，不绑定 act 本身；替换由相邻的 binding digest 对已 pin 的 binding 检出**，该 digest 需外部锚定，且不建立记录真实性。本席属性补的是"从 act 描述字段算摘要并挂在记录旁"这一层） |
 | 可执行判据 + expected output | 作为 #2 的附加 Annex（`act_content_check.py` + record.json + expected-output.txt，7/7 自测） |
 | 独立投稿 | **不另投**，避免同一 ToR 区域重复投稿 |
 
@@ -49,7 +49,7 @@ Circular 179 §4 明确按主题征集（用例/术语/参考架构/信任框架
 |---|---|---|
 | **官方 contribution 模板** | **未取得** | Circular §7 的 "dedicated page" 超链接指向 `FG-TIDA/spec-template`（本席实测），但 doubao 席与公开可抓文本均未取得"ITU-T FG contribution template"原件的下载地址；两种解释（spec-template RST / ITU-T FG DOCX 模板）未决 |
 | 获取方式 | 需外发 | 向 `tsbfgtida@itu.int` 发一封索取信（问模板位置 + 提交界面），**需用户明示授权"发"**（P10） |
-| TIDA DataTracker | 不可达 | 2026-11-10 实测；是否影响"会议贡献件"通道**待确认**（DataTracker 是否为必经官方记录未定；Circular §7 引文待逐字核对，据外部评审 E7 修正） |
+| TIDA DataTracker | 不可达 | 2026-11-10 实测；**2026-12-11 据官方 How-to 更正：TIDA DataTracker 是所有三条提交路径的必经官方记录**（"All three routes require a TIDA DataTracker account… A GitHub account does not replace this account";"A draft repository URL alone does not activate this workflow"）。Circular §7 的 GitHub 页 + 模板描述的是**来源形态**，不替代 DataTracker 登记；本包"[会议贡献件]通道不受影响"的旧说法不成立 |
 
 **结论**：三件内容与指纹已就绪；**在模板未确认前不向 GitHub 发正文**（否则重演 doubao 的通道错位）。**唯一需要人拍板/授权的动作 = 向秘书处索取模板的邮件**。
 
@@ -92,7 +92,7 @@ WorkBuddy 其余可采纳项：P0-3 模板（DSH 已找到官方 DOCX 模板，�
 2. **v1.3 变更**（用户 2026-11-10 指令：「全部按照你的建议」「全面整体梳理，一定要把贡献件梳理到最好」）：
    - WG1 §5 恢复对 **M. Barbosa / DEUSPROOF** 的具名致谢（兑现 10-30、11-03 引用承诺），并保留 “no validation result / no organisational endorsement” 边界句；贡献仓 tag 引用更新为 v1.3；
    - WG2 Annex 编号修正（Annex A / Annex B）与子节层级修正；
-   - docx 核心属性（author/title）与 Markdown→docx 渲染缺陷修复，三件重建后 **0 处 Markdown 残留**；
+   - docx 核心属性（author/title）与 Markdown→docx 渲染缺陷修复，三件重建后 **0 处 Markdown 残留**；（2026-12-11 复核：对 `work/itu-paris-3items` 下 v1.3 世代三份 DOCX 实测 `**`/反引号/`](http`/行首 `#` 均为 0；**该结论对 v1.3 世代成立，不自动套用于本包描述的 v0.3.1 世代**）
    - 证据包（publish-manifest / authorization / citation-check / evidence / research / REQUIREMENTS-TO-GATES）指纹与口径同步。
 3. **v1.3 指纹（实测）**：WG1 43,836 B / `5dea92d5…7638be`；WG2 43,168 B / `a0132433…bce59f`；WG0 44,124 B / `b6a09a43…8968a4`（全量见 `publish-manifest.json`）。
 4. **门禁**：`pre-release-check --live` 17 门 PASS，链接 16/16 实时 200；**唯一人工项 = P13 v1.3 发送字节重新签署**（`expert-signoff.md` §五）。
