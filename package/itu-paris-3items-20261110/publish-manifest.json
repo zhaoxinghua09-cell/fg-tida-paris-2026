@@ -7,7 +7,7 @@
  "checker_output": "pre-release-check.out",
  "gate_verdict": "PASS",
  "gate_blockers": [],
- "gate_note": "20 PASS, 1 NV(warned), 0 FAIL — from pre-release-check.out",
+ "gate_note": "21 PASS, 0 NV(warned), 0 FAIL — from pre-release-check.out",
  "gates": {
   "P1": "PASS",
   "P2": "PASS",
@@ -24,7 +24,7 @@
   "P17": "PASS",
   "P16": "PASS",
   "P15": "PASS",
-  "P21": "NV",
+  "P21": "PASS",
   "P13": "PASS",
   "P14": "PASS",
   "P18": "PASS",
@@ -117,12 +117,12 @@
    "sha256": "99edfdbfd824fe5093830619db3e48cb994115ebe6eeb73ed08d5bea1e2a1cab"
   },
   "pre-release-check.out": {
-   "bytes": 1555,
-   "sha256": "664632c9eb4843d3ec3d06bbadc5135d19778c2ea1202635b401a0862aaca401"
+   "bytes": 1524,
+   "sha256": "6300fa2cecc6ef3b6ea76acd3f5845a7d295fb06fc1ea56ae7b8e7f9c1a7b086"
   },
   "pre-release-report.json": {
-   "bytes": 3439,
-   "sha256": "a609576b3577396a223a6d30b4b0aff6582159138d3e35ed998fc46a709b2163"
+   "bytes": 3409,
+   "sha256": "83c8c5418ee9fb0eec2b6d58f0619ef87814d9a4e5dcd4504d1682971e1ec06f"
   },
   "README.md": {
    "bytes": 2041,
@@ -248,5 +248,43 @@
   "binding": "three-part loop; round 3 covers the H3/H5 corrections and the version caveat"
  },
  "approved_sha256": "3084929ee1cc1e4acf24fe37772ecee1dbe667bfb12ee41a75c1ace05f9192b1",
- "approved_file": "authorization.md"
+ "approved_file": "authorization.md",
+ "basic_requirements": {
+  "B1": {
+   "status": "PASS",
+   "evidence": "evidence/account-table.md"
+  },
+  "B2": {
+   "status": "PASS",
+   "evidence": "evidence/process.md"
+  },
+  "B3": {
+   "status": "PASS",
+   "evidence": "research.md"
+  },
+  "B4": {
+   "status": "PASS",
+   "evidence": "redteam.md"
+  },
+  "B5": {
+   "status": "PASS",
+   "evidence": "outsider-test.md"
+  },
+  "B6": {
+   "status": "PASS",
+   "evidence": "external-ai-review.md"
+  },
+  "B7": {
+   "status": "PASS",
+   "evidence": "links.json"
+  },
+  "B8": {
+   "status": "PASS",
+   "evidence": "visual/figure-1-act-content-binding.png"
+  },
+  "B9": {
+   "status": "PASS",
+   "evidence": "github-outsider.md"
+  }
+ }
 }
