@@ -49,6 +49,10 @@ STAGES = {
     'labeling': ['label_content', 'ifu_version', 'udi_carrier'],
     'installation_service': ['installation_record', 'service_record', 'acceptance_test'],
     'cybersecurity': ['threat_model', 'sbom', 'vulnerability_disposition'],
+    'software': ['safety_class', 'soup_inventory', 'maintenance_plan'],
+    'complaints': ['complaint_record', 'feedback_trend', 'nonconforming_record'],
+    'clinical_investigation': ['protocol', 'ethics_approval', 'statistical_analysis'],
+    'benefit_risk': ['benefit_risk_analysis', 'residual_risk', 'risk_acceptability'],
 }
 
 

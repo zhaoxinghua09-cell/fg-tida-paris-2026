@@ -81,8 +81,8 @@
 
 ## 7. Changes this scan drives
 
-1. Pages: "65 fixtures · 6 classes · **12 stages**"; checker "21 checks".
-2. `RUN_RECORD.md`: 65 fixtures, 21 checks, 25 reason codes.
+1. Pages: "85 fixtures · 6 classes · **20 stages**"; checker "21 checks".
+2. `RUN_RECORD.md`: 85 fixtures, 21 checks, 25 reason codes.
 3. `OUTSIDER.md`: clean-room 11/11, 50/50, negative control.
 4. Open a follow-up: add AI Act Art. 9/12/72 and ISO/IEC 42001/EN 18286 anchors to `LIFECYCLE.md` (documentary only).
 5. Open a follow-up: a formal crosswalk to in-toto eval-result (one row in `claims_map.json`), not a claim of replacement.
@@ -103,7 +103,7 @@ Scan: all 59 issues in `FG-TIDA/use-cases` (state=all, PRs excluded; 53 open / 6
 | 12 | open | Same action, different lineage — representation-to-action descent | lineage; complementary to stage trace |
 | 56 | open | Relying on another organization's declaration before admitting an agent | reliance; policy, not record |
 | 70 | open | Agent Identity Verification and Continuous Trustworthiness Assessment | continuous assessment; no stage model |
-| 53 | open | Evidence-gated release and lifecycle control for a hospital-deployed medical AI | closest medical one; lifecycle named, no 12-stage set |
+| 53 | open | Evidence-gated release and lifecycle control for a hospital-deployed medical AI | closest medical one; lifecycle named, no 20-stage model |
 | 7 | open | Maintaining agent identity and action-time state across executions | action-time state; narrow |
 | 50 | open | Trusted Agent Ecosystem for International Major Events | ecosystem; no record format |
 
@@ -128,12 +128,12 @@ None of the 12 carries a runnable, negative-controlled, stage-complete record se
 - **Transparency logs (RFC 9162 / SCITT)**: a UC30 record can be *sealed* by a SCITT receipt; this adds external anchoring without changing the 21 checks.
 - **Verifiable Credentials 2.0**: the grant and the evaluator identity can be carried as VCs; the record stays the relying party's artifact.
 - **C2PA**: relevant only if a device record includes media; not a substitute for the stage record.
-- **AI Act + MDR single evidence matrix**: the strongest external driver for the 12-stage set; Art. 9 / 12 / 72 and Annex IV anchors are now in `LIFECYCLE.md`.
+- **AI Act + MDR single evidence matrix**: the strongest external driver for the 20-stage model; Art. 9 / 12 / 72 and Annex IV anchors are now in `LIFECYCLE.md`.
 - **FDA 2026 docket**: lifecycle monitoring + provenance; same direction, no format.
 
 ## 11. Updated verdict
 
-- **Lead**: only object in this register with 12/12 lifecycle stages, 65 records across 15 suites, 21 checks, a negative control that fails, and three Python versions green.
+- **Lead**: only object in this register with 12/12 lifecycle stages, 85 records across 15 suites, 21 checks, a negative control that fails, and three Python versions green.
 - **Lag**: #44 has more requirement rows (12 vs 5)，我们自己 11 月底那版也有 8 行；#77 有直连 in-toto 的 predicate；外部独立复跑与采用，包括我们在内全是 0。
 - **Do not write**: "state of the art", "adopted", "independently verified". Write: "stage-complete record profile, clean-room reproducible, external run still 0".
 
@@ -210,4 +210,4 @@ curl -sS https://registry.npmjs.org/<package> | python3 -c "import json,sys;d=js
 | [draft-dobson-ai-decision-receipt-01](https://www.ietf.org/ietf-ftp/internet-drafts/draft-dobson-ai-decision-receipt-01.html) | HTTP 响应头携带 decision receipt：决定了什么、记录在哪、请求指纹、无需信任 issuer 即可验；profile 到 SCITT | 不是生命周期记录，不定义 grant/权威/前序链 |
 | [RFC 10103](https://auth48-transition.rfc-editor.org/authors/rfc10103-rfcdiff.html)（2026-12） | SCITT Reference APIs：签发回执、构造 Transparent Statement | 不定义器械记录语义 |
 
-读数：**这一格已经很挤**，但挤的是 per-action / per-inference receipt；我们的格子仍是"器械生命周期的记录剖面"。不要把 UC30 说成"比它们好"，也不要把它们说成"没覆盖我们"——它们不覆盖阶段、grant/scope、12 阶段链和负控；我们也不覆盖它们的 wire/HTTP 头/签名套件。
+读数：**这一格已经很挤**，但挤的是 per-action / per-inference receipt；我们的格子仍是"器械生命周期的记录剖面"。不要把 UC30 说成"比它们好"，也不要把它们说成"没覆盖我们"——它们不覆盖阶段、grant/scope、20 阶段模型链和负控；我们也不覆盖它们的 wire/HTTP 头/签名套件。

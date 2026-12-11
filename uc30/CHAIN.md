@@ -1,6 +1,6 @@
 # UC30 full-chain traceability (2026-11-29)
 
-> Two dimensions at once: **lifecycle** (12 stages, each record links to its predecessor by digest) and **ecosystem** (each record names its stakeholders and the evidence they contributed).
+> Two dimensions at once: **lifecycle** (a 12-record chain, a subset of the 20-stage model; each record links to its predecessor by digest) and **ecosystem** (each record names its stakeholders and the evidence they contributed).
 
 ## 1. The chain
 

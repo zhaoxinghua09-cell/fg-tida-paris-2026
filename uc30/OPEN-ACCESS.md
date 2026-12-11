@@ -17,7 +17,7 @@ Every core check runs **offline, with the Python standard library only**:
 
 ```bash
 python uc30/check_uc30.py --self-test     # 50/50
-python uc30/check_uc30.py --report        # 1365 field slots
+python uc30/check_uc30.py --report        # 1785 field slots
 python uc30/verify_chain.py --self-test   # 12/12 + tamper control
 python uc30/crosswalk_eval_result.py --self-test  # 50/50 statements
 ```

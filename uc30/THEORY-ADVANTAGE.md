@@ -1,7 +1,7 @@
 # UC30 — theory × medical-device practice: the full advantage sheet (2026-11-29)
 
 > One sentence: **the theory is not a preface — every law becomes a field, a check, a fixture and a failure.** This sheet lists all of it, with the medical example and the test that proves it.
-> Counts at this revision: **65 fixtures · 21 checks · 25 reason codes · 1365 field slots · 65/65 · 15/15 suites · claims 89.6% · chain root `sha256:6a80ec83…`**.
+> Counts at this revision: **85 fixtures · 21 checks · 25 reason codes · 1785 field slots · 85/85 · 15/15 suites · claims 89.6% · chain root `sha256:6a80ec83…`**.
 
 ## 1. The three laws, turned into checks
 
@@ -31,7 +31,7 @@ This is the theory's sharpest contribution: a record can be complete and still u
 
 ## 4. Lifecycle governance, end to end
 
-- 12 stages: concept → design → risk → vv → clinical → supplier → production → registration → postmarket → capa → fsca → retirement.
+- 20 stages: concept → design → risk → vv → clinical → supplier → production → registration → postmarket → capa → fsca → retirement → sterilization → labeling → installation_service → cybersecurity → software → complaints → clinical_investigation → benefit_risk.
 - Each record declares its stage and the evidence that stage must carry.
 - `predecessor_digest` links every record to the previous one; `uc30/chains/full/` holds a 12-record chain; `verify_chain.py` returns **12/12 linked** and rejects a tampered record; chain root `sha256:6a80ec83…`.
 - Advantage: traceability is a hash comparison, not a narrative claim.
@@ -55,7 +55,7 @@ This is the theory's sharpest contribution: a record can be complete and still u
 
 | # | Advantage | Evidence |
 |---|---|---|
-| A1 | Every record is machine-checkable, field by field | 65/65 self-test |
+| A1 | Every record is machine-checkable, field by field | 85/85 self-test |
 | A2 | One not-evaluated blocks a pass (fail-closed) | `fx_md_class3_pacemaker_vigilance` |
 | A3 | Capability and authority are separate checks | `fx_md_expired_grant`, `fx_md_ifu_revision_scope` |
 | A4 | Stage evidence is a slot, not a paragraph | `fx_lc_*` (12) |
@@ -71,7 +71,7 @@ This is the theory's sharpest contribution: a record can be complete and still u
 ## 7. Against current practice and peers
 
 - **vs ISO 13485 / 14971 / 62304**: those define what a QMS/risk/software process must do; UC30 does not replace them. It adds a **record-level, machine-checkable** layer that says whether a given record carries its evidence.
-- **vs #42 / #44 / #77**: #42 has wider code spread, #44/#77 more requirement rows, #77 a direct in-toto link; none has a 12-stage record set with stakeholder evidence and predecessor digests.
+- **vs #42 / #44 / #77**: #42 has wider code spread, #44/#77 more requirement rows, #77 a direct in-toto link; none has a 20-stage record model with stakeholder evidence and predecessor digests.
 - **vs in-toto / ACS / SCITT**: those are predicates/transport; UC30 is the record profile that can be **carried** by them (crosswalk drafted, not adopted).
 
 ## 8. What is not claimed
@@ -82,4 +82,4 @@ This is the theory's sharpest contribution: a record can be complete and still u
 
 ## 9. The one-line version
 
-**The theory gives three questions (registered? evidenced? gated?); the medical chain gives 65 fixtures to answer them; the checker, the chain and the crosswalk make the answers reproducible.**
+**The theory gives three questions (registered? evidenced? gated?); the medical chain gives 85 fixtures to answer them; the checker, the chain and the crosswalk make the answers reproducible.**
