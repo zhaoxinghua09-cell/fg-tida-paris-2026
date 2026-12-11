@@ -104,6 +104,7 @@ jobs:
           set -euo pipefail
           python anchors/anchor.py --selftest
           python anchors/anchor.py --verify anchors/ANCHOR-20261209.txt
+          python anchors/anchor.py --verify anchors/ANCHOR-20261211.txt
       - name: every "verifiable" has its "does not prove"
         # 2026-12-09：Allowly 自己 spec §7.1 写着回执不证明签署时间/动作发生/用户知情。
         # 对手把边界写进规范；我们散着写过几次，但没有一处机制强迫它出现。
