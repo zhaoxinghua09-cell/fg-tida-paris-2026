@@ -60,15 +60,43 @@ def load(run_dir):
     return diff, summary
 
 
+def subject_facts(summary):
+    """What was under test, and whether the run recorded a commit for it.
+
+    The bench writes the subject as a local path and does not record a commit. Reading the
+    path's current HEAD at filing time would be a guess: the tree may have moved since the
+    run, and a made-up commit in an issue is worse than an admitted gap. So this reports the
+    path and says the commit is not recorded; the gap itself is worth naming in the body.
+    """
+    path = summary.get("subject") or ""
+    recorded = summary.get("subject_commit") or summary.get("commit") or None
+    return {"path": path, "commit": recorded, "recorded": bool(recorded)}
+    return {
+        "path": path,
+        "commit": git("rev-parse", "HEAD") or None,
+        "dirty": bool(git("status", "--porcelain")),
+    }
+
+
 def body_for(run_dir, diff, summary):
     regress = diff.get("regress") or []
     totals = summary.get("totals") or {}
     platform = summary.get("platform") or "unknown"
     at = diff.get("at") or os.path.basename(run_dir)
     totals_line = ", ".join("%s=%s" % (k, v) for k, v in sorted(totals.items())) or "n/a"
+    subj = subject_facts(summary)
+
+    if subj["recorded"]:
+        subject_line = "**Subject:** `%s` at commit `%s`" % (subj["path"], subj["commit"])
+    else:
+        subject_line = ("**Subject:** `%s` — **the run did not record a commit**, so this "
+                        "issue cannot say which tree it measured; a path alone does not "
+                        "identify a tree" % (subj["path"] or "unknown"))
 
     lines = [
         "Filed from a bench run on `%s` (platform: `%s`)." % (at, platform),
+        "",
+        subject_line,
         "",
         "Totals: %s" % totals_line,
         "",
