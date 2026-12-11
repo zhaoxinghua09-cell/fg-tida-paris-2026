@@ -141,11 +141,11 @@ def self_test():
     v = call("uc30_check", {"record_path": os.path.join("uc30", "fixtures", "fx_authorized.json")})
     assert v["verdict"] == "PASS", v
     ok, msg, rows = verify(os.path.join(HERE, "chains", "full"))
-    assert ok and len(rows) == 12, (ok, msg)
+    assert ok and len(rows) == 23, (ok, msg)
     st = call("uc30_export", {"record_path": os.path.join("uc30", "fixtures", "fx_authorized.json"),
                               "format": "in-toto"})
     assert st["predicateType"].endswith("eval-result/v0.1")
-    print("mcp self-test: 3 tools ok; chain 12/12")
+    print("mcp self-test: 3 tools ok; chain 23/23")
     return 0
 
 
