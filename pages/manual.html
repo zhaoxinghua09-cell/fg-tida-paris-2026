@@ -1,0 +1,619 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UC30 Docs — product manual v0.8.0</title>
+<meta name="description" content="UC30 product manual: 28-stage checkable lifecycle records for medical devices. Install, CLI, record fields, 21 checks, 25 reason codes, chain, export, MCP.">
+<style>
+:root{--blue:#4d6bfe;--blue-2:#6f86ff;--ink:#1a1a1a;--muted:#6b7280;--line:#e5e7eb;--bg:#f7f8fa;--card:#ffffff;--code:#0d1117;--hero:#111827;--hero2:#1e2a78}
+[data-theme="dark"]{--ink:#e5e7eb;--muted:#9ca3af;--line:#2a2f3a;--bg:#0e1116;--card:#151a21;--code:#0b0f14;--hero:#0b0f14;--hero2:#151c3a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.7;font-size:15px}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.topbar{position:sticky;top:0;z-index:20;height:60px;display:flex;align-items:center;gap:18px;padding:0 26px;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:9px;font-weight:700;font-size:16px;color:var(--ink)}
+.logo i{width:10px;height:10px;border-radius:50%;background:var(--blue);display:inline-block}
+.topnav{display:flex;gap:18px;margin-left:10px;font-size:13.5px;color:var(--muted)}
+.topnav a{color:var(--muted)}.topnav a:hover{color:var(--blue);text-decoration:none}
+.spacer{flex:1}
+.pill{font-size:12px;color:var(--blue);background:color-mix(in srgb,var(--blue) 10%,transparent);border:1px solid color-mix(in srgb,var(--blue) 25%,transparent);padding:4px 9px;border-radius:999px}
+.iconbtn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:9px;padding:6px 10px;cursor:pointer;font-size:12.5px}
+.layout{display:grid;grid-template-columns:290px minmax(0,1fr);max-width:1440px;margin:0 auto}
+aside{position:sticky;top:60px;height:calc(100vh - 60px);overflow:auto;padding:24px 18px 40px;border-right:1px solid var(--line);background:var(--card)}
+.search{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);font-size:13px;margin-bottom:12px;outline:none}
+.search:focus{border-color:var(--blue)}
+nav a{display:block;padding:6px 9px;border-radius:7px;font-size:13px;color:var(--muted)}
+nav a:hover{background:color-mix(in srgb,var(--blue) 8%,transparent);color:var(--blue);text-decoration:none}
+.sidefoot{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font-size:11.5px;color:var(--muted)}
+main{padding:26px 30px 80px;min-width:0}
+.hero{background:linear-gradient(135deg,var(--hero) 0%,var(--hero2) 55%,#3b55d9 100%);border-radius:18px;padding:34px 36px;color:#fff;margin-bottom:22px;box-shadow:0 10px 30px rgba(30,42,120,.18)}
+.hero h1{margin:0 0 10px;font-size:32px;line-height:1.2;letter-spacing:-.5px}
+.hero p{margin:0;color:#c7d2fe;max-width:760px;font-size:15px}
+.hero .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.hero .meta span{font-size:12px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);padding:5px 9px;border-radius:999px}
+.doc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:30px 36px;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+.doc h1{display:none}
+.doc h2{font-size:22px;margin:36px 0 10px;padding-top:10px;border-top:1px solid var(--line);color:var(--ink)}
+.doc h2:first-of-type{border-top:0;margin-top:4px}
+.doc h3{font-size:16.5px;margin:22px 0 8px}
+.doc p{margin:0 0 13px;color:var(--ink)}
+.doc blockquote{margin:16px 0;padding:12px 16px;border-left:3px solid var(--blue);background:color-mix(in srgb,var(--blue) 6%,transparent);border-radius:0 8px 8px 0;color:var(--muted)}
+.doc code{background:color-mix(in srgb,var(--blue) 7%,transparent);color:var(--blue);padding:2px 5px;border-radius:5px;font-size:.9em}
+.doc pre{background:var(--code);color:#e6edf3;padding:16px 18px;border-radius:11px;overflow:auto;font-size:13px;line-height:1.55;border:1px solid rgba(255,255,255,.06)}
+.doc pre code{background:none;color:inherit;padding:0}
+.doc table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:13.5px;display:block;overflow:auto}
+.doc th,.doc td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top;white-space:nowrap}
+.doc th{background:color-mix(in srgb,var(--blue) 5%,transparent);font-weight:600;color:var(--muted);font-size:12.5px;text-transform:uppercase;letter-spacing:.03em}
+.doc tr:hover td{background:color-mix(in srgb,var(--blue) 3%,transparent)}
+.doc ul,.doc ol{padding-left:22px;margin:0 0 14px}
+.doc li{margin:4px 0}
+.hidden{display:none!important}
+@media(max-width:1000px){.layout{grid-template-columns:1fr}aside{position:relative;top:0;height:auto;border-right:0;border-bottom:1px solid var(--line)}main{padding:18px 14px 60px}.doc{padding:22px 18px}.hero{padding:26px 22px}.hero h1{font-size:26px}.topnav{display:none}}
+@media print{aside,.topbar,.search,.iconbtn{display:none}.layout{display:block}main{padding:0}.hero{box-shadow:none;border-radius:0}.doc{border:0;box-shadow:none;padding:0}.doc h2{break-after:avoid}pre,table{break-inside:avoid}}
+</style></head><body>
+<header class="topbar">
+  <div class="logo"><i></i>UC30<span style="font-weight:400;color:var(--muted);font-size:13px;margin-left:6px">Docs</span></div>
+  <nav class="topnav"><a href="#1-what-uc30-is">Overview</a><a href="#5-install">Install</a><a href="#6-cli">CLI</a><a href="#7-the-28-stages">Stages</a><a href="#13-mcp-server">MCP</a></nav>
+  <div class="spacer"></div>
+  <span class="pill">v0.8.0</span>
+  <button class="iconbtn" id="theme">Dark</button>
+  <a class="iconbtn" href="https://github.com/zhaoxinghua09-cell/fg-tida-paris-2026" target="_blank" rel="noopener">GitHub</a>
+  <a class="iconbtn" href="https://pypi.org/project/uc30/0.8.0/" target="_blank" rel="noopener">PyPI</a>
+</header>
+<div class="layout">
+<aside>
+  <input class="search" id="q" placeholder="Search sections…" aria-label="Search sections">
+  <nav id="toc"><a href="#1-what-uc30-is">1. What UC30 is</a><a href="#2-five-minute-quick-start">2. Five-minute quick start</a><a href="#3-architecture">3. Architecture</a><a href="#4-core-concepts">4. Core concepts</a><a href="#5-install">5. Install</a><a href="#6-cli">6. CLI</a><a href="#7-the-28-stages">7. The 28 stages</a><a href="#8-record-format">8. Record format</a><a href="#9-verdict-and-checks">9. Verdict and checks</a><a href="#10-reason-codes-25">10. Reason codes (25)</a><a href="#11-chain-root-and-anchor">11. Chain, root and anchor</a><a href="#12-export">12. Export</a><a href="#13-mcp-server">13. MCP server</a><a href="#14-workflows">14. Workflows</a><a href="#15-security-and-operations">15. Security and operations</a><a href="#16-troubleshooting">16. Troubleshooting</a><a href="#17-versioning-license-support">17. Versioning, license, support</a><a href="#appendix-a-fixture-commands">Appendix A — fixture commands</a></nav>
+  <div class="sidefoot">UC30 is an open record profile, not a certification.<br>MIT (code) · CC-BY-4.0 (content)</div>
+</aside>
+<main>
+  <section class="hero">
+    <h1>UC30 product manual</h1>
+    <p>Checkable lifecycle records for medical-device compliance. 28 stages, 101 fixtures, 21 checks, one negative control per stage.</p>
+    <div class="meta"><span>28 stages</span><span>101 fixtures</span><span>28-record chain</span><span>21 checks</span><span>not a certification</span></div>
+  </section>
+  <article class="doc" id="doc"><h1 id="uc30-product-manual-v080">UC30 product manual (v0.8.0)</h1>
+<blockquote>
+<p>Product manual for <code>uc30==0.8.0</code>. It describes what the tool does, how to install it, the 28-stage profile, the record format, verdict semantics, the chain, the MCP server and the limits. It is <strong>not</strong> a QMS manual, a certification guide or a regulatory submission.</p>
+</blockquote>
+<h2 id="1-what-uc30-is">1. What UC30 is</h2>
+<p>UC30 checks whether a medical-device lifecycle record is <strong>checkable</strong>: the record declares its evidence, the evidence exists in the committed batch, the predecessor is bound, the grant is current, and a missing item fails closed.</p>
+<p>It is:</p>
+<ul>
+<li>a record profile — 28 stages, three canonical requirement names per stage;</li>
+<li>a checker — 21 field checks plus stage/lifecycle checks;</li>
+<li>a chain verifier — 28 records, predecessor digests, manifest root;</li>
+<li>an exporter — in-toto, DSSE, CSV, VC-shaped JSON;</li>
+<li>an MCP server — four read-only tools.</li>
+</ul>
+<p>It is not:</p>
+<ul>
+<li>a QMS, eQMS, PLM or document-control system;</li>
+<li>a certification, regulatory determination or clinical evaluation;</li>
+<li>a multi-tenant service (no RBAC/SSO/Part 11/SLA);</li>
+<li>a source of real patient or device data (fixtures are synthetic).</li>
+</ul>
+<h2 id="2-five-minute-quick-start">2. Five-minute quick start</h2>
+<pre><code class="language-bash">python -m pip install uc30==0.8.0
+uc30 self-test
+uc30 check path/to/record.json
+uc30 chain
+uc30 export uc30/fixtures/fx_authorized.json --format in-toto
+</code></pre>
+<p>From source:</p>
+<pre><code class="language-bash">python -m uc30.cli self-test
+python -m uc30.cli check uc30/fixtures/fx_authorized.json
+python -m uc30.cli chain
+</code></pre>
+<p>Expected: <code>self-test 101/101 as expected</code>, <code>PASS</code> for <code>fx_authorized</code>, and <code>chain: 28 stages, sha256:08d62299…</code>.</p>
+<h2 id="3-architecture">3. Architecture</h2>
+<pre><code>record.json
+  ├─ batch      leaves: item_id + artifact_sha256
+  ├─ claims     one claim per item
+  ├─ evidence   item bytes + producer/time/state version
+  ├─ grant      grantee, scope, issued/expires
+  ├─ registry   members + registry_root
+  ├─ lifecycle  stage, requirements, provided, predecessor
+  ├─ verifier   optional declared checks
+  └─ absence    optional detached absence proof
+        ↓
+check_uc30.py → PASS / FAIL / NOT EVALUABLE + reason
+        ↓
+build_chain.py → chain.json (28 records, root)
+verify_chain.py → root/records/passport
+</code></pre>
+<h2 id="4-core-concepts">4. Core concepts</h2>
+<table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>record</td>
+<td>one JSON document for one stage</td>
+</tr>
+<tr>
+<td>batch</td>
+<td>committed leaves; every item must be in it</td>
+</tr>
+<tr>
+<td>claim</td>
+<td>the sentence an item is supposed to support</td>
+</tr>
+<tr>
+<td>evidence</td>
+<td>item bytes + metadata</td>
+</tr>
+<tr>
+<td>grant</td>
+<td>who may do what until when</td>
+</tr>
+<tr>
+<td>registry</td>
+<td>enrolled members and roles</td>
+</tr>
+<tr>
+<td>lifecycle</td>
+<td>stage, requirements, provided mapping, predecessor</td>
+</tr>
+<tr>
+<td>verdict</td>
+<td>PASS / FAIL / NOT EVALUABLE; fail-closed</td>
+</tr>
+<tr>
+<td>chain</td>
+<td>ordered records, each with predecessor_digest</td>
+</tr>
+<tr>
+<td>passport</td>
+<td>identity + passport_root; binds subject</td>
+</tr>
+</tbody>
+</table>
+<h2 id="5-install">5. Install</h2>
+<h3 id="pypi">PyPI</h3>
+<pre><code class="language-bash">python -m pip install uc30==0.8.0
+</code></pre>
+<p>Requires Python 3.10+. The core checker has no third-party runtime dependencies.</p>
+<h3 id="source">Source</h3>
+<pre><code class="language-bash">git clone https://github.com/zhaoxinghua09-cell/fg-tida-paris-2026.git
+cd fg-tida-paris-2026
+python -m uc30.cli self-test
+</code></pre>
+<h3 id="mcp">MCP</h3>
+<pre><code class="language-json">{
+  &quot;mcpServers&quot;: {
+    &quot;uc30&quot;: { &quot;command&quot;: &quot;uc30-mcp&quot;, &quot;args&quot;: [&quot;--stdio&quot;] }
+  }
+}
+</code></pre>
+<h2 id="6-cli">6. CLI</h2>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>uc30 check &lt;record&gt;</code></td>
+<td>check one record; <code>--not-before</code>, <code>--min-state-version</code></td>
+</tr>
+<tr>
+<td><code>uc30 report</code></td>
+<td>write <code>uc30_report.json</code></td>
+</tr>
+<tr>
+<td><code>uc30 self-test</code></td>
+<td>run 101 fixtures; expect 101/101</td>
+</tr>
+<tr>
+<td><code>uc30 chain [dir]</code></td>
+<td>verify 28-record chain + passport</td>
+</tr>
+<tr>
+<td><code>uc30 export &lt;record&gt; --format {in-toto,dsse,csv,vc}</code></td>
+<td>export</td>
+</tr>
+<tr>
+<td><code>uc30 mcp</code></td>
+<td>MCP server on stdio</td>
+</tr>
+</tbody>
+</table>
+<p>Exit codes: <code>0</code> expected; <code>1</code> mismatch/failure; <code>2</code> usage/IO. A FAIL record is an expected outcome for a negative fixture; read the reason, not only the exit code.</p>
+<h2 id="7-the-28-stages">7. The 28 stages</h2>
+
+<p>Each stage has exactly three canonical requirement names. The checker validates against this table, not the record's self-declared list.</p>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Requirement 1</th>
+<th>Requirement 2</th>
+<th>Requirement 3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>concept</code></td>
+<td>need_statement</td>
+<td>intended_use</td>
+<td>classification</td>
+</tr>
+<tr>
+<td><code>design</code></td>
+<td>design_input</td>
+<td>design_output</td>
+<td>design_review</td>
+</tr>
+<tr>
+<td><code>risk</code></td>
+<td>risk_plan</td>
+<td>risk_analysis</td>
+<td>risk_control</td>
+</tr>
+<tr>
+<td><code>vv</code></td>
+<td>unit_verification</td>
+<td>integration_test</td>
+<td>usability_validation</td>
+</tr>
+<tr>
+<td><code>clinical</code></td>
+<td>clinical_evaluation</td>
+<td>pmcf_plan</td>
+<td>pmcf_report</td>
+</tr>
+<tr>
+<td><code>supplier</code></td>
+<td>supplier_audit</td>
+<td>incoming_qc</td>
+<td>supplier_approval</td>
+</tr>
+<tr>
+<td><code>production</code></td>
+<td>process_validation</td>
+<td>batch_record</td>
+<td>release_decision</td>
+</tr>
+<tr>
+<td><code>registration</code></td>
+<td>technical_documentation</td>
+<td>udi_assignment</td>
+<td>submission_record</td>
+</tr>
+<tr>
+<td><code>postmarket</code></td>
+<td>pms_report</td>
+<td>vigilance_record</td>
+<td>trend_report</td>
+</tr>
+<tr>
+<td><code>capa</code></td>
+<td>root_cause</td>
+<td>corrective_action</td>
+<td>effectiveness_check</td>
+</tr>
+<tr>
+<td><code>fsca</code></td>
+<td>fsca_plan</td>
+<td>customer_notification</td>
+<td>recall_decision</td>
+</tr>
+<tr>
+<td><code>retirement</code></td>
+<td>retention_plan</td>
+<td>disposal_record</td>
+<td>final_review</td>
+</tr>
+<tr>
+<td><code>sterilization</code></td>
+<td>sterilization_validation</td>
+<td>sterility_assurance</td>
+<td>packaging_integrity</td>
+</tr>
+<tr>
+<td><code>labeling</code></td>
+<td>label_content</td>
+<td>ifu_version</td>
+<td>udi_carrier</td>
+</tr>
+<tr>
+<td><code>installation_service</code></td>
+<td>installation_record</td>
+<td>service_record</td>
+<td>acceptance_test</td>
+</tr>
+<tr>
+<td><code>cybersecurity</code></td>
+<td>threat_model</td>
+<td>sbom</td>
+<td>vulnerability_disposition</td>
+</tr>
+<tr>
+<td><code>software</code></td>
+<td>safety_class</td>
+<td>soup_inventory</td>
+<td>maintenance_plan</td>
+</tr>
+<tr>
+<td><code>complaints</code></td>
+<td>complaint_record</td>
+<td>feedback_trend</td>
+<td>nonconforming_record</td>
+</tr>
+<tr>
+<td><code>clinical_investigation</code></td>
+<td>protocol</td>
+<td>ethics_approval</td>
+<td>statistical_analysis</td>
+</tr>
+<tr>
+<td><code>benefit_risk</code></td>
+<td>benefit_risk_analysis</td>
+<td>residual_risk</td>
+<td>risk_acceptability</td>
+</tr>
+<tr>
+<td><code>packaging_transport</code></td>
+<td>packaging_validation</td>
+<td>transport_validation</td>
+<td>shelf_life_stability</td>
+</tr>
+<tr>
+<td><code>supplier_change</code></td>
+<td>change_request</td>
+<td>impact_assessment</td>
+<td>change_approval</td>
+</tr>
+<tr>
+<td><code>multi_jurisdiction</code></td>
+<td>jurisdiction_map</td>
+<td>local_requirements</td>
+<td>cross_border_review</td>
+</tr>
+<tr>
+<td><code>pccp</code></td>
+<td>modification_description</td>
+<td>impact_assessment</td>
+<td>verification_plan</td>
+</tr>
+<tr>
+<td><code>design_transfer</code></td>
+<td>transfer_plan</td>
+<td>transfer_acceptance</td>
+<td>production_equivalence</td>
+</tr>
+<tr>
+<td><code>udi</code></td>
+<td>udi_di_assignment</td>
+<td>udi_pi_rules</td>
+<td>udi_label_verification</td>
+</tr>
+<tr>
+<td><code>pmcf</code></td>
+<td>pmcf_plan</td>
+<td>pmcf_data</td>
+<td>pmcf_report</td>
+</tr>
+<tr>
+<td><code>usability</code></td>
+<td>use_specification</td>
+<td>hazard_related_use_scenarios</td>
+<td>summative_evaluation</td>
+</tr>
+</tbody>
+</table>
+<p>Stage evidence is validated against that table, <strong>not</strong> against the record's self-declared <code>lifecycle.requirements</code>.</p>
+<h2 id="8-record-format">8. Record format</h2>
+<p>Required top-level sections:</p>
+<ul>
+<li><code>case</code> — record id.</li>
+<li><code>batch</code> — <code>batch_id</code>, <code>committed_at</code>, <code>leaves[]</code> (<code>item_id</code>, <code>artifact_sha256</code>).</li>
+<li><code>claims</code> — one claim per item.</li>
+<li><code>evidence</code> — <code>item_id</code>, <code>artifact_sha256</code>, <code>kind</code>, <code>produced_by</code>, <code>produced_at</code>, <code>state_version</code>, <code>authority_ref</code>.</li>
+<li><code>grant</code> — <code>grant_id</code>, <code>grantee</code>, <code>granted_by</code>, <code>issued_at</code>, <code>expires_at</code>, <code>scope[]</code>.</li>
+<li><code>registry</code> — <code>members[]</code>, <code>registry_root</code>.</li>
+<li><code>lifecycle</code> — <code>stage</code>, <code>requirements[]</code>, <code>provided{}</code>, optional <code>predecessor</code>, <code>predecessor_digest</code>, <code>stakeholders</code>, <code>jurisdictions</code>, <code>verifier</code>, <code>passport_root</code>.</li>
+</ul>
+<p>Optional: <code>subject</code>, <code>device_context</code>, <code>device_class</code>, <code>verifier</code>, <code>absence</code>, <code>delegation_chain</code>.</p>
+<p>Schema: <code>schema/evidence_record.schema.json</code>; validator: <code>schema/validate_record.py</code>.</p>
+<h2 id="9-verdict-and-checks">9. Verdict and checks</h2>
+<p>The 21 checks are:</p>
+<p><code>registry_root</code>, <code>duplicate_item</code>, <code>inclusion</code>, <code>claim</code>, <code>state_version</code>, <code>grantee_enrolled</code>, <code>scope_present</code>, <code>grant_current</code>, <code>producer_enrolled</code>, <code>authority_ref</code>, <code>scope_covers_act</code>, <code>order</code>, <code>stage_declared</code>, <code>stage_evidence</code>, <code>stage_trace</code>, <code>stakeholder_evidence</code>, <code>jurisdiction_evidence</code>, <code>passport_subject</code>, <code>verifier_declared</code>, <code>absence</code>, <code>delegation_chain</code>.</p>
+<p>Rules:</p>
+<ul>
+<li>PASS requires every required check to hold.</li>
+<li>FAIL means a check ran and failed.</li>
+<li>NOT EVALUABLE means the input was absent or unknown; it is <strong>not</strong> PASS.</li>
+<li>Missing evidence never becomes a silent pass.</li>
+</ul>
+<h2 id="10-reason-codes-25">10. Reason codes (25)</h2>
+<p><code>ABSENCE_PROOF_MISSING</code>, <code>ABSENCE_ROOT_MISMATCH</code>, <code>AUTHORITY_NOT_CURRENT</code>, <code>CLAIM_UNMAPPED</code>, <code>DELEGATION_CYCLE</code>, <code>DISPOSED_ITEM_REAPPEARED</code>, <code>DUPLICATE_ITEM</code>, <code>EXPIRY_WIDENING</code>, <code>GRANTEE_BINDING</code>, <code>INCLUSION_MISMATCH</code>, <code>JURISDICTION_EVIDENCE_MISSING</code>, <code>ORDER</code>, <code>PASSPORT_MISMATCH</code>, <code>PREDECESSOR_DIGEST_MISSING</code>, <code>PRODUCER_NOT_ENROLLED</code>, <code>REGISTRY_ROOT_MISMATCH</code>, <code>SCOPE_NOT_COVERING</code>, <code>SCOPE_WIDENING</code>, <code>STAGE_EVIDENCE_MISSING</code>, <code>STAGE_TRACE_MISSING</code>, <code>STAGE_UNKNOWN</code>, <code>STAKEHOLDER_EVIDENCE_MISSING</code>, <code>STATE_VERSION_MALFORMED</code>, <code>STATE_VERSION_MISSING</code>, <code>VERIFIER_INCOMPLETE</code>.</p>
+<h2 id="11-chain-root-and-anchor">11. Chain, root and anchor</h2>
+<ul>
+<li><code>chain.json</code> lists <code>stages</code>, <code>records</code> (one digest per record) and <code>chain_root</code>.</li>
+<li><code>verify_chain.py</code> recomputes each record digest and the root; <code>chain.json</code> must match.</li>
+<li>A tail record is bound by the root; replacing it changes the root.</li>
+<li><code>build_chain.py --check</code> compares the recomputed root with <code>chain.json</code>; <code>--write</code> rewrites the manifest from the records.</li>
+<li><code>anchors/</code> holds RFC3161 receipts (Sectigo, rfc3161.ai.moda) for a named commit. The anchor proves bytes existed at a time; it does not prove the content is true.</li>
+</ul>
+<h2 id="12-export">12. Export</h2>
+<table>
+<thead>
+<tr>
+<th>Format</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>in-toto</code></td>
+<td>Statement v1 with EvaluationResult predicate</td>
+</tr>
+<tr>
+<td><code>dsse</code></td>
+<td>DSSE envelope around the statement</td>
+</tr>
+<tr>
+<td><code>csv</code></td>
+<td>flat fields for a spreadsheet</td>
+</tr>
+<tr>
+<td><code>vc</code></td>
+<td>VC-shaped JSON for interoperability experiments</td>
+</tr>
+</tbody>
+</table>
+<p>Exports are not signatures. A DSSE envelope without a signer is a container, not an attestation.</p>
+<h2 id="13-mcp-server">13. MCP server</h2>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Input</th>
+<th>Output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>uc30_check</code></td>
+<td><code>record_path</code></td>
+<td>verdict, reason, detail</td>
+</tr>
+<tr>
+<td><code>uc30_verify_chain</code></td>
+<td><code>chain_dir</code> (optional)</td>
+<td>ok, root/message, stages</td>
+</tr>
+<tr>
+<td><code>uc30_export</code></td>
+<td><code>record_path</code>, <code>format</code></td>
+<td>exported object</td>
+</tr>
+<tr>
+<td><code>uc30_fields</code></td>
+<td><code>record_path</code></td>
+<td>per-field table</td>
+</tr>
+</tbody>
+</table>
+<p>Resource: <code>uc30://chain/full</code>. The server is read-only and does not write records.</p>
+<h2 id="14-workflows">14. Workflows</h2>
+<h3 id="single-record">Single record</h3>
+<pre><code class="language-bash">uc30 check my_record.json
+</code></pre>
+<h3 id="full-lifecycle">Full lifecycle</h3>
+<ol>
+<li>Create one record per stage (28).</li>
+<li>Set <code>lifecycle.stage</code> and the three canonical requirements.</li>
+<li>Link each record to the previous digest.</li>
+<li>Run <code>uc30 chain ./chains/full</code>.</li>
+</ol>
+<h3 id="ci-gate">CI gate</h3>
+<pre><code class="language-bash">uc30 self-test
+uc30 chain
+</code></pre>
+<p>Fail the job on non-zero exit. A FAIL fixture is expected negative, not a broken tool; compare with <code>EXPECTED.json</code>.</p>
+<h3 id="mcp-agent">MCP agent</h3>
+<ol>
+<li>Start <code>uc30-mcp --stdio</code>.</li>
+<li>Call <code>uc30_check</code> with a local path.</li>
+<li>Use <code>uc30_fields</code> for a per-field table.</li>
+<li>Use <code>uc30_export</code> only as a container; sign separately.</li>
+</ol>
+<h2 id="15-security-and-operations">15. Security and operations</h2>
+<ul>
+<li>No network calls in the core checker.</li>
+<li>No credentials are read by the checker or MCP server.</li>
+<li>Records may contain sensitive metadata; the tool does not encrypt them.</li>
+<li>Do not put patient data in fixtures.</li>
+<li>Verify the package hash/DOI before deployment.</li>
+<li>Pin the version in CI.</li>
+</ul>
+<h2 id="16-troubleshooting">16. Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>STAGE_EVIDENCE_MISSING</code></td>
+<td>canonical requirement not provided, or item absent</td>
+<td>add item and map it</td>
+</tr>
+<tr>
+<td><code>STAGE_TRACE_MISSING</code></td>
+<td>non-concept stage has no predecessor</td>
+<td>add predecessor/digest</td>
+</tr>
+<tr>
+<td><code>INCLUSION_MISMATCH</code></td>
+<td>evidence hash not in batch leaves</td>
+<td>add leaf or fix hash</td>
+</tr>
+<tr>
+<td><code>CLAIM_UNMAPPED</code></td>
+<td>item has no claim</td>
+<td>add a claim</td>
+</tr>
+<tr>
+<td><code>AUTHORITY_NOT_CURRENT</code></td>
+<td>grant expired/not yet valid</td>
+<td>fix issued/expires</td>
+</tr>
+<tr>
+<td><code>SCOPE_NOT_COVERING</code></td>
+<td>grant scope lacks the action</td>
+<td>widen scope or change action</td>
+</tr>
+<tr>
+<td><code>STATE_VERSION_MISSING</code></td>
+<td>no <code>psv-NNN</code></td>
+<td>add state_version</td>
+</tr>
+<tr>
+<td><code>NOT EVALUABLE</code></td>
+<td>input absent/unknown</td>
+<td>do not treat as PASS</td>
+</tr>
+<tr>
+<td>chain root mismatch</td>
+<td>record changed after manifest</td>
+<td>rerun <code>build_chain.py --write</code> only if intentional</td>
+</tr>
+</tbody>
+</table>
+<h2 id="17-versioning-license-support">17. Versioning, license, support</h2>
+<ul>
+<li>Version: <code>0.8.0</code>; tag <code>uc30-release-20261211-v23</code>.</li>
+<li>Code: MIT; content: CC-BY-4.0.</li>
+<li>Source DOI: <code>10.5281/zenodo.25092173</code>.</li>
+<li>Issues: GitHub repository.</li>
+<li>No SLA. No certification support. No regulatory advice.</li>
+</ul>
+<h2 id="appendix-a-fixture-commands">Appendix A — fixture commands</h2>
+<pre><code class="language-bash">uc30 self-test
+uc30 check uc30/fixtures/fx_lc_risk.json
+uc30 check uc30/fixtures/fx_lc_risk_missing.json
+uc30 chain
+uc30 export uc30/fixtures/fx_authorized.json --format dsse
+</code></pre></article>
+</main>
+</div>
+<script>
+const root=document.documentElement, btn=document.getElementById('theme');
+function setTheme(t){root.setAttribute('data-theme',t);btn.textContent=t==='dark'?'Light':'Dark';localStorage.setItem('uc30-theme',t)}
+setTheme(localStorage.getItem('uc30-theme')||'light');
+btn.onclick=()=>setTheme(root.getAttribute('data-theme')==='dark'?'light':'dark');
+const q=document.getElementById('q');
+q.addEventListener('input',()=>{const v=q.value.toLowerCase().trim();document.querySelectorAll('#doc h2').forEach(h=>{let n=h,show=!v||h.textContent.toLowerCase().includes(v);while((n=n.nextElementSibling)&&n.tagName!=='H2'){if(n.textContent.toLowerCase().includes(v))show=true}n.classList.toggle('hidden',false);h.classList.toggle('hidden',!show)})});
+</script>
+</body></html>
