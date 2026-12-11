@@ -11,7 +11,7 @@ These are the three documents actually given to the WG0 co-chairs (Trisha Chakra
 
 ## Why these are here
 
-The use case was selected by the WG0 co-chairs for the 30 November 2026 session in Paris, at 7.5 minutes. The session is in-person only; the author cannot attend in person this time. The deck and the speaker notes are published so that the material can be used in the room without the author, and so that the record is public either way.
+UC30 was invited by the WG0 co-chair on 2026-11-25 to present in the 30 November 2026 session in Paris (7.5 minutes). The session was strictly in-person; the author could not attend, and the remote request was withdrawn on 2026-11-29. **No presentation was delivered**; only these written materials were provided. The deck and speaker notes are published so the room could use them, and so the record is public.
 
 ## What these documents are not
 
