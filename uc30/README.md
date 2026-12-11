@@ -98,3 +98,6 @@ No production, customer or device data is here.
   can fill that.
 
 - PCCP-Bench ↔ UC30 crosswalk, with the boundary: [uc30/PCCP-CROSSWALK.md](uc30/PCCP-CROSSWALK.md).
+## Product manual
+
+Full manual: [`PRODUCT-MANUAL.md`](PRODUCT-MANUAL.md); 28-stage requirement table: [`STAGE-MATRIX.md`](STAGE-MATRIX.md).
