@@ -73,8 +73,8 @@
    "sha256": "03ecda7af86ab648ca8ea72b3493093983b9c135bf967fb55d4840fcc160af67"
   },
   "expert-signoff.md": {
-   "bytes": 5421,
-   "sha256": "fb0d7295cab2770457b71d84cbc05a1d7b4845dcb98ad0e5770dd4cea36796dc"
+   "bytes": 5768,
+   "sha256": "a6f42061139171b34d9d87d90b28d5c078f185e35a61c9e09e17c3da3de0f1db"
   },
   "external-ai-raw.json": {
    "bytes": 16738,
@@ -122,7 +122,7 @@
   },
   "pre-release-report.json": {
    "bytes": 3439,
-   "sha256": "6f4fb99a9febce71c5b75ed11e47152d332d4c2b623a94a6f29936d0d794c4fa"
+   "sha256": "a609576b3577396a223a6d30b4b0aff6582159138d3e35ed998fc46a709b2163"
   },
   "README.md": {
    "bytes": 2041,
@@ -243,9 +243,9 @@
   "file": "expert-signoff.md",
   "signed_by": "Xinghua Zhao",
   "date": "2026-12-11",
-  "round": 2,
-  "status": "VOIDED",
-  "reason": "H3/H5 corrections + version caveat applied after round-2 signing; round-3 confirmation pending"
+  "round": 3,
+  "status": "SIGNED",
+  "binding": "three-part loop; round 3 covers the H3/H5 corrections and the version caveat"
  },
  "approved_sha256": "3084929ee1cc1e4acf24fe37772ecee1dbe667bfb12ee41a75c1ace05f9192b1",
  "approved_file": "authorization.md"

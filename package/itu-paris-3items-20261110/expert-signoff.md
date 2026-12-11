@@ -17,6 +17,11 @@
 （两者必须互相一致），**无需因生成物更新而重新签署**；若证据件本身（research/redteam/outsider/external-ai/links/
 github-outsider/citation-check/authorization/coi/signoff 等）改动，则签署失效，需重新确认。
 
+## 第三轮签署（2026-12-11 11:3x）
+
+签署人于 2026-12-11 确认按原件核对结果修正后的字节，并授权第三轮签署（方式 A）。
+相对第二轮，字节变化仅限三处：H3 的 DataTracker 表述、H5 的 Effect/binding digest 表述、版本注（v1.3 vs v0.3.1）。
+
 ## 签署（第二轮确认，2026-12-11 10:4x）
 
 > 第一轮签署因字节变更失效（7 个证据文件 + manifest 更新）。签署人于 2026-12-11 明确确认
@@ -43,7 +48,7 @@ ORCID：0009-0001-0512-1237
 
 日期：2026-12-11
 
-结论：PASS（有条件）
+结论：PASS（有条件；第三轮，覆盖 H3/H5 更正与版本注）
 
 条件：仅对本包当前字节有效；以 `publish-manifest.json` 的 47 个文件全长 sha256 为准。任一字节变化，本签署自动失效。
 
