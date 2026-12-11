@@ -7,6 +7,22 @@
 
 > 签署方式：**A（文件内声明 + 桥仓提交作为证据）**。由人类专家本人确认；席位只记录，不改结论。
 
+## 签署（第二轮确认，2026-12-11 10:4x）
+
+> 第一轮签署因字节变更失效（7 个证据文件 + manifest 更新）。签署人于 2026-12-11 明确确认
+> **重新签署当前字节**；本轮由席位记录，结论由签署人给出，不由席位代写。
+
+## 绑定方式（可复算闭环）
+
+单个数无法同时嵌入自身。本包的绑定是三段闭环，任取一段都能复算：
+
+1. 本文件列出被签署的 **文件清单（50 项）**；
+2. `evidence-manifest.json` 记录 `publish-manifest.json` 的 sha256；
+3. `publish-manifest.json` 记录本文件（及全包 50 个文件）的 sha256。
+
+因此：改任一文件 → manifest 哈希变 → evidence-manifest 与 manifest 不一致；改 manifest → evidence-manifest 不一致。
+签署时点的 manifest 文件清单为 **50 项**，其哈希见 `evidence-manifest.json`。
+
 ## 签署
 
 专家：Xinghua Zhao (Steven Zhao)
@@ -23,6 +39,22 @@ ORCID：0009-0001-0512-1237
 
 确认方式：字节与 manifest 哈希逐项确认（47 个文件，全量 64 位 sha256）。
 
+## 签署（第二轮确认，2026-12-11 10:4x）
+
+> 第一轮签署因字节变更失效（7 个证据文件 + manifest 更新）。签署人于 2026-12-11 明确确认
+> **重新签署当前字节**；本轮由席位记录，结论由签署人给出，不由席位代写。
+
+## 绑定方式（可复算闭环）
+
+单个数无法同时嵌入自身。本包的绑定是三段闭环，任取一段都能复算：
+
+1. 本文件列出被签署的 **文件清单（50 项）**；
+2. `evidence-manifest.json` 记录 `publish-manifest.json` 的 sha256；
+3. `publish-manifest.json` 记录本文件（及全包 50 个文件）的 sha256。
+
+因此：改任一文件 → manifest 哈希变 → evidence-manifest 与 manifest 不一致；改 manifest → evidence-manifest 不一致。
+签署时点的 manifest 文件清单为 **50 项**，其哈希见 `evidence-manifest.json`。
+
 ## 签署对象
 
 | 项 | 值 |
@@ -31,6 +63,22 @@ ORCID：0009-0001-0512-1237
 | manifest sha256（v2 门补齐后） | `84c59e47538872ced93a23fe713b39b8209a50e2b47e035dff08bdd6af3c9693` |
 | 九项证据 | B1–B9 = 9/9 |
 | 未过门 | P15（缺已发布位置 url） |
+
+## 签署（第二轮确认，2026-12-11 10:4x）
+
+> 第一轮签署因字节变更失效（7 个证据文件 + manifest 更新）。签署人于 2026-12-11 明确确认
+> **重新签署当前字节**；本轮由席位记录，结论由签署人给出，不由席位代写。
+
+## 绑定方式（可复算闭环）
+
+单个数无法同时嵌入自身。本包的绑定是三段闭环，任取一段都能复算：
+
+1. 本文件列出被签署的 **文件清单（50 项）**；
+2. `evidence-manifest.json` 记录 `publish-manifest.json` 的 sha256；
+3. `publish-manifest.json` 记录本文件（及全包 50 个文件）的 sha256。
+
+因此：改任一文件 → manifest 哈希变 → evidence-manifest 与 manifest 不一致；改 manifest → evidence-manifest 不一致。
+签署时点的 manifest 文件清单为 **50 项**，其哈希见 `evidence-manifest.json`。
 
 ## 签署后变更（如实记录）
 
