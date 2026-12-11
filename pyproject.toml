@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "uc30"
-version = "0.7.0"
+version = "0.7.1"
 description = "Record-level evidence profile for a medical-device lifecycle (check, chain, export, MCP)."
 readme = "README.md"
 requires-python = ">=3.10"

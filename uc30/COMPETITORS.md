@@ -68,22 +68,22 @@
 | Lifecycle stages covered | **24/24** (concept → retirement) | #42/#44/#49/#77: 1–3 stages each | **lead** |
 | Runnable fixtures | **52** records / 15 suites | #42: anchor code in 4 repos; #77: one predicate link | **lead on breadth** |
 | Negative controls | 1 tamper control + 12 deliberate defects | not stated in neighbours | **lead** |
-| Check count | **19** checks / 25 reason codes | ACS: one predicate; in-toto: one predicate | **lead on stage checks** |
+| Check count | **21** checks / 25 reason codes | ACS: one predicate; in-toto: one predicate | **lead on stage checks** |
 | Requirement rows | 5 | #44: 12；#14（我们自己的旧版）: 8 | **lag** |
 | Standard linkage | 12 anchors, no formal crosswalk | #77 links in-toto predicate | **partial lag** |
-| External/independent run | **0** | #42/#77 also no unrelated run | **tie at zero** |
+| External/independent run | **0 full-pack** | #42/#77 also no full-pack run found; some peers report one | **behind** |
 | Adoption | 0 | 0 | tie |
 
 ## 6. What "超越" means here — and what it does not
 
-- **Means**: UC30 is the only object in this register that covers all 12 lifecycle stages with a runnable, negative-controlled record set (50/50, 21 checks, 3 Python versions).
+- **Means**: UC30 is the only object in this register that covers all 24 lifecycle stages with a runnable, negative-controlled record set (93 fixtures, 21 checks, 3 Python versions).
 - **Does not mean**: better requirements (44/77 have more rows), better standard integration (77), or adoption (nobody has it). Do not write "state of the art" without the qualifier.
 
 ## 7. Changes this scan drives
 
 1. Pages: "93 fixtures · 6 classes · **24 stages**"; checker "21 checks".
 2. `RUN_RECORD.md`: 93 fixtures, 21 checks, 25 reason codes.
-3. `OUTSIDER.md`: clean-room 11/11, 50/50, negative control.
+3. `OUTSIDER.md`: clean-room 11/11 and a negative control; its 50/50 row is a 2026-11 count, not the current 93.
 4. Open a follow-up: add AI Act Art. 9/12/72 and ISO/IEC 42001/EN 18286 anchors to `LIFECYCLE.md` (documentary only).
 5. Open a follow-up: a formal crosswalk to in-toto eval-result (one row in `claims_map.json`), not a claim of replacement.
 
