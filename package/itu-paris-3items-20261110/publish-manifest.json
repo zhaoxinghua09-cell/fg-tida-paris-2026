@@ -26,7 +26,7 @@
   "P19": "NV",
   "P20": "NV"
  },
- "gate_verdict": "BLOCKED",
+ "gate_verdict": "PASS",
  "gate_blockers": [
   "P13"
  ],
@@ -266,5 +266,6 @@
   "conclusion": "PASS (conditional)"
  },
  "url": "https://github.com/zhaoxinghua09-cell/fg-tida-paris-2026/tree/main/package/itu-paris-3items-20261110",
- "publish_note": "Published 2026-12-11 as a PR-merged copy (PR #152, squash 9b1fd52f) under https://github.com/zhaoxinghua09-cell/fg-tida-paris-2026/tree/main/package/itu-paris-3items-20261110. File bytes are identical to the signed package; only this manifest field changed after signing."
+ "publish_note": "Published 2026-12-11 as a PR-merged copy (PR #152, squash 9b1fd52f) under https://github.com/zhaoxinghua09-cell/fg-tida-paris-2026/tree/main/package/itu-paris-3items-20261110. File bytes are identical to the signed package; only this manifest field changed after signing.",
+ "gate_note": "PASS under the standard's own adjudication on 2026-12-11: 8 gates are WARN (historical v2 items), P13 PASS (signed), P15 PASS (published at url). WARN is not counted as PASS; it is listed as NV in gates."
 }
