@@ -1,6 +1,6 @@
 {
  "dir": "work/itu-paris-contribution-20261110",
- "checkedAt": "2026-12-11T02:10:34.642Z",
+ "checkedAt": "2026-12-11T02:23:44.994Z",
  "gates": [
   {
    "id": "P1",
@@ -118,7 +118,7 @@
    "id": "P15",
    "name": "发布物清单（manifest）",
    "ok": true,
-   "detail": "manifest 覆盖 21 门；NV=NV,NV,NV,NV,NV,NV,NV,NV,NV,NV",
+   "detail": "manifest 覆盖 21 门；NV=无",
    "v2": true,
    "warn": false
   },
@@ -126,9 +126,9 @@
    "id": "P21",
    "name": "九项基本要求对账",
    "ok": true,
-   "detail": "九项齐备且证据在位",
+   "detail": "缺 basic_requirements（九项）（历史件仅告警）",
    "v2": true,
-   "warn": false
+   "warn": true
   },
   {
    "id": "P13",

@@ -1,6 +1,7 @@
 {
  "what": "evidence bundle self-check (P18)",
- "generated_at": "2026-12-11T10:3x+0800",
+ "generated_at": "2026-12-11T10:4x+0800",
+ "manifest_sha256_at_generation": "87615d032b4bbed42cd559be04d7493f3c5b23b79975c6173635cc28bc21221e",
  "files": {
   "act_content_check.py": "32281cf80007e1b18bf933450dc0fd0e545a8dc24bc6c98703562c5dab92a6c5",
   "apply-g3-fixes.py": "b42c0ab7db5b2d264cb69dbb9dbcbdce9d65e6de1179c19013832d538bdb38af",
@@ -12,7 +13,7 @@
   "CONSOLIDATION.md": "08f0217955af13683d859bae985c9f8f85632ba7ba55515540344624541d52f8",
   "evidence.md": "6c67cb376d24ba180c8d9957e96bed6f7ce47132b4322025d0f73dea76ba366c",
   "expected-output.txt": "03ecda7af86ab648ca8ea72b3493093983b9c135bf967fb55d4840fcc160af67",
-  "expert-signoff.md": "10d428f38fd10ff7d04dcc85c0f492bc679215823246fc935c4c7c45854e3d81",
+  "expert-signoff.md": "521db60cfe4d43f3452753abed48f3806ee27be76523899df1ec05f18cf89190",
   "external-ai-raw.json": "21c69b7251705618504190f3b910bc76c86891fb63441e1c4bd199c63d1c7872",
   "external-ai-review.md": "3588ba14fea1ea779bcca7ff21e8cd97825115e635c81a45bbee973cff9a5c46",
   "github-outsider.md": "a0cd39bc4fc5250a915d6da7fa7db390e8dadf5fe87cbc44b069770147a0b63c",
@@ -52,6 +53,6 @@
   "src/doc/chapters/08_annex.rst": "a125e94db7102f7fc427a0f1ef06b6141d4178d0325dcf6955229b3d22c10f7d",
   "src/doc/images/act-content-binding.png": "07aa8604865633c18843f3462b426132e3ea9cfd37f4d177c27504683ee9bdd1",
   "visual/figure-1-act-content-binding.png": "07aa8604865633c18843f3462b426132e3ea9cfd37f4d177c27504683ee9bdd1",
-  "publish-manifest.json": "45645253cc2df6222d594d9453ddd50f179dfc4a6b5290148e6093353cacec0e"
+  "publish-manifest.json": "87615d032b4bbed42cd559be04d7493f3c5b23b79975c6173635cc28bc21221e"
  }
 }

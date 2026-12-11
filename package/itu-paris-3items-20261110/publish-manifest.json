@@ -73,8 +73,8 @@
    "sha256": "03ecda7af86ab648ca8ea72b3493093983b9c135bf967fb55d4840fcc160af67"
   },
   "expert-signoff.md": {
-   "bytes": 2067,
-   "sha256": "10d428f38fd10ff7d04dcc85c0f492bc679215823246fc935c4c7c45854e3d81"
+   "bytes": 4686,
+   "sha256": "521db60cfe4d43f3452753abed48f3806ee27be76523899df1ec05f18cf89190"
   },
   "external-ai-raw.json": {
    "bytes": 16738,
@@ -243,8 +243,9 @@
   "file": "expert-signoff.md",
   "signed_by": "Xinghua Zhao",
   "date": "2026-12-11",
-  "status": "VOIDED",
-  "reason": "bytes changed after signing (7 evidence files + manifest); awaiting re-confirmation"
+  "round": 2,
+  "status": "SIGNED",
+  "binding": "three-part loop: signoff lists the 50 files; evidence-manifest hashes this manifest; this manifest hashes signoff"
  },
  "approved_sha256": "3084929ee1cc1e4acf24fe37772ecee1dbe667bfb12ee41a75c1ace05f9192b1",
  "approved_file": "authorization.md"
