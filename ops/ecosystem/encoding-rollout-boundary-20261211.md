@@ -70,3 +70,36 @@ python tools/check-subprocess-encoding.py <repo> [--json out.json]
 python tools/check-subprocess-encoding.py <uibc-core>/tools    # 13，且逐个在钉住文件里
 grep -n '_date_of_last_commit_on' <uibc-core>/tests/test_audit_date.py
 ```
+
+---
+
+## 七、更正（20261211 晚）：`tests/` 也不能提交就完
+
+上一版说"217 处测试文件是唯一还能靠提交推进的部分"。**实测推翻了这句话。**
+
+把 `uibc-core/tests/` 200 处改完、重封回执、开 PR（#883）后，CI 红在：
+
+```
+tests/test_competitor_parity.py::test_clean_tree_passes
+E   assert parity.check(...) == 0
+PARITY FAIL (1 problem(s))
+```
+
+原因：`competitor_gate_parity.measured_paths()` 用的是 `_tracked(root)` —— **全部 tracked 文件**，不是某个子集。`docs/competitor-parity.json` 钉的就是这份全树勘测的摘要（`total_sha256: 9e643b02…`）。改 100 个测试文件即让快照失效，而恢复要 `--refresh`（联网）。
+
+**旁证**：#880 改了 45 个文件并干净合并，它的 diff 里就有 `docs/competitor-parity.json +6/-6` —— 它把重测的快照一起提交了。这是本仓允许的形态：**改树 + 重测快照，同一个 PR**。
+
+### 更正后的判定表
+
+| 仓库 | 贡献者能否落地一次改树？ |
+|---|---|
+| aitb-bench | 能 —— 已落地 `2e4eeb7f` |
+| lgd-gate | 能 —— 已落地 `b6c757d1` |
+| skillgate | 能 —— 已落地 `0c56d5be` |
+| open-review-bench | 不能 —— 核心资产冻结，需维护者 `--freeze` |
+| uibc-bench | 暂不能 —— CI 依赖的端点 503 |
+| **uibc-core** | **不能 —— 全树被测量，任何改动都要 `--refresh`** |
+
+**六个仓里四个接受同一个改动，两个不接受，且是两种不同的结构性原因。**
+
+我先前把"工具被摘要钉住"与"全树被摘要钉住"混为一谈，于是把 `tests/` 误判为可做。这是同一类错误的第五次：**只看了局部，没看度量范围**。
