@@ -16,7 +16,7 @@
 | Status / epoch / revocation | `grant.expires_at`; no epoch | **gap** | no monotonic epoch, no status service, no revocation object |
 | Challenge / nonce / replay | none | **gap in the record**; caller-side constraint added 2026-12-09 | no protocol exchange. `uc30/freshness.py` rejects a whole replayed old snapshot when the caller supplies `not_before` / `min_state_version` — that is a constraint on the caller, not a field, and it is **not** counted in the 19 |
 | Relying-party admission decision | `result` (PASS/FAIL/NE) | partial | record-level verdict, not an RP admission |
-| Negative tests | 91 fixtures incl. tamper/expiry | partial | JSON fixtures, not RATS test vectors |
+| Negative tests | 93 fixtures incl. tamper/expiry | partial | JSON fixtures, not RATS test vectors |
 
 ## What this means
 

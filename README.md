@@ -35,7 +35,7 @@ python demos/run_paris_pack.py --clone ./_work     # clones the four repos at th
 python demos/run_paris_pack.py --from ./_work      # if you already cloned them
 ```
 
-One of those suites needs no clone at all: the runner also executes `uc30/check_uc30.py --self-test` against the 91 fixtures in this repository, so a reader who only has this folder still gets one suite that runs.
+One of those suites needs no clone at all: the runner also executes `uc30/check_uc30.py --self-test` against the 93 fixtures in this repository, so a reader who only has this folder still gets one suite that runs.
 
 It prints one line per suite with `expected` and `got`, writes `run_report.json`, and exits 0 only if every line matches. `SKIP` means a repository was not found — it is not a pass.
 
@@ -84,7 +84,7 @@ python check_uc30.py --self-test     # 85 synthetic records, 21 field checks, 25
 python check_uc30.py --metric        # the case's own counting rule: decided vs cannot-determine, plus a histogram
 ```
 
-- `uc30/UC30_field_matrix.pdf` — 91 records × 21 checks on one page; **the column that broke**, not an argument about the verdict.
+- `uc30/UC30_field_matrix.pdf` — 93 records × 21 checks on one page; **the column that broke**, not an argument about the verdict.
 - `uc30/UC30_seven_gates.pdf` — which of seven gates we can answer, which are partial, which is empty and why.
 - `uc30/REQUIREMENTS_MAP.md` — R1–R5: what would evidence each, what we hold, what is missing.
 - `uc30/R4_SLOTS_DRAFT.md` — a **draft** map onto EU MDR Annex II §3/§4/§6 and 21 CFR 807.87/807.92, ending at three questions for a regulatory reader. It counts as no evidence until someone answers them.
@@ -148,3 +148,5 @@ leaves to a case like ours.
 ## License and open access
 
 Content is **CC BY 4.0** (`LICENSE`); code is **MIT** (`LICENSE-CODE`). Verification needs no account, no token and no network: `python uc30/check_uc30.py --self-test` runs on the standard library alone. UIBC's `spec`, `vectors` and `uibc-bench` repositories are public and **Apache-2.0**. Details: `uc30/OPEN-ACCESS.md` · adapters: `uc30/INTEROP.md` · `python uc30/export_record.py --self-test` (45/45 records -> in-toto/CSV/VC).
+
+- PCCP-Bench ↔ UC30 crosswalk, with the boundary: [uc30/PCCP-CROSSWALK.md](uc30/PCCP-CROSSWALK.md).
