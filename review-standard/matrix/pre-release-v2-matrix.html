@@ -39,28 +39,28 @@
 <h2>门 × B 要求 × v2 判据</h2>
 <table><thead><tr><th>门</th><th>对应 B</th><th>v2 判据（可失败）</th><th>证据产物</th><th>版本</th></tr></thead><tbody>
 <tr>
-  <td><strong>P1</strong></td><td>B1 专家走流程</td><td>账号对表 + 流程六步 + gh-guard 输出</td><td><code>evidence/account-table.md</code></td>
+  <td><strong>P1</strong></td><td>B1 使用专家</td><td>账号对表 + 流程六步 + gh-guard 输出</td><td><code>evidence/account-table.md</code></td>
   <td><span class="chip muted">v1</span></td></tr>
 <tr>
-  <td><strong>P2</strong></td><td>B2 全面调研</td><td>一手源≥3 行 + 日期 + NV</td><td><code>research.md</code></td>
+  <td><strong>P2</strong></td><td>B3 全面调研</td><td>一手源≥3 行 + 日期 + NV</td><td><code>research.md</code></td>
   <td><span class="chip v2">v2 结构</span></td></tr>
 <tr>
-  <td><strong>P3</strong></td><td>B3 红队</td><td>四视角齐全 + 逐条处置 + 负控</td><td><code>redteam.md</code></td>
+  <td><strong>P3</strong></td><td>B4 红队</td><td>四视角齐全 + 逐条处置 + 负控</td><td><code>redteam.md</code></td>
   <td><span class="chip v2">v2 结构</span></td></tr>
 <tr>
-  <td><strong>P4</strong></td><td>B4 外人实测</td><td>干净环境 + 全量不抽样 + 负控</td><td><code>outsider-test.md</code></td>
+  <td><strong>P4</strong></td><td>B5 外人实测</td><td>干净环境 + 全量不抽样 + 负控</td><td><code>outsider-test.md</code></td>
   <td><span class="chip v2">v2 结构</span></td></tr>
 <tr>
-  <td><strong>P5</strong></td><td>B4 外部 AI</td><td>模型+日期+≥3 条+正文哈希</td><td><code>external-ai-review.md</code></td>
+  <td><strong>P5</strong></td><td>B6 外部 AI</td><td>模型+日期+≥3 条+正文哈希</td><td><code>external-ai-review.md</code></td>
   <td><span class="chip v2">v2 结构</span></td></tr>
 <tr>
-  <td><strong>P6</strong></td><td>B5 链接直达</td><td>200 + 消息级 + 拒内网/列表/未 pin blob</td><td><code>links.json</code></td>
+  <td><strong>P6</strong></td><td>B7 链接直达</td><td>200 + 消息级 + 拒内网/列表/未 pin blob</td><td><code>links.json</code></td>
   <td><span class="chip v2">v2 结构</span></td></tr>
 <tr>
-  <td><strong>P7</strong></td><td>B6 可视化</td><td>非占位图 + 图↔数据对应</td><td><code>visual/</code></td>
+  <td><strong>P7</strong></td><td>B8 可视化</td><td>非占位图 + 图↔数据对应</td><td><code>visual/</code></td>
   <td><span class="chip v2">v2 结构</span></td></tr>
 <tr>
-  <td><strong>P8</strong></td><td>B7 GitHub 外人</td><td>匿名 clone + pin + 命令/哈希 + 负控 + 覆盖</td><td><code>github-outsider.md</code></td>
+  <td><strong>P8</strong></td><td>B9 GitHub 外人</td><td>匿名 clone + pin + 命令/哈希 + 负控 + 覆盖</td><td><code>github-outsider.md</code></td>
   <td><span class="chip v2">v2 结构</span></td></tr>
 <tr>
   <td><strong>P9</strong></td><td>证据标注</td><td>每条主张带档位（≥3 处）</td><td><code>evidence.md</code></td>
@@ -75,7 +75,7 @@
   <td><strong>P12</strong></td><td>权属与锚定</td><td>8 项印章 / 短式权利行</td><td><code>文件内</code></td>
   <td><span class="chip muted">v1</span></td></tr>
 <tr>
-  <td><strong>P13</strong></td><td>B1 专家签署</td><td>具名专家 + 结论 + 日期</td><td><code>expert-signoff.md</code></td>
+  <td><strong>P13</strong></td><td>B2 走流程/签署</td><td>具名专家 + 结论 + 日期</td><td><code>expert-signoff.md</code></td>
   <td><span class="chip v2">v2 结构</span></td></tr>
 <tr>
   <td><strong>P14</strong></td><td>证据等级</td><td>E3 含外部方/日期/哈希</td><td><code>E3-replication.md</code></td>
@@ -174,8 +174,8 @@
 <tr>
   <td><code>itu-paris-contribution-20261110</code></td>
   <td><span class="chip bad">BLOCKED</span></td>
-  <td><span class="chip bad">P5</span> <span class="chip bad">P8</span> <span class="chip bad">P13</span></td>
-  <td><span class="chip warn">P2</span> <span class="chip warn">P3</span> <span class="chip warn">P4</span> <span class="chip warn">P6</span> <span class="chip warn">P7</span> <span class="chip warn">P10</span> <span class="chip warn">P15</span> <span class="chip warn">P21</span> <span class="chip warn">P18</span> <span class="chip warn">P19</span> <span class="chip warn">P20</span></td>
+  <td><span class="chip bad">P15</span></td>
+  <td><span class="chip warn">P2</span> <span class="chip warn">P4</span> <span class="chip warn">P5</span> <span class="chip warn">P6</span> <span class="chip warn">P10</span> <span class="chip warn">P18</span> <span class="chip warn">P19</span> <span class="chip warn">P20</span></td>
 </tr>
 <tr>
   <td><code>w3c-submission-20261108</code></td>
