@@ -280,6 +280,51 @@
    "case": "fx_abs_bad_root",
    "verdict": "FAIL",
    "reason": "ABSENCE_ROOT_MISMATCH"
+  },
+  {
+   "case": "fx_lc_sterilization",
+   "verdict": "PASS",
+   "reason": null
+  },
+  {
+   "case": "fx_lc_labeling",
+   "verdict": "PASS",
+   "reason": null
+  },
+  {
+   "case": "fx_lc_installation_service",
+   "verdict": "PASS",
+   "reason": null
+  },
+  {
+   "case": "fx_lc_cybersecurity",
+   "verdict": "PASS",
+   "reason": null
+  },
+  {
+   "case": "fx_lc_sterilization_missing",
+   "verdict": "FAIL",
+   "reason": "STAGE_EVIDENCE_MISSING"
+  },
+  {
+   "case": "fx_lc_labeling_missing",
+   "verdict": "FAIL",
+   "reason": "STAGE_EVIDENCE_MISSING"
+  },
+  {
+   "case": "fx_lc_installation_service_missing",
+   "verdict": "FAIL",
+   "reason": "STAGE_EVIDENCE_MISSING"
+  },
+  {
+   "case": "fx_lc_cybersecurity_missing",
+   "verdict": "FAIL",
+   "reason": "STAGE_EVIDENCE_MISSING"
+  },
+  {
+   "case": "fx_eco_importer_missing",
+   "verdict": "FAIL",
+   "reason": "STAKEHOLDER_EVIDENCE_MISSING"
   }
  ],
  "note": "Fixed before running. If any line differs, the instrument is wrong, not the fixture. Row 11 was added on 2026-11-29 after the JSON Schema layer showed a version written as an integer passing the checker. 2026-11-29: eight medical-device fixtures added (change impact, PMS, batch release, IFU scope, sterilization subcontractor, expired grant, UDI without claim, audit-trail order)."

@@ -45,6 +45,10 @@ STAGES = {
     'capa':        ['root_cause', 'corrective_action', 'effectiveness_check'],
     'fsca':        ['fsca_plan', 'customer_notification', 'recall_decision'],
     'retirement':  ['retention_plan', 'disposal_record', 'final_review'],
+    'sterilization': ['sterilization_validation', 'sterility_assurance', 'packaging_integrity'],
+    'labeling': ['label_content', 'ifu_version', 'udi_carrier'],
+    'installation_service': ['installation_record', 'service_record', 'acceptance_test'],
+    'cybersecurity': ['threat_model', 'sbom', 'vulnerability_disposition'],
 }
 
 
