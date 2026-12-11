@@ -1,6 +1,6 @@
 {
- "what": "evidence bundle self-check (P18): hashes of every shipped file; recompute with sha256sum",
- "generated_at": "2026-12-11T10:2x+0800",
+ "what": "evidence bundle self-check (P18)",
+ "generated_at": "2026-12-11T10:3x+0800",
  "files": {
   "act_content_check.py": "32281cf80007e1b18bf933450dc0fd0e545a8dc24bc6c98703562c5dab92a6c5",
   "apply-g3-fixes.py": "b42c0ab7db5b2d264cb69dbb9dbcbdce9d65e6de1179c19013832d538bdb38af",
@@ -33,7 +33,6 @@
   "stats-and-judge.md": "3f5086c1dca9870f70fcf0906d7e3075a6d6d961488948b29de8b56598a43458",
   "SUBMISSION-PACKAGE-3ITEMS.md": "256bb871b0705b3e94256ae282af0dbfaaf7b2ade3578cd57d578b5b28ebabf5",
   "three-items-meta.json": "505670aee6b510baf1818fa10b413b2e40527e7fbe7771698d991aa0c1694dae",
-  "verify-report.json": "fb9d3ba2cd5f957afdcc5eeb6512c817d6695db6307f05170196a58f370b80f6",
   "zero-context-review.md": "afad6282aab26443b613fa9060778628a7523f7adb0c0c1a3c22daf534e3844f",
   "_external-ai-request.md": "404dd22a35e53839289924b883328983c8a4e160254204159e0cfcf05fcdfab2",
   "_subj.txt": "7ba2707cd98fa9f7cf1772114315fc8410ff5e48fe1825af3a5bf8954be2e115",
@@ -53,6 +52,6 @@
   "src/doc/chapters/08_annex.rst": "a125e94db7102f7fc427a0f1ef06b6141d4178d0325dcf6955229b3d22c10f7d",
   "src/doc/images/act-content-binding.png": "07aa8604865633c18843f3462b426132e3ea9cfd37f4d177c27504683ee9bdd1",
   "visual/figure-1-act-content-binding.png": "07aa8604865633c18843f3462b426132e3ea9cfd37f4d177c27504683ee9bdd1",
-  "publish-manifest.json": "0e04754c6e9d3fa538879686b81b445f0089899bcd0937d80ec32bb189905ad5"
+  "publish-manifest.json": "45645253cc2df6222d594d9453ddd50f179dfc4a6b5290148e6093353cacec0e"
  }
 }

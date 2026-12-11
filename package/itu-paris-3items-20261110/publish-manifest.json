@@ -7,7 +7,7 @@
  "checker_output": "pre-release-check.out",
  "gate_verdict": "PASS",
  "gate_blockers": [],
- "gate_note": "21 PASS, 0 WARN(none), 0 FAIL — read from pre-release-check.out; no NV substitution.",
+ "gate_note": "21 PASS, 0 WARN, 0 FAIL — from pre-release-check.out",
  "gates": {
   "P1": "PASS",
   "P2": "PASS",
@@ -155,10 +155,6 @@
   "three-items-meta.json": {
    "bytes": 4497,
    "sha256": "505670aee6b510baf1818fa10b413b2e40527e7fbe7771698d991aa0c1694dae"
-  },
-  "verify-report.json": {
-   "bytes": 168,
-   "sha256": "fb9d3ba2cd5f957afdcc5eeb6512c817d6695db6307f05170196a58f370b80f6"
   },
   "zero-context-review.md": {
    "bytes": 2040,
