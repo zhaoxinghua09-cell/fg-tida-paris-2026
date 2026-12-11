@@ -12,7 +12,18 @@
   "postmarket",
   "capa",
   "fsca",
-  "retirement"
+  "retirement",
+  "sterilization",
+  "labeling",
+  "installation_service",
+  "cybersecurity",
+  "software",
+  "complaints",
+  "clinical_investigation",
+  "benefit_risk",
+  "packaging_transport",
+  "supplier_change",
+  "multi_jurisdiction"
  ],
  "records": [
   "sha256:67a5786445fa961d6c53f8c4ff93564dd0571210fd9ee35acdb9aec79a9cb314",
@@ -26,9 +37,20 @@
   "sha256:4d47041618afc02e44194b7119e6eb165a97e052d15bb7dde2401d3cb3160d1b",
   "sha256:10a22d0a4e490d4e8bcc8c42981deda9750589c175c96d57fd854be6663675c9",
   "sha256:c8dd8d767c63e77c19d4d27b2e0154ed0f8f4480b26fd5b5f3d981a9a9e3a2ba",
-  "sha256:af6facc3f4764e5e3e19e47a2c07bd5efd8c22780ff435476aa51e014bc6ec89"
+  "sha256:af6facc3f4764e5e3e19e47a2c07bd5efd8c22780ff435476aa51e014bc6ec89",
+  "sha256:49d1113e116845bc2f8ee343fe272f2d3b4eb59c1ea79899620f3bf1053d81a7",
+  "sha256:b90b7c7372a36534cb2c75be5b9e2226b241965420d25b59cac56f5563457d1e",
+  "sha256:b21c42b248acd8ec977009f118a6214aff3cbde4e7935c12c3194914ec0bcf41",
+  "sha256:0092d0b109b3f309175a82669e71a28092d867d47219f9903aa8fa3a3e369781",
+  "sha256:41b8a7538bea59877afea69cd0cd40076f6e188734dc8e91862a1a9049241dde",
+  "sha256:34e31318d29dbff911fe94bbe3d8b72676597bf8e89a73931ac841e4e904785a",
+  "sha256:1e26068f7481262c34deec5a0980538c117462b3cd382e5c3872bfb92e21e96b",
+  "sha256:b153bf6c160e8943dd2bdd8b28babf84f6cb0e883f6a31834d75dddf6ec91fbc",
+  "sha256:639be1c9d10ff8fc4cb01127605f7d0511d19535750004bc755fe4d169623f79",
+  "sha256:555fbe7c18c623b335552ff1d314b275590d0b0a328a72fabb8aafc5dbae3ae0",
+  "sha256:8109da3ac2cf438f86d1fbcdeb01ff8d17f608a2846962c3fd25189e8aa18cad"
  ],
- "chain_root": "sha256:64cb9b95a0a506e212d4e7d436940c37a134bd79cb6e7d0c9908150c88e27389",
+ "chain_root": "sha256:a82618269e1fc1eb2045fa3bf3235f0a258b5f5dbbc9aece142ae39727ed0330",
  "subject_id": "dev-ip400",
  "passport_root": "sha256:9f8301dc9c27a4846180ee06965104f3c28a9ac1a7caab08d7722fefa61c2439"
 }

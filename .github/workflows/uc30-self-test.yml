@@ -57,6 +57,10 @@ jobs:
         run: |
           set -euo pipefail
           python demos/must_reject.py
+      - name: chain verifies 23 stages + tamper control
+        run: |
+          set -euo pipefail
+          python uc30/verify_chain.py --self-test
       - name: counts must agree
         run: |
           set -euo pipefail

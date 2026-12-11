@@ -1,10 +1,10 @@
 {
- "created_at": "2026-12-11T08:15:23+0800",
+ "created_at": "2026-12-11T08:18:52+0800",
  "files": [
   {
    "path": ".github/workflows/uc30-self-test.yml",
-   "bytes": 7768,
-   "sha256": "cd11fe0c21b73a65ea4df66ead9cc2887a0e29d5000a234e288913a331e70024"
+   "bytes": 7921,
+   "sha256": "a4907fcffeda78efa3193d19435befeb44f8d33e28cf859c29f7c4cbaa4e9aa5"
   },
   {
    "path": ".gitignore",
@@ -178,8 +178,8 @@
   },
   {
    "path": "demos/run_report.json",
-   "bytes": 5598,
-   "sha256": "05b5eaf96269ec30af1556e2e01f1cedaec388b721677b7492d91966cd36e6b3"
+   "bytes": 3554,
+   "sha256": "6e74805ce00e58c64fd88c5d32447d72023f1196712d8638fb26b221c63e141b"
   },
   {
    "path": "demos/run_report.linux-20261208.json",
@@ -539,7 +539,7 @@
   {
    "path": "pyproject.toml",
    "bytes": 824,
-   "sha256": "15e059ffa45cd770889d5aeec7e4e9c45bd517302f0817824914d45162281cdf"
+   "sha256": "7489e409c060483b1dc71a93ae1c5c95511b81ca8a72a7c62e76613ae20ce34e"
   },
   {
    "path": "records/aitb_receipt_20261128T232303.json",
@@ -874,12 +874,12 @@
   {
    "path": "uc30.egg-info/PKG-INFO",
    "bytes": 15458,
-   "sha256": "9b6c93912dcd0bdf40b939d3524bf5d93f5cfa817eacb0ce4ad99352717b2f69"
+   "sha256": "cd5deedd90ab52f5abdd9efea75103fc233008066e572aa99385904b5bfc46fb"
   },
   {
    "path": "uc30.egg-info/SOURCES.txt",
-   "bytes": 4687,
-   "sha256": "0919affb8773eb26249c65c6371dbd894b63c73a434349b16ac06daf023bc05c"
+   "bytes": 4971,
+   "sha256": "bb1f3283f80fd150a12d7117d5c019d459549e48e160488883c1f5525589568e"
   },
   {
    "path": "uc30.egg-info/dependency_links.txt",
@@ -933,13 +933,13 @@
   },
   {
    "path": "uc30/CHAIN.md",
-   "bytes": 2529,
-   "sha256": "ad0db0839e319e53f068103d892b864a7e3d3f467fbfd49ef9350afd94d97066"
+   "bytes": 2497,
+   "sha256": "235d45f083a39ada2be670f78747dc50b82d202b7856a639c64671cf027806d1"
   },
   {
    "path": "uc30/COMPETITORS.md",
    "bytes": 18793,
-   "sha256": "1eb47f28937eeec6423001c1a602e78dc2f7a93e8348ae73b8765fa17ff1becb"
+   "sha256": "bc5ae0db2fd1b2065e41ab7e5d18790b5067cdda510d999d253a97a5741cb69c"
   },
   {
    "path": "uc30/COMPLETION.md",
@@ -953,8 +953,8 @@
   },
   {
    "path": "uc30/ECOSYSTEM.md",
-   "bytes": 3972,
-   "sha256": "4b236e8cd497b3d75122e52bb704569355a78c103ea89d1d875bf279a34bef50"
+   "bytes": 3976,
+   "sha256": "1e2f4ccd5ba54ac8560edd4b2bcc039f7427d9559c29b9755c4317c141a2bf00"
   },
   {
    "path": "uc30/FUZZ_REPORT.pdf",
@@ -979,7 +979,7 @@
   {
    "path": "uc30/MCP.md",
    "bytes": 2034,
-   "sha256": "a09213fe0e2cb24fcde2e3e7ae3c28fe59a70fa944096c1a578a6a4e7a3c925c"
+   "sha256": "575ea2dffcf1ae732f10cdc2ebe576f0b841741cce13eb01084480335fc8d543"
   },
   {
    "path": "uc30/MEDICAL_DEVICE_CASES.md",
@@ -994,12 +994,12 @@
   {
    "path": "uc30/METHODOLOGY.md",
    "bytes": 3577,
-   "sha256": "15b5f0bd362309c8b7561442fb750d47cb6039787e6fd3101c117e0c142adaac"
+   "sha256": "7c03a2bd5c9ba77689182673c64af15ddbaa4f455f126a5ef6517c358702ad9e"
   },
   {
    "path": "uc30/OPEN-ACCESS.md",
    "bytes": 3137,
-   "sha256": "7286232cf5e3453a9bcd1cc2ae7911f334b6c6f4868336702ca443976222aed1"
+   "sha256": "c19f84811afb1b98e9c8f34db848f264a323e8af9d1cfe951326ee9b2124d68d"
   },
   {
    "path": "uc30/OUTSIDER.md",
@@ -1014,7 +1014,7 @@
   {
    "path": "uc30/PASSPORT.md",
    "bytes": 2529,
-   "sha256": "2aa9be8091dce83ecc1b0d1c2468d76dc5faff78b560a92821b0a15f4ade948a"
+   "sha256": "9fc7c6bb0a9d6e50ee334438ad8883d8f0ffbb7e0af1dc5354025e2a54835894"
   },
   {
    "path": "uc30/PROVE-RED.md",
@@ -1074,7 +1074,7 @@
   {
    "path": "uc30/THEORY-ADVANTAGE.md",
    "bytes": 6781,
-   "sha256": "bf9d052a5718f7dc3476d3accb9eb02001f7717cebdd7485eb29225787aeace4"
+   "sha256": "44fadcaeb98c01ed9c54ee5aa9f825b46b6db2a276c55d165f18d7eb0ca749a8"
   },
   {
    "path": "uc30/UC30_CHAIR_QA.pdf",
@@ -1137,14 +1137,19 @@
    "sha256": "c86f415094e80b5878586259fd702c672e52ea61c929bbb4e985cf90bf7408a7"
   },
   {
+   "path": "uc30/chains/full/benefit_risk.json",
+   "bytes": 3483,
+   "sha256": "d3fc72e30c53528251a25e014f21e705448c0f0d65f200dc71e55a0c133617cd"
+  },
+  {
    "path": "uc30/chains/full/capa.json",
    "bytes": 3417,
    "sha256": "82e7a774bcf4012ad81b7a9809cfab17d34bc80faeb6ae93fdedc60595cea7b7"
   },
   {
    "path": "uc30/chains/full/chain.json",
-   "bytes": 1388,
-   "sha256": "4f527eda47efab81a4d3fc299a37794aaa861b1e9b614bd47e52ac8263a219bc"
+   "bytes": 2481,
+   "sha256": "8a764b9e2441e14d6892f0651972426e701ffff5e639142c95274463c9b6cc85"
   },
   {
    "path": "uc30/chains/full/clinical.json",
@@ -1152,9 +1157,24 @@
    "sha256": "90d8b188cedf2df00f757ef828a69315c5483d325b7998e3a6eb7c45233628b4"
   },
   {
+   "path": "uc30/chains/full/clinical_investigation.json",
+   "bytes": 3493,
+   "sha256": "127a76072c578f7be983090b886715731d9f462667f5b8d0bfad2b140bfeac5e"
+  },
+  {
+   "path": "uc30/chains/full/complaints.json",
+   "bytes": 3457,
+   "sha256": "fad512781cdd8ac50cdf298887a675decd343dc484ebf0b559f126d12537e377"
+  },
+  {
    "path": "uc30/chains/full/concept.json",
    "bytes": 3268,
    "sha256": "8f6890fd074a0a564f8c6894cbe134b6514b413940b7ac854c3a413f23c736ae"
+  },
+  {
+   "path": "uc30/chains/full/cybersecurity.json",
+   "bytes": 3463,
+   "sha256": "f2fa6ce9de199aa29b6d011d8fcd13ed7cdb6a3b661f341f82685a2b73dd32a2"
   },
   {
    "path": "uc30/chains/full/design.json",
@@ -1165,6 +1185,26 @@
    "path": "uc30/chains/full/fsca.json",
    "bytes": 3481,
    "sha256": "fb1c3ade94e9541f3bf110c943b11ac047c3251f45fa697b9ffba02f74d30fe5"
+  },
+  {
+   "path": "uc30/chains/full/installation_service.json",
+   "bytes": 3493,
+   "sha256": "4f26ff922355f23f9d6bc853d26eaf5bd1ab009380596320ea4992b9f735d0c5"
+  },
+  {
+   "path": "uc30/chains/full/labeling.json",
+   "bytes": 3424,
+   "sha256": "f0b58b5167fc429324448a654d9d6902d847a2877f22c1bf0d22bc266257f9ed"
+  },
+  {
+   "path": "uc30/chains/full/multi_jurisdiction.json",
+   "bytes": 3502,
+   "sha256": "4b4e0405b99bde00b0fb999b3daf019855a72bcc3901448f59b9ed77ae080a78"
+  },
+  {
+   "path": "uc30/chains/full/packaging_transport.json",
+   "bytes": 3517,
+   "sha256": "b01f6f9e8a42e68e362fee86b0b0c600a084bd6bb2dd6dd4ed96049f5f797782"
   },
   {
    "path": "uc30/chains/full/passport.json",
@@ -1197,9 +1237,24 @@
    "sha256": "3689b53f31096c3cbc6696df93269e3ac564933c92ad5486171015b1f57b5399"
   },
   {
+   "path": "uc30/chains/full/software.json",
+   "bytes": 3438,
+   "sha256": "8b20624fbab571b65fe3bc4e15853700afece243807e6db92b6d8cb828048854"
+  },
+  {
+   "path": "uc30/chains/full/sterilization.json",
+   "bytes": 3495,
+   "sha256": "a8acc4200b5b0bd157e4adf433d74b18ccd9322b9f274448f5e4dab2a6b8c4b3"
+  },
+  {
    "path": "uc30/chains/full/supplier.json",
    "bytes": 3415,
    "sha256": "4603f055bba653b0ccce77422f9a35ce5dec8d0f07fa851fac345dbde64338ba"
+  },
+  {
+   "path": "uc30/chains/full/supplier_change.json",
+   "bytes": 3480,
+   "sha256": "6f50fc9c7be26a4a5d9e1bf1af47a34c50596e11da11c3bbf7cac95e31da4232"
   },
   {
    "path": "uc30/chains/full/vv.json",
@@ -2313,8 +2368,8 @@
   },
   {
    "path": "uc30/verify_chain.py",
-   "bytes": 4538,
-   "sha256": "eb4ea2ca6cecf7e8d230d8dd273a9fa2726fe7b2a53f9a066a3a259cafc3fb80"
+   "bytes": 4592,
+   "sha256": "81b0435aeb42a752d83ebd2ef754271d03add1808b78dd9284eac6d8580181dc"
   },
   {
    "path": "uc30/verify_eval_result.py",

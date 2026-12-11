@@ -33,7 +33,7 @@ This is the theory's sharpest contribution: a record can be complete and still u
 
 - 23 stages: concept → design → risk → vv → clinical → supplier → production → registration → postmarket → capa → fsca → retirement → sterilization → labeling → installation_service → cybersecurity → software → complaints → clinical_investigation → benefit_risk → packaging_transport → supplier_change → multi_jurisdiction.
 - Each record declares its stage and the evidence that stage must carry.
-- `predecessor_digest` links every record to the previous one; `uc30/chains/full/` holds a 12-record chain; `verify_chain.py` returns **12/12 linked** and rejects a tampered record; chain root `sha256:6a80ec83…`.
+- `predecessor_digest` links every record to the previous one; `uc30/chains/full/` holds a 12-record chain; `verify_chain.py` returns **23/23 linked** and rejects a tampered record; chain root `sha256:6a80ec83…`.
 - Advantage: traceability is a hash comparison, not a narrative claim.
 
 ## 5. Ecosystem, not only the manufacturer
@@ -60,7 +60,7 @@ This is the theory's sharpest contribution: a record can be complete and still u
 | A3 | Capability and authority are separate checks | `fx_md_expired_grant`, `fx_md_ifu_revision_scope` |
 | A4 | Stage evidence is a slot, not a paragraph | `fx_lc_*` (12) |
 | A5 | Stakeholder evidence is a slot | `fx_eco_*` (10) |
-| A6 | Predecessor digest makes the chain verifiable | `verify_chain.py` 12/12 |
+| A6 | Predecessor digest makes the chain verifiable | `verify_chain.py` 23/23 |
 | A7 | Chain root is one value for the whole lifecycle | `chain.json` `sha256:6a80ec83…` |
 | A8 | Negative controls prove the instrument can fail | tamper control, `fx_eco_cro`, `fx_eco_reverse_logistics` |
 | A9 | Synthetic, reproducible, no customer data | every fixture note |

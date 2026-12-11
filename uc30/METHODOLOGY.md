@@ -9,7 +9,7 @@
 | M3 | **Fail-closed / evidence-gated release** | three verdicts; one `ne` blocks | `fx_md_class3_pacemaker_vigilance` | no composite score by design |
 | M4 | **Lifecycle stage governance** | 23 stages + `requirements/provided` | `fx_lc_*` | stages are a model, not a regulatory pathway |
 | M5 | **Ecosystem stakeholder mapping** | `stakeholders` + `stakeholder_evidence` | `fx_eco_*` (12 roles) | synthetic parties; no PII |
-| M6 | **Record chain + passport** | `predecessor_digest`, `passport_root`, `verify_chain.py` | 12/12 chain; tamper rejected | links records, not real-world custody |
+| M6 | **Record chain + passport** | `predecessor_digest`, `passport_root`, `verify_chain.py` | 23/23 chain; tamper rejected | links records, not real-world custody |
 | M7 | **Claims → source mapping** | `claims_map.py`, `CLAIMS-MAP.md` | 215/240 mapped (25 listed unmapped) | maps sentences to files, not truth |
 | M8 | **Pre-release review P1–P17** | `docs/PRE-RELEASE-REVIEW.md` | B1–B7; 404-block link ledger | process, not a certification |
 | M9 | **Red team / zero-context review** | fresh subagents; `reports/pre-release-*` | caught the broken chain and the 23-vs-50 overwrite | same-vendor review is not external AI |
