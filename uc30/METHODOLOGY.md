@@ -4,7 +4,7 @@
 
 | # | Method | Where it lives | Evidence it works | Boundary |
 |---|---|---|---|---|
-| M1 | **LGD three laws** — registered / evidenced / gated | schema fields + `check_uc30.py` | 56/56 fixtures; `PRODUCER_NOT_ENROLLED`, `CLAIM_UNMAPPED`, `AUTHORITY_NOT_CURRENT` | a record profile, not a legal theory of the device |
+| M1 | **LGD three laws** — registered / evidenced / gated | schema fields + `check_uc30.py` | 56/65 fixtures; `PRODUCER_NOT_ENROLLED`, `CLAIM_UNMAPPED`, `AUTHORITY_NOT_CURRENT` | a record profile, not a legal theory of the device |
 | M2 | **Capability ≠ Authority** | `grant_current`, `grantee_enrolled`, `authority_ref`, `scope_covers_act` | `fx_md_expired_grant`, `fx_md_ifu_revision_scope`, `fx_unauthorized_same_shape` | checks authority at the record, not real delegation law |
 | M3 | **Fail-closed / evidence-gated release** | three verdicts; one `ne` blocks | `fx_md_class3_pacemaker_vigilance` | no composite score by design |
 | M4 | **Lifecycle stage governance** | 12 stages + `requirements/provided` | `fx_lc_*` | stages are a model, not a regulatory pathway |
@@ -19,7 +19,7 @@
 | M13 | **Negative-control-first instrument design** | tamper, missing evidence, expired grant | a passing checker must also be able to fail | checks the instrument, not the world |
 | M14 | **External receipt protocol (G5)** | `RERUN-INVITATION.md`, `runs/self/` | 2 unrelated receipts, one with a finding | one receipt is not adoption |
 | M15 | **Regulatory anchor mapping** | `LIFECYCLE.md`, `COMPETITORS.md` | MDR/FDA/ISO/AI Act/EN 18286 anchored | documentary anchors, no conformity claim |
-| M16 | **Reproducibility discipline** | stdlib only, pinned commits, 3 Python versions | 56/56 on 3.10/3.12/3.13 | Windows-only for the full pack |
+| M16 | **Reproducibility discipline** | stdlib only, pinned commits, 3 Python versions | 65/65 on 3.10/3.12/3.13 | Windows-only for the full pack |
 
 ## What this changes
 

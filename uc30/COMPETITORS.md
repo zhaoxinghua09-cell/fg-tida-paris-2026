@@ -81,8 +81,8 @@
 
 ## 7. Changes this scan drives
 
-1. Pages: "56 fixtures · 6 classes · **12 stages**"; checker "21 checks".
-2. `RUN_RECORD.md`: 56 fixtures, 21 checks, 25 reason codes.
+1. Pages: "65 fixtures · 6 classes · **12 stages**"; checker "21 checks".
+2. `RUN_RECORD.md`: 65 fixtures, 21 checks, 25 reason codes.
 3. `OUTSIDER.md`: clean-room 11/11, 50/50, negative control.
 4. Open a follow-up: add AI Act Art. 9/12/72 and ISO/IEC 42001/EN 18286 anchors to `LIFECYCLE.md` (documentary only).
 5. Open a follow-up: a formal crosswalk to in-toto eval-result (one row in `claims_map.json`), not a claim of replacement.
@@ -133,7 +133,7 @@ None of the 12 carries a runnable, negative-controlled, stage-complete record se
 
 ## 11. Updated verdict
 
-- **Lead**: only object in this register with 12/12 lifecycle stages, 56 records across 15 suites, 21 checks, a negative control that fails, and three Python versions green.
+- **Lead**: only object in this register with 12/12 lifecycle stages, 65 records across 15 suites, 21 checks, a negative control that fails, and three Python versions green.
 - **Lag**: #44 has more requirement rows (12 vs 5)，我们自己 11 月底那版也有 8 行；#77 有直连 in-toto 的 predicate；外部独立复跑与采用，包括我们在内全是 0。
 - **Do not write**: "state of the art", "adopted", "independently verified". Write: "stage-complete record profile, clean-room reproducible, external run still 0".
 
