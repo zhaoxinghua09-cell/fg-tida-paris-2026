@@ -81,6 +81,16 @@
    ]
   },
   {
+   "page": "pages/demo.html",
+   "claims": [
+    {
+     "sentence": "UC30 演示 — 记录可检查 UC30 · demo for 合作方 把“记录可检查” 加进注册服务 不是认证，不是 QMS；是提交前多一道逐阶段记录自检。 一句话： 你们负责“文件写得对”，UC30 负责“记录查得动”。 2026-12-12 · Xinghua Zhao · zhaoxinghua06@126.com · UC30 0.8.0 UC30 0.8.0 · 28 stages · 101 fixtures not a certification 问题 文件都在，为什么还是查不动？ 证据不在批次 文件存在，但哈希不在已提交的 batch 里；事后替换看不出来。 阶段少一项 记录",
+     "source": "uc30_report",
+     "kind": "checkable"
+    }
+   ]
+  },
+  {
    "page": "pages/evidence-ladder.html",
    "claims": [
     {
@@ -291,6 +301,176 @@
     {
      "sentence": "2026-11-29 12:30 +0800 WG2: Identity, Behaviour and Enforcement for AI Agents — IBEA, provisional charter (2026-11-03).",
      "source": "charter_wg2",
+     "kind": "checkable"
+    }
+   ]
+  },
+  {
+   "page": "pages/manual-zh.html",
+   "claims": [
+    {
+     "sentence": "UC30 是什么 UC30 检查一份医疗器械生命周期记录是否 可检查 ：记录是否声明了证据、证据是否在已提交批次里、前序是否绑定、授权是否当前有效，以及缺失项是否 fail-closed（不会被当成通过）。 它是： 一个记录剖面：28 个阶段，每阶段 3 个规范证据名； 一个检查器：21 项字段检查 + 阶段/生命周期检查； 一个链校验器：28 条记录、前序摘要、清单根； 一个导出器：in-toto、DSSE、CSV、VC 形状 JSON； 一个 MCP 服务：4 个只读工具。 它不是： QMS、eQMS、PLM 或文档控制系统； 认证、监管判定或临床评价； 多租户服务（没有 RBAC/SSO",
+     "source": null,
+     "kind": "checkable"
+    },
+    {
+     "sentence": "五分钟快速开始 python -m pip install uc30==0.8.0 uc30 self-test uc30 check path/to/record.json uc30 chain uc30 export uc30/fixtures/fx_authorized.json --format in-toto 从源码运行： python -m uc30.cli self-test python -m uc30.cli check uc30/fixtures/fx_authorized.json python -m uc30.cli chain 预期： self-test 101/10",
+     "source": "uc30_report",
+     "kind": "checkable"
+    },
+    {
+     "sentence": "架构 record.json ├─ batch 叶子：item_id + artifact_sha256 ├─ claims 每个 item 一条 claim ├─ evidence item 字节 + 生产者/时间/状态版本 ├─ grant grantee、scope、签发/过期 ├─ registry 成员 + registry_root ├─ lifecycle stage、requirements、provided、predecessor ├─ verifier 可选的已声明检查 └─ absence 可选的缺席证明 ↓ check_uc30.py → PASS / FAIL / N",
+     "source": "uc30_report",
+     "kind": "checkable"
+    },
+    {
+     "sentence": "核心概念 概念 含义 record 一个阶段的一份 JSON 记录 batch 已提交的叶子；每个证据项必须在其中 claim 某个证据项要支撑的句子 evidence 证据字节 + 元数据 grant 谁在什么时间内可以做什么 registry 已登记成员与角色 lifecycle 阶段、要求、provided 映射、前序 verdict PASS / FAIL / NOT EVALUABLE，fail-closed chain 有序记录，每条带 predecessor_digest passport 身份 + passport_root，绑定主体 5.",
+     "source": "uc30_report",
+     "kind": "checkable"
+    },
+    {
+     "sentence": "CLI 命令 作用 uc30 check <record> 检查一条记录； --not-before 、 --min-state-version uc30 report 写 uc30_report.json uc30 self-test 跑 101 个夹具；预期 101/101 uc30 chain [dir] 校验 28 条链 + 护照 uc30 export <record> --format {in-toto,dsse,csv,vc} 导出 uc30 mcp 启动 stdio MCP 服务 退出码： 0 预期； 1 不匹配/失败； 2 用法/IO。负例夹具的 FAIL 是预期结果，要看 ",
+     "source": null,
+     "kind": "checkable"
+    },
+    {
+     "sentence": "记录格式 必需的顶层段： case ：记录 id。 batch ： batch_id 、 committed_at 、 leaves[] （ item_id 、 artifact_sha256 ）。 claims ：每个 item 一条。 evidence ： item_id 、 artifact_sha256 、 kind 、 produced_by 、 produced_at 、 state_version 、 authority_ref 。 grant ： grant_id 、 grantee 、 granted_by 、 issued_at 、 expires_at 、 scope[]",
+     "source": "verify_texts",
+     "kind": "checkable"
+    },
+    {
+     "sentence": "判定与检查 21 项检查： registry_root 、 duplicate_item 、 inclusion 、 claim 、 state_version 、 grantee_enrolled 、 scope_present 、 grant_current 、 producer_enrolled 、 authority_ref 、 scope_covers_act 、 order 、 stage_declared 、 stage_evidence 、 stage_trace 、 stakeholder_evidence 、 jurisdiction_evidence 、 passport",
+     "source": "uc30_report",
+     "kind": "checkable"
+    },
+    {
+     "sentence": "Reason codes（25 个） ABSENCE_PROOF_MISSING 、 ABSENCE_ROOT_MISMATCH 、 AUTHORITY_NOT_CURRENT 、 CLAIM_UNMAPPED 、 DELEGATION_CYCLE 、 DISPOSED_ITEM_REAPPEARED 、 DUPLICATE_ITEM 、 EXPIRY_WIDENING 、 GRANTEE_BINDING 、 INCLUSION_MISMATCH 、 JURISDICTION_EVIDENCE_MISSING 、 ORDER 、 PASSPORT_MISMATCH 、 PREDECESSOR_",
+     "source": null,
+     "kind": "checkable"
+    },
+    {
+     "sentence": "链、根与锚 chain.json 列出 stages 、 records （每条一个摘要）和 chain_root 。 verify_chain.py 重算每条记录摘要和根；必须与 chain.json 一致。 尾记录被根绑定；替换它会改变根。 build_chain.py --check 比对重算根； --write 从记录重写清单。 anchors/ 保存 RFC3161 回执（Sectigo、rfc3161.ai.moda）。锚只证明“这些字节在某时刻存在”，不证明内容为真。 12.",
+     "source": null,
+     "kind": "checkable"
+    },
+    {
+     "sentence": "工作流 单条记录 uc30 check my_record.json 全生命周期 每个阶段建一份记录（28 条）。 设置 lifecycle.stage 和 3 个规范要求。 每条记录链接到前一条摘要。 运行 uc30 chain ./chains/full 。 CI 门禁 uc30 self-test uc30 chain 非零退出即失败。负例夹具 FAIL 是预期，不是工具坏了；对照 EXPECTED.json 。 MCP agent 启动 uc30-mcp --stdio 。 调 uc30_check ，传本地路径。 用 uc30_fields 看逐字段表。 uc30_export 只当",
+     "source": null,
+     "kind": "checkable"
+    },
+    {
+     "sentence": "安全与运维 核心检查器不联网。 检查器和 MCP 服务不读凭据。 记录可能含敏感元数据；工具不加密。 不要把患者数据放进夹具。 部署前核对包哈希/DOI。 CI 中固定版本。 16.",
+     "source": "sources_md",
+     "kind": "checkable"
+    },
+    {
+     "sentence": "故障排查 现象 原因 处理 STAGE_EVIDENCE_MISSING 规范要求未提供，或 item 不在 补 item 并映射 STAGE_TRACE_MISSING 非 concept 阶段没有前序 补 predecessor/digest INCLUSION_MISMATCH 证据哈希不在 batch 叶子 补叶子或修哈希 CLAIM_UNMAPPED item 没有 claim 补 claim AUTHORITY_NOT_CURRENT grant 过期/未生效 修 issued/expires SCOPE_NOT_COVERING scope 不含该动作 扩 scope 或改动作 ",
+     "source": "uc30_report",
+     "kind": "checkable"
+    },
+    {
+     "sentence": "版本、许可、支持 版本： 0.8.0 ；tag uc30-release-20261211-v23 。 代码 MIT；内容 CC-BY-4.0。 源 DOI： 10.5281/zenodo.25092173 。 问题：GitHub 仓库。 无 SLA；不提供认证支持；不提供监管意见。 附录 A — 夹具命令 uc30 self-test uc30 check uc30/fixtures/fx_lc_risk.json uc30 check uc30/fixtures/fx_lc_risk_missing.json uc30 chain uc30 export uc30/fixtures/fx_",
+     "source": "uc30_report",
+     "kind": "checkable"
+    }
+   ]
+  },
+  {
+   "page": "pages/manual.html",
+   "claims": [
+    {
+     "sentence": "What UC30 is UC30 checks whether a medical-device lifecycle record is checkable : the record declares its evidence, the evidence exists in the committed batch, the predecessor is bound, the grant is current, and a missing item fails closed.",
+     "source": null,
+     "kind": "checkable"
+    },
+    {
+     "sentence": "It is not: a QMS, eQMS, PLM or document-control system; a certification, regulatory determination or clinical evaluation; a multi-tenant service (no RBAC/SSO/Part 11/SLA); a source of real patient or device data (fixtures are synthetic).",
+     "source": "uc30_report",
+     "kind": "checkable"
+    },
+    {
+     "sentence": "Five-minute quick start python -m pip install uc30==0.8.0 uc30 self-test uc30 check path/to/record.json uc30 chain uc30 export uc30/fixtures/fx_authorized.json --format in-toto From source: python -m uc30.cli self-test python -m uc30.cli check uc30/fixtures/fx_authorized.json python -m uc30.cli chai",
+     "source": "uc30_report",
+     "kind": "checkable"
+    },
+    {
+     "sentence": "Architecture record.json ├─ batch leaves: item_id + artifact_sha256 ├─ claims one claim per item ├─ evidence item bytes + producer/time/state version ├─ grant grantee, scope, issued/expires ├─ registry members + registry_root ├─ lifecycle stage, requirements, provided, predecessor ├─ verifier option",
+     "source": "uc30_report",
+     "kind": "checkable"
+    },
+    {
+     "sentence": "Core concepts Concept Meaning record one JSON document for one stage batch committed leaves; every item must be in it claim the sentence an item is supposed to support evidence item bytes + metadata grant who may do what until when registry enrolled members and roles lifecycle stage, requirements, p",
+     "source": "uc30_report",
+     "kind": "checkable"
+    },
+    {
+     "sentence": "CLI Command What it does uc30 check <record> check one record; --not-before , --min-state-version uc30 report write uc30_report.json uc30 self-test run 101 fixtures; expect 101/101 uc30 chain [dir] verify 28-record chain + passport uc30 export <record> --format {in-toto,dsse,csv,vc} export uc30 mcp ",
+     "source": "uc30_report",
+     "kind": "checkable"
+    },
+    {
+     "sentence": "A FAIL record is an expected outcome for a negative fixture; read the reason, not only the exit code.",
+     "source": null,
+     "kind": "checkable"
+    },
+    {
+     "sentence": "batch — batch_id , committed_at , leaves[] ( item_id , artifact_sha256 ).",
+     "source": "verify_texts",
+     "kind": "checkable"
+    },
+    {
+     "sentence": "evidence — item_id , artifact_sha256 , kind , produced_by , produced_at , state_version , authority_ref .",
+     "source": "verify_texts",
+     "kind": "checkable"
+    },
+    {
+     "sentence": "lifecycle — stage , requirements[] , provided{} , optional predecessor , predecessor_digest , stakeholders , jurisdictions , verifier , passport_root .",
+     "source": null,
+     "kind": "checkable"
+    },
+    {
+     "sentence": "Verdict and checks The 21 checks are: registry_root , duplicate_item , inclusion , claim , state_version , grantee_enrolled , scope_present , grant_current , producer_enrolled , authority_ref , scope_covers_act , order , stage_declared , stage_evidence , stage_trace , stakeholder_evidence , jurisdic",
+     "source": null,
+     "kind": "checkable"
+    },
+    {
+     "sentence": "Rules: PASS requires every required check to hold.",
+     "source": null,
+     "kind": "checkable"
+    },
+    {
+     "sentence": "NOT EVALUABLE means the input was absent or unknown; it is not PASS.",
+     "source": "uc30_report",
+     "kind": "checkable"
+    },
+    {
+     "sentence": "Missing evidence never becomes a silent pass.",
+     "source": null,
+     "kind": "checkable"
+    },
+    {
+     "sentence": "Reason codes (25) ABSENCE_PROOF_MISSING , ABSENCE_ROOT_MISMATCH , AUTHORITY_NOT_CURRENT , CLAIM_UNMAPPED , DELEGATION_CYCLE , DISPOSED_ITEM_REAPPEARED , DUPLICATE_ITEM , EXPIRY_WIDENING , GRANTEE_BINDING , INCLUSION_MISMATCH , JURISDICTION_EVIDENCE_MISSING , ORDER , PASSPORT_MISMATCH , PREDECESSOR_D",
+     "source": null,
+     "kind": "checkable"
+    },
+    {
+     "sentence": "CI gate uc30 self-test uc30 chain Fail the job on non-zero exit.",
+     "source": null,
+     "kind": "checkable"
+    },
+    {
+     "sentence": "A FAIL fixture is expected negative, not a broken tool; compare with EXPECTED.json .",
+     "source": null,
+     "kind": "checkable"
+    },
+    {
+     "sentence": "Verify the package hash/DOI before deployment.",
+     "source": "verify_texts",
+     "kind": "checkable"
+    },
+    {
+     "sentence": "Troubleshooting Symptom Cause Fix STAGE_EVIDENCE_MISSING canonical requirement not provided, or item absent add item and map it STAGE_TRACE_MISSING non-concept stage has no predecessor add predecessor/digest INCLUSION_MISMATCH evidence hash not in batch leaves add leaf or fix hash CLAIM_UNMAPPED ite",
+     "source": "uc30_report",
      "kind": "checkable"
     }
    ]
@@ -956,6 +1136,31 @@
    ]
   },
   {
+   "page": "pages/partner-brief-detailed.html",
+   "claims": [
+    {
+     "sentence": "UC30 合作提案（详细版） 合作提案 · 详细版 · 2026-12-12 把“记录可检查” 加进法规服务 UC30 是一个开放记录剖面：28 个阶段、21 项检查、每个阶段一个负控。不是认证，不是 QMS，不碰患者数据。 一句话： 你们负责“文件写得对”，UC30 负责“记录查得动”。 一、问题：文件都在，为什么还是查不动 1.",
+     "source": null,
+     "kind": "checkable"
+    },
+    {
+     "sentence": "缺证据=通过 某个检查没做，被当成“没问题”。 UC30 的规则： 缺失项不能变成 PASS；每个阶段必须有一个能失败的负控；三值判定 PASS / FAIL / NOT EVALUABLE。 二、方法：28 阶段 + 21 检查 28 lifecycle stages 101 fixtures: positive + _missing 21 checks per record 每个阶段有 3 个规范证据名；检查“声明→证据→前序→授权→批次包含”，不是给文档打分。 三、一条记录长什么样 输入 stage + 3 个 requirement 名 3 个证据项：item_id + SHA-256",
+     "source": "uc30_report",
+     "kind": "checkable"
+    },
+    {
+     "sentence": "逐记录检查表 PASS/FAIL/NE + reason code + 21 字段表。 3.",
+     "source": null,
+     "kind": "checkable"
+    },
+    {
+     "sentence": "可复跑命令 合作方自己的机器上跑，不依赖我们。 示例输出（合成） $ uc30 check record_risk.json PASS record_risk.json - all 21 fields hold at 2026-12-10T09:00:00Z $ uc30 check record_udi.json FAIL record_udi.json STAGE_EVIDENCE_MISSING stage udi is missing udi_label_verification $ uc30 chain ./chains/full chain: 28 stages, sha256:0",
+     "source": "uc30_report",
+     "kind": "checkable"
+    }
+   ]
+  },
+  {
    "page": "pages/peers-matrix.html",
    "claims": [
     {
@@ -1376,14 +1581,14 @@
    ]
   }
  ],
- "total_claims": 240,
- "mapped_claims": 215,
- "coverage": 0.8958,
+ "total_claims": 277,
+ "mapped_claims": 236,
+ "coverage": 0.852,
  "narrative_claims": 0,
  "promise_claims": 11,
  "provenance_claims": 13,
  "provenance_mapped": 10,
- "checkable_claims": 216,
- "checkable_mapped": 205,
- "checkable_coverage": 0.9491
+ "checkable_claims": 253,
+ "checkable_mapped": 226,
+ "checkable_coverage": 0.8933
 }
