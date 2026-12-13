@@ -1,11 +1,146 @@
 [
  {
+  "case": "fx_abs_bad_root",
+  "valid": true,
+  "errors": []
+ },
+ {
+  "case": "fx_abs_clean",
+  "valid": true,
+  "errors": []
+ },
+ {
+  "case": "fx_abs_no_root",
+  "valid": true,
+  "errors": []
+ },
+ {
+  "case": "fx_abs_reappeared",
+  "valid": true,
+  "errors": []
+ },
+ {
   "case": "fx_authorized",
   "valid": true,
   "errors": []
  },
  {
+  "case": "fx_cross_border_patient",
+  "valid": true,
+  "errors": []
+ },
+ {
   "case": "fx_duplicate_item",
+  "valid": true,
+  "errors": []
+ },
+ {
+  "case": "fx_eco_contract_manufacturer",
+  "valid": true,
+  "errors": []
+ },
+ {
+  "case": "fx_eco_cro",
+  "valid": true,
+  "errors": []
+ },
+ {
+  "case": "fx_eco_hospital",
+  "valid": true,
+  "errors": []
+ },
+ {
+  "case": "fx_eco_logistics",
+  "valid": true,
+  "errors": []
+ },
+ {
+  "case": "fx_eco_metrology",
+  "valid": true,
+  "errors": []
+ },
+ {
+  "case": "fx_eco_notified_body_audit",
+  "valid": true,
+  "errors": []
+ },
+ {
+  "case": "fx_eco_patient",
+  "valid": true,
+  "errors": []
+ },
+ {
+  "case": "fx_eco_regulator",
+  "valid": true,
+  "errors": []
+ },
+ {
+  "case": "fx_eco_reverse_logistics",
+  "valid": true,
+  "errors": []
+ },
+ {
+  "case": "fx_eco_secondary_distributor",
+  "valid": true,
+  "errors": []
+ },
+ {
+  "case": "fx_lc_capa",
+  "valid": true,
+  "errors": []
+ },
+ {
+  "case": "fx_lc_clinical",
+  "valid": true,
+  "errors": []
+ },
+ {
+  "case": "fx_lc_concept",
+  "valid": true,
+  "errors": []
+ },
+ {
+  "case": "fx_lc_design",
+  "valid": true,
+  "errors": []
+ },
+ {
+  "case": "fx_lc_fsca",
+  "valid": true,
+  "errors": []
+ },
+ {
+  "case": "fx_lc_postmarket",
+  "valid": true,
+  "errors": []
+ },
+ {
+  "case": "fx_lc_production",
+  "valid": true,
+  "errors": []
+ },
+ {
+  "case": "fx_lc_registration",
+  "valid": true,
+  "errors": []
+ },
+ {
+  "case": "fx_lc_retirement",
+  "valid": true,
+  "errors": []
+ },
+ {
+  "case": "fx_lc_risk",
+  "valid": true,
+  "errors": []
+ },
+ {
+  "case": "fx_lc_supplier",
+  "valid": true,
+  "errors": []
+ },
+ {
+  "case": "fx_lc_vv",
   "valid": true,
   "errors": []
  },
@@ -76,7 +211,27 @@
   "errors": []
  },
  {
+  "case": "fx_multi_regime",
+  "valid": true,
+  "errors": []
+ },
+ {
+  "case": "fx_multi_regime_missing_cn",
+  "valid": true,
+  "errors": []
+ },
+ {
   "case": "fx_order_violation",
+  "valid": true,
+  "errors": []
+ },
+ {
+  "case": "fx_passport_linked",
+  "valid": true,
+  "errors": []
+ },
+ {
+  "case": "fx_passport_wrong",
   "valid": true,
   "errors": []
  },
@@ -120,6 +275,16 @@
     "message": "'state_version' is a required property"
    }
   ]
+ },
+ {
+  "case": "fx_verifier_declared",
+  "valid": true,
+  "errors": []
+ },
+ {
+  "case": "fx_verifier_incomplete",
+  "valid": true,
+  "errors": []
  },
  {
   "case": "fx_version_wrong_type",

@@ -2,20 +2,6 @@
 
 All dates are Asia/Shanghai unless marked UTC. Hashes are SHA-256, first 16 hex.
 
-## 0.8.0 — 2026-12-11
-
-- **28 stages**: adds `design_transfer`, `udi`, `pmcf`, `usability`; each has 3 canonical requirements and a positive + `_missing` fixture.
-- **101 fixtures / 28-record chain**; checks stay 21, reason codes 25.
-- `build_chain.py` now derives the manifest from the records on disk and checks the recomputed root against `chain.json`; it no longer hard-codes 12 stages or regenerates records.
-- The new chain root is `sha256:08d6229949b64…` (full value pinned in `uc30/chains/full/chain.json`).
-
-## 0.7.1 — 2026-12-11
-
-- **Stage evidence now validates against the canonical `STAGES[stage]` requirements**, not the record's self-declared `lifecycle.requirements`; a record can no longer pass a stage with a reduced requirement list (red-team P0).
-- **Chain verification now reads `chain.json` and requires the recomputed root and record list to match it**, so tampering the tail or replacing the final record is rejected (red-team P0).
-- `--metric` no longer counts `NOT EVALUABLE` as decided: `decided` = PASS+FAIL only.
-- MCP self-test covers all four tools, derives the stage count from `STAGES`, and the advertised chain is no longer hard-coded as 12.
-
 ## 0.2.2 — 2026-11-29
 
 - Added `uc30/COMPLETION.md` and `uc30/completion_card.html`: what is built on our side, and the four things that are not ours to do.

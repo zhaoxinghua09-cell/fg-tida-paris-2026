@@ -1,92 +1,101 @@
 {
- "at": "2026-12-11T21:27:14+0800",
- "source": "D:\\deepseek-harness\\default-workspace\\.tmp-final-20261211",
+ "at": "2026-12-11T19:00:51+0800",
+ "source": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\pack-da1b56",
  "rows": [
   {
    "repo": "d4-evidence-authorization",
    "cmd": "d4conformance/conformance.py",
    "expected": "11/11",
-   "got": "SKIP",
-   "ok": null
+   "got": "11/11 条测试同时满足「参考过 + 缺陷抓」",
+   "ok": true,
+   "seconds": 0.07
   },
   {
    "repo": "d4-evidence-authorization",
    "cmd": "d4conformance/chain_head.py",
    "expected": "4/4",
-   "got": "SKIP",
-   "ok": null
+   "got": "4/4 cases produced the verdict they must produce",
+   "ok": true,
+   "seconds": 0.06
   },
   {
    "repo": "d4-evidence-authorization",
    "cmd": "d4conformance/error_codes.py",
    "expected": "unmapped 0",
-   "got": "SKIP",
-   "ok": null
+   "got": "ERROR CODES: normative 11 (test coverage 11/11) + informative 11 · unique 22 · unmapped 0",
+   "ok": true,
+   "seconds": 0.06
   },
   {
    "repo": "d4-evidence-authorization",
    "cmd": "d4conformance/verify_order.py",
    "expected": "14/14",
-   "got": "SKIP",
-   "ok": null
+   "got": "14/14 cases failed at the step they must fail at, in this order:",
+   "ok": true,
+   "seconds": 0.06
   },
   {
    "repo": "d4-evidence-authorization",
    "cmd": "d4conformance/corpus.py --selfcheck",
    "expected": "SELF 14/14",
-   "got": "SKIP",
-   "ok": null
+   "got": "SELF 14/14 — this line may not be quoted as independent verification",
+   "ok": true,
+   "seconds": 0.06
   },
   {
    "repo": "d4-evidence-authorization",
    "cmd": "d4conformance/wire.py",
    "expected": "8/8",
-   "got": "SKIP",
-   "ok": null
+   "got": "8/8 vectors behave as specified",
+   "ok": true,
+   "seconds": 0.09
   },
   {
    "repo": "d4-evidence-authorization",
    "cmd": "d4conformance/wire.mjs",
    "expected": "8/8",
-   "got": "SKIP",
+   "got": "SKIP (command not found: node)",
    "ok": null
   },
   {
    "repo": "a22-trust-lifecycle",
    "cmd": "lifecycle_demo.py",
    "expected": "10/10",
-   "got": "SKIP",
-   "ok": null
+   "got": "10/10 项符合预期",
+   "ok": true,
+   "seconds": 0.11
   },
   {
    "repo": "a18-skill-supply-chain",
    "cmd": "demo/audit_demo.py",
    "expected": "findings",
-   "got": "SKIP",
-   "ok": null
+   "got": "totals: findings 5 | skills carrying at least one 2 of 3",
+   "ok": true,
+   "seconds": 0.05
   },
   {
    "repo": "c45-skill-metrics",
    "cmd": "demo/score_demo.py",
    "expected": "six-dimension score",
-   "got": "SKIP",
-   "ok": null
+   "got": "six-dimension score - FG-TIDA-WG0-004, Chapter 3 rules",
+   "ok": true,
+   "seconds": 0.06
   },
   {
    "repo": "uc30 (no clone needed)",
    "cmd": "uc30/check_uc30.py --self-test",
-   "expected": "self-test 101/101",
-   "got": "self-test 101/101 as expected",
+   "expected": "self-test 56/56",
+   "got": "self-test 56/56 as expected",
    "ok": true,
-   "seconds": 0.08
+   "seconds": 0.33
   },
   {
    "repo": "uc30 (no clone needed)",
    "cmd": "uc30/export_evaluation_result.py --emit-all",
-   "expected": "emitted 101/101",
-   "got": "emitted 101/101",
+   "expected": "emitted 56/56",
+   "got": "emitted 56/56",
    "ok": true,
-   "seconds": 0.1
+   "seconds": 0.08
   },
   {
    "repo": "uc30 (no clone needed)",
@@ -102,23 +111,23 @@
    "expected": "kit vectors 10/10",
    "got": "kit vectors 10/10",
    "ok": true,
-   "seconds": 0.06
+   "seconds": 0.07
   },
   {
    "repo": "uc30 (no clone needed)",
    "cmd": "uc30/facts.py --quiet",
    "expected": "facts consistent",
-   "got": "facts consistent: 21 checks, 25 reason codes, 2121 slots, 101 records, 15 suites, claims 89.6%",
+   "got": "facts consistent: 21 checks, 25 reason codes, 1176 slots, 56 records, 15 suites, claims 89.6%",
    "ok": true,
    "seconds": 0.06
   }
  ],
  "summary": {
-  "pass": 5,
+  "pass": 14,
   "fail": 0,
-  "skip": 10
+  "skip": 1
  },
- "plan_digest": "sha256:f888b58bc028a9a3e0ff913800bf07d71f0b001085ee64e6d02f589e2ef31b1e",
+ "plan_digest": "sha256:2ed38bca747dc4b10acfedde6aded23cbc7cfae32a0c7a25ea1bdf39eb41ac46",
  "plan": {
   "version": "1",
   "note": "这一份是 pack 的唯一计划来源：跑什么、跑在哪个 pin 上、期望看到哪一行。plan_digest 是它的 canonical JSON（键排序、无空格）的 sha256。digest 进 run_report.json，因此一份报告能自证它跑的是哪份计划。",
@@ -233,7 +242,7 @@
      "uc30/check_uc30.py",
      "--self-test"
     ],
-    "self-test 101/101"
+    "self-test 56/56"
    ],
    [
     "local",
@@ -242,7 +251,7 @@
      "uc30/export_evaluation_result.py",
      "--emit-all"
     ],
-    "emitted 101/101"
+    "emitted 56/56"
    ],
    [
     "local",
