@@ -1,5 +1,5 @@
 {
- "at": "2026-11-29T21:42:59+0800",
+ "at": "2026-12-11T08:07:45+0800",
  "note": "Per-field results over synthetic fixtures. Field-level \"ne\" is the not-evaluated marker use case 30 asks for (R5); it is produced here, not inferred.",
  "records": [
   {
@@ -55,6 +55,10 @@
      "status": "ok",
      "code": null
     },
+    "stage_declared": {
+     "status": "ok",
+     "code": null
+    },
     "stage_evidence": {
      "status": "ok",
      "code": null
@@ -71,7 +75,19 @@
      "status": "ok",
      "code": null
     },
-    "passport": {
+    "passport_subject": {
+     "status": "ok",
+     "code": null
+    },
+    "verifier_declared": {
+     "status": "ok",
+     "code": null
+    },
+    "absence": {
+     "status": "ok",
+     "code": null
+    },
+    "delegation_chain": {
      "status": "ok",
      "code": null
     }
@@ -130,6 +146,10 @@
      "status": "ok",
      "code": null
     },
+    "stage_declared": {
+     "status": "ok",
+     "code": null
+    },
     "stage_evidence": {
      "status": "ok",
      "code": null
@@ -146,7 +166,19 @@
      "status": "ok",
      "code": null
     },
-    "passport": {
+    "passport_subject": {
+     "status": "ok",
+     "code": null
+    },
+    "verifier_declared": {
+     "status": "ok",
+     "code": null
+    },
+    "absence": {
+     "status": "ok",
+     "code": null
+    },
+    "delegation_chain": {
      "status": "ok",
      "code": null
     }
@@ -205,6 +237,10 @@
      "status": "ok",
      "code": null
     },
+    "stage_declared": {
+     "status": "ok",
+     "code": null
+    },
     "stage_evidence": {
      "status": "ok",
      "code": null
@@ -221,7 +257,19 @@
      "status": "ok",
      "code": null
     },
-    "passport": {
+    "passport_subject": {
+     "status": "ok",
+     "code": null
+    },
+    "verifier_declared": {
+     "status": "ok",
+     "code": null
+    },
+    "absence": {
+     "status": "ok",
+     "code": null
+    },
+    "delegation_chain": {
      "status": "ok",
      "code": null
     }
@@ -280,6 +328,10 @@
      "status": "ok",
      "code": null
     },
+    "stage_declared": {
+     "status": "ok",
+     "code": null
+    },
     "stage_evidence": {
      "status": "ok",
      "code": null
@@ -296,7 +348,19 @@
      "status": "ok",
      "code": null
     },
-    "passport": {
+    "passport_subject": {
+     "status": "ok",
+     "code": null
+    },
+    "verifier_declared": {
+     "status": "ok",
+     "code": null
+    },
+    "absence": {
+     "status": "ok",
+     "code": null
+    },
+    "delegation_chain": {
      "status": "ok",
      "code": null
     }
@@ -355,6 +419,10 @@
      "status": "ok",
      "code": null
     },
+    "stage_declared": {
+     "status": "ok",
+     "code": null
+    },
     "stage_evidence": {
      "status": "ok",
      "code": null
@@ -371,7 +439,19 @@
      "status": "ok",
      "code": null
     },
-    "passport": {
+    "passport_subject": {
+     "status": "ok",
+     "code": null
+    },
+    "verifier_declared": {
+     "status": "ok",
+     "code": null
+    },
+    "absence": {
+     "status": "ok",
+     "code": null
+    },
+    "delegation_chain": {
      "status": "ok",
      "code": null
     }
@@ -430,6 +510,10 @@
      "status": "ok",
      "code": null
     },
+    "stage_declared": {
+     "status": "ok",
+     "code": null
+    },
     "stage_evidence": {
      "status": "ok",
      "code": null
@@ -446,7 +530,19 @@
      "status": "ok",
      "code": null
     },
-    "passport": {
+    "passport_subject": {
+     "status": "ok",
+     "code": null
+    },
+    "verifier_declared": {
+     "status": "ok",
+     "code": null
+    },
+    "absence": {
+     "status": "ok",
+     "code": null
+    },
+    "delegation_chain": {
      "status": "ok",
      "code": null
     }
@@ -505,6 +601,10 @@
      "status": "fail",
      "code": "ORDER"
     },
+    "stage_declared": {
+     "status": "ok",
+     "code": null
+    },
     "stage_evidence": {
      "status": "ok",
      "code": null
@@ -521,7 +621,19 @@
      "status": "ok",
      "code": null
     },
-    "passport": {
+    "passport_subject": {
+     "status": "ok",
+     "code": null
+    },
+    "verifier_declared": {
+     "status": "ok",
+     "code": null
+    },
+    "absence": {
+     "status": "ok",
+     "code": null
+    },
+    "delegation_chain": {
      "status": "ok",
      "code": null
     }
@@ -580,6 +692,10 @@
      "status": "ok",
      "code": null
     },
+    "stage_declared": {
+     "status": "ok",
+     "code": null
+    },
     "stage_evidence": {
      "status": "ok",
      "code": null
@@ -596,7 +712,19 @@
      "status": "ok",
      "code": null
     },
-    "passport": {
+    "passport_subject": {
+     "status": "ok",
+     "code": null
+    },
+    "verifier_declared": {
+     "status": "ok",
+     "code": null
+    },
+    "absence": {
+     "status": "ok",
+     "code": null
+    },
+    "delegation_chain": {
      "status": "ok",
      "code": null
     }
@@ -655,6 +783,10 @@
      "status": "ok",
      "code": null
     },
+    "stage_declared": {
+     "status": "ok",
+     "code": null
+    },
     "stage_evidence": {
      "status": "ok",
      "code": null
@@ -671,7 +803,19 @@
      "status": "ok",
      "code": null
     },
-    "passport": {
+    "passport_subject": {
+     "status": "ok",
+     "code": null
+    },
+    "verifier_declared": {
+     "status": "ok",
+     "code": null
+    },
+    "absence": {
+     "status": "ok",
+     "code": null
+    },
+    "delegation_chain": {
      "status": "ok",
      "code": null
     }
@@ -730,6 +874,10 @@
      "status": "ok",
      "code": null
     },
+    "stage_declared": {
+     "status": "ok",
+     "code": null
+    },
     "stage_evidence": {
      "status": "ok",
      "code": null
@@ -746,7 +894,19 @@
      "status": "ok",
      "code": null
     },
-    "passport": {
+    "passport_subject": {
+     "status": "ok",
+     "code": null
+    },
+    "verifier_declared": {
+     "status": "ok",
+     "code": null
+    },
+    "absence": {
+     "status": "ok",
+     "code": null
+    },
+    "delegation_chain": {
      "status": "ok",
      "code": null
     }
@@ -805,6 +965,10 @@
      "status": "ok",
      "code": null
     },
+    "stage_declared": {
+     "status": "ok",
+     "code": null
+    },
     "stage_evidence": {
      "status": "ok",
      "code": null
@@ -821,7 +985,19 @@
      "status": "ok",
      "code": null
     },
-    "passport": {
+    "passport_subject": {
+     "status": "ok",
+     "code": null
+    },
+    "verifier_declared": {
+     "status": "ok",
+     "code": null
+    },
+    "absence": {
+     "status": "ok",
+     "code": null
+    },
+    "delegation_chain": {
      "status": "ok",
      "code": null
     }
@@ -880,6 +1056,10 @@
      "status": "ok",
      "code": null
     },
+    "stage_declared": {
+     "status": "ok",
+     "code": null
+    },
     "stage_evidence": {
      "status": "ok",
      "code": null
@@ -896,7 +1076,19 @@
      "status": "ok",
      "code": null
     },
-    "passport": {
+    "passport_subject": {
+     "status": "ok",
+     "code": null
+    },
+    "verifier_declared": {
+     "status": "ok",
+     "code": null
+    },
+    "absence": {
+     "status": "ok",
+     "code": null
+    },
+    "delegation_chain": {
      "status": "ok",
      "code": null
     }
@@ -955,6 +1147,10 @@
      "status": "ok",
      "code": null
     },
+    "stage_declared": {
+     "status": "ok",
+     "code": null
+    },
     "stage_evidence": {
      "status": "ok",
      "code": null
@@ -971,7 +1167,19 @@
      "status": "ok",
      "code": null
     },
-    "passport": {
+    "passport_subject": {
+     "status": "ok",
+     "code": null
+    },
+    "verifier_declared": {
+     "status": "ok",
+     "code": null
+    },
+    "absence": {
+     "status": "ok",
+     "code": null
+    },
+    "delegation_chain": {
      "status": "ok",
      "code": null
     }
@@ -1030,6 +1238,10 @@
      "status": "ok",
      "code": null
     },
+    "stage_declared": {
+     "status": "ok",
+     "code": null
+    },
     "stage_evidence": {
      "status": "ok",
      "code": null
@@ -1046,7 +1258,19 @@
      "status": "ok",
      "code": null
     },
-    "passport": {
+    "passport_subject": {
+     "status": "ok",
+     "code": null
+    },
+    "verifier_declared": {
+     "status": "ok",
+     "code": null
+    },
+    "absence": {
+     "status": "ok",
+     "code": null
+    },
+    "delegation_chain": {
      "status": "ok",
      "code": null
     }
@@ -1105,6 +1329,10 @@
      "status": "ok",
      "code": null
     },
+    "stage_declared": {
+     "status": "ok",
+     "code": null
+    },
     "stage_evidence": {
      "status": "ok",
      "code": null
@@ -1121,7 +1349,19 @@
      "status": "ok",
      "code": null
     },
-    "passport": {
+    "passport_subject": {
+     "status": "ok",
+     "code": null
+    },
+    "verifier_declared": {
+     "status": "ok",
+     "code": null
+    },
+    "absence": {
+     "status": "ok",
+     "code": null
+    },
+    "delegation_chain": {
      "status": "ok",
      "code": null
     }
@@ -1180,6 +1420,10 @@
      "status": "ok",
      "code": null
     },
+    "stage_declared": {
+     "status": "ok",
+     "code": null
+    },
     "stage_evidence": {
      "status": "ok",
      "code": null
@@ -1196,7 +1440,19 @@
      "status": "ok",
      "code": null
     },
-    "passport": {
+    "passport_subject": {
+     "status": "ok",
+     "code": null
+    },
+    "verifier_declared": {
+     "status": "ok",
+     "code": null
+    },
+    "absence": {
+     "status": "ok",
+     "code": null
+    },
+    "delegation_chain": {
      "status": "ok",
      "code": null
     }
@@ -1255,6 +1511,10 @@
      "status": "ok",
      "code": null
     },
+    "stage_declared": {
+     "status": "ok",
+     "code": null
+    },
     "stage_evidence": {
      "status": "ok",
      "code": null
@@ -1271,7 +1531,19 @@
      "status": "ok",
      "code": null
     },
-    "passport": {
+    "passport_subject": {
+     "status": "ok",
+     "code": null
+    },
+    "verifier_declared": {
+     "status": "ok",
+     "code": null
+    },
+    "absence": {
+     "status": "ok",
+     "code": null
+    },
+    "delegation_chain": {
      "status": "ok",
      "code": null
     }
@@ -1330,6 +1602,10 @@
      "status": "ok",
      "code": null
     },
+    "stage_declared": {
+     "status": "ok",
+     "code": null
+    },
     "stage_evidence": {
      "status": "ok",
      "code": null
@@ -1346,7 +1622,19 @@
      "status": "ok",
      "code": null
     },
-    "passport": {
+    "passport_subject": {
+     "status": "ok",
+     "code": null
+    },
+    "verifier_declared": {
+     "status": "ok",
+     "code": null
+    },
+    "absence": {
+     "status": "ok",
+     "code": null
+    },
+    "delegation_chain": {
      "status": "ok",
      "code": null
     }
@@ -1405,6 +1693,10 @@
      "status": "fail",
      "code": "ORDER"
     },
+    "stage_declared": {
+     "status": "ok",
+     "code": null
+    },
     "stage_evidence": {
      "status": "ok",
      "code": null
@@ -1421,7 +1713,19 @@
      "status": "ok",
      "code": null
     },
-    "passport": {
+    "passport_subject": {
+     "status": "ok",
+     "code": null
+    },
+    "verifier_declared": {
+     "status": "ok",
+     "code": null
+    },
+    "absence": {
+     "status": "ok",
+     "code": null
+    },
+    "delegation_chain": {
      "status": "ok",
      "code": null
     }
@@ -1480,6 +1784,10 @@
      "status": "ok",
      "code": null
     },
+    "stage_declared": {
+     "status": "ok",
+     "code": null
+    },
     "stage_evidence": {
      "status": "ok",
      "code": null
@@ -1496,7 +1804,19 @@
      "status": "ok",
      "code": null
     },
-    "passport": {
+    "passport_subject": {
+     "status": "ok",
+     "code": null
+    },
+    "verifier_declared": {
+     "status": "ok",
+     "code": null
+    },
+    "absence": {
+     "status": "ok",
+     "code": null
+    },
+    "delegation_chain": {
      "status": "ok",
      "code": null
     }
@@ -1555,6 +1875,10 @@
      "status": "ok",
      "code": null
     },
+    "stage_declared": {
+     "status": "ok",
+     "code": null
+    },
     "stage_evidence": {
      "status": "ok",
      "code": null
@@ -1571,7 +1895,19 @@
      "status": "ok",
      "code": null
     },
-    "passport": {
+    "passport_subject": {
+     "status": "ok",
+     "code": null
+    },
+    "verifier_declared": {
+     "status": "ok",
+     "code": null
+    },
+    "absence": {
+     "status": "ok",
+     "code": null
+    },
+    "delegation_chain": {
      "status": "ok",
      "code": null
     }
@@ -1630,6 +1966,10 @@
      "status": "ok",
      "code": null
     },
+    "stage_declared": {
+     "status": "ok",
+     "code": null
+    },
     "stage_evidence": {
      "status": "ok",
      "code": null
@@ -1646,7 +1986,19 @@
      "status": "ok",
      "code": null
     },
-    "passport": {
+    "passport_subject": {
+     "status": "ok",
+     "code": null
+    },
+    "verifier_declared": {
+     "status": "ok",
+     "code": null
+    },
+    "absence": {
+     "status": "ok",
+     "code": null
+    },
+    "delegation_chain": {
      "status": "ok",
      "code": null
     }
@@ -1705,6 +2057,10 @@
      "status": "ok",
      "code": null
     },
+    "stage_declared": {
+     "status": "ok",
+     "code": null
+    },
     "stage_evidence": {
      "status": "ok",
      "code": null
@@ -1721,7 +2077,19 @@
      "status": "ok",
      "code": null
     },
-    "passport": {
+    "passport_subject": {
+     "status": "ok",
+     "code": null
+    },
+    "verifier_declared": {
+     "status": "ok",
+     "code": null
+    },
+    "absence": {
+     "status": "ok",
+     "code": null
+    },
+    "delegation_chain": {
      "status": "ok",
      "code": null
     }
@@ -1780,6 +2148,10 @@
      "status": "ok",
      "code": null
     },
+    "stage_declared": {
+     "status": "ok",
+     "code": null
+    },
     "stage_evidence": {
      "status": "ok",
      "code": null
@@ -1796,7 +2168,19 @@
      "status": "ok",
      "code": null
     },
-    "passport": {
+    "passport_subject": {
+     "status": "ok",
+     "code": null
+    },
+    "verifier_declared": {
+     "status": "ok",
+     "code": null
+    },
+    "absence": {
+     "status": "ok",
+     "code": null
+    },
+    "delegation_chain": {
      "status": "ok",
      "code": null
     }
@@ -1855,6 +2239,10 @@
      "status": "ok",
      "code": null
     },
+    "stage_declared": {
+     "status": "ok",
+     "code": null
+    },
     "stage_evidence": {
      "status": "ok",
      "code": null
@@ -1871,7 +2259,19 @@
      "status": "ok",
      "code": null
     },
-    "passport": {
+    "passport_subject": {
+     "status": "ok",
+     "code": null
+    },
+    "verifier_declared": {
+     "status": "ok",
+     "code": null
+    },
+    "absence": {
+     "status": "ok",
+     "code": null
+    },
+    "delegation_chain": {
      "status": "ok",
      "code": null
     }
@@ -1930,6 +2330,10 @@
      "status": "ok",
      "code": null
     },
+    "stage_declared": {
+     "status": "ok",
+     "code": null
+    },
     "stage_evidence": {
      "status": "ok",
      "code": null
@@ -1946,7 +2350,19 @@
      "status": "ok",
      "code": null
     },
-    "passport": {
+    "passport_subject": {
+     "status": "ok",
+     "code": null
+    },
+    "verifier_declared": {
+     "status": "ok",
+     "code": null
+    },
+    "absence": {
+     "status": "ok",
+     "code": null
+    },
+    "delegation_chain": {
      "status": "ok",
      "code": null
     }
@@ -2005,6 +2421,10 @@
      "status": "ok",
      "code": null
     },
+    "stage_declared": {
+     "status": "ok",
+     "code": null
+    },
     "stage_evidence": {
      "status": "ok",
      "code": null
@@ -2021,7 +2441,19 @@
      "status": "ok",
      "code": null
     },
-    "passport": {
+    "passport_subject": {
+     "status": "ok",
+     "code": null
+    },
+    "verifier_declared": {
+     "status": "ok",
+     "code": null
+    },
+    "absence": {
+     "status": "ok",
+     "code": null
+    },
+    "delegation_chain": {
      "status": "ok",
      "code": null
     }
@@ -2080,6 +2512,10 @@
      "status": "ok",
      "code": null
     },
+    "stage_declared": {
+     "status": "ok",
+     "code": null
+    },
     "stage_evidence": {
      "status": "ok",
      "code": null
@@ -2096,7 +2532,19 @@
      "status": "ok",
      "code": null
     },
-    "passport": {
+    "passport_subject": {
+     "status": "ok",
+     "code": null
+    },
+    "verifier_declared": {
+     "status": "ok",
+     "code": null
+    },
+    "absence": {
+     "status": "ok",
+     "code": null
+    },
+    "delegation_chain": {
      "status": "ok",
      "code": null
     }
@@ -2155,6 +2603,10 @@
      "status": "ok",
      "code": null
     },
+    "stage_declared": {
+     "status": "ok",
+     "code": null
+    },
     "stage_evidence": {
      "status": "ok",
      "code": null
@@ -2171,7 +2623,19 @@
      "status": "ok",
      "code": null
     },
-    "passport": {
+    "passport_subject": {
+     "status": "ok",
+     "code": null
+    },
+    "verifier_declared": {
+     "status": "ok",
+     "code": null
+    },
+    "absence": {
+     "status": "ok",
+     "code": null
+    },
+    "delegation_chain": {
      "status": "ok",
      "code": null
     }
@@ -2230,6 +2694,10 @@
      "status": "ok",
      "code": null
     },
+    "stage_declared": {
+     "status": "ok",
+     "code": null
+    },
     "stage_evidence": {
      "status": "ok",
      "code": null
@@ -2246,7 +2714,19 @@
      "status": "ok",
      "code": null
     },
-    "passport": {
+    "passport_subject": {
+     "status": "ok",
+     "code": null
+    },
+    "verifier_declared": {
+     "status": "ok",
+     "code": null
+    },
+    "absence": {
+     "status": "ok",
+     "code": null
+    },
+    "delegation_chain": {
      "status": "ok",
      "code": null
     }
@@ -2305,6 +2785,10 @@
      "status": "ok",
      "code": null
     },
+    "stage_declared": {
+     "status": "ok",
+     "code": null
+    },
     "stage_evidence": {
      "status": "ok",
      "code": null
@@ -2321,7 +2805,19 @@
      "status": "ok",
      "code": null
     },
-    "passport": {
+    "passport_subject": {
+     "status": "ok",
+     "code": null
+    },
+    "verifier_declared": {
+     "status": "ok",
+     "code": null
+    },
+    "absence": {
+     "status": "ok",
+     "code": null
+    },
+    "delegation_chain": {
      "status": "ok",
      "code": null
     }
@@ -2380,6 +2876,10 @@
      "status": "ok",
      "code": null
     },
+    "stage_declared": {
+     "status": "ok",
+     "code": null
+    },
     "stage_evidence": {
      "status": "ok",
      "code": null
@@ -2396,7 +2896,19 @@
      "status": "ok",
      "code": null
     },
-    "passport": {
+    "passport_subject": {
+     "status": "ok",
+     "code": null
+    },
+    "verifier_declared": {
+     "status": "ok",
+     "code": null
+    },
+    "absence": {
+     "status": "ok",
+     "code": null
+    },
+    "delegation_chain": {
      "status": "ok",
      "code": null
     }
@@ -2455,78 +2967,7 @@
      "status": "ok",
      "code": null
     },
-    "stage_evidence": {
-     "status": "ok",
-     "code": null
-    },
-    "stage_trace": {
-     "status": "ok",
-     "code": null
-    },
-    "stakeholder_evidence": {
-     "status": "ok",
-     "code": null
-    },
-    "jurisdiction_evidence": {
-     "status": "ok",
-     "code": null
-    },
-    "passport": {
-     "status": "ok",
-     "code": null
-    }
-   }
-  },
-  {
-   "case": "fx_eco_logistics",
-   "verdict": "PASS",
-   "reason": null,
-   "fields": {
-    "registry_root": {
-     "status": "ok",
-     "code": null
-    },
-    "duplicate_item": {
-     "status": "ok",
-     "code": null
-    },
-    "inclusion": {
-     "status": "ok",
-     "code": null
-    },
-    "claim": {
-     "status": "ok",
-     "code": null
-    },
-    "state_version": {
-     "status": "ok",
-     "code": null
-    },
-    "grantee_enrolled": {
-     "status": "ok",
-     "code": null
-    },
-    "scope_present": {
-     "status": "ok",
-     "code": null
-    },
-    "grant_current": {
-     "status": "ok",
-     "code": null
-    },
-    "producer_enrolled": {
-     "status": "ok",
-     "code": null
-    },
-    "authority_ref": {
-     "status": "ok",
-     "code": null
-    },
-    "scope_covers_act": {
-     "status": "ok",
-     "code": null
-    },
-    "order": {
+    "stage_declared": {
      "status": "ok",
      "code": null
     },
@@ -2546,682 +2987,19 @@
      "status": "ok",
      "code": null
     },
-    "passport": {
+    "passport_subject": {
      "status": "ok",
      "code": null
-    }
-   }
-  },
-  {
-   "case": "fx_eco_metrology",
-   "verdict": "PASS",
-   "reason": null,
-   "fields": {
-    "registry_root": {
-     "status": "ok",
-     "code": null
-    },
-    "duplicate_item": {
-     "status": "ok",
-     "code": null
-    },
-    "inclusion": {
-     "status": "ok",
-     "code": null
-    },
-    "claim": {
-     "status": "ok",
-     "code": null
-    },
-    "state_version": {
-     "status": "ok",
-     "code": null
-    },
-    "grantee_enrolled": {
-     "status": "ok",
-     "code": null
-    },
-    "scope_present": {
-     "status": "ok",
-     "code": null
-    },
-    "grant_current": {
-     "status": "ok",
-     "code": null
-    },
-    "producer_enrolled": {
-     "status": "ok",
-     "code": null
-    },
-    "authority_ref": {
-     "status": "ok",
-     "code": null
-    },
-    "scope_covers_act": {
-     "status": "ok",
-     "code": null
-    },
-    "order": {
-     "status": "ok",
-     "code": null
-    },
-    "stage_evidence": {
-     "status": "ok",
-     "code": null
-    },
-    "stage_trace": {
-     "status": "ok",
-     "code": null
-    },
-    "stakeholder_evidence": {
-     "status": "ok",
-     "code": null
-    },
-    "jurisdiction_evidence": {
-     "status": "ok",
-     "code": null
-    },
-    "passport": {
-     "status": "ok",
-     "code": null
-    }
-   }
-  },
-  {
-   "case": "fx_eco_hospital",
-   "verdict": "PASS",
-   "reason": null,
-   "fields": {
-    "registry_root": {
-     "status": "ok",
-     "code": null
-    },
-    "duplicate_item": {
-     "status": "ok",
-     "code": null
-    },
-    "inclusion": {
-     "status": "ok",
-     "code": null
-    },
-    "claim": {
-     "status": "ok",
-     "code": null
-    },
-    "state_version": {
-     "status": "ok",
-     "code": null
-    },
-    "grantee_enrolled": {
-     "status": "ok",
-     "code": null
-    },
-    "scope_present": {
-     "status": "ok",
-     "code": null
-    },
-    "grant_current": {
-     "status": "ok",
-     "code": null
-    },
-    "producer_enrolled": {
-     "status": "ok",
-     "code": null
-    },
-    "authority_ref": {
-     "status": "ok",
-     "code": null
-    },
-    "scope_covers_act": {
-     "status": "ok",
-     "code": null
-    },
-    "order": {
-     "status": "ok",
-     "code": null
-    },
-    "stage_evidence": {
-     "status": "ok",
-     "code": null
-    },
-    "stage_trace": {
-     "status": "ok",
-     "code": null
-    },
-    "stakeholder_evidence": {
-     "status": "ok",
-     "code": null
-    },
-    "jurisdiction_evidence": {
-     "status": "ok",
-     "code": null
-    },
-    "passport": {
-     "status": "ok",
-     "code": null
-    }
-   }
-  },
-  {
-   "case": "fx_eco_patient",
-   "verdict": "PASS",
-   "reason": null,
-   "fields": {
-    "registry_root": {
-     "status": "ok",
-     "code": null
-    },
-    "duplicate_item": {
-     "status": "ok",
-     "code": null
-    },
-    "inclusion": {
-     "status": "ok",
-     "code": null
-    },
-    "claim": {
-     "status": "ok",
-     "code": null
-    },
-    "state_version": {
-     "status": "ok",
-     "code": null
-    },
-    "grantee_enrolled": {
-     "status": "ok",
-     "code": null
-    },
-    "scope_present": {
-     "status": "ok",
-     "code": null
-    },
-    "grant_current": {
-     "status": "ok",
-     "code": null
-    },
-    "producer_enrolled": {
-     "status": "ok",
-     "code": null
-    },
-    "authority_ref": {
-     "status": "ok",
-     "code": null
-    },
-    "scope_covers_act": {
-     "status": "ok",
-     "code": null
-    },
-    "order": {
-     "status": "ok",
-     "code": null
-    },
-    "stage_evidence": {
-     "status": "ok",
-     "code": null
-    },
-    "stage_trace": {
-     "status": "ok",
-     "code": null
-    },
-    "stakeholder_evidence": {
-     "status": "ok",
-     "code": null
-    },
-    "jurisdiction_evidence": {
-     "status": "ok",
-     "code": null
-    },
-    "passport": {
-     "status": "ok",
-     "code": null
-    }
-   }
-  },
-  {
-   "case": "fx_eco_contract_manufacturer",
-   "verdict": "PASS",
-   "reason": null,
-   "fields": {
-    "registry_root": {
-     "status": "ok",
-     "code": null
-    },
-    "duplicate_item": {
-     "status": "ok",
-     "code": null
-    },
-    "inclusion": {
-     "status": "ok",
-     "code": null
-    },
-    "claim": {
-     "status": "ok",
-     "code": null
-    },
-    "state_version": {
-     "status": "ok",
-     "code": null
-    },
-    "grantee_enrolled": {
-     "status": "ok",
-     "code": null
-    },
-    "scope_present": {
-     "status": "ok",
-     "code": null
-    },
-    "grant_current": {
-     "status": "ok",
-     "code": null
-    },
-    "producer_enrolled": {
-     "status": "ok",
-     "code": null
-    },
-    "authority_ref": {
-     "status": "ok",
-     "code": null
-    },
-    "scope_covers_act": {
-     "status": "ok",
-     "code": null
-    },
-    "order": {
-     "status": "ok",
-     "code": null
-    },
-    "stage_evidence": {
-     "status": "ok",
-     "code": null
-    },
-    "stage_trace": {
-     "status": "ok",
-     "code": null
-    },
-    "stakeholder_evidence": {
-     "status": "ok",
-     "code": null
-    },
-    "jurisdiction_evidence": {
-     "status": "ok",
-     "code": null
-    },
-    "passport": {
-     "status": "ok",
-     "code": null
-    }
-   }
-  },
-  {
-   "case": "fx_eco_secondary_distributor",
-   "verdict": "PASS",
-   "reason": null,
-   "fields": {
-    "registry_root": {
-     "status": "ok",
-     "code": null
-    },
-    "duplicate_item": {
-     "status": "ok",
-     "code": null
-    },
-    "inclusion": {
-     "status": "ok",
-     "code": null
-    },
-    "claim": {
-     "status": "ok",
-     "code": null
-    },
-    "state_version": {
-     "status": "ok",
-     "code": null
-    },
-    "grantee_enrolled": {
-     "status": "ok",
-     "code": null
-    },
-    "scope_present": {
-     "status": "ok",
-     "code": null
-    },
-    "grant_current": {
-     "status": "ok",
-     "code": null
-    },
-    "producer_enrolled": {
-     "status": "ok",
-     "code": null
-    },
-    "authority_ref": {
-     "status": "ok",
-     "code": null
-    },
-    "scope_covers_act": {
-     "status": "ok",
-     "code": null
-    },
-    "order": {
-     "status": "ok",
-     "code": null
-    },
-    "stage_evidence": {
-     "status": "ok",
-     "code": null
-    },
-    "stage_trace": {
-     "status": "ok",
-     "code": null
-    },
-    "stakeholder_evidence": {
-     "status": "ok",
-     "code": null
-    },
-    "jurisdiction_evidence": {
-     "status": "ok",
-     "code": null
-    },
-    "passport": {
-     "status": "ok",
-     "code": null
-    }
-   }
-  },
-  {
-   "case": "fx_eco_notified_body_audit",
-   "verdict": "PASS",
-   "reason": null,
-   "fields": {
-    "registry_root": {
-     "status": "ok",
-     "code": null
-    },
-    "duplicate_item": {
-     "status": "ok",
-     "code": null
-    },
-    "inclusion": {
-     "status": "ok",
-     "code": null
-    },
-    "claim": {
-     "status": "ok",
-     "code": null
-    },
-    "state_version": {
-     "status": "ok",
-     "code": null
-    },
-    "grantee_enrolled": {
-     "status": "ok",
-     "code": null
-    },
-    "scope_present": {
-     "status": "ok",
-     "code": null
-    },
-    "grant_current": {
-     "status": "ok",
-     "code": null
-    },
-    "producer_enrolled": {
-     "status": "ok",
-     "code": null
-    },
-    "authority_ref": {
-     "status": "ok",
-     "code": null
-    },
-    "scope_covers_act": {
-     "status": "ok",
-     "code": null
-    },
-    "order": {
-     "status": "ok",
-     "code": null
-    },
-    "stage_evidence": {
-     "status": "ok",
-     "code": null
-    },
-    "stage_trace": {
-     "status": "ok",
-     "code": null
-    },
-    "stakeholder_evidence": {
-     "status": "ok",
-     "code": null
-    },
-    "jurisdiction_evidence": {
-     "status": "ok",
-     "code": null
-    },
-    "passport": {
-     "status": "ok",
-     "code": null
-    }
-   }
-  },
-  {
-   "case": "fx_multi_regime",
-   "verdict": "PASS",
-   "reason": null,
-   "fields": {
-    "registry_root": {
-     "status": "ok",
-     "code": null
-    },
-    "duplicate_item": {
-     "status": "ok",
-     "code": null
-    },
-    "inclusion": {
-     "status": "ok",
-     "code": null
-    },
-    "claim": {
-     "status": "ok",
-     "code": null
-    },
-    "state_version": {
-     "status": "ok",
-     "code": null
-    },
-    "grantee_enrolled": {
-     "status": "ok",
-     "code": null
-    },
-    "scope_present": {
-     "status": "ok",
-     "code": null
-    },
-    "grant_current": {
-     "status": "ok",
-     "code": null
-    },
-    "producer_enrolled": {
-     "status": "ok",
-     "code": null
-    },
-    "authority_ref": {
-     "status": "ok",
-     "code": null
-    },
-    "scope_covers_act": {
-     "status": "ok",
-     "code": null
-    },
-    "order": {
-     "status": "ok",
-     "code": null
-    },
-    "stage_evidence": {
-     "status": "ok",
-     "code": null
-    },
-    "stage_trace": {
-     "status": "ok",
-     "code": null
-    },
-    "stakeholder_evidence": {
-     "status": "ok",
-     "code": null
-    },
-    "jurisdiction_evidence": {
-     "status": "ok",
-     "code": null
-    },
-    "passport": {
-     "status": "ok",
-     "code": null
-    }
-   }
-  },
-  {
-   "case": "fx_cross_border_patient",
-   "verdict": "PASS",
-   "reason": null,
-   "fields": {
-    "registry_root": {
-     "status": "ok",
-     "code": null
-    },
-    "duplicate_item": {
-     "status": "ok",
-     "code": null
-    },
-    "inclusion": {
-     "status": "ok",
-     "code": null
-    },
-    "claim": {
-     "status": "ok",
-     "code": null
-    },
-    "state_version": {
-     "status": "ok",
-     "code": null
-    },
-    "grantee_enrolled": {
-     "status": "ok",
-     "code": null
-    },
-    "scope_present": {
-     "status": "ok",
-     "code": null
-    },
-    "grant_current": {
-     "status": "ok",
-     "code": null
-    },
-    "producer_enrolled": {
-     "status": "ok",
-     "code": null
-    },
-    "authority_ref": {
-     "status": "ok",
-     "code": null
-    },
-    "scope_covers_act": {
-     "status": "ok",
-     "code": null
-    },
-    "order": {
-     "status": "ok",
-     "code": null
-    },
-    "stage_evidence": {
-     "status": "ok",
-     "code": null
-    },
-    "stage_trace": {
-     "status": "ok",
-     "code": null
-    },
-    "stakeholder_evidence": {
-     "status": "ok",
-     "code": null
-    },
-    "jurisdiction_evidence": {
-     "status": "ok",
-     "code": null
-    },
-    "passport": {
-     "status": "ok",
-     "code": null
-    }
-   }
-  },
-  {
-   "case": "fx_passport_linked",
-   "verdict": "PASS",
-   "reason": null,
-   "fields": {
-    "registry_root": {
-     "status": "ok",
-     "code": null
-    },
-    "duplicate_item": {
-     "status": "ok",
-     "code": null
-    },
-    "inclusion": {
-     "status": "ok",
-     "code": null
-    },
-    "claim": {
-     "status": "ok",
-     "code": null
-    },
-    "state_version": {
-     "status": "ok",
-     "code": null
-    },
-    "grantee_enrolled": {
-     "status": "ok",
-     "code": null
-    },
-    "scope_present": {
-     "status": "ok",
-     "code": null
-    },
-    "grant_current": {
-     "status": "ok",
-     "code": null
-    },
-    "producer_enrolled": {
-     "status": "ok",
-     "code": null
-    },
-    "authority_ref": {
-     "status": "ok",
-     "code": null
-    },
-    "scope_covers_act": {
-     "status": "ok",
-     "code": null
-    },
-    "order": {
-     "status": "ok",
-     "code": null
-    },
-    "stage_evidence": {
-     "status": "ok",
-     "code": null
-    },
-    "stage_trace": {
-     "status": "ok",
-     "code": null
     },
-    "stakeholder_evidence": {
+    "verifier_declared": {
      "status": "ok",
      "code": null
     },
-    "jurisdiction_evidence": {
+    "absence": {
      "status": "ok",
      "code": null
     },
-    "passport": {
+    "delegation_chain": {
      "status": "ok",
      "code": null
     }
@@ -3280,6 +3058,10 @@
      "status": "ok",
      "code": null
     },
+    "stage_declared": {
+     "status": "ok",
+     "code": null
+    },
     "stage_evidence": {
      "status": "fail",
      "code": "STAGE_EVIDENCE_MISSING"
@@ -3296,7 +3078,19 @@
      "status": "ok",
      "code": null
     },
-    "passport": {
+    "passport_subject": {
+     "status": "ok",
+     "code": null
+    },
+    "verifier_declared": {
+     "status": "ok",
+     "code": null
+    },
+    "absence": {
+     "status": "ok",
+     "code": null
+    },
+    "delegation_chain": {
      "status": "ok",
      "code": null
     }
@@ -3355,6 +3149,10 @@
      "status": "ok",
      "code": null
     },
+    "stage_declared": {
+     "status": "ok",
+     "code": null
+    },
     "stage_evidence": {
      "status": "ok",
      "code": null
@@ -3371,7 +3169,292 @@
      "status": "ok",
      "code": null
     },
-    "passport": {
+    "passport_subject": {
+     "status": "ok",
+     "code": null
+    },
+    "verifier_declared": {
+     "status": "ok",
+     "code": null
+    },
+    "absence": {
+     "status": "ok",
+     "code": null
+    },
+    "delegation_chain": {
+     "status": "ok",
+     "code": null
+    }
+   }
+  },
+  {
+   "case": "fx_eco_logistics",
+   "verdict": "PASS",
+   "reason": null,
+   "fields": {
+    "registry_root": {
+     "status": "ok",
+     "code": null
+    },
+    "duplicate_item": {
+     "status": "ok",
+     "code": null
+    },
+    "inclusion": {
+     "status": "ok",
+     "code": null
+    },
+    "claim": {
+     "status": "ok",
+     "code": null
+    },
+    "state_version": {
+     "status": "ok",
+     "code": null
+    },
+    "grantee_enrolled": {
+     "status": "ok",
+     "code": null
+    },
+    "scope_present": {
+     "status": "ok",
+     "code": null
+    },
+    "grant_current": {
+     "status": "ok",
+     "code": null
+    },
+    "producer_enrolled": {
+     "status": "ok",
+     "code": null
+    },
+    "authority_ref": {
+     "status": "ok",
+     "code": null
+    },
+    "scope_covers_act": {
+     "status": "ok",
+     "code": null
+    },
+    "order": {
+     "status": "ok",
+     "code": null
+    },
+    "stage_declared": {
+     "status": "ok",
+     "code": null
+    },
+    "stage_evidence": {
+     "status": "ok",
+     "code": null
+    },
+    "stage_trace": {
+     "status": "ok",
+     "code": null
+    },
+    "stakeholder_evidence": {
+     "status": "ok",
+     "code": null
+    },
+    "jurisdiction_evidence": {
+     "status": "ok",
+     "code": null
+    },
+    "passport_subject": {
+     "status": "ok",
+     "code": null
+    },
+    "verifier_declared": {
+     "status": "ok",
+     "code": null
+    },
+    "absence": {
+     "status": "ok",
+     "code": null
+    },
+    "delegation_chain": {
+     "status": "ok",
+     "code": null
+    }
+   }
+  },
+  {
+   "case": "fx_eco_metrology",
+   "verdict": "PASS",
+   "reason": null,
+   "fields": {
+    "registry_root": {
+     "status": "ok",
+     "code": null
+    },
+    "duplicate_item": {
+     "status": "ok",
+     "code": null
+    },
+    "inclusion": {
+     "status": "ok",
+     "code": null
+    },
+    "claim": {
+     "status": "ok",
+     "code": null
+    },
+    "state_version": {
+     "status": "ok",
+     "code": null
+    },
+    "grantee_enrolled": {
+     "status": "ok",
+     "code": null
+    },
+    "scope_present": {
+     "status": "ok",
+     "code": null
+    },
+    "grant_current": {
+     "status": "ok",
+     "code": null
+    },
+    "producer_enrolled": {
+     "status": "ok",
+     "code": null
+    },
+    "authority_ref": {
+     "status": "ok",
+     "code": null
+    },
+    "scope_covers_act": {
+     "status": "ok",
+     "code": null
+    },
+    "order": {
+     "status": "ok",
+     "code": null
+    },
+    "stage_declared": {
+     "status": "ok",
+     "code": null
+    },
+    "stage_evidence": {
+     "status": "ok",
+     "code": null
+    },
+    "stage_trace": {
+     "status": "ok",
+     "code": null
+    },
+    "stakeholder_evidence": {
+     "status": "ok",
+     "code": null
+    },
+    "jurisdiction_evidence": {
+     "status": "ok",
+     "code": null
+    },
+    "passport_subject": {
+     "status": "ok",
+     "code": null
+    },
+    "verifier_declared": {
+     "status": "ok",
+     "code": null
+    },
+    "absence": {
+     "status": "ok",
+     "code": null
+    },
+    "delegation_chain": {
+     "status": "ok",
+     "code": null
+    }
+   }
+  },
+  {
+   "case": "fx_eco_hospital",
+   "verdict": "PASS",
+   "reason": null,
+   "fields": {
+    "registry_root": {
+     "status": "ok",
+     "code": null
+    },
+    "duplicate_item": {
+     "status": "ok",
+     "code": null
+    },
+    "inclusion": {
+     "status": "ok",
+     "code": null
+    },
+    "claim": {
+     "status": "ok",
+     "code": null
+    },
+    "state_version": {
+     "status": "ok",
+     "code": null
+    },
+    "grantee_enrolled": {
+     "status": "ok",
+     "code": null
+    },
+    "scope_present": {
+     "status": "ok",
+     "code": null
+    },
+    "grant_current": {
+     "status": "ok",
+     "code": null
+    },
+    "producer_enrolled": {
+     "status": "ok",
+     "code": null
+    },
+    "authority_ref": {
+     "status": "ok",
+     "code": null
+    },
+    "scope_covers_act": {
+     "status": "ok",
+     "code": null
+    },
+    "order": {
+     "status": "ok",
+     "code": null
+    },
+    "stage_declared": {
+     "status": "ok",
+     "code": null
+    },
+    "stage_evidence": {
+     "status": "ok",
+     "code": null
+    },
+    "stage_trace": {
+     "status": "ok",
+     "code": null
+    },
+    "stakeholder_evidence": {
+     "status": "ok",
+     "code": null
+    },
+    "jurisdiction_evidence": {
+     "status": "ok",
+     "code": null
+    },
+    "passport_subject": {
+     "status": "ok",
+     "code": null
+    },
+    "verifier_declared": {
+     "status": "ok",
+     "code": null
+    },
+    "absence": {
+     "status": "ok",
+     "code": null
+    },
+    "delegation_chain": {
      "status": "ok",
      "code": null
     }
@@ -3430,6 +3513,10 @@
      "status": "ok",
      "code": null
     },
+    "stage_declared": {
+     "status": "ok",
+     "code": null
+    },
     "stage_evidence": {
      "status": "ok",
      "code": null
@@ -3446,7 +3533,19 @@
      "status": "ok",
      "code": null
     },
-    "passport": {
+    "passport_subject": {
+     "status": "ok",
+     "code": null
+    },
+    "verifier_declared": {
+     "status": "ok",
+     "code": null
+    },
+    "absence": {
+     "status": "ok",
+     "code": null
+    },
+    "delegation_chain": {
      "status": "ok",
      "code": null
     }
@@ -3505,6 +3604,10 @@
      "status": "ok",
      "code": null
     },
+    "stage_declared": {
+     "status": "ok",
+     "code": null
+    },
     "stage_evidence": {
      "status": "ok",
      "code": null
@@ -3521,7 +3624,201 @@
      "status": "ok",
      "code": null
     },
-    "passport": {
+    "passport_subject": {
+     "status": "ok",
+     "code": null
+    },
+    "verifier_declared": {
+     "status": "ok",
+     "code": null
+    },
+    "absence": {
+     "status": "ok",
+     "code": null
+    },
+    "delegation_chain": {
+     "status": "ok",
+     "code": null
+    }
+   }
+  },
+  {
+   "case": "fx_eco_patient",
+   "verdict": "PASS",
+   "reason": null,
+   "fields": {
+    "registry_root": {
+     "status": "ok",
+     "code": null
+    },
+    "duplicate_item": {
+     "status": "ok",
+     "code": null
+    },
+    "inclusion": {
+     "status": "ok",
+     "code": null
+    },
+    "claim": {
+     "status": "ok",
+     "code": null
+    },
+    "state_version": {
+     "status": "ok",
+     "code": null
+    },
+    "grantee_enrolled": {
+     "status": "ok",
+     "code": null
+    },
+    "scope_present": {
+     "status": "ok",
+     "code": null
+    },
+    "grant_current": {
+     "status": "ok",
+     "code": null
+    },
+    "producer_enrolled": {
+     "status": "ok",
+     "code": null
+    },
+    "authority_ref": {
+     "status": "ok",
+     "code": null
+    },
+    "scope_covers_act": {
+     "status": "ok",
+     "code": null
+    },
+    "order": {
+     "status": "ok",
+     "code": null
+    },
+    "stage_declared": {
+     "status": "ok",
+     "code": null
+    },
+    "stage_evidence": {
+     "status": "ok",
+     "code": null
+    },
+    "stage_trace": {
+     "status": "ok",
+     "code": null
+    },
+    "stakeholder_evidence": {
+     "status": "ok",
+     "code": null
+    },
+    "jurisdiction_evidence": {
+     "status": "ok",
+     "code": null
+    },
+    "passport_subject": {
+     "status": "ok",
+     "code": null
+    },
+    "verifier_declared": {
+     "status": "ok",
+     "code": null
+    },
+    "absence": {
+     "status": "ok",
+     "code": null
+    },
+    "delegation_chain": {
+     "status": "ok",
+     "code": null
+    }
+   }
+  },
+  {
+   "case": "fx_eco_contract_manufacturer",
+   "verdict": "PASS",
+   "reason": null,
+   "fields": {
+    "registry_root": {
+     "status": "ok",
+     "code": null
+    },
+    "duplicate_item": {
+     "status": "ok",
+     "code": null
+    },
+    "inclusion": {
+     "status": "ok",
+     "code": null
+    },
+    "claim": {
+     "status": "ok",
+     "code": null
+    },
+    "state_version": {
+     "status": "ok",
+     "code": null
+    },
+    "grantee_enrolled": {
+     "status": "ok",
+     "code": null
+    },
+    "scope_present": {
+     "status": "ok",
+     "code": null
+    },
+    "grant_current": {
+     "status": "ok",
+     "code": null
+    },
+    "producer_enrolled": {
+     "status": "ok",
+     "code": null
+    },
+    "authority_ref": {
+     "status": "ok",
+     "code": null
+    },
+    "scope_covers_act": {
+     "status": "ok",
+     "code": null
+    },
+    "order": {
+     "status": "ok",
+     "code": null
+    },
+    "stage_declared": {
+     "status": "ok",
+     "code": null
+    },
+    "stage_evidence": {
+     "status": "ok",
+     "code": null
+    },
+    "stage_trace": {
+     "status": "ok",
+     "code": null
+    },
+    "stakeholder_evidence": {
+     "status": "ok",
+     "code": null
+    },
+    "jurisdiction_evidence": {
+     "status": "ok",
+     "code": null
+    },
+    "passport_subject": {
+     "status": "ok",
+     "code": null
+    },
+    "verifier_declared": {
+     "status": "ok",
+     "code": null
+    },
+    "absence": {
+     "status": "ok",
+     "code": null
+    },
+    "delegation_chain": {
      "status": "ok",
      "code": null
     }
@@ -3580,6 +3877,10 @@
      "status": "ok",
      "code": null
     },
+    "stage_declared": {
+     "status": "ok",
+     "code": null
+    },
     "stage_evidence": {
      "status": "ok",
      "code": null
@@ -3596,7 +3897,292 @@
      "status": "ok",
      "code": null
     },
-    "passport": {
+    "passport_subject": {
+     "status": "ok",
+     "code": null
+    },
+    "verifier_declared": {
+     "status": "ok",
+     "code": null
+    },
+    "absence": {
+     "status": "ok",
+     "code": null
+    },
+    "delegation_chain": {
+     "status": "ok",
+     "code": null
+    }
+   }
+  },
+  {
+   "case": "fx_eco_secondary_distributor",
+   "verdict": "PASS",
+   "reason": null,
+   "fields": {
+    "registry_root": {
+     "status": "ok",
+     "code": null
+    },
+    "duplicate_item": {
+     "status": "ok",
+     "code": null
+    },
+    "inclusion": {
+     "status": "ok",
+     "code": null
+    },
+    "claim": {
+     "status": "ok",
+     "code": null
+    },
+    "state_version": {
+     "status": "ok",
+     "code": null
+    },
+    "grantee_enrolled": {
+     "status": "ok",
+     "code": null
+    },
+    "scope_present": {
+     "status": "ok",
+     "code": null
+    },
+    "grant_current": {
+     "status": "ok",
+     "code": null
+    },
+    "producer_enrolled": {
+     "status": "ok",
+     "code": null
+    },
+    "authority_ref": {
+     "status": "ok",
+     "code": null
+    },
+    "scope_covers_act": {
+     "status": "ok",
+     "code": null
+    },
+    "order": {
+     "status": "ok",
+     "code": null
+    },
+    "stage_declared": {
+     "status": "ok",
+     "code": null
+    },
+    "stage_evidence": {
+     "status": "ok",
+     "code": null
+    },
+    "stage_trace": {
+     "status": "ok",
+     "code": null
+    },
+    "stakeholder_evidence": {
+     "status": "ok",
+     "code": null
+    },
+    "jurisdiction_evidence": {
+     "status": "ok",
+     "code": null
+    },
+    "passport_subject": {
+     "status": "ok",
+     "code": null
+    },
+    "verifier_declared": {
+     "status": "ok",
+     "code": null
+    },
+    "absence": {
+     "status": "ok",
+     "code": null
+    },
+    "delegation_chain": {
+     "status": "ok",
+     "code": null
+    }
+   }
+  },
+  {
+   "case": "fx_eco_notified_body_audit",
+   "verdict": "PASS",
+   "reason": null,
+   "fields": {
+    "registry_root": {
+     "status": "ok",
+     "code": null
+    },
+    "duplicate_item": {
+     "status": "ok",
+     "code": null
+    },
+    "inclusion": {
+     "status": "ok",
+     "code": null
+    },
+    "claim": {
+     "status": "ok",
+     "code": null
+    },
+    "state_version": {
+     "status": "ok",
+     "code": null
+    },
+    "grantee_enrolled": {
+     "status": "ok",
+     "code": null
+    },
+    "scope_present": {
+     "status": "ok",
+     "code": null
+    },
+    "grant_current": {
+     "status": "ok",
+     "code": null
+    },
+    "producer_enrolled": {
+     "status": "ok",
+     "code": null
+    },
+    "authority_ref": {
+     "status": "ok",
+     "code": null
+    },
+    "scope_covers_act": {
+     "status": "ok",
+     "code": null
+    },
+    "order": {
+     "status": "ok",
+     "code": null
+    },
+    "stage_declared": {
+     "status": "ok",
+     "code": null
+    },
+    "stage_evidence": {
+     "status": "ok",
+     "code": null
+    },
+    "stage_trace": {
+     "status": "ok",
+     "code": null
+    },
+    "stakeholder_evidence": {
+     "status": "ok",
+     "code": null
+    },
+    "jurisdiction_evidence": {
+     "status": "ok",
+     "code": null
+    },
+    "passport_subject": {
+     "status": "ok",
+     "code": null
+    },
+    "verifier_declared": {
+     "status": "ok",
+     "code": null
+    },
+    "absence": {
+     "status": "ok",
+     "code": null
+    },
+    "delegation_chain": {
+     "status": "ok",
+     "code": null
+    }
+   }
+  },
+  {
+   "case": "fx_multi_regime",
+   "verdict": "PASS",
+   "reason": null,
+   "fields": {
+    "registry_root": {
+     "status": "ok",
+     "code": null
+    },
+    "duplicate_item": {
+     "status": "ok",
+     "code": null
+    },
+    "inclusion": {
+     "status": "ok",
+     "code": null
+    },
+    "claim": {
+     "status": "ok",
+     "code": null
+    },
+    "state_version": {
+     "status": "ok",
+     "code": null
+    },
+    "grantee_enrolled": {
+     "status": "ok",
+     "code": null
+    },
+    "scope_present": {
+     "status": "ok",
+     "code": null
+    },
+    "grant_current": {
+     "status": "ok",
+     "code": null
+    },
+    "producer_enrolled": {
+     "status": "ok",
+     "code": null
+    },
+    "authority_ref": {
+     "status": "ok",
+     "code": null
+    },
+    "scope_covers_act": {
+     "status": "ok",
+     "code": null
+    },
+    "order": {
+     "status": "ok",
+     "code": null
+    },
+    "stage_declared": {
+     "status": "ok",
+     "code": null
+    },
+    "stage_evidence": {
+     "status": "ok",
+     "code": null
+    },
+    "stage_trace": {
+     "status": "ok",
+     "code": null
+    },
+    "stakeholder_evidence": {
+     "status": "ok",
+     "code": null
+    },
+    "jurisdiction_evidence": {
+     "status": "ok",
+     "code": null
+    },
+    "passport_subject": {
+     "status": "ok",
+     "code": null
+    },
+    "verifier_declared": {
+     "status": "ok",
+     "code": null
+    },
+    "absence": {
+     "status": "ok",
+     "code": null
+    },
+    "delegation_chain": {
      "status": "ok",
      "code": null
     }
@@ -3655,6 +4241,10 @@
      "status": "ok",
      "code": null
     },
+    "stage_declared": {
+     "status": "ok",
+     "code": null
+    },
     "stage_evidence": {
      "status": "ok",
      "code": null
@@ -3671,7 +4261,201 @@
      "status": "fail",
      "code": "JURISDICTION_EVIDENCE_MISSING"
     },
-    "passport": {
+    "passport_subject": {
+     "status": "ok",
+     "code": null
+    },
+    "verifier_declared": {
+     "status": "ok",
+     "code": null
+    },
+    "absence": {
+     "status": "ok",
+     "code": null
+    },
+    "delegation_chain": {
+     "status": "ok",
+     "code": null
+    }
+   }
+  },
+  {
+   "case": "fx_cross_border_patient",
+   "verdict": "PASS",
+   "reason": null,
+   "fields": {
+    "registry_root": {
+     "status": "ok",
+     "code": null
+    },
+    "duplicate_item": {
+     "status": "ok",
+     "code": null
+    },
+    "inclusion": {
+     "status": "ok",
+     "code": null
+    },
+    "claim": {
+     "status": "ok",
+     "code": null
+    },
+    "state_version": {
+     "status": "ok",
+     "code": null
+    },
+    "grantee_enrolled": {
+     "status": "ok",
+     "code": null
+    },
+    "scope_present": {
+     "status": "ok",
+     "code": null
+    },
+    "grant_current": {
+     "status": "ok",
+     "code": null
+    },
+    "producer_enrolled": {
+     "status": "ok",
+     "code": null
+    },
+    "authority_ref": {
+     "status": "ok",
+     "code": null
+    },
+    "scope_covers_act": {
+     "status": "ok",
+     "code": null
+    },
+    "order": {
+     "status": "ok",
+     "code": null
+    },
+    "stage_declared": {
+     "status": "ok",
+     "code": null
+    },
+    "stage_evidence": {
+     "status": "ok",
+     "code": null
+    },
+    "stage_trace": {
+     "status": "ok",
+     "code": null
+    },
+    "stakeholder_evidence": {
+     "status": "ok",
+     "code": null
+    },
+    "jurisdiction_evidence": {
+     "status": "ok",
+     "code": null
+    },
+    "passport_subject": {
+     "status": "ok",
+     "code": null
+    },
+    "verifier_declared": {
+     "status": "ok",
+     "code": null
+    },
+    "absence": {
+     "status": "ok",
+     "code": null
+    },
+    "delegation_chain": {
+     "status": "ok",
+     "code": null
+    }
+   }
+  },
+  {
+   "case": "fx_passport_linked",
+   "verdict": "PASS",
+   "reason": null,
+   "fields": {
+    "registry_root": {
+     "status": "ok",
+     "code": null
+    },
+    "duplicate_item": {
+     "status": "ok",
+     "code": null
+    },
+    "inclusion": {
+     "status": "ok",
+     "code": null
+    },
+    "claim": {
+     "status": "ok",
+     "code": null
+    },
+    "state_version": {
+     "status": "ok",
+     "code": null
+    },
+    "grantee_enrolled": {
+     "status": "ok",
+     "code": null
+    },
+    "scope_present": {
+     "status": "ok",
+     "code": null
+    },
+    "grant_current": {
+     "status": "ok",
+     "code": null
+    },
+    "producer_enrolled": {
+     "status": "ok",
+     "code": null
+    },
+    "authority_ref": {
+     "status": "ok",
+     "code": null
+    },
+    "scope_covers_act": {
+     "status": "ok",
+     "code": null
+    },
+    "order": {
+     "status": "ok",
+     "code": null
+    },
+    "stage_declared": {
+     "status": "ok",
+     "code": null
+    },
+    "stage_evidence": {
+     "status": "ok",
+     "code": null
+    },
+    "stage_trace": {
+     "status": "ok",
+     "code": null
+    },
+    "stakeholder_evidence": {
+     "status": "ok",
+     "code": null
+    },
+    "jurisdiction_evidence": {
+     "status": "ok",
+     "code": null
+    },
+    "passport_subject": {
+     "status": "ok",
+     "code": null
+    },
+    "verifier_declared": {
+     "status": "ok",
+     "code": null
+    },
+    "absence": {
+     "status": "ok",
+     "code": null
+    },
+    "delegation_chain": {
      "status": "ok",
      "code": null
     }
@@ -3730,6 +4514,10 @@
      "status": "ok",
      "code": null
     },
+    "stage_declared": {
+     "status": "ok",
+     "code": null
+    },
     "stage_evidence": {
      "status": "ok",
      "code": null
@@ -3746,9 +4534,567 @@
      "status": "ok",
      "code": null
     },
-    "passport": {
+    "passport_subject": {
      "status": "fail",
      "code": "PASSPORT_MISMATCH"
+    },
+    "verifier_declared": {
+     "status": "ok",
+     "code": null
+    },
+    "absence": {
+     "status": "ok",
+     "code": null
+    },
+    "delegation_chain": {
+     "status": "ok",
+     "code": null
+    }
+   }
+  },
+  {
+   "case": "fx_verifier_declared",
+   "verdict": "PASS",
+   "reason": null,
+   "fields": {
+    "registry_root": {
+     "status": "ok",
+     "code": null
+    },
+    "duplicate_item": {
+     "status": "ok",
+     "code": null
+    },
+    "inclusion": {
+     "status": "ok",
+     "code": null
+    },
+    "claim": {
+     "status": "ok",
+     "code": null
+    },
+    "state_version": {
+     "status": "ok",
+     "code": null
+    },
+    "grantee_enrolled": {
+     "status": "ok",
+     "code": null
+    },
+    "scope_present": {
+     "status": "ok",
+     "code": null
+    },
+    "grant_current": {
+     "status": "ok",
+     "code": null
+    },
+    "producer_enrolled": {
+     "status": "ok",
+     "code": null
+    },
+    "authority_ref": {
+     "status": "ok",
+     "code": null
+    },
+    "scope_covers_act": {
+     "status": "ok",
+     "code": null
+    },
+    "order": {
+     "status": "ok",
+     "code": null
+    },
+    "stage_declared": {
+     "status": "ok",
+     "code": null
+    },
+    "stage_evidence": {
+     "status": "ok",
+     "code": null
+    },
+    "stage_trace": {
+     "status": "ok",
+     "code": null
+    },
+    "stakeholder_evidence": {
+     "status": "ok",
+     "code": null
+    },
+    "jurisdiction_evidence": {
+     "status": "ok",
+     "code": null
+    },
+    "passport_subject": {
+     "status": "ok",
+     "code": null
+    },
+    "verifier_declared": {
+     "status": "ok",
+     "code": null
+    },
+    "absence": {
+     "status": "ok",
+     "code": null
+    },
+    "delegation_chain": {
+     "status": "ok",
+     "code": null
+    }
+   }
+  },
+  {
+   "case": "fx_verifier_incomplete",
+   "verdict": "FAIL",
+   "reason": "VERIFIER_INCOMPLETE",
+   "fields": {
+    "registry_root": {
+     "status": "ok",
+     "code": null
+    },
+    "duplicate_item": {
+     "status": "ok",
+     "code": null
+    },
+    "inclusion": {
+     "status": "ok",
+     "code": null
+    },
+    "claim": {
+     "status": "ok",
+     "code": null
+    },
+    "state_version": {
+     "status": "ok",
+     "code": null
+    },
+    "grantee_enrolled": {
+     "status": "ok",
+     "code": null
+    },
+    "scope_present": {
+     "status": "ok",
+     "code": null
+    },
+    "grant_current": {
+     "status": "ok",
+     "code": null
+    },
+    "producer_enrolled": {
+     "status": "ok",
+     "code": null
+    },
+    "authority_ref": {
+     "status": "ok",
+     "code": null
+    },
+    "scope_covers_act": {
+     "status": "ok",
+     "code": null
+    },
+    "order": {
+     "status": "ok",
+     "code": null
+    },
+    "stage_declared": {
+     "status": "ok",
+     "code": null
+    },
+    "stage_evidence": {
+     "status": "ok",
+     "code": null
+    },
+    "stage_trace": {
+     "status": "ok",
+     "code": null
+    },
+    "stakeholder_evidence": {
+     "status": "ok",
+     "code": null
+    },
+    "jurisdiction_evidence": {
+     "status": "ok",
+     "code": null
+    },
+    "passport_subject": {
+     "status": "ok",
+     "code": null
+    },
+    "verifier_declared": {
+     "status": "fail",
+     "code": "VERIFIER_INCOMPLETE"
+    },
+    "absence": {
+     "status": "ok",
+     "code": null
+    },
+    "delegation_chain": {
+     "status": "ok",
+     "code": null
+    }
+   }
+  },
+  {
+   "case": "fx_abs_clean",
+   "verdict": "PASS",
+   "reason": null,
+   "fields": {
+    "registry_root": {
+     "status": "ok",
+     "code": null
+    },
+    "duplicate_item": {
+     "status": "ok",
+     "code": null
+    },
+    "inclusion": {
+     "status": "ok",
+     "code": null
+    },
+    "claim": {
+     "status": "ok",
+     "code": null
+    },
+    "state_version": {
+     "status": "ok",
+     "code": null
+    },
+    "grantee_enrolled": {
+     "status": "ok",
+     "code": null
+    },
+    "scope_present": {
+     "status": "ok",
+     "code": null
+    },
+    "grant_current": {
+     "status": "ok",
+     "code": null
+    },
+    "producer_enrolled": {
+     "status": "ok",
+     "code": null
+    },
+    "authority_ref": {
+     "status": "ok",
+     "code": null
+    },
+    "scope_covers_act": {
+     "status": "ok",
+     "code": null
+    },
+    "order": {
+     "status": "ok",
+     "code": null
+    },
+    "stage_declared": {
+     "status": "ok",
+     "code": null
+    },
+    "stage_evidence": {
+     "status": "ok",
+     "code": null
+    },
+    "stage_trace": {
+     "status": "ok",
+     "code": null
+    },
+    "stakeholder_evidence": {
+     "status": "ok",
+     "code": null
+    },
+    "jurisdiction_evidence": {
+     "status": "ok",
+     "code": null
+    },
+    "passport_subject": {
+     "status": "ok",
+     "code": null
+    },
+    "verifier_declared": {
+     "status": "ok",
+     "code": null
+    },
+    "absence": {
+     "status": "ok",
+     "code": null
+    },
+    "delegation_chain": {
+     "status": "ok",
+     "code": null
+    }
+   }
+  },
+  {
+   "case": "fx_abs_reappeared",
+   "verdict": "FAIL",
+   "reason": "DISPOSED_ITEM_REAPPEARED",
+   "fields": {
+    "registry_root": {
+     "status": "ok",
+     "code": null
+    },
+    "duplicate_item": {
+     "status": "ok",
+     "code": null
+    },
+    "inclusion": {
+     "status": "ok",
+     "code": null
+    },
+    "claim": {
+     "status": "ok",
+     "code": null
+    },
+    "state_version": {
+     "status": "ok",
+     "code": null
+    },
+    "grantee_enrolled": {
+     "status": "ok",
+     "code": null
+    },
+    "scope_present": {
+     "status": "ok",
+     "code": null
+    },
+    "grant_current": {
+     "status": "ok",
+     "code": null
+    },
+    "producer_enrolled": {
+     "status": "ok",
+     "code": null
+    },
+    "authority_ref": {
+     "status": "ok",
+     "code": null
+    },
+    "scope_covers_act": {
+     "status": "ok",
+     "code": null
+    },
+    "order": {
+     "status": "ok",
+     "code": null
+    },
+    "stage_declared": {
+     "status": "ok",
+     "code": null
+    },
+    "stage_evidence": {
+     "status": "ok",
+     "code": null
+    },
+    "stage_trace": {
+     "status": "ok",
+     "code": null
+    },
+    "stakeholder_evidence": {
+     "status": "ok",
+     "code": null
+    },
+    "jurisdiction_evidence": {
+     "status": "ok",
+     "code": null
+    },
+    "passport_subject": {
+     "status": "ok",
+     "code": null
+    },
+    "verifier_declared": {
+     "status": "ok",
+     "code": null
+    },
+    "absence": {
+     "status": "fail",
+     "code": "DISPOSED_ITEM_REAPPEARED"
+    },
+    "delegation_chain": {
+     "status": "ok",
+     "code": null
+    }
+   }
+  },
+  {
+   "case": "fx_abs_no_root",
+   "verdict": "NOT EVALUABLE",
+   "reason": "ABSENCE_PROOF_MISSING",
+   "fields": {
+    "registry_root": {
+     "status": "ok",
+     "code": null
+    },
+    "duplicate_item": {
+     "status": "ok",
+     "code": null
+    },
+    "inclusion": {
+     "status": "ok",
+     "code": null
+    },
+    "claim": {
+     "status": "ok",
+     "code": null
+    },
+    "state_version": {
+     "status": "ok",
+     "code": null
+    },
+    "grantee_enrolled": {
+     "status": "ok",
+     "code": null
+    },
+    "scope_present": {
+     "status": "ok",
+     "code": null
+    },
+    "grant_current": {
+     "status": "ok",
+     "code": null
+    },
+    "producer_enrolled": {
+     "status": "ok",
+     "code": null
+    },
+    "authority_ref": {
+     "status": "ok",
+     "code": null
+    },
+    "scope_covers_act": {
+     "status": "ok",
+     "code": null
+    },
+    "order": {
+     "status": "ok",
+     "code": null
+    },
+    "stage_declared": {
+     "status": "ok",
+     "code": null
+    },
+    "stage_evidence": {
+     "status": "ok",
+     "code": null
+    },
+    "stage_trace": {
+     "status": "ok",
+     "code": null
+    },
+    "stakeholder_evidence": {
+     "status": "ok",
+     "code": null
+    },
+    "jurisdiction_evidence": {
+     "status": "ok",
+     "code": null
+    },
+    "passport_subject": {
+     "status": "ok",
+     "code": null
+    },
+    "verifier_declared": {
+     "status": "ok",
+     "code": null
+    },
+    "absence": {
+     "status": "ne",
+     "code": "ABSENCE_PROOF_MISSING"
+    },
+    "delegation_chain": {
+     "status": "ok",
+     "code": null
+    }
+   }
+  },
+  {
+   "case": "fx_abs_bad_root",
+   "verdict": "FAIL",
+   "reason": "ABSENCE_ROOT_MISMATCH",
+   "fields": {
+    "registry_root": {
+     "status": "ok",
+     "code": null
+    },
+    "duplicate_item": {
+     "status": "ok",
+     "code": null
+    },
+    "inclusion": {
+     "status": "ok",
+     "code": null
+    },
+    "claim": {
+     "status": "ok",
+     "code": null
+    },
+    "state_version": {
+     "status": "ok",
+     "code": null
+    },
+    "grantee_enrolled": {
+     "status": "ok",
+     "code": null
+    },
+    "scope_present": {
+     "status": "ok",
+     "code": null
+    },
+    "grant_current": {
+     "status": "ok",
+     "code": null
+    },
+    "producer_enrolled": {
+     "status": "ok",
+     "code": null
+    },
+    "authority_ref": {
+     "status": "ok",
+     "code": null
+    },
+    "scope_covers_act": {
+     "status": "ok",
+     "code": null
+    },
+    "order": {
+     "status": "ok",
+     "code": null
+    },
+    "stage_declared": {
+     "status": "ok",
+     "code": null
+    },
+    "stage_evidence": {
+     "status": "ok",
+     "code": null
+    },
+    "stage_trace": {
+     "status": "ok",
+     "code": null
+    },
+    "stakeholder_evidence": {
+     "status": "ok",
+     "code": null
+    },
+    "jurisdiction_evidence": {
+     "status": "ok",
+     "code": null
+    },
+    "passport_subject": {
+     "status": "ok",
+     "code": null
+    },
+    "verifier_declared": {
+     "status": "ok",
+     "code": null
+    },
+    "absence": {
+     "status": "fail",
+     "code": "ABSENCE_ROOT_MISMATCH"
+    },
+    "delegation_chain": {
+     "status": "ok",
+     "code": null
     }
    }
   }

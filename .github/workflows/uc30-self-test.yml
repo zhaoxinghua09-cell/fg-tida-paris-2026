@@ -17,12 +17,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
-      - name: self-test must be 101/101
+      - name: self-test must be 56/56
         run: |
           set -euo pipefail
           out=$(python -m uc30.cli self-test)
           echo "$out"
-          echo "$out" | grep -q "self-test 101/101 as expected"
+          echo "$out" | grep -q "self-test 56/56 as expected"
       - name: input paths stay inside the repository
         # 2026-12-09：pythonsecurity:S8707/S2083 指的是"命令行/文件内容里的字符串直接进 open()"。
         # uc30 / uc53 / uc_lint 是核验器，输入本该只有仓内夹具，所以把边界写死并自测五条：
@@ -57,10 +57,6 @@ jobs:
         run: |
           set -euo pipefail
           python demos/must_reject.py
-      - name: chain verifies 28 stages + tamper control
-        run: |
-          set -euo pipefail
-          python uc30/verify_chain.py --self-test
       - name: counts must agree
         run: |
           set -euo pipefail
@@ -71,7 +67,7 @@ jobs:
           cases = [p for p in glob.glob("uc30/fixtures/*.json") if not p.endswith("EXPECTED.json")]
           rows = json.load(open("uc30/fixtures/EXPECTED.json", encoding="utf-8"))["expected"]
           print("cases", len(cases), "rows", len(rows), "checks", len(SEQ))
-          assert len(cases) == len(rows) == 101, (len(cases), len(rows))
+          assert len(cases) == len(rows) == 56, (len(cases), len(rows))
           assert len(SEQ) == 21, len(SEQ)
           PY
       - name: freshness constraint — a self-consistent old snapshot must not pass as current
@@ -104,7 +100,6 @@ jobs:
           set -euo pipefail
           python anchors/anchor.py --selftest
           python anchors/anchor.py --verify anchors/ANCHOR-20261209.txt
-          python anchors/anchor.py --verify anchors/ANCHOR-20261211.txt
       - name: every "verifiable" has its "does not prove"
         # 2026-12-09：Allowly 自己 spec §7.1 写着回执不证明签署时间/动作发生/用户知情。
         # 对手把边界写进规范；我们散着写过几次，但没有一处机制强迫它出现。

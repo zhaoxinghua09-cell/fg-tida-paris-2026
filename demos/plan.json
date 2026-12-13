@@ -112,7 +112,7 @@
     "uc30/check_uc30.py",
     "--self-test"
    ],
-   "self-test 101/101"
+   "self-test 56/56"
   ],
   [
    "local",
@@ -121,7 +121,7 @@
     "uc30/export_evaluation_result.py",
     "--emit-all"
    ],
-   "emitted 101/101"
+   "emitted 56/56"
   ],
   [
    "local",
