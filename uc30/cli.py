@@ -17,6 +17,8 @@ def main(argv=None):
 
     p = sub.add_parser("check", help="check one record")
     p.add_argument("record")
+    p.add_argument("--root", default=None,
+                   help="directory the record may be read from (default: current directory)")
     # 2026-12-09：记录自洽 ≠ 记录是当前的。两个可选参数把"现在"与"我见过的最低版本"
     # 从外面传进来；不给就与从前完全一样（这是重点：不给就不多一层保护）。
     p.add_argument("--not-before", help="reject a snapshot committed before this instant")
@@ -27,9 +29,13 @@ def main(argv=None):
 
     p = sub.add_parser("chain", help="verify the full chain")
     p.add_argument("chain_dir", nargs="?")
+    p.add_argument("--root", default=None,
+                   help="directory the chain may be read from (default: current directory)")
 
     p = sub.add_parser("export", help="export one record")
     p.add_argument("record")
+    p.add_argument("--root", default=None,
+                   help="directory the record may be read from (default: current directory)")
     p.add_argument("--format", default="in-toto", choices=["in-toto", "dsse", "csv", "vc"])
 
     sub.add_parser("mcp", help="run the MCP server on stdio")
@@ -48,11 +54,11 @@ def main(argv=None):
         from .check_uc30 import one
         from . import safepath
         try:
-            target = safepath.resolve(a.record)
+            target = safepath.resolve(a.record, a.root or os.getcwd())
         except safepath.OutsideRoot as e:
             print(e, file=sys.stderr)
             return 2
-        v, r = one(target)
+        v, r = one(target, root=a.root or os.getcwd())
         if a.not_before or a.min_state_version:
             from .freshness import assess
             # 走 safepath.load_json，与 check 同一条边界；不在这里自己 open()。
@@ -66,9 +72,11 @@ def main(argv=None):
     if a.cmd == "chain":
         from .verify_chain import verify
         from . import safepath
-        target = a.chain_dir or os.path.join(os.path.dirname(__file__), "chains", "full")
         try:
-            target = safepath.resolve(target)
+            if a.chain_dir:
+                target = safepath.resolve(a.chain_dir, a.root or os.getcwd())
+            else:
+                target = safepath.resolve(os.path.join(os.path.dirname(__file__), "chains", "full"))
         except safepath.OutsideRoot as e:
             print(e, file=sys.stderr)
             return 2
@@ -78,7 +86,7 @@ def main(argv=None):
     if a.cmd == "export":
         from . import export_record, safepath
         try:
-            doc = safepath.load_json(a.record)
+            doc = safepath.load_json(a.record, a.root or os.getcwd())
         except safepath.OutsideRoot as e:
             print(e, file=sys.stderr)
             return 2
