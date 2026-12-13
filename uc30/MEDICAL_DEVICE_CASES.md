@@ -60,7 +60,7 @@
 ## How to run
 
 ```bash
-python uc30/check_uc30.py --self-test     # 23/23
+python uc30/check_uc30.py --self-test     # 24/24
 python uc30/check_uc30.py --fields        # case × 12-field matrix
 python uc30/check_uc30.py --metric        # decision rate and reason-code histogram
 ```
