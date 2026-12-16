@@ -10,6 +10,17 @@
 | `self/pack_run_report.json` | per-suite results for 15 suites | `python demos/run_paris_pack.py --fetch ./_work` | **PASS 15 / FAIL 0 / SKIP 0**, exit 0 | 2026-11-29 |
 | `self/uc30_report_23.json` | per-field results, 23 cases × 12 fields | `python uc30/check_uc30.py --report` | 50 records / 850 field slots | 2026-11-29 |
 
+Outside rerun receipts recorded in `runs/self/` (runner, not author; each file states its scope):
+
+| File | Runner | Result | Date |
+|---|---|---|---|
+| `self/20261129-abisheak.md` | Abisheak P | self-test 50/50; pack PASS 10/FAIL 1 (missing cbor2, F-01) | 2026-11-29 |
+| `self/20261129-konrad.md` | Konrad Gruszka | 12/12 frozen vectors match; five documentation findings | 2026-11-29 |
+| `self/20261129-lars.md` | Lars Kersten Kroehl | uc30 self-test 50/50 | 2026-11-29 |
+| `self/20261209-tech4biz-yasha.md` | Yasha Khandelwal | five commands at 492f004, all exit 0 | 2026-12-09 |
+| `self/20261209-chung-on-leung.md` | Chung On Leung | five commands at 492f004, all exit 0 | 2026-12-09 |
+| `self/20261216-moyan-reviewer.md` | moyan-reviewer | five commands at 492f004, discrepancies none (third environment) | 2026-12-16 |
+
 **Proves**: these commands, on this machine and this Python, produced these outputs.
 **Does not prove**: that the conclusions are right, or that another machine would agree — that needs a second receipt in `runs/`.
 
@@ -32,7 +43,7 @@
 |---|---|---|
 | I ran it myself | the author executed it; result lands in `runs/self/` | **yes** |
 | External AI read | an external model read the material and commented; no execution | **yes** (S6) |
-| Unrelated third-party re-run | a stranger executed it by hand and signed a receipt | **one** (Konrad Gruszka, blind pack 10/12, blindness limited) |
+| Unrelated third-party re-run | a stranger executed it and left a receipt | **six recorded** in `runs/self/` (Abisheak, Konrad, Lars, Yasha, Chung On Leung, moyan-reviewer), each scoped in its file |
 
 The first two must never be written as the third. The 14/14 in `RUNBOOK.md` is the first kind.
 
